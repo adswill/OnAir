@@ -153,6 +153,8 @@ bool namedDcch(const std::string& d) {
     return false;
 }
 
+constexpr int kListSize = 16;   // CRC-aided list decoding where a burst is clearly there (about 0.6 dB, gmr1_l1.h)
+
 // burst families a busy timeslot keeps (a call stays on NT3, a data channel on NT6 / NT9); 0 = not tracked
 int slotFamily(BurstType t) {
     switch (t) {
@@ -692,7 +694,8 @@ struct ThurayaReceiver::Impl {
             const BurstResult r = demodBurst(c.buf, s, BurstType::Bcch, 6, 0.2f, hintFor(c, fStart));
             c.tel.bursts++;
             if (!r.found) { c.tel.crcBad++; tel.blocksBad++; return; }
-            Decoded d = decodeBcch(r.soft);
+            Decoded d;
+            { ListDecoding ld(r.uwCorr >= 0.5f ? kListSize : 1); d = decodeBcch(r.soft); }   // a BCCH block is always sent: list decoding once a burst shows
             c.tel.burstSnrDb = r.snrDb;
             if (!d.ok) d = combineBcch(c, r.soft);
             c.bcchHist.push_front(r.soft);
@@ -732,7 +735,8 @@ struct ThurayaReceiver::Impl {
         // the timing is known: every slot is decoded and the CRC decides (an empty frame only counts as bad when a burst was clearly there)
         const BurstResult r = demodBurst(c.buf, s, BurstType::Dc6, 4, 0.2f, hintFor(c, fStart));
         if (!r.found) return;
-        Decoded d = decodeDc6(r.soft);
+        Decoded d;
+        { ListDecoding ld(r.uwCorr >= 0.65f ? kListSize : 1); d = decodeDc6(r.soft); }   // frames may be empty: list decoding only with a clear burst
         if (!d.ok && r.snrDb > -2) {
             d = combineDc6(c, r.soft);
             c.dc6Hist.push_front(r.soft);
@@ -883,6 +887,7 @@ struct ThurayaReceiver::Impl {
 
     void handleTraffic(Chan& c, int64_t f, int tn, BurstType t, const BurstResult& r) {
         SlotState& st = c.slots[tn];
+        ListDecoding ld(st.busy ? kListSize : 1);   // a busy slot certainly carries bursts: list decoding
         st.lastTraffic = now;
         st.hits = st.hits * std::exp2(-(now - st.hitsAt) / 0.5) + 1;
         st.hitsAt = now;
@@ -963,6 +968,7 @@ struct ThurayaReceiver::Impl {
             return;
         }
         case BurstType::Dc6: {
+            ListDecoding ld(r.uwCorr >= 0.65f ? kListSize : 1);
             const Decoded d = decodeDc6(r.soft);
             c.tel.bursts++;
             if (d.ok) { c.tel.crcOk++; tel.blocksOk++; handleCcch(c, d.octets.data(), f); c.tel.role = c.tel.role ? c.tel.role : 3; }

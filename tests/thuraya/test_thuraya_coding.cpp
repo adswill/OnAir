@@ -69,6 +69,26 @@ int main() {
         CHECK(pass <= 1, "random soft bits pass the BCCH CRC %d times in 2000", pass);
         { const Bits one(8, 1), zero(8, 0); CHECK(crc(one.data(), 8, 16) != crc(zero.data(), 8, 16), "CRC depends on the data"); }
     }
+    {   // CRC-aided list decoding: at Es/N0 1 dB (sigma 0.89) the 16 best paths give clearly more good blocks than the Viterbi path alone, none
+        // wrong; on noise it passes the CRC rarely (about 16 x 1.5e-5 per block)
+        std::normal_distribution<float> n(0, 1);
+        int one = 0, list = 0, wrong = 0;
+        for (int t = 0; t < 200; t++) {
+            uint8_t msg[24];
+            for (auto& v : msg) v = (uint8_t)rng();
+            const Soft s = noisy(encodeDc6(msg), 0.89f);
+            const Decoded a = decodeDc6(s);
+            one += a.ok;
+            ListDecoding ld(16);
+            const Decoded b = decodeDc6(s);
+            if (b.ok) { if (std::memcmp(b.octets.data(), msg, 24) == 0) list++; else wrong++; }
+        }
+        CHECK(list >= one + 25 && wrong == 0, "list decoding at 1 dB: %d good blocks (Viterbi path alone %d), %d wrong", list, one, wrong);
+        int pass = 0;
+        ListDecoding ld(16);
+        for (int t = 0; t < 2000; t++) { Soft r(432); for (auto& x : r) x = n(rng); pass += decodeDc6(r).ok; }
+        CHECK(pass <= 4, "list decoding: random soft bits pass the CRC %d times in 2000", pass);
+    }
     {   // every burst type: modulator, channel (Es/N0 6 dB, 150 Hz error, the hint as the receiver would have it), demodulator, decoder
         int ok = 0, n = 0;
         for (int t = 0; t < 10; t++) {

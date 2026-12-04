@@ -27,6 +27,20 @@ enum class Code { R12, R13, R14, R15 };
 Bits convEncode(const Bits& u, Code c);
 // Soft Viterbi, terminated in state 0. metric: the path metric of the winner (bigger is better), useful as a quality figure
 Bits convDecode(const Soft& c, size_t k, Code c2, float* metric = nullptr);
+// List Viterbi: the L best paths, best first
+std::vector<Bits> convDecodeList(const Soft& c, size_t k, Code c2, int L);
+// The block decoders below try the L best paths for a good CRC when a ListDecoding is in scope on this thread (default 1: the Viterbi path only).
+// Each extra path is another chance for a false CRC pass (about L x 1.5e-5 per block on noise), so callers use it only where a burst is clearly
+// there; about 0.6 dB at L = 16.
+class ListDecoding {
+public:
+    explicit ListDecoding(int L);
+    ~ListDecoding();
+    ListDecoding(const ListDecoding&) = delete;
+    ListDecoding& operator=(const ListDecoding&) = delete;
+private:
+    int prev_;
+};
 
 // Intra-burst interleaver of clause 4.8.1 over N * 8 bits: c'(i, j) = c(k), j = 5k mod 8, i = k / 8; e'(i + N j) = c'(i, j)
 template <class T> std::vector<T> interleave(const std::vector<T>& c, int N);
@@ -46,6 +60,7 @@ struct Decoded {
     bool ok = false;                 // CRC passed
     std::vector<uint8_t> octets;     // the message (padded to whole octets)
     float metric = 0;                // Viterbi metric per coded bit (about 1 for a clean signal)
+    int listRank = 0;                // 0: the Viterbi path; n: the n-th next best path had the good CRC (list decoding)
 };
 
 // BCCH: 192 bits (24 octets) -> 424 bits; PCH / AGCH / CBCH (DC6): 192 bits -> 432 bits

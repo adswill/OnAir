@@ -113,6 +113,71 @@ Bits convDecode(const Soft& cs, size_t k, Code c, float* metric) {
     return u;
 }
 
+// List Viterbi (parallel: the L best paths into every state), terminated in state 0. The paths come out best first.
+std::vector<Bits> convDecodeList(const Soft& cs, size_t k, Code c, int L) {
+    const auto& g = polys(c);
+    const size_t n = g.size(), steps = k + 4;
+    constexpr int S = 16;
+    constexpr float NEG = -1e30f;
+    L = std::clamp(L, 1, 32);
+    std::vector<float> pm((size_t)S * L, NEG), nm((size_t)S * L);
+    pm[0] = 0;
+    std::vector<uint8_t> bp(steps * S * (size_t)L);   // (the previous state's oldest bit << 5) | the previous rank
+    uint8_t outs[S][2][5];
+    for (int s = 0; s < S; s++)
+        for (int b = 0; b < 2; b++) {
+            const unsigned reg = ((unsigned)s << 1 | (unsigned)b) & 0x1F;
+            for (size_t i = 0; i < n; i++) outs[s][b][i] = (uint8_t)parity(reg & g[i]);
+        }
+    std::vector<std::pair<float, uint8_t>> cand((size_t)2 * L);
+    for (size_t t = 0; t < steps; t++) {
+        const float* x = cs.data() + t * n;
+        const bool tail = t >= k;
+        std::fill(nm.begin(), nm.end(), NEG);
+        for (int ns = 0; ns < S; ns++) {
+            const int b = ns & 1;
+            if (tail && b) continue;
+            int nc = 0;
+            for (int old = 0; old < 2; old++) {
+                const int ps = (ns >> 1) | (old << 3);
+                float bm = 0;
+                for (size_t i = 0; i < n; i++) {
+                    const float v = (t * n + i) < cs.size() ? x[i] : 0.f;
+                    bm += outs[ps][b][i] ? -v : v;
+                }
+                for (int l = 0; l < L; l++) {
+                    const float m = pm[(size_t)ps * L + l];
+                    if (m <= NEG / 2) break;
+                    cand[(size_t)nc++] = {m + bm, (uint8_t)(old << 5 | l)};
+                }
+            }
+            const int keep = std::min(nc, L);
+            std::partial_sort(cand.begin(), cand.begin() + keep, cand.begin() + nc, [](const auto& a, const auto& b2) { return a.first > b2.first; });
+            for (int l = 0; l < keep; l++) { nm[(size_t)ns * L + l] = cand[(size_t)l].first; bp[(t * S + (size_t)ns) * L + l] = cand[(size_t)l].second; }
+        }
+        pm.swap(nm);
+    }
+    std::vector<Bits> out;
+    for (int r0 = 0; r0 < L; r0++) {
+        if (pm[(size_t)r0] <= NEG / 2) break;
+        Bits u(steps);
+        int s = 0, r = r0;
+        for (size_t t = steps; t-- > 0;) {
+            u[t] = (uint8_t)(s & 1);
+            const uint8_t e = bp[(t * S + (size_t)s) * L + r];
+            r = e & 31;
+            s = (s >> 1) | ((e >> 5) << 3);
+        }
+        u.resize(k);
+        out.push_back(std::move(u));
+    }
+    return out;
+}
+
+namespace { thread_local int tListSize = 1; }
+ListDecoding::ListDecoding(int L) : prev_(tListSize) { tListSize = L; }
+ListDecoding::~ListDecoding() { tListSize = prev_; }
+
 // ---- interleaver (4.8.1) ----
 template <class T> std::vector<T> interleave(const std::vector<T>& c, int N) {
     std::vector<T> e(c.size());
@@ -187,8 +252,14 @@ static Bits protect(const uint8_t* msg, size_t nBits, Code c) {
 static Decoded unprotect(const Soft& c, size_t nBits, Code code) {
     Decoded d;
     float m = 0;
-    const Bits u = convDecode(c, nBits + 16, code, &m);
+    Bits u = convDecode(c, nBits + 16, code, &m);
     d.ok = crcOk(u.data(), nBits, 16);
+    if (!d.ok && tListSize > 1) {
+        // CRC-aided list decoding: the next best paths, the first with a good CRC (about half a dB; L more chances for a false pass)
+        const auto list = convDecodeList(c, nBits + 16, code, tListSize);
+        for (size_t i = 1; i < list.size(); i++)
+            if (crcOk(list[i].data(), nBits, 16)) { u = list[i]; d.ok = true; d.listRank = (int)i; break; }
+    }
     d.octets = bitsToOctets(u.data(), nBits);
     float norm = 0;
     for (float v : c) norm += std::fabs(v);
