@@ -224,7 +224,13 @@ const QamPoint* qamPoints(Mapping m) {
             {-1.5, -4.5}, {-1.5, -7.5}, {1.5, -4.5}, {1.5, -7.5}, {-4.5, -4.5}, {-4.5, -7.5}, {4.5, -4.5}, {4.5, -7.5},
             {-1.5, 4.5}, {-1.5, 7.5}, {1.5, 4.5}, {1.5, 7.5}, {-4.5, 4.5}, {-4.5, 7.5}, {4.5, 4.5}, {4.5, 7.5}};
         t[2].resize(32);
-        for (int i = 0; i < 32; i++) t[2][(size_t)i] = QamPoint{(float)(p32[i][0] / std::sqrt(45.0)), (float)(p32[i][1] / std::sqrt(45.0))};
+        // p32 is listed by label with the first bit of the stream as the most significant one (on the air, #725); the table here is indexed with the
+        // first bit as the least significant, as the mapper and demapper read it, so the label bits are reversed
+        for (int i = 0; i < 32; i++) {
+            int r = 0;
+            for (int b = 0; b < 5; b++) r |= ((i >> b) & 1) << (4 - b);
+            t[2][(size_t)r] = QamPoint{(float)(p32[i][0] / std::sqrt(45.0)), (float)(p32[i][1] / std::sqrt(45.0))};
+        }
         return t;
     }();
     switch (m) {
