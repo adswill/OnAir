@@ -4,6 +4,7 @@
 // "Monitor audio": see dect2/audio/audio_monitor.h.
 #include "dect2/common/thread_name.h"
 #include "dect2/audio/audio_monitor.h"
+#include "dect2/audio/audio_control.h"
 #include "dect2/audio/audioout.h"
 #include "dect2/audio/hf_demod.h"
 #include "dect2/dsp/exact_resampler.h"
@@ -50,6 +51,7 @@ struct AudioMonitor::Impl {
     mutable std::mutex cfgMu;
     MonitorConfig cfg;
     std::atomic<bool> on{false};
+    std::atomic<float> master{1.f};   // the app's volume slider (setMasterVolume): output 1 only
     std::atomic<bool> muted{false};   // the app's mute (setMuted): output 1 only
     // queue and thread
     std::mutex qMu;
@@ -75,6 +77,38 @@ struct AudioMonitor::Impl {
     std::string dev1, dev2, outError;
     bool wasYield = false;
     std::function<void(const float*, int)> sink;
+    // squelch: the audio panel's squelch (Audio > Squelch) also gates "Hear this channel" (#682). The monitor runs its own AudioControl on a private
+    // copy of the panel's settings with only the squelch kept, so the filters, EQ and AGC stay on the mode's sound and its meters are not disturbed.
+    AudioControl gate;
+    AudioControlConfig gateCfg;
+    uint32_t gateGen = 0xffffffffu;
+    bool gatePrepared = false;
+    std::atomic<bool> gateReset{false};   // set by the UI thread when the outputs close; the processing thread does the reset
+    std::vector<float> gateBuf;
+    void applyGate(std::vector<float>& pcm) {   // interleaved stereo 48 kHz, in place
+        AudioControlConfig& g = AudioControlConfig::global();
+        if (!gatePrepared) { gate.prepare(kOutRate); gate.setConfig(&gateCfg); gatePrepared = true; }
+        if (gateReset.exchange(false)) gate.reset();
+        const uint32_t gen = g.generation();
+        if (gen != gateGen) {
+            gateGen = gen;
+            actl::AudioControlSettings s = g.get();
+            actl::AudioControlSettings o;   // defaults: everything off
+            o.on = s.on && s.sqKind != actl::SquelchKind::Off;
+            o.sqKind = s.sqKind; o.sqOpenDb = s.sqOpenDb; o.sqHystDb = s.sqHystDb; o.sqHangMs = s.sqHangMs; o.ctcssHz = s.ctcssHz; o.dcsCode = s.dcsCode;
+            gateCfg.set(o);
+        }
+        if (!gateCfg.get().on) return;
+        gateBuf.resize((size_t)AudioControl::kMaxChunk * 2);
+        const int frames = (int)(pcm.size() / 2);
+        for (int off = 0; off < frames;) {
+            const int m = std::min(frames - off, (int)AudioControl::kMaxChunk);
+            float* in = pcm.data() + 2 * (size_t)off;
+            const float* out = gate.process(in, m, gateBuf.data(), nullptr, nullptr);
+            if (out != in) std::copy(out, out + 2 * (size_t)m, in);
+            off += m;
+        }
+    }
     // network
     sock_t ls = kBadSock;
     int lport = 0; bool lall = false, lwav = true;
@@ -148,6 +182,7 @@ struct AudioMonitor::Impl {
         o1.reset(); o2.reset(); dev1.clear(); dev2.clear();
         closeNet();
         yielded = false; wasYield = false;
+        gateReset = true;
     }
     static void ensureOut(std::unique_ptr<AudioOut>& o, std::string& cur, const std::string& dev, const MonitorConfig& c, std::string& err) {
         if (o && cur == dev) return;
@@ -171,7 +206,11 @@ struct AudioMonitor::Impl {
         }
         wasYield = false;
         if (sink) {   // tests: the sink stands in for the speaker; the network stream is real
-            if (!muted.load()) sink(s, frames);
+            if (!muted.load()) {
+                const float g = c.volume * master.load();   // what output 1 plays
+                if (g == 1.f) sink(s, frames);
+                else { std::vector<float> v(s, s + 2 * (size_t)frames); for (float& f : v) f *= g; sink(v.data(), frames); }
+            }
             if (c.net) { openNet(c); sendNet(s, frames); }
             return;
         }
@@ -184,7 +223,7 @@ struct AudioMonitor::Impl {
             if (o->bufferedFrames() > maxLag) o->flush();   // the radio's clock runs ahead of the sound card: catch up
             o->write(s, frames);
         };
-        play(o1, dev1, c.device, c.volume, muted.load());
+        play(o1, dev1, c.device, c.volume * master.load(), muted.load());
         if (c.out2) play(o2, dev2, c.device2, c.volume2, false); else { o2.reset(); dev2.clear(); }
         if (c.net) { openNet(c); sendNet(s, frames); } else if (ls != kBadSock) closeNet();
     }
@@ -215,6 +254,7 @@ struct AudioMonitor::Impl {
         double e = 0;
         for (float v : pcm) e += (double)v * v;
         levelDb = (float)(10 * std::log10(e / std::max<size_t>(1, pcm.size()) + 1e-12));
+        applyGate(pcm);
         output(pcm.data(), (int)(pcm.size() / 2), c);
     }
 
@@ -254,6 +294,7 @@ void AudioMonitor::configure(const MonitorConfig& c) {
 }
 
 void AudioMonitor::setMuted(bool m) { p_->muted = m; }
+void AudioMonitor::setMasterVolume(float v) { p_->master = std::max(0.f, std::min(2.f, v)); }
 bool AudioMonitor::enabled() const { return p_->on.load(std::memory_order_relaxed); }
 MonitorConfig AudioMonitor::config() const { std::lock_guard<std::mutex> lk(p_->cfgMu); return p_->cfg; }
 
