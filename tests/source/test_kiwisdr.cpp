@@ -13,6 +13,7 @@
 #include "dect2/net/kiwisdr.h"
 #include "dect2/net/netradio.h"
 // KIWI_MINI (a quick build of only the Kiwi pieces while developing): the NetRadio list and probe checks are left out
+#include <array>
 #include <atomic>
 #include <chrono>
 #include <cmath>
@@ -171,12 +172,13 @@ struct Fake {
                 x0 = std::min(std::max(x0, 0.0), total - nb);
                 std::string fr = "W/F";
                 fr += (char)0;
-                const uint32_t xb = (uint32_t)x0, fz = (uint32_t)wfZoom, sq = (uint32_t)wfLines++;
+                // as a real Kiwi: the start in bins of the finest zoom (14), and pixel 0 is not a level (55 in every line)
+                const uint32_t xb = (uint32_t)std::ldexp(x0, kiwi::kWfZoomMax - wfZoom), fz = (uint32_t)wfZoom, sq = (uint32_t)wfLines++;
                 for (uint32_t v : {xb, fz, sq}) for (int b = 0; b < 4; b++) fr += (char)(v >> (8 * b) & 255);
                 const double car = carrierHz.load();
                 for (int i = 0; i < nb; i++) {
                     const double lo = (x0 + i) * binHz;
-                    fr += (char)((car >= lo && car < lo + binHz) ? 255 - 60 : 255 - 100);
+                    fr += (char)(i == 0 ? 55 : (car >= lo && car < lo + binHz) ? 255 - 60 : 255 - 100);
                 }
                 wsSend(c, 2, fr);
             }
@@ -304,21 +306,37 @@ static void pureTests() {
 }
 
 
-// A W/F line as the server builds it (the same rule as the fake): bins fftBins << zoom over maxHz, the line starts at xBin, one carrier
+// A W/F line as a real Kiwi builds it (the same rule as the fake): bins fftBins << zoom over maxHz, the start xBin counted in bins of the finest zoom (14),
+// pixel 0 not a level, one carrier
 static std::string wfLineFor(double maxHz, int fftBins, int zoom, double cfHz, double carrierHz, uint32_t* xbOut = nullptr) {
     const double total = (double)fftBins * std::ldexp(1.0, zoom), binHz = maxHz / total;
     double x0 = std::floor((cfHz - binHz * fftBins / 2) / binHz);
     x0 = std::min(std::max(x0, 0.0), total - fftBins);
     std::string fr = "W/F";
     fr += (char)0;
-    const uint32_t v3[3] = {(uint32_t)x0, (uint32_t)zoom, 7};
+    const uint32_t xb = (uint32_t)std::ldexp(x0, kiwi::kWfZoomMax - zoom);
+    const uint32_t v3[3] = {xb, (uint32_t)zoom, 7};
     for (uint32_t v : v3) for (int b = 0; b < 4; b++) fr += (char)(v >> (8 * b) & 255);
-    for (int i = 0; i < fftBins; i++) { const double lo = (x0 + i) * binHz; fr += (char)((carrierHz >= lo && carrierHz < lo + binHz) ? 195 : 155); }
-    if (xbOut) *xbOut = (uint32_t)x0;
+    for (int i = 0; i < fftBins; i++) { const double lo = (x0 + i) * binHz; fr += (char)(i == 0 ? 55 : (carrierHz >= lo && carrierHz < lo + binHz) ? 195 : 155); }
+    if (xbOut) *xbOut = xb;
     return fr;
 }
 
 static void wfPureTests() {
+    // Two line headers captured from a real public KiwiSDR (v1.902, 1024 pixels, zoom_max 14) on 2026-12-04: the start is in bins of the finest zoom.
+    // Reading it in bins of the line's own zoom put the line near 8 GHz, no window was ever covered, and OnAir showed only the 12 kHz IQ island.
+    for (auto c : {std::array<double, 3>{3880919, 6, 7174e3}, std::array<double, 3>{4446521, 4, 8888.5e3}}) {
+        std::string fr = "W/F";
+        fr += (char)0;
+        for (uint32_t v : {(uint32_t)c[0], (uint32_t)c[1], 0u}) for (int b = 0; b < 4; b++) fr += (char)(v >> (8 * b) & 255);
+        fr += std::string(1024, (char)155);
+        kiwi::Wf w;
+        CHECK(kiwi::parseWf((const unsigned char*)fr.data(), fr.size(), w));
+        const double span = kiwi::wfSpanHz(30e6, (int)c[1]), lo = kiwi::wfPixelHz(w, 0, 30e6, 1024);
+        CHECK(std::fabs(lo - (c[2] - span / 2)) < kiwi::wfBinHz(30e6, 1024, (int)c[1]));   // the line starts half a span below the requested centre
+        std::vector<float> db;
+        CHECK(kiwi::wfResample((const unsigned char*)fr.data(), w, 30e6, 1024, c[2], span / 2, 512, db) && db.size() == 512 && std::fabs(db[0] - (-100)) < 0.5);
+    }
     // zoom for a span: the largest zoom that still holds it
     CHECK(kiwi::wfZoomForSpan(30e6, 30e6) == 0 && kiwi::wfZoomForSpan(30e6, 252000) == 6 && kiwi::wfZoomForSpan(30e6, 1.008e6) == 4 && kiwi::wfZoomForSpan(30e6, 100) == 14);
     CHECK(kiwi::wfViewCmd(6, 7174000) == "SET zoom=6 cf=7174.000");

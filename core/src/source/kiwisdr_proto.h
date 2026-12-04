@@ -137,8 +137,12 @@ inline bool parseWf(const unsigned char* p, size_t n, Wf& o) {
 }
 
 // The waterfall's geometry (public Kiwi facts, kiwiclient and the Kiwi's web page; ASSUMED where marked): the receiver's band (0 .. maxHz, "bandwidth" in the
-// MSG messages, 30 MHz) is cut into fftBins << zoom bins (a line has fftBins pixels, 1024 on a Kiwi); a line starts at bin x_bin_server (from the header, so a
-// server that clamps the requested centre is still read right) and bin k is at k * maxHz / (fftBins << zoom). Pixel byte v is the level (v - 255) dBm (ASSUMED
+// MSG messages, 30 MHz) is cut into fftBins << zoom bins (a line has fftBins pixels, 1024 on a Kiwi). The line's start x_bin_server is counted in bins of the
+// FINEST zoom (fftBins << zoom_max, zoom_max 14 from the MSG "zoom_max"), whatever the zoom of the line: VERIFIED on a real KiwiSDR 1.902 on 2026-12-04, where
+// "SET zoom=6 cf=7174.000" came back as x_bin_server 3880919 = (7174 kHz - 30 MHz / 2^7) / 30 MHz * 1024 * 2^14, and "zoom=4 cf=8888.5" as 4446521. Reading it in
+// bins of the line's own zoom (as this file did before) put every line near 8 GHz, so no window was ever covered and OnAir always fell back to the 12 kHz IQ
+// spectrum on a real Kiwi (a narrow island in an empty 1 MHz plot). The header value is used (not the requested centre), so a clamped view is still read right.
+// Pixel 0 of every line is not a level (a real Kiwi sends 55 there in every line): it takes the value of pixel 1. Pixel byte v is the level (v - 255) dBm (ASSUMED
 // from the web page's colour scale; it does not depend on the maxdb / mindb the client set). The zoom flag word is flags << 16 | zoom (kiwiclient reads zoom & 0xffff).
 constexpr double kWfDbOffset = 255.0;
 constexpr int kWfZoomMax = 14;
@@ -159,23 +163,28 @@ inline std::string wfViewCmd(int zoom, double cfHz) {
 }
 inline std::string wfLevelCmd(int maxDb, int minDb) { return "SET maxdb=" + std::to_string(maxDb) + " mindb=" + std::to_string(minDb); }
 // the RF frequency of the lower edge of pixel i of a line
-inline double wfPixelHz(const Wf& w, size_t i, double maxHz, size_t fftBins) {
-    return ((double)w.xBin + (double)i) * wfBinHz(maxHz, fftBins, wfZoom(w));
+inline double wfStartHz(const Wf& w, double maxHz, size_t fftBins, int zoomMax = kWfZoomMax) {
+    return (double)w.xBin * wfBinHz(maxHz, fftBins, zoomMax);
+}
+inline double wfPixelHz(const Wf& w, size_t i, double maxHz, size_t fftBins, int zoomMax = kWfZoomMax) {
+    return wfStartHz(w, maxHz, fftBins, zoomMax) + (double)i * wfBinHz(maxHz, fftBins, wfZoom(w));
 }
 // A line (pixels at p + w.pixOff) resampled to `bins` values over [centerHz - spanHz/2, centerHz + spanHz/2) in dB: more source pixels than output bins -> the
 // strongest one (a narrow signal stays visible), fewer -> linear. false when the line does not cover the whole window (a view that was just changed).
-inline bool wfResample(const unsigned char* p, const Wf& w, double maxHz, size_t fftBins, double centerHz, double spanHz, size_t bins, std::vector<float>& out) {
+inline bool wfResample(const unsigned char* p, const Wf& w, double maxHz, size_t fftBins, double centerHz, double spanHz, size_t bins, std::vector<float>& out,
+                       int zoomMax = kWfZoomMax) {
     if (w.pixels < 2 || bins == 0 || spanHz <= 0) return false;
     const double binHz = wfBinHz(maxHz, fftBins, wfZoom(w));
-    const double loHz = wfPixelHz(w, 0, maxHz, fftBins), hiHz = loHz + binHz * (double)w.pixels;
+    const double loHz = wfPixelHz(w, 0, maxHz, fftBins, zoomMax), hiHz = loHz + binHz * (double)w.pixels;
     const double winLo = centerHz - spanHz / 2, winHi = centerHz + spanHz / 2;
     if (winLo < loHz - 0.5 * binHz || winHi > hiHz + 0.5 * binHz) return false;
-    const unsigned char* px = p + w.pixOff;
+    const unsigned char* raw = p + w.pixOff;
+    auto px = [&](size_t i) { return raw[i == 0 ? 1 : i]; };   // pixel 0 is not a level (see above)
     auto db = [&](double idx) {
         const double i = std::min(std::max(idx, 0.0), (double)(w.pixels - 1));
         const size_t a = (size_t)i, b = std::min(a + 1, w.pixels - 1);
         const double f = i - (double)a;
-        return (float)((double)px[a] * (1 - f) + (double)px[b] * f - kWfDbOffset);
+        return (float)((double)px(a) * (1 - f) + (double)px(b) * f - kWfDbOffset);
     };
     out.resize(bins);
     const double outHz = spanHz / (double)bins;
@@ -184,7 +193,7 @@ inline bool wfResample(const unsigned char* p, const Wf& w, double maxHz, size_t
         if (b - a > 1.0) {
             const size_t i0 = (size_t)std::min(std::max(a, 0.0), (double)(w.pixels - 1)), i1 = (size_t)std::min(std::max(b, 0.0), (double)(w.pixels));
             unsigned char m = 0;
-            for (size_t i = i0; i < std::max(i1, i0 + 1) && i < w.pixels; i++) m = std::max(m, px[i]);
+            for (size_t i = i0; i < std::max(i1, i0 + 1) && i < w.pixels; i++) m = std::max(m, px(i));
             out[j] = (float)((double)m - kWfDbOffset);
         } else out[j] = db(0.5 * (a + b) - 0.5);   // pixel i covers [i, i+1): its value belongs at i + 0.5
     }
