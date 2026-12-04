@@ -23,6 +23,7 @@
 //
 // Template over the receiver and its telemetry so every mode uses the same machinery; the mode supplies a few hooks (WideOps).
 #pragma once
+#include "wide_freq.h"
 #include "dect2/dsp/carrierfind.h"
 #include "dect2/common/threadpool.h"
 #include <algorithm>
@@ -81,15 +82,6 @@ struct WideLogCapture {
     // true when the line was captured (the caller must not log it itself)
     static bool sink(const std::string& line) { auto* c = current(); if (!c) return false; c->push_back(line); return true; }
 };
-
-// The nearest channel centre of the raster origin + k * step. A signal a few kHz off its channel (transmitter drift, a rig a little off frequency)
-// is still that channel; one further than a quarter of the spacing from every centre sits on another raster (8.33 kHz in 25, a different offset)
-// and keeps its measured frequency.
-inline double snapToRaster(double hz, double origin, double step) {
-    if (!(step > 0)) return hz;
-    const double c = origin + std::round((hz - origin) / step) * step;
-    return std::fabs(hz - c) <= 0.25 * step ? c : hz;
-}
 
 template <class Rx, class Tel>
 struct WideOps {
@@ -428,7 +420,7 @@ private:
         if (ops_.pinToPrior) return s.ch.shiftHz();
         const double c = ops_.freqCorrection ? ops_.freqCorrection(s.tel) : 0.0;
         const double hz = s.car.hz + (std::fabs(c) < 0.3 * cfg_.stepHz ? c : 0.0);
-        return cfg_.snapReported ? snapToRaster(hz, cfg_.gridOriginHz, cfg_.stepHz) : hz;
+        return cfg_.snapReported ? wideReportedHz(hz, center_, centerSet_, cfg_.gridOriginHz, cfg_.stepHz) : hz;
     }
     void retireAll() { while (!live_.empty()) retire(live_.back()->car.id); }
     void applyAudio() { if (!ops_.audio) return; for (auto& s : live_) ops_.audio(*s->rx, !muted_ && s->car.id == effSel()); }

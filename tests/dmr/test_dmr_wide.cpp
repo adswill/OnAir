@@ -262,7 +262,26 @@ static void testLocations() {
     CHECK(capped.locations.size() == 512 && capped.locations.front().unixSec == 88, "cap keeps the newest 512");
 }
 
+// #757: the frequency a whole-span row reports is the carrier's true RF, on the absolute channel raster
+static void testAbsoluteFrequency() {
+    const double dial = 446.0031e6, off = 50e3;
+    const double lo = dial - off;                                   // offset tuning: the radio sits off below the channel
+    const double centre = wideSpanCentreHz(lo, off);
+    CHECK(std::fabs(centre - dial) < 1e-6, "span centre = LO + offset = the dial, not 50 kHz away");
+    // a carrier at 446.00625 MHz (a 6.25 kHz-offset channel, off the 12.5 kHz grid) keeps its true frequency
+    double rel = 446.00625e6 - dial;
+    CHECK(std::fabs(centre + wideReportedHz(rel, centre, true, 0, 12500) - 446.00625e6) < 1e-3, "off-grid carrier reported as it is");
+    // a carrier 1.5 kHz off the 446.0125 channel snaps to that channel, not to a raster through the dial (446.0156)
+    rel = 446.0140e6 - dial;
+    CHECK(std::fabs(centre + wideReportedHz(rel, centre, true, 0, 12500) - 446.0125e6) < 1e-3, "snaps to the absolute 12.5 kHz grid");
+    rel = 446.0125e6 - dial + 3100;
+    CHECK(std::fabs(centre + wideReportedHz(rel, centre, true, 0, 12500) - 446.0125e6) < 1e-3, "3.1 kHz off a channel snaps to it, not to the dial-based raster");
+    // centre unknown: the old raster through the span centre
+    CHECK(std::fabs(wideReportedHz(38300, 0, false, 0, 12500) - 37500) < 1e-6, "no centre: relative raster");
+}
+
 int main() {
+    testAbsoluteFrequency();
     testLocations();
     for (double st : {12.5, 6.25, 25.0}) for (double o : {0.0, 6250.0, -4300.0}) testDmrGrid(st, o);
     testDmrTalking();

@@ -143,7 +143,8 @@ void Engine::ingest(cf32* x, size_t n) {
     } else if (spurLines_.load(std::memory_order_relaxed) != 0 || spurRate_ != 0) { spurLines_ = 0; spurRate_ = 0; spurn_.reset(); }
     {
         cpu::Scope cs(cpuDec_.load(std::memory_order_relaxed));   // the receiver's CPU (and its pool jobs) to the decoder account
-        if (!wholeSpan) decodeMix_.mix(x, n);
+        // a whole-span bank (one decoder per carrier) covers the capture: a click shift must not slide it under the row frequencies (#757)
+        if (!wholeSpan && !(wideOn_.load(std::memory_order_relaxed) && WideModes::supports(act))) decodeMix_.mix(x, n);
         if (rxPipe_) {   // 4.0: the receiver on its own thread gets this block, in order (rxPipeRun)
             RxBlock b;
             { std::lock_guard<std::mutex> lk(rxFreeMu_); if (!rxFree_.empty()) { b.x = std::move(rxFree_.back()); rxFree_.pop_back(); } }
