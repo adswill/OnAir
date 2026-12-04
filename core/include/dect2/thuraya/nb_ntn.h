@@ -24,6 +24,7 @@ bool npbchDataRe(int l, int k, int cellId);
 
 // the narrowband reference signal of antenna port 2000: present at (l, k)? Its value then.
 bool nrsRe(int l, int k, int cellId);
+bool nrsRePort(int l, int k, int cellId, int port);   // port 0 (2000) or 1 (2001)
 std::complex<float> nrsValue(int l, int k, int cellId, int subframe);   // its seed uses the slot in the frame (2 subframe + l / 7)
 
 // the per-frame phase pattern theta_f(i), i = 0 .. 99, for radio frame nf (36.211 clause 10.2.4.4): 1, -1, j or -j

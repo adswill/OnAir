@@ -2694,3 +2694,7 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   results table replaced (UI ratchet).
 - Impairment sweep (harness, not a test): NB-NTN cell and the unknown carrier read correctly at frequency errors -7 to +4.5 kHz,
   sample clock errors -15 to +25 ppm, and 2, 2.4, 4 and 10 Msps; at 0 dB test-signal SNR the master block still reads, SIB1 does not.
+- 2 antenna ports: the master block and SIB1 are now read with transmit diversity (SFBC pairs, each port's channel from its own NRS;
+  port 2001 has port 2000's two symbol shifts swapped). Before, only port 0's channel was used: the cross-check passed only because
+  the reference cell sent both ports with nearly the same channel. With port 1 stronger and turned (1.4, 2 rad) the old reading lost
+  even the master block in every deployment; now MIB and SIB1 read in all of them, and at 3 dB.

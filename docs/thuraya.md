@@ -68,7 +68,8 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     level a phone may use it at, and the phone power cap if sent. Network fields only; nothing about any phone.
     Several NB-NTN carriers side by side merge into one wider signal (N x 180 kHz, or 180 kHz plus (N - 1) x 200 kHz): it is labelled
     so, and each carrier is probed and read in turn; the results are listed by frequency. The reader was checked against the NB-IoT
-    mode's own test cell (written separately): every deployment mode, SIB1 repetition count and one or two antenna ports.
+    mode's own test cell (written separately): every deployment mode, SIB1 repetition count and one or two antenna ports. Two
+    ports (transmit diversity, SFBC) are combined with each port's own channel from its NRS, for the master block and SIB1.
   - 5G NR (NR-NTN, band n255 lies in this L-band): a signal 3 MHz or wider that fits nothing else is captured once for 0.1 s and
     searched for SS blocks at every point of the global sync raster inside it (N x 1.2 MHz + 50 / 150 / 250 kHz, 38.104 5.4.3.1),
     15 and 30 kHz subcarriers, with the NR mode's own search: PCI, where the SS block is, and its MIB (frame number, barred, whether

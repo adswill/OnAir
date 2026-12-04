@@ -33,13 +33,15 @@ bool npbchDataRe(int l, int k, int cellId) {
     return !(refSym && k % 3 == cellId % 3);
 }
 
-// port 2000: l' = N - 2 (5) with v = 0, l' = N - 1 (6) with v = 3, in both slots; k = 6m + (v + v_shift) mod 6, m = 0, 1
-bool nrsRe(int l, int k, int cellId) {
+// port 2000: l' = N - 2 (5) with v = 0, l' = N - 1 (6) with v = 3, in both slots; port 2001 the other way round (v = 3, then 0);
+// k = 6m + (v + v_shift) mod 6, m = 0, 1. Both ports send the same sequence values.
+bool nrsRePort(int l, int k, int cellId, int port) {
     const int ls = l % 7;
     if (ls != 5 && ls != 6) return false;
-    const int v = ls == 5 ? 0 : 3, off = (v + cellId % 6) % 6;
+    const int v = (ls == 5) == (port == 0) ? 0 : 3, off = (v + cellId % 6) % 6;
     return k % 6 == off;
 }
+bool nrsRe(int l, int k, int cellId) { return nrsRePort(l, k, cellId, 0); }
 
 std::complex<float> nrsValue(int l, int k, int cellId, int subframe) {
     const int ns = 2 * subframe + l / 7, ls = l % 7, m = k / 6, mp = m + 110 - 1;   // m' = m + N_RB^max,DL - 1
@@ -513,18 +515,49 @@ int nsssCellId(const std::vector<cf>& x, int sub5, double& fHz, float& score) {
 // (one antenna port assumed), then every place of the first frame in the 64-frame cycle is tried (piece and phase pattern follow from
 // it); each 640 ms block in the buffer is decoded on its own. Decoded = CRC passes (1 or 2 antenna ports) and over 75 % of the hard
 // decisions agree with the re-encoded block (noise: never in tests). sfn: the first frame's number when found.
+// the channel of each antenna port in each slot of a subframe, from its NRS (h[port][slot])
+void chanEst(const std::complex<float> g[14][12], int cellId, int subframe, int ports, std::complex<float> h[2][2]) {
+    for (int p = 0; p < 2; p++) h[p][0] = h[p][1] = 0;
+    for (int p = 0; p < ports; p++)
+        for (int l = 5; l <= 13; l++)
+            for (int k = 0; k < 12; k++)
+                if (nrsRePort(l, k, cellId, p)) h[p][l / 7] += g[l][k] * std::conj(nrsValue(l, k, cellId, subframe));
+}
+
+// the data REs (in mapping order: k first, then l) equalised; with 2 ports transmit diversity (36.211 6.3.4.3): the pair r0, r1 of
+// consecutive REs carries x0, x1 as r0 = h0 x0 - h1 x1*, r1 = h0 x1 + h1 x0* (over sqrt 2), so x0 = h0* r0 + h1 r1*, x1 = h0* r1 - h1 r0*
+std::vector<std::complex<float>> equalise(const std::complex<float> g[14][12], const std::complex<float> h[2][2], int ports,
+                                          const std::vector<std::pair<int, int>>& res) {
+    auto hl = [&](int p, int l) { return h[p][0] + (h[p][1] - h[p][0]) * (float)((l - 5.5) / 7.0); };
+    std::vector<std::complex<float>> d;
+    d.reserve(res.size());
+    if (ports < 2) {
+        for (auto [l, k] : res) d.push_back(g[l][k] * std::conj(hl(0, l)));
+        return d;
+    }
+    for (size_t i = 0; i + 1 < res.size(); i += 2) {
+        const auto [l0, k0] = res[i];
+        const auto [l1, k1] = res[i + 1];
+        const std::complex<float> h0 = hl(0, l0), h1 = hl(1, l0), r0 = g[l0][k0], r1 = g[l1][k1];
+        d.push_back(std::conj(h0) * r0 + h1 * std::conj(r1));
+        d.push_back(std::conj(h0) * r1 - h1 * std::conj(r0));
+    }
+    return d;
+}
+
+bool mibDecodeFrames(const std::vector<std::array<std::complex<float>, 100>>& fr, int cellId, MibNb& out, int& ports, int& sfn);
+
 bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, MibNb& out, int& ports, int& sfn) {
     constexpr double fsN = 1.92e6;
     static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
     const size_t T = 19200;
     const size_t sub0 = (size_t)((sub5 - 9600 + (int)T) % (int)T);
     // every frame's 100 equalised data symbols
-    std::vector<std::array<std::complex<float>, 100>> fr;
+    std::vector<std::array<std::complex<float>, 100>> fr, fr2;   // one antenna port; two (transmit diversity)
+    std::vector<std::pair<int, int>> res;
+    for (int l = 3; l <= 13; l++) for (int k = 0; k < 12; k++) if (npbchDataRe(l, k, cellId)) res.push_back({l, k});
     Fft fft(128);
     std::vector<cf> sym(128);
-    std::complex<float> ref[14][12];
-    for (int l = 0; l < 14; l++)
-        for (int k = 0; k < 12; k++) ref[l][k] = nrsRe(l, k, cellId) ? nrsValue(l, k, cellId, 0) : std::complex<float>(0);
     for (size_t s0 = sub0; s0 + 1920 <= x.size(); s0 += T) {
         std::complex<float> g[14][12];
         for (int l = 3; l <= 13; l++) {
@@ -536,20 +569,29 @@ bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, MibNb
             fft.forward(sym.data());
             for (int k = 0; k < 12; k++) g[l][k] = sym[(size_t)((k - 6 + 128) % 128)];
         }
-        std::complex<float> h[2] = {0, 0};
-        for (int l = 5; l <= 13; l++)
-            for (int k = 0; k < 12; k++)
-                if (ref[l][k] != std::complex<float>(0)) h[l / 7] += g[l][k] * std::conj(ref[l][k]);
+        std::complex<float> h[2][2];
+        chanEst(g, cellId, 0, 1, h);
         std::array<std::complex<float>, 100> d{};
-        int i = 0;
-        for (int l = 3; l <= 13; l++) {
-            const std::complex<float> hl = h[0] + (h[1] - h[0]) * (float)((l - 5.5) / 7.0);
-            for (int k = 0; k < 12; k++)
-                if (npbchDataRe(l, k, cellId)) d[(size_t)i++] = g[l][k] * std::conj(hl);
-        }
+        auto e1 = equalise(g, h, 1, res);
+        std::copy(e1.begin(), e1.end(), d.begin());
         fr.push_back(d);
+        chanEst(g, cellId, 0, 2, h);
+        auto e2 = equalise(g, h, 2, res);
+        std::copy(e2.begin(), e2.end(), d.begin());
+        fr2.push_back(d);
     }
     if (fr.size() < 8) return false;
+    // one port first; with two (the CRC mask says so, or one port fails) the transmit diversity frames
+    const bool ok1 = mibDecodeFrames(fr, cellId, out, ports, sfn);
+    if (ok1 && ports == 1) return true;
+    MibNb o2;
+    int p2 = 0, s2 = 0;
+    if (mibDecodeFrames(fr2, cellId, o2, p2, s2) && p2 == 2) { out = o2; ports = p2; sfn = s2; return true; }
+    return ok1;
+}
+
+// the MIB-NB from every frame's 100 equalised NPBCH symbols (frame 0 of the buffer first)
+bool mibDecodeFrames(const std::vector<std::array<std::complex<float>, 100>>& fr, int cellId, MibNb& out, int& ports, int& sfn) {
     float scale = 0;
     for (auto& d : fr) for (auto& v : d) scale += std::fabs(v.real()) + std::fabs(v.imag());
     scale = 200.f * (float)fr.size() / std::max(scale, 1e-30f);
@@ -605,14 +647,14 @@ bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, MibNb
     return bestAgree > 0;
 }
 
-// SIB1-NB (36.213 16.4.1.3 - 16.4.1.5.2): with the MIB read (frame number, schedule, deployment, one antenna port), every subframe 4 that
+// SIB1-NB (36.213 16.4.1.3 - 16.4.1.5.2): with the MIB read (frame number, schedule, deployment, antenna ports), every subframe 4 that
 // carries it is taken: 8 parts per repetition (every other frame for 16 frames), each repetition descrambled from its own first frame,
 // all summed, then CRC24A and the network fields (BCCH-DL-SCH-Message-NB up to the band). sfn0: the buffer's first frame.
 bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, const MibNb& mib, int ports, int sfn0, Sib1Nb& out) {
     constexpr double fsN = 1.92e6;
     static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
     const int reps = sib1Reps(mib.sib1Sched), tbs = sib1Tbs(mib.sib1Sched);
-    if (ports != 1 || reps == 0 || tbs == 0 || sfn0 < 0) return false;
+    if (ports < 1 || ports > 2 || reps == 0 || tbs == 0 || sfn0 < 0) return false;
     const int dataStart = mib.opMode <= 1 ? 3 : 0;
     // in-band: the LTE CRS (same PCI: as many ports as the NRS, shifted by the cell ID; different PCI: one or four ports per the MIB,
     // the shift unknown, all six tried)
@@ -622,8 +664,9 @@ bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, cons
     else if (mib.opMode == 1) for (int sh = 0; sh < 6; sh++) crsTry.push_back({((mib.opInfo >> 4) & 1) ? 4 : ports, sh});
     else crsTry.push_back({0, 0});
     for (const Crs& crs : crsTry) {
-        int nRe = 0;
-        for (int l = 0; l < 14; l++) for (int k = 0; k < 12; k++) nRe += sib1DataRe(l, k, cellId, 1, dataStart, crs.ports, crs.shift);
+        std::vector<std::pair<int, int>> res;   // in mapping order
+        for (int l = 0; l < 14; l++) for (int k = 0; k < 12; k++) if (sib1DataRe(l, k, cellId, ports, dataStart, crs.ports, crs.shift)) res.push_back({l, k});
+        const int nRe = (int)res.size();
         const int E = 8 * 2 * nRe;
         const size_t T = 19200;
         const size_t sub0 = (size_t)((sub5 - 9600 + (int)T) % (int)T);
@@ -648,22 +691,16 @@ bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, cons
                     fft.forward(sym.data());
                     for (int k = 0; k < 12; k++) g[l][k] = sym[(size_t)((k - 6 + 128) % 128)];
                 }
-                std::complex<float> h[2] = {0, 0};
-                for (int l = 5; l <= 13; l++)
-                    for (int k = 0; k < 12; k++)
-                        if (nrsRe(l, k, cellId)) h[l / 7] += g[l][k] * std::conj(nrsValue(l, k, cellId, 4));
+                std::complex<float> h[2][2];
+                chanEst(g, cellId, 4, ports, h);
                 const int first = (nf - 2 * sfi + 1024) % 1024;
                 auto it = scr.find(first);
                 if (it == scr.end()) it = scr.emplace(first, gold(sib1ScramblingInit(cellId, first, rel13), E)).first;
                 const auto& c = it->second;
                 int i = 0;
                 float mag = 0;
-                std::vector<std::complex<float>> d;
-                for (int l = 0; l <= 13; l++) {
-                    const std::complex<float> hl = h[0] + (h[1] - h[0]) * (float)((l - 5.5) / 7.0);
-                    for (int k = 0; k < 12; k++)
-                        if (sib1DataRe(l, k, cellId, 1, dataStart, crs.ports, crs.shift)) { d.push_back(g[l][k] * std::conj(hl)); mag += std::abs(d.back()); }
-                }
+                const std::vector<std::complex<float>> d = equalise(g, h, ports, res);
+                for (const auto& v : d) mag += std::abs(v);
                 const float sc = (float)d.size() * 1.41f / std::max(mag, 1e-30f);
                 for (const auto& v : d) {
                     const size_t q = (size_t)(sfi * 2 * nRe + 2 * i);
