@@ -85,6 +85,25 @@ struct AudioMonitor::Impl {
     bool gatePrepared = false;
     std::atomic<bool> gateReset{false};   // set by the UI thread when the outputs close; the processing thread does the reset
     std::vector<float> gateBuf;
+    std::vector<std::pair<size_t, bool>> chunkOpen;   // per decision chunk: audio samples, squelch open
+    // Level and SNR squelch for the monitor (#682). They measure the channel power before the demodulator's AGC (usb.process' power): after the AGC
+    // noise sits near -11 dBFS, and the 8 kHz audio has no band above 5.5 kHz for AudioControl's SNR ratio, so its gate never closed here.
+    actl::SquelchCore sq;
+    float floorA = 200, floorB = 200, floorAgeS = 0, chanGain = 1;
+    bool sqWasOn = false;
+    static constexpr int kGateChunk = 480;   // input samples at 24 kHz: 20 ms per decision
+    // measureDb: channel power in dB (0 dB = full scale); returns open/closed for a chunk of dtS seconds
+    bool chanDecide(const actl::AudioControlSettings& s, float powerDb, float dtS) {
+        float measure = powerDb;
+        if (s.sqKind == actl::SquelchKind::Snr) {   // dB above the quietest the channel has been in the last 1-2 s
+            floorA = std::min(floorA, powerDb); floorB = std::min(floorB, powerDb);
+            floorAgeS += dtS;
+            if (floorAgeS >= 1.f) { floorA = floorB; floorB = powerDb; floorAgeS = 0; }
+            measure = powerDb - floorA;
+        }
+        sq.openDb = s.sqOpenDb; sq.closeDb = s.sqOpenDb - s.sqHystDb; sq.hangMs = s.sqHangMs;
+        return sq.update(measure, dtS * 1000.f);
+    }
     void applyGate(std::vector<float>& pcm) {   // interleaved stereo 48 kHz, in place
         AudioControlConfig& g = AudioControlConfig::global();
         if (!gatePrepared) { gate.prepare(kOutRate); gate.setConfig(&gateCfg); gatePrepared = true; }
@@ -94,7 +113,7 @@ struct AudioMonitor::Impl {
             gateGen = gen;
             actl::AudioControlSettings s = g.get();
             actl::AudioControlSettings o;   // defaults: everything off
-            o.on = s.on && s.sqKind != actl::SquelchKind::Off;
+            o.on = s.on && (s.sqKind == actl::SquelchKind::Ctcss || s.sqKind == actl::SquelchKind::Dcs);   // tones: the AudioControl gate; level and SNR: chanGate
             o.sqKind = s.sqKind; o.sqOpenDb = s.sqOpenDb; o.sqHystDb = s.sqHystDb; o.sqHangMs = s.sqHangMs; o.ctcssHz = s.ctcssHz; o.dcsCode = s.dcsCode;
             gateCfg.set(o);
         }
@@ -247,10 +266,37 @@ struct AudioMonitor::Impl {
         const cf32* src = mixed.data(); size_t m = n;
         if (!rs.passthrough()) { dec.clear(); rs.process(mixed.data(), n, dec); src = dec.data(); m = dec.size(); }
         aud.clear(); pcm.clear();
+        const actl::AudioControlSettings ps = AudioControlConfig::global().get();
+        const bool chanSq = ps.on && (ps.sqKind == actl::SquelchKind::Level || ps.sqKind == actl::SquelchKind::Snr);
+        if (!chanSq && sqWasOn) { sq.reset(); floorA = floorB = 200; floorAgeS = 0; chanGain = 1; }
+        sqWasOn = chanSq;
         double pw = 0;
-        usb.process(src, m, aud, pw);
+        if (!chanSq) usb.process(src, m, aud, pw);
+        else {   // per 20 ms: the power before the AGC decides, a 5 ms ramp fades the audio
+            chunkOpen.clear();
+            for (size_t off = 0; off < m; off += kGateChunk) {
+                const size_t k = std::min<size_t>(kGateChunk, m - off), a0 = aud.size();
+                double cp = 0;
+                usb.process(src + off, k, aud, cp);
+                const size_t na = aud.size() - a0;
+                if (na == 0) { chunkOpen.push_back({0, true}); continue; }
+                const float db = 10.f * std::log10((float)(cp / (double)na) + 1e-12f);
+                chunkOpen.push_back({na, chanDecide(ps, db, (float)k / (float)marine::kBaseRate)});
+            }
+        }
         if (aud.empty()) return;
         up.process(aud.data(), aud.size(), pcm);
+        if (chanSq) {
+            const float step = 1.f / (0.005f * (float)kOutRate);
+            size_t f = 0;
+            for (const auto& co : chunkOpen) {
+                const float tgt = co.second ? 1.f : 0.f;
+                for (size_t i = 0; i < co.first * (size_t)hfdig::Upsample6::kUp && 2 * f + 1 < pcm.size(); i++, f++) {
+                    chanGain += chanGain < tgt ? std::min(step, tgt - chanGain) : -std::min(step, chanGain - tgt);
+                    pcm[2 * f] *= chanGain; pcm[2 * f + 1] *= chanGain;
+                }
+            }
+        }
         double e = 0;
         for (float v : pcm) e += (double)v * v;
         levelDb = (float)(10 * std::log10(e / std::max<size_t>(1, pcm.size()) + 1e-12));
