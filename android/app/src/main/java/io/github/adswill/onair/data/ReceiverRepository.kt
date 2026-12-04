@@ -564,10 +564,7 @@ class ReceiverRepository(private val ctx: Context, private val store: SettingsSt
             _state.update { it.copy(file = PickedFile(name, "/proc/self/fd/${pfd.fd}")) }
             if (old != null) { if (_state.value.active) stop(); scope.launch { ops.withLock { old.close() } } }   // after any running engine let go of it
             val fmt = FileFormat.guess(name)
-            val rate = Regex("""(\d+(?:[.,]\d+)?)\s*([mk])sps""", RegexOption.IGNORE_CASE).find(name)?.let { m ->
-                val v = m.groupValues[1].replace(',', '.').toDouble()
-                if (m.groupValues[2].equals("m", true)) v * 1e6 else v * 1e3
-            }
+            val rate = FileFormat.rateFromName(name)
             updateSettings { it.copy(fileFormat = fmt ?: it.fileFormat, fileRateHz = rate ?: it.fileRateHz) }
             AppLog.i("app", "file $name (${fmt ?: "format unknown"})")
         } catch (e: Exception) {
