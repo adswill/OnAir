@@ -53,7 +53,7 @@ namespace {
 constexpr double kMinFreqHz = 10e3, kMaxFreqHz = 40e6;   // the DDC covers 0 to half the 80 MHz converter clock
 constexpr double kGainMaxDb = 30;                        // the attenuator: 0, -10, -20, -30 dB; the top of the gain slider is no attenuation
 const int kDefaultRates[] = {48000, 95000, 96000, 125000, 192000, 250000, 500000, 1000000, 1600000, 2000000};
-constexpr uint32_t kBufBytes = 6 * 1024 * 6;             // the library suggests 6 * 1024 (bytes); a multiple of one sample (6 bytes)
+// stream buffer sizes: perseus_logic.h (kPerseusBufTries, #746)
 
 std::string rateText(double hz) {
     char b[32];
@@ -144,7 +144,7 @@ protected:
             return false;
         }
         rates_ = ratesOf(dev_);
-        att_ = -1; preamp_ = dither_ = -1;
+        regs_ = PerseusRegs();
         return apply(s, err, false);
     }
     bool configure(const TuneSettings& s, std::string& err, bool live) override {
@@ -166,7 +166,9 @@ protected:
             std::lock_guard<std::mutex> lk(api_);
             if (!dev_ || !run_) return;
             stopping_ = false;
-            if (const int r = perseus().start_async_input(dev_, kBufBytes, &PerseusSource::callback, this); r != 0) {
+            int r = -1;
+            for (const uint32_t bytes : kPerseusBufTries) if ((r = perseus().start_async_input(dev_, bytes, &PerseusSource::callback, this)) == 0) break;
+            if (r != 0) {
                 DIAG(630418, "Starting the Perseus sample stream failed with library code %d (%s), so the source stops.", r, libError().c_str());
                 return;
             }
@@ -200,22 +202,15 @@ private:
         if (s.centerHz < kMinFreqHz || s.centerHz > kMaxFreqHz)
             addNote(err, "the Perseus is specified for 10 kHz to 40 MHz; the driver may not reach " + rateText(s.centerHz) + " or the signal may be weak or absent");
         const int dither = radioOption(s, "dither", "off") == "on" ? 1 : 0, preamp = radioOption(s, "preamp", "off") == "on" ? 1 : 0;
-        if (dither != dither_ || preamp != preamp_) {
-            if (api.set_adc(dev_, dither, preamp) == 0) { dither_ = dither; preamp_ = preamp; }
-        }
         const int att = perseusAttFromOption(radioOption(s, "atten", "0"));   // a setting, not the gain slider: Auto gain moved that one and the attenuator clicked on and off (#662)
-        if (att != att_ && api.set_attenuator_n(dev_, att) == 0) att_ = att;
         const bool presel = radioOption(s, "presel", "on") != "off";
         const double tuneHz = std::max(ppmCorrectedHz(s.centerHz, radioPpm(s)), 0.0);
-        if (!live) tuned_ = false;
-        // the same frequency again (an Auto gain or gain-steps pass reconfigures often): leave the radio alone, its relays click on a retune (#746)
-        if (tuned_ && tuneHz == tuneHz_ && presel == presel_) return true;
-        if (const int r = api.set_ddc_center_freq(dev_, tuneHz, presel ? 1 : 0); r != 0) {
+        // the same values again (an Auto gain or gain-steps pass reconfigures often) write nothing: the relays click on every write (#746)
+        if (const int r = regs_.apply(api, dev_, att, dither, preamp, tuneHz, presel, live); r != 0) {
             DIAG_ERROR(918463, "The Perseus library refused a centre frequency of %.0f Hz with code %d, so the tune fails.", s.centerHz, r);
             err = "Perseus: the library refused " + rateText(s.centerHz) + " (" + libError() + ")";
             return false;
         }
-        tuned_ = true; tuneHz_ = tuneHz; presel_ = presel;
         return true;
     }
     static int DECT2_CALL callback(void* buf, int bytes, void* user) {
@@ -233,9 +228,7 @@ private:
     PerseusApi::descr_t* dev_ = nullptr;
     std::mutex api_;                     // the control calls of this radio (retune, open, close, start, stop)
     std::vector<double> rates_ = std::vector<double>(std::begin(kDefaultRates), std::end(kDefaultRates));
-    bool tuned_ = false, presel_ = true;   // the last centre frequency sent to the radio
-    double tuneHz_ = 0;
-    int att_ = -1, preamp_ = -1, dither_ = -1;   // what the radio is set to (-1: not yet)
+    PerseusRegs regs_;                   // what the radio was last told (the attenuator, the ADC switches, the centre frequency)
     std::atomic<bool> stopping_{true};   // a stop is under way (or no stream): the samples callback returns at once
     bool started_ = false;
     std::vector<cf32> conv_;             // (only the library's callback thread touches it)
