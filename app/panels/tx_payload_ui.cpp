@@ -603,6 +603,7 @@ void payloadPanel(TxUi& s, const TxModeSpec& mode, bool running) {
     typo::separatorText(tr("What to send"));
     simpleRows(s, mode, running);
     const TxPayloadKind k = txPayloadKind(id);
+    if (id == "sstv") sstvEditorPanel(s, running);
     if (id == "hell") hellFontRow();
     if (id == "cp16") cp16FontRow();
     if (id == "atsc3") ImGui::TextDisabled("%s", tr("ATSC 3.0 sends its own ROUTE / fMP4 test programme: there is no file or name to set."));
