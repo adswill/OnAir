@@ -8,6 +8,7 @@
 #include "dect2/audio/audioin.h"
 #include "dect2/source/audio_if.h"
 #include "dect2/source/audio_push.h"
+#include "dect2/source/audio_stall.h"
 #include "dect2/dsp/resampler.h"
 #include "dect2/source/source.h"
 
@@ -130,13 +131,25 @@ private:
         std::vector<cf32> iq(2048);
         auto t0 = Clock::now();
         uint64_t sent = 0;
+        const bool watch = live_ && !push_ && dev_.board == "audio-rig";   // only a Hamlib rig's codec (#736): a VAC or WebSDR line may be silent for good
+        AudioStallWatch stall;
+        auto ms = [] { return (int64_t)std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now().time_since_epoch()).count(); };
+        if (watch) stall.reset(ms());
         while (run_ && (in_ || push_)) {
             int n = 1024;
+            if (watch && !in_->running()) {   // a reopen that failed: try again shortly (read() of a closed input would feed zeros)
+                std::this_thread::sleep_for(std::chrono::milliseconds(200));
+                if (stall.update(ms(), 0, false)) reopen();
+                continue;
+            }
             if (push_) {   // paced by the platform's recorder, like a live card
                 n = (int)audioPushRead(st.data(), 2048);
                 if (n <= 0) { std::this_thread::sleep_for(std::chrono::milliseconds(2)); continue; }
             } else if (live_) {   // paced by the card's own clock: take what has been captured, wait when there is none (no zeros inserted, no frames repeated)
                 n = in_->readAvailable(st.data(), 2048);
+                bool nz = false;
+                for (int i = 0; i < 2 * n && !nz; i++) nz = st[(size_t)i] != 0.f;
+                if (stall.update(ms(), n, nz)) { reopen(); continue; }
                 if (n <= 0) { std::this_thread::sleep_for(std::chrono::milliseconds(2)); continue; }
             } else in_->read(st.data(), n);
             AudioIfConfig c;
@@ -163,6 +176,14 @@ private:
             auto due = t0 + std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(sent / (baseRate_ * pace_)));
             std::this_thread::sleep_until(due);
         }
+    }
+
+    // #736: the card gave nothing (or only zeros) since it was opened: close it and open it again, on the rate it already runs at
+    void reopen() {
+        in_->stop();
+        std::string e;
+        const bool ok = in_->start(AudioIn::Mic, (int)baseRate_, dev_.serial, 0, e);
+        DIAG(412907, "The sound-card input gave no signal after it was opened, so it was opened again (%s).", ok ? "ok" : e.c_str());
     }
 
     DeviceInfo dev_;
