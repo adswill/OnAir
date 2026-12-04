@@ -1307,7 +1307,7 @@ if(DECT2_BUILD_TESTS)
   # enable_testing() alone leaves ctest without any time limit: one stuck test ran 28 hours (#776). include(CTest) writes the limit
   # (DART_TESTING_TIMEOUT) into DartConfiguration.tcl; a test's own TIMEOUT property still wins. BUILD_TESTING is set only for this call
   # so the third-party projects added later do not start building their own tests.
-  set(DART_TESTING_TIMEOUT 1500 CACHE STRING "Seconds one test may run before ctest stops it")
+  set(DART_TESTING_TIMEOUT 600 CACHE STRING "Seconds one test may run before ctest stops it")
   set(BUILD_TESTING ON)
   include(CTest)
   unset(BUILD_TESTING)
@@ -3862,6 +3862,9 @@ if(DECT2_BUILD_TESTS)
   if(TEST dtmb_counters)   # a regression of the position overflow can leave feed() stuck
     set_tests_properties(dtmb_counters PROPERTIES TIMEOUT 60)
   endif()
+  if(TEST hfdig_ft8)   # ends itself after 15 min; ctest stops it a little before that on a CPU too slow for it (#776)
+    set_tests_properties(hfdig_ft8 PROPERTIES TIMEOUT 900)
+  endif()
   foreach(t test_sensors_families test_sensors_vectors test_sensors_views)   # read the repository's test tables
     if(TARGET ${t})
       target_compile_definitions(${t} PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
@@ -4236,6 +4239,36 @@ if(DECT2_BUILD_TESTS)
   if(TEST dtmb_matrix)   # every DTMB profile / PN / interleaver / carrier combination (#725): ~20 min, slow tier
     set_tests_properties(dtmb_matrix PROPERTIES LABELS slow TIMEOUT 2400)
   endif()
+endif()
+
+# A plain "ctest" must not run for hours (#776: slow-tier tests took 5-9 min each on a slow CPU, the whole run a day). Tests of the slow tier
+# (label slow, qa, snr, perf, soak, bench, measure) and any test allowed more than 900 s are DISABLED unless ONAIR_SLOW_TESTS is ON. The CI
+# turns it on by itself (GitHub sets CI=true); on a developer machine: cmake -DONAIR_SLOW_TESTS=ON, then ctest -L slow.
+if(DEFINED ENV{CI})
+  set(_onair_slow_default ON)
+else()
+  set(_onair_slow_default OFF)
+endif()
+option(ONAIR_SLOW_TESTS "Run the slow and heavy tests too (plain ctest skips them)" ${_onair_slow_default})
+if(DECT2_BUILD_TESTS AND NOT ONAIR_SLOW_TESTS)
+  get_property(_onair_all_tests DIRECTORY PROPERTY TESTS)
+  set(_onair_skipped 0)
+  foreach(_t IN LISTS _onair_all_tests)
+    get_test_property(${_t} LABELS _lb)
+    get_test_property(${_t} TIMEOUT _to)
+    set(_heavy FALSE)
+    if(_lb MATCHES "(^|;)(slow|qa|snr|perf|soak|bench|measure)(;|$)")
+      set(_heavy TRUE)
+    endif()
+    if(_to AND NOT _to STREQUAL "NOTFOUND" AND _to GREATER 900)
+      set(_heavy TRUE)
+    endif()
+    if(_heavy)
+      set_tests_properties(${_t} PROPERTIES DISABLED TRUE)
+      math(EXPR _onair_skipped "${_onair_skipped} + 1")
+    endif()
+  endforeach()
+  message(STATUS "Tests: ${_onair_skipped} slow or heavy tests are disabled; -DONAIR_SLOW_TESTS=ON runs them (the CI does)")
 endif()
 
 # Windows: every test program runs with 1 ms timer resolution (tests/common/win_timer.cpp); the default 15.6 ms made each sleep_for(1 ms)
