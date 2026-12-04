@@ -46,7 +46,8 @@ break the A5-GMR ciphers.
   there (BCCH frames, DC6 bursts with a clear unique word, busy traffic slots), because every extra path is another chance for a false pass.
 - The GPS broadcast channel repeats the same satellite data every 64 frames (only the time changes), so failed blocks are summed with
   earlier ones the same way.
-- Timing: a second-order loop on the FCCH, BCCH and good paging blocks follows the radio's sample clock error (tested to 100 ppm).
+- Timing: a second-order loop on the FCCH, BCCH and good paging blocks follows the radio's sample clock error (tested to 100 ppm at 6 dB, to 50 ppm at
+  -1 dB; good GPS broadcast blocks feed it too).
 
 On the test signal (Es/N0 per carrier):
 

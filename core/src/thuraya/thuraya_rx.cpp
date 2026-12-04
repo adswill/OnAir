@@ -176,7 +176,7 @@ struct SlotState {               // per carrier and timeslot: blocks waiting for
     int facchType = -1;
     int64_t lastFrame = -10;
     Soft sd[4]; int64_t sdFrame[4] = {-10, -10, -10, -10};   // SDCCH first halves per subchannel
-    Soft dc2; int64_t dc2Frame = -10; float dc2Uw = 0;
+    Soft dc2; int64_t dc2Frame = -10; float dc2Uw = 0, dc2Tim = 0;
     double lastTraffic = -100;
     double hits = 0;             // bursts seen lately (decays by half a second): a slot is busy only with a steady stream of them
     double hitsAt = 0;
@@ -918,7 +918,7 @@ struct ThurayaReceiver::Impl {
         const BurstResult r = demodBurst(c.buf, s, BurstType::Dc2, 3, th, hintFor(c, fStart + kGbchTn * kSlotSamples), atLoop(c));
         if (!r.found) return false;
         SlotState& st = c.slots[kGbchTn];
-        if (fn % 2 == 0) { st.dc2 = r.soft; st.dc2Frame = f; st.dc2Uw = r.uwCorr; return true; }
+        if (fn % 2 == 0) { st.dc2 = r.soft; st.dc2Frame = f; st.dc2Uw = r.uwCorr; st.dc2Tim = r.timingSyms; return true; }
         if (st.dc2Frame != f - 1) return true;
         st.dc2Frame = -10;
         Soft pair = st.dc2;
@@ -940,6 +940,10 @@ struct ThurayaReceiver::Impl {
         if (!gmr1::parseGbch(d.octets.data(), bm.gps)) return true;
         c.tel.crcOk++; tel.blocksOk++; tel.gbchBlocks++;
         bm.lastSec = now;
+        {   // both bursts' timing feeds the timing loop (twelve more updates a second); a DC2 burst is short, so lightly
+            const double e = std::clamp((double)(st.dc2Tim + r.timingSyms) * 0.5 * kSps, -4.0, 4.0);
+            c.frameRef += 0.05 * e; c.driftPerFrame += 0.001 * e;
+        }
         if ((!hadTime && bm.gps.hasTime) || (seq >= 0 && seq != bm.gps.sequence)) {
             char b[160];
             if (bm.gps.hasTime) snprintf(b, sizeof b, "GPS broadcast: GPS time %s, data set %d", gmr1::gpsWeekTime(bm.gps.towSec).c_str(), bm.gps.sequence);
