@@ -42,5 +42,27 @@ inline int perseusAttFromOption(const std::string& v) {
     return 0;
 }
 
+// What the radio was last told, so a control call is made only when its value changed: the Perseus clicks its relays (the attenuator and the
+// preselector filters) on every write, so a retune that carries the same settings again (Auto gain, gain steps, a scan) must write nothing (#746).
+// Api needs set_adc(dev, dither, preamp), set_attenuator_n(dev, step) and set_ddc_center_freq(dev, hz, presel), each returning 0 on success.
+struct PerseusRegs {
+    int att = -1, preamp = -1, dither = -1;   // -1: not yet sent
+    bool tuned = false, presel = true;
+    double tuneHz = 0;
+    // a fresh stream (live false) sends the tune again whatever was sent before; returns the library's code for the tune (0 when nothing was sent)
+    template <class Api, class Dev>
+    int apply(Api& api, Dev dev, int attStep, int dither_, int preamp_, double hz, bool presel_, bool live) {
+        if (dither_ != dither || preamp_ != preamp) {
+            if (api.set_adc(dev, dither_, preamp_) == 0) { dither = dither_; preamp = preamp_; }
+        }
+        if (attStep != att && api.set_attenuator_n(dev, attStep) == 0) att = attStep;
+        if (!live) tuned = false;
+        if (tuned && hz == tuneHz && presel_ == presel) return 0;
+        if (const int r = api.set_ddc_center_freq(dev, hz, presel_ ? 1 : 0); r != 0) return r;
+        tuned = true; tuneHz = hz; presel = presel_;
+        return 0;
+    }
+};
+
 } // namespace native
 } // namespace dect2
