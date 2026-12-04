@@ -623,7 +623,7 @@ struct ThurayaReceiver::Impl {
         std::string t = blind::text(r);
         // forms worth naming: a GMR-1 carrier off the grid, an Inmarsat-C carrier
         if (r.rateFound && std::fabs(r.symRate / kSymRate - 1) < 0.015) t += " (the GMR-1 symbol rate)";
-        else if (r.order == 2 && !r.msk && std::fabs(r.symRate / 1200 - 1) < 0.02) t += " (the form of an Inmarsat-C carrier)";
+        else if (r.order == 2 && !r.msk && !r.pi2 && std::fabs(r.symRate / 1200 - 1) < 0.02) t += " (the form of an Inmarsat-C carrier)";
         for (auto& e : otherSeen)
             if (std::fabs(e.offsetHz - bp.offHz) < 0.25 * bp.widthHz + 2e3 && e.confirmed.empty()) {
                 e.confirmed = e.fit + "; " + t;

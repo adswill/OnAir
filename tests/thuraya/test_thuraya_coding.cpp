@@ -313,7 +313,7 @@ int main() {
     }
     {   // blind measurement of an unknown carrier: symbol rate and modulation order from the signal alone, at 3 dB in its band
         const double rs = 10500, fsb = 4 * rs;
-        auto make = [&](int kind, double snrDb, unsigned seed) {   // 2 BPSK, 4 QPSK, 8 8PSK, 5 pi/4-QPSK, 1 MSK, 0 noise
+        auto make = [&](int kind, double snrDb, unsigned seed) {   // 2 BPSK, 4 QPSK, 8 8PSK, 5 pi/4-QPSK, 3 pi/2-BPSK, 1 MSK, 0 noise
             std::mt19937 g(seed);
             std::normal_distribution<double> nd(0, 1);
             const size_t n = 131072, ns = n / 4 + 20;
@@ -322,7 +322,9 @@ int main() {
             for (size_t k = 0; k < ns; k++) {
                 const int v = (int)(g() & 7);
                 rot += M_PI / 4;
-                sy[k] = kind == 5 ? std::polar(1.0, (v % 4) * M_PI / 2 + rot) : std::polar(1.0, kind > 1 ? (v % kind) * 2 * M_PI / kind : 0.0);
+                sy[k] = kind == 5   ? std::polar(1.0, (v % 4) * M_PI / 2 + rot)
+                        : kind == 3 ? std::polar(1.0, (v % 2) * M_PI + (double)(k % 2) * M_PI / 2)
+                                    : std::polar(1.0, kind > 1 ? (v % kind) * 2 * M_PI / kind : 0.0);
             }
             for (size_t i = 0; i < n; i++) {
                 if (kind == 1) continue;
@@ -344,7 +346,7 @@ int main() {
         };
         const struct { int kind; const char* want; } cases[] = {
             {2, "BPSK at 10.50 ksymbol/s"}, {4, "QPSK (or square QAM) at 10.50 ksymbol/s"}, {8, "8PSK (or pi/4-QPSK) at 10.50 ksymbol/s"},
-            {5, "pi/4-QPSK at 10.50 ksymbol/s"}, {1, "MSK or GMSK at 10.50 ksymbol/s"}};
+            {5, "pi/4-QPSK at 10.50 ksymbol/s"}, {3, "pi/2-BPSK at 10.50 ksymbol/s"}, {1, "MSK or GMSK at 10.50 ksymbol/s"}};
         for (const auto& c : cases) {
             const auto r = make(c.kind, 3, 11 + (unsigned)c.kind);
             const std::string t = dect2::blind::text(r);

@@ -126,7 +126,11 @@ Result measure(const std::vector<cf32>& xin, double rate, double widthHz) {
                 const Peak b2 = peak(p, rate, std::max(a.hz - hi, -0.95 * nyq), a.hz - lo, 0.1 * widthHz);
                 b = b1.ratio > b2.ratio ? b1 : b2;
                 if (b.ratio > 100 && b.ratio > a.ratio / 6) {
-                    r.msk = true; r.order = 2; r.symRate = std::fabs(a.hz - b.hz); r.rateFound = true;
+                    const double sp = std::fabs(a.hz - b.hz);
+                    // a shaped pi/2-BPSK carrier also has the |x|^2 line at that rate; MSK, constant in amplitude, has none
+                    if (r.rateFound && std::fabs(r.symRate / sp - 1) < 0.03) r.pi2 = true;
+                    else r.msk = true;
+                    r.order = 2; r.symRate = sp; r.rateFound = true;
                     r.offHz = (a.hz + b.hz) / 4; r.orderDb = (float)(10 * std::log10(std::min(a.ratio, b.ratio)));
                     break;
                 }
@@ -145,6 +149,7 @@ std::string text(const Result& r) {
     }
     std::string mod;
     if (r.msk) mod = "MSK or GMSK";
+    else if (r.pi2) mod = "pi/2-BPSK";
     else if (r.pi4) mod = "pi/4-QPSK";
     else if (r.order == 2) mod = "BPSK";
     else if (r.order == 4) mod = "QPSK (or square QAM)";
@@ -152,7 +157,7 @@ std::string text(const Result& r) {
     std::string t = "measured from the signal: ";
     if (!mod.empty() && r.rateFound) t += mod + " at " + rs;
     else if (!mod.empty()) t += mod + ", symbol rate not found";
-    else if (r.rateFound) t += std::string(rs) + ", no phase line (16QAM or higher, FSK, or too weak)";
+    else if (r.rateFound) t += std::string(rs) + ", no phase line (16QAM / 16APSK or higher, FSK, or too weak)";
     else return "measured from the signal: no symbol-rate or phase line (noise-like: OFDM, spread spectrum, analogue, or too weak)";
     return t;
 }
