@@ -47,6 +47,15 @@ public:
     bool bitsFileOpen() const;
     uint64_t bitsLines() const;
     std::string bitsPath() const;
+    // Unknown bursts (iridium_unknown.h): one text line for every burst the decoder cannot read (no unique word, or a frame of unknown
+    // type), optionally with a clip of its samples in <name>.cs8 (stops at capBytes). No extra work while it is off.
+    bool startUnknownLog(const std::string& path, bool clips, uint64_t capBytes, std::string* err = nullptr);
+    void stopUnknownLog();
+    bool unknownLogOpen() const;
+    uint64_t unknownLines() const;
+    uint64_t unknownClipBytes() const;
+    bool unknownClipsFull() const;
+    std::string unknownPath() const;
     // Same RAW lines live to host:port (UDP datagram per line, or TCP to a listener); with or without the file.
     bool startBitsStream(bool tcp, const std::string& host, int port, std::string* err = nullptr);
     void stopBitsStream();

@@ -57,6 +57,7 @@ struct DetectedBurst {
     uint64_t start = 0, end = 0;     // first and one past the last sample that may hold the burst (margins included)
     double freqHz = 0;               // centre, relative to 0 Hz of the input
     float peakDb = 0;                // strongest bin over the noise floor
+    uint64_t core0 = 0, core1 = 0;   // the burst itself without the margins (to within a few FFT frames): the unknown-burst log's length and clip
 };
 
 // FFT burst detector over the whole band, as gr-iridium fft_burst_tagger: power per bin over a per-bin noise floor, a burst starts
