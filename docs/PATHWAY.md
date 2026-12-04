@@ -2652,3 +2652,13 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   the GMR-1 3G widths (TS 101 376-5-5 table 4.3: 2, 4, 5, 10 x 31.25 kHz; even widths 15.625 kHz above the grid). Found to ~2 dB. Tones
   next to a carrier split out. Undecoded carriers inside a wide signal dropped (they were miscounted as GMR-1 carriers).
 - FCCH3 (3G twelve-slot chirp) searched on carriers with nothing decoded; found to ~0.5 dB over the floor, data carriers score 5 vs 14.
+- Satellite motion: broadcast position (3A latitude, radius) and frequency error tracked per satellite; an inclined satellite
+  (Thuraya-2 at 44 E is ~8-9 deg inclined, Thuraya-4 ~0.02) shows a moving latitude and a ~24 h frequency swing. Event when it moves.
+- Broadcast changes: each segment's known forms learnt for 60 s, then a new form seen twice is listed (before / after, max 6).
+- Access classes: one event per beam for a test cell, a barred beam, or phones barred but special classes open. The test signal
+  used to send 0xFFFF (everyone barred); now 0.
+- Activity per minute (pages, assignments, rejects, busy slots) with surge and silence events.
+- NB-NTN (3GPP narrowband, as Skylo uses on Thuraya-4): 160-200 kHz signals probed for the NPSS (36.211 10.2.7.1) and the NSSS
+  (10.2.7.2) at 1.92 Msps; the physical cell ID is shown. 180 kHz RRC data scores 5.9 vs 14. ID correct to ~1 dB over the floor.
+- Bug found: a strong 180 kHz carrier pulled the GMR-1 grid half a channel off, so the broadcast carrier never locked. The grid score
+  now compares the centre with the stronger edge, not the mean of both.
