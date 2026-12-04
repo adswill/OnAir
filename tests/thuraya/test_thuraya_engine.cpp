@@ -15,7 +15,7 @@ using namespace dect2;
 #include "../common/test_util.h"
 
 static ThurayaTelemetry run(double rate, double cfo, double snr, double secs, int scenario = 0, ThurayaReceiver* keep = nullptr, double sroPpm = 0,
-                             bool swapIq = false) {
+                             bool swapIq = false, double driftHzPerSec = 0) {
     SynthConfig c; c.cfoHz = cfo; c.snrDb = snr; c.modeOpt[0] = scenario; c.sroPpm = sroPpm;
     auto syn = makeThurayaSynth(c, rate);
     ThurayaReceiver local; ThurayaReceiver& rx = keep ? *keep : local;
@@ -23,6 +23,11 @@ static ThurayaTelemetry run(double rate, double cfo, double snr, double secs, in
     rx.setDialFreqHz(kThurayaGenDialHz);
     std::vector<cf32> b(32768);
     for (size_t n = 0; n < (size_t)(secs * rate); n += b.size()) { syn->generate(b.data(), b.size()); if (swapIq) for (auto& v : b) v = std::conj(v);
+        if (driftHzPerSec != 0) {   // the radio's frequency drifting (warming up)
+            static double ph = 0; static size_t k = 0;
+            if (n == 0) { ph = 0; k = 0; }
+            for (auto& v : b) { ph = std::remainder(ph + 2 * M_PI * driftHzPerSec * (double)k++ / rate / rate, 2 * M_PI); v *= cf32((float)std::cos(ph), (float)std::sin(ph)); }
+        }
         rx.feed(b.data(), b.size()); }
     ThurayaTelemetry t; rx.telemetry(t, 0); return t;
 }
@@ -110,6 +115,11 @@ int main() {
         CHECK(siOk(t) && t.voiceBursts > 100 && std::fabs(t.cfoHz - 3000) < 100 && hasEvent(t, 0, "spectrum looks inverted"),
               "I/Q swapped: beam on carrier %d, %.0f Hz, %llu voice bursts", t.beams.empty() ? -1 : t.beams.front().arfcn, t.cfoHz,
               (unsigned long long)t.voiceBursts);
+    }
+    {   // the radio drifting 20 Hz/s (warming up): the carriers follow it, and so does the frequency error shown
+        const ThurayaTelemetry t = run(2000000.0, 1000, 6, 30, 0, nullptr, 0, false, 20);
+        CHECK(siOk(t) && t.voiceBursts > 100 && std::fabs(t.cfoHz - 1600) < 60, "drift 20 Hz/s: %.0f Hz after 30 s (1600 expected), %llu voice bursts",
+              t.cfoHz, (unsigned long long)t.voiceBursts);
     }
     {   // weak: Es/N0 -1 dB and 4 kHz off at 2 Msps: the carrier is found (0.4 dB over the floor), locked, and the system information comes from
         // combining repeats

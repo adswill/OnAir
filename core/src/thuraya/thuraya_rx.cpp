@@ -1182,6 +1182,8 @@ struct ThurayaReceiver::Impl {
         t.timeSec = now; t.inputRate = fs; t.dialMhz = dialHz / 1e6;
         t.dataValid = now - lastBcchOk < 5;
         t.snrDb = bestSnr;
+        for (auto& c : chans)   // the receiver's error as it is now (a radio warming up drifts; the carriers' loops follow it)
+            if (c->locked && c->role == 1 && !c->provisional) { t.cfoHz = c->cfoHz + gridShift; if (dialHz > 0) t.ppm = t.cfoHz / dialHz * 1e6; break; }
         int st = chans.empty() ? 0 : 1;
         int calls = 0;
         t.carriers.clear();
