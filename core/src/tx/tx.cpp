@@ -455,6 +455,7 @@ public:
     SynthGen(std::unique_ptr<ModeSynth> s, double rate) : s_(std::move(s)), rate_(rate) {}
     double sampleRate() const override { return rate_; }
     void generate(cf32* out, size_t n) override { s_->generate(out, n); }
+    bool finished() const override { return s_->finished(); }
 private:
     std::unique_ptr<ModeSynth> s_;
     double rate_;
@@ -466,6 +467,7 @@ public:
     ResampledGen(std::unique_ptr<TxGenerator> in, double outRate) : in_(std::move(in)), out_(outRate) {}
     bool configure() { return rs_.configure(in_->sampleRate(), out_); }
     double sampleRate() const override { return out_; }
+    bool finished() const override { return in_->finished(); }
     void generate(cf32* out, size_t n) override {
         if (in_buf_.empty()) in_buf_.resize(1 << 14);
         while (pending_.size() - pos_ < n) {

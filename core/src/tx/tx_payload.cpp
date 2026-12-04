@@ -479,7 +479,7 @@ std::unique_ptr<ModeSynth> makeTxPayloadSynth(const TxModeSpec& m, const TxReque
             // the editor's own picture (app/panels/sstv_editor_ui.cpp) already carries its header and texts: no second callsign on it
             const bool editorPic = r.file.size() >= 19 && r.file.compare(r.file.size() - 19, 19, "sstv_editor_out.ppm") == 0;
             if (!cap.empty() && !editorPic) sstvStampText(info.width, info.height, rgb, cap);
-            auto audio = makeSstvTx(r.variant, rgb);
+            auto audio = makeSstvTx(r.variant, rgb, r.loop);   // loop off: the picture goes out once and the session ends
             return makeHfdigSynthFromAudio(std::move(audio), s, rate, false);
         }
         if (which == 7) {   // HamDRM

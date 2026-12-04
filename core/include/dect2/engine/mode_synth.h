@@ -20,6 +20,8 @@ public:
     virtual void generate(cf32* out, size_t n) = 0;
     // The user changed an option while it plays. The default does nothing: the source then starts a new generator.
     virtual bool configure(const SynthConfig&) { return false; }
+    // A one-pass signal (an SSTV picture sent once) says when its last sample has been made; the default is endless.
+    virtual bool finished() const { return false; }
 };
 
 // The generator of the mode with this engine standard code (8 and up), or nullptr when the mode has no test signal.
