@@ -21,7 +21,7 @@ every carrier of the spot beam you are in, and the receiver works on all of them
   - paging, with the number of terminals paged (and almanac words carried) but never the identities
   - immediate assignments (channel type, carrier, timeslots, timing and frequency correction), rejects with their cause and wait time
   - cell broadcast pages
-  - call setup and release in the clear: SDCCH, FACCH3, FACCH6 and FACCH9 LAPSat frames, call control, mobility and radio resource
+  - call setup and release in the clear: SDCCH, FACCH3, FACCH6, FACCH9 and TACCH LAPSat frames, call control, mobility and radio resource
     messages, causes in words
 - **Cell broadcast**: the texts, page by page (GSM 7-bit alphabet).
 

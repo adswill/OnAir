@@ -994,7 +994,6 @@ struct ThurayaReceiver::Impl {
         st.hitsAt = now;
         c.lastActiveSec = now;
         c.tel.burstSnrDb = r.snrDb;
-        const int arf = c.arfcn;
         switch (t) {
         case BurstType::Nt3Speech:
             if (st.busy) { c.tel.voiceBursts++; tel.voiceBursts++; st.kind = 1; }
@@ -1060,10 +1059,10 @@ struct ThurayaReceiver::Impl {
             if (st.dc2Frame == f - 1) {
                 Decoded d = decodeDc2(st.dc2, r.soft);
                 if (!d.ok) d = decodeDc2(r.soft, st.dc2);
-                if (d.ok) {
-                    c.tel.crcOk++; tel.blocksOk++;
-                    addEvent(arf, 0, "GPS broadcast / terminal-to-terminal block (DC2)");
-                }
+                // off the broadcast carrier a DC2 pair is a TACCH block (terminal-to-terminal call control, 05.003 clause 6.12): LAPSat
+                // like the other dedicated channels; one that passed its CRC was sent in the clear
+                if (d.ok && namedDcch(describeDcch(d.octets, 108))) clearSignalling(c, "TACCH", d.octets, 108);
+                else if (d.ok) { c.tel.crcOk++; tel.blocksOk++; }
                 st.dc2Frame = -10;
             } else { st.dc2 = r.soft; st.dc2Frame = f; }
             return;
