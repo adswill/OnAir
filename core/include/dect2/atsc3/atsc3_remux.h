@@ -4,6 +4,7 @@
 // Turns the MP4 fragments that ROUTE delivers (one stream of init + media segments per component, e.g. HEVC video and audio) into one MPEG-2
 // transport stream, the input of the HLS pipeline. Timestamps of the components keep their common timeline.
 #pragma once
+#include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <string>
@@ -18,20 +19,26 @@ public:
 
     // Declares a component before its data arrives (so the output waits for it); `id` is chosen by the caller.
     void addComponent(int id);
+    void addComponent(int id, int service);   // the same, dropped when `service` is not the number the last newService() returned (0 before the first)
     // `data` is an init segment (ftyp + moov) or a media segment (moof + mdat) in arrival order; init segments may be repeated.
     void push(int id, const std::vector<uint8_t>& data);
+    void push(int id, const std::vector<uint8_t>& data, int service);   // as above, dropped when `service` is out of date (nothing is created for it)
     // Blocks until transport stream bytes are available; returns the count (>= 1), or <= 0 when stopped and everything has been read.
     int read(uint8_t* buf, int size);
     // The same with a time limit: returns 0 when nothing came within timeoutMs, and -1 when the stream has ended.
     int readTimed(uint8_t* buf, int size, int timeoutMs);
     void stop();
-    // Ends the components with an id below `id`: their input is closed, their demuxer thread is joined, and later data for them is ignored.
-    // A service change calls it, as its components are never used again (ids are not reused); without it every change left two threads behind.
-    void retireBefore(int id);
+    // Another service: every component so far leaves the output (its demuxer ends, what it had queued is dropped), and the output starts
+    // again (new PSI tables, the timestamps go on) with the components declared and pushed from now on, once a picture and a sound track
+    // are there (as at the start). Component ids may be used again. Without this, a new service's init segment under an id of the old
+    // one would be read with the old track's settings (its picture size and parameter sets), and the picture would break.
+    // Returns the number of the new service: data given with an older number (a late object of the service that was left) is dropped.
+    int newService();
 
     std::string error() const;
     int streamCount() const;           // streams in the output, 0 until the header is written
     bool started() const;
+    size_t componentCount() const;     // the components of the service now (those of an earlier service are gone)
     // Codecs that could not be put into the output (for example AC-4 audio), by name; those components are dropped.
     std::vector<std::string> droppedCodecs() const;
 
@@ -44,6 +51,7 @@ public:
     void setRealtime(bool on, int latencyMs = 1200);
 
 private:
+    void pushTo(int id, const std::vector<uint8_t>& data, int service);
     struct Impl;
     std::unique_ptr<Impl> p_;
 };
