@@ -8,6 +8,7 @@
 #include <complex>
 #include <cstdint>
 #include <cstdio>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -50,6 +51,31 @@ struct ThurayaBeam {             // one spot beam (one BCCH carrier)
     double lastSec = 0;
 };
 
+// a signal in the capture that is not a single GMR-1 carrier (Investigate)
+struct ThurayaOtherSignal {
+    double freqMhz = 0, offsetHz = 0, widthKhz = 0;
+    float snrDb = 0;             // peak over the floor
+    std::string fit;             // what its width fits
+    double firstSec = 0, lastSec = 0;
+    int scans = 0;
+    bool reported = false;
+};
+
+// a message or system information segment the decoder does not know (Investigate)
+struct ThurayaUnknown {
+    std::string what;
+    uint64_t count = 0;
+    double firstSec = 0, lastSec = 0;
+    int arfcn = 0;
+    std::string rawHex;          // broadcast segments only (control channel content is never kept)
+};
+
+// the GPS broadcast channel's orbit of one GPS satellite against the almanac's (Investigate)
+struct ThurayaGpsCheck {
+    int prn = 0, arfcn = 0;
+    double diffKm = 0, fitTowSec = 0;
+};
+
 struct ThurayaTelemetry {
     uint64_t seq = 0;
     int state = 0;               // 0 nothing, 1 carriers seen, 2 an FCCH found (frame lock), 3 system information decoded
@@ -69,6 +95,14 @@ struct ThurayaTelemetry {
     uint64_t gbchBlocks = 0;     // GPS broadcast channel blocks
     uint64_t gbchCombined = 0;   // of those, recovered by adding repeats
     int activeCalls = 0;         // traffic channels busy now (voice / data timeslot groups)
+    // position policy: refusals by reject cause, position checks accepted, country / region names sent (counted, never shown), redirects,
+    // and the position reporting the network asks for in its rejects
+    std::map<std::string, uint64_t> rejectCauses;
+    uint64_t positionAccepted = 0, regionTexts = 0, redirects = 0;
+    int rejectPosTimerMin = -1, rejectPosDistKm = -1;
+    std::vector<ThurayaOtherSignal> otherSignals;
+    std::vector<ThurayaUnknown> unknowns;
+    std::vector<ThurayaGpsCheck> gpsChecks;
     gmr1::GpsAlmanac almanac;    // the GPS almanac sent in unused paging slots (the same in every beam)
     std::vector<ThurayaCarrier> carriers;
     std::vector<ThurayaBeam> beams;

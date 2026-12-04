@@ -305,6 +305,16 @@ struct ThurayaReceiver::Impl {
     double spectrumStart = 0;
     uint64_t seq = 0;
     ThurayaTelemetry pub;
+    bool gpsWarned[33] = {};
+
+    // a message or segment the decoder does not know: counted per kind, the first one announced as an event
+    void noteUnknown(int arfcn, const std::string& what, const std::string& raw) {
+        for (auto& u : tel.unknowns) if (u.what == what) { u.count++; u.lastSec = now; if (!raw.empty()) u.rawHex = raw; return; }
+        if (tel.unknowns.size() >= 40) return;
+        ThurayaUnknown u; u.what = what; u.count = 1; u.firstSec = u.lastSec = now; u.rawHex = raw; u.arfcn = arfcn;
+        tel.unknowns.push_back(u);
+        addEvent(arfcn, 0, "not known to the decoder: " + what + (raw.empty() ? "" : " (raw bits kept in the Investigate list)"));
+    }
 
     void addEvent(int arfcn, int kind, const std::string& text) {
         ThurayaEvent e;
@@ -351,11 +361,13 @@ struct ThurayaReceiver::Impl {
         gridKnown = false; gridShift = 0; gridCand = 1e9; addDb = 0.6f;
         noLockUntil.clear();
         pendingAssign.clear(); shiftVotes.clear(); chanShift = 0; invert = false; invertFlips = 0; mirrorProven = false;
+        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false);
     }
 
     void clearResults() {
         beams.clear(); events.clear(); cbchTexts.clear();
         ThurayaTelemetry z; tel = z;
+        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false);
         for (auto& c : chans) {
             ThurayaCarrier z2; z2.role = c->tel.role; c->tel = z2;
             c->beam = -1;
@@ -394,6 +406,100 @@ struct ThurayaReceiver::Impl {
         for (int b = b0; b <= b1; b++) p += psd[(size_t)(((b % NF) + NF) % NF)];
         return p / std::max(1, b1 - b0 + 1);
     }
+
+    // ---- signals that are not single GMR-1 carriers (wider carriers of the IP terminals, NB-NTN, jammers, spurs) ----
+    // On the averaged spectrum: runs of bins 3 dB or more over the floor. Two GMR-1 carriers side by side leave a deep notch at the channel
+    // edge (RRC 0.35 at 23.4 ksym/s ends at 15.8 kHz, the grid step is 31.25 kHz): a run is cut there when the edge sits 5 dB under both
+    // channel centres. What is left and is not one carrier on the grid is reported, once it has been there for three scans.
+    std::vector<ThurayaOtherSignal> otherSeen;          // every candidate, shown once seen in three scans
+    std::vector<std::pair<double, double>> wideRanges;   // offsets (Hz) covered by wide signals: no GMR-1 carrier is tried there
+    double psdAt(double offHz) const { return psd[(size_t)((((long)std::lround(offHz / binHz)) % NF + NF) % NF)]; }
+    void detectOther() {
+        wideRanges.clear();
+        if (!gridKnown || psdN < 20) return;
+        double floorBin;
+        {
+            std::vector<double> b(psd.begin(), psd.end());
+            std::nth_element(b.begin(), b.begin() + (long)b.size() / 2, b.end());
+            floorBin = std::max(b[b.size() / 2], 1e-30);
+        }
+        const double half = fs / 2 - 40e3;
+        const int nb = std::max(1, (int)std::lround(2000 / binHz));
+        const int b0 = (int)std::ceil(-half / binHz), b1 = (int)std::floor(half / binHz);
+        std::vector<double> ex((size_t)(b1 - b0 + 1));
+        for (int b = b0; b <= b1; b++) {
+            double a = 0; int n = 0;
+            for (int j = -nb / 2; j <= nb / 2; j++) { a += psd[(size_t)(((b + j) % NF + NF) % NF)]; n++; }
+            ex[(size_t)(b - b0)] = a / n / floorBin - 1;
+        }
+        auto exAt = [&](double f) { const long b = std::lround(f / binHz) - b0; return b >= 0 && b < (long)ex.size() ? ex[(size_t)b] : 0.0; };
+        // the grid edge near a frequency, and the channel centre on each side of it
+        auto nearestCentre = [&](double f) { const double c0 = chanCentre(0); return c0 + std::round((f - c0) / kChanSpacing) * kChanSpacing; };
+        std::vector<std::pair<double, double>> segs;   // start, end (Hz)
+        for (size_t i = 0; i < ex.size();) {
+            if (ex[i] <= 1.0) { i++; continue; }
+            size_t j = i;
+            while (j + 1 < ex.size() && ex[j + 1] > 1.0) j++;
+            double s0 = (b0 + (double)i) * binHz;
+            const double s1 = (b0 + (double)j) * binHz;
+            for (double e = nearestCentre(s0) + kChanSpacing / 2; e < s1; e += kChanSpacing) {
+                if (e <= s0) continue;
+                const double l = exAt(e - kChanSpacing / 2), r = exAt(e + kChanSpacing / 2), m = exAt(e);
+                if (m < 0.3 * std::min(l, r)) { segs.push_back({s0, e}); s0 = e; }
+            }
+            segs.push_back({s0, s1});
+            i = j + 1;
+        }
+        std::vector<ThurayaOtherSignal> found;
+        for (auto [a, b] : segs) {
+            // the width where the signal stands 10 dB under its peak (or 3 dB over the floor, whichever is narrower)
+            double pk = 0, pkF = a;
+            for (double f = a; f <= b; f += binHz) if (exAt(f) > pk) { pk = exAt(f); pkF = f; }
+            const double bar = std::max(1.0, 0.1 * pk);
+            double lo = b, hi = a;
+            for (double f = a; f <= b; f += binHz) if (exAt(f) > bar) { lo = std::min(lo, f); hi = std::max(hi, f); }
+            if (hi < lo) continue;
+            const double w = hi - lo + binHz, mid = 0.5 * (lo + hi);
+            if (std::fabs(mid - sigOff) < 3000 && w < 8000) continue;          // the radio's own DC spike
+            const double offGrid = std::fabs(mid - nearestCentre(mid));
+            if (w >= 12e3 && w <= 36e3 && offGrid < 4000) continue;             // one GMR-1 carrier
+            if (w < 12e3 && pk < 4) continue;                                   // narrow: 7 dB or more (noise peaks on a raised floor reach 3 dB)
+            ThurayaOtherSignal o;
+            o.offsetHz = mid; o.widthKhz = w / 1000; o.snrDb = (float)(10 * std::log10(pk + 1));
+            o.freqMhz = ((dialHz > 0 ? dialHz : 0) + mid - sigOff) / 1e6;
+            const double n = w / kChanSpacing;
+            char t[120];
+            if (w < 8000) snprintf(t, sizeof t, "narrow (a tone, a beacon or a spur)");
+            else if (w <= 36e3) snprintf(t, sizeof t, "carrier-sized but %.1f kHz off the 31.25 kHz grid", offGrid / 1000);
+            else if (w >= 150e3 && w <= 230e3) snprintf(t, sizeof t, "the width of an NB-IoT / NB-NTN carrier (180 kHz)");
+            else if (std::fabs(n - std::round(n)) < 0.2 && (std::lround(n) == 2 || std::lround(n) == 4 || std::lround(n) == 5))
+                snprintf(t, sizeof t, "the width of a GMR-1 3G packet carrier (%ld channels)", std::lround(n));
+            else snprintf(t, sizeof t, "unknown");
+            o.fit = t;
+            found.push_back(o);
+            if (w > 40e3) wideRanges.push_back({lo - 16e3, hi + 16e3});
+        }
+        auto& list = otherSeen;
+        for (const auto& o : found) {
+            ThurayaOtherSignal* m = nullptr;
+            for (auto& e : list) if (std::fabs(e.offsetHz - o.offsetHz) < std::max(5000.0, 0.4 * o.widthKhz * 1000)) { m = &e; break; }
+            if (!m) { list.push_back(o); m = &list.back(); m->firstSec = now; m->scans = 0; }
+            else { const double f = m->firstSec; const int sc = m->scans; const bool rep = m->reported; *m = o; m->firstSec = f; m->scans = sc; m->reported = rep; }
+            m->scans++; m->lastSec = now;
+            if (m->scans == 3 && !m->reported) {
+                m->reported = true;
+                char b[240];
+                snprintf(b, sizeof b, "a signal that is not a GMR-1 carrier: %.4f MHz, %.1f kHz wide, %.1f dB over the floor (%s)",
+                         m->freqMhz, m->widthKhz, m->snrDb, m->fit.c_str());
+                addEvent(0, 0, b);
+            }
+        }
+        list.erase(std::remove_if(list.begin(), list.end(), [&](const ThurayaOtherSignal& e) { return now - e.lastSec > 60; }), list.end());
+        while (list.size() > 40) list.erase(list.begin());
+        tel.otherSignals.clear();   // shown once seen in three scans
+        for (const auto& e : list) if (e.scans >= 3) tel.otherSignals.push_back(e);
+    }
+    bool inWide(int k) const { const double f = chanCentre(k); for (auto [a, b] : wideRanges) if (f > a && f < b) return true; return false; }
 
     void scanChannels() {
         if (psdN == 0) return;
@@ -484,13 +590,14 @@ struct ThurayaReceiver::Impl {
         }
         tel.carriersSeen = (int)pw.size();
         tel.carriersActive = active;
-        // add the strongest active carriers not watched yet
+        detectOther();
+        // add the strongest active carriers not watched yet (not inside a wider signal: no GMR-1 carrier there)
         std::sort(pw.begin(), pw.end(), [](auto& a, auto& b) { return a.first > b.first; });
         for (auto& [p, k] : pw) {
             if ((int)chans.size() >= maxCarriers) break;
             const double snr = 10 * std::log10(std::max(p / std::max(floor, 1e-30), 1e-6));
             if (snr < addDb) break;
-            if (find(k)) continue;
+            if (find(k) || inWide(k)) continue;
             { auto it = noLockUntil.find(k); if (it != noLockUntil.end() && now < it->second) continue; }
             addChan(k, (float)snr);
         }
@@ -791,6 +898,11 @@ struct ThurayaReceiver::Impl {
                 const bool had2A = bm.si.has2A;
                 parseBcch(d.octets.data(), bm.si);
                 bm.lastSec = now;
+                if (!bm.si.unknownSegment.empty()) {
+                    std::string hex;
+                    for (int i = 0; i < 24; i++) { char h[4]; snprintf(h, sizeof h, "%02X", d.octets[(size_t)i]); hex += h; }
+                    noteUnknown(c.arfcn, "broadcast " + bm.si.unknownSegment, hex);
+                }
                 // a combined 2A block may hold an older repeat's frame number: it is used only until a 2A block decodes on its own
                 if (bm.si.block2A && (!combined || !c.fnDirect)) { c.fnDirect |= !combined; const int fn = frameNumber(bm.si); bm.fn = fn; c.fnBase = ((int64_t)fn - f % 313344 + 313344 * 4) % 313344; }
                 char b[200];
@@ -909,6 +1021,11 @@ struct ThurayaReceiver::Impl {
     void handleCcch(Chan& c, const uint8_t* o, int64_t f) {
         (void)f;
         const CcchMessage m = parseCcch(o);
+        if (!m.valid && o[1] == 0x06 && (o[0] & 3) == 1 && (o[0] >> 2) >= 2 && (o[0] >> 2) <= 23 && !rrMessageName(o[2] & 0x7F)) {
+            char k[60]; snprintf(k, sizeof k, "control channel message type 0x%02X", o[2] & 0x7F);
+            noteUnknown(c.arfcn, k, "");   // content not kept: it could hold identities
+            return;
+        }
         if (!m.valid) {
             // the cell broadcast uses its own block format
             CbchPage pg;
@@ -941,7 +1058,15 @@ struct ThurayaReceiver::Impl {
             while (pendingAssign.size() > 32) pendingAssign.pop_front();
         }
         if (m.type == 0x3F || m.type == 0x3E) { tel.assignments++; addEvent(c.arfcn, 2, m.name + ": " + m.text); return; }
-        if (m.type == 0x3A || m.type == 0x3B || m.type == 0x3C) { tel.rejects++; addEvent(c.arfcn, 3, m.name + ": " + m.text); return; }
+        if (m.type == 0x3A || m.type == 0x3B || m.type == 0x3C || m.type == 0x39) {
+            if (m.type == 0x39) tel.positionAccepted++; else tel.rejects++;
+            if (m.rejectCause >= 0 && m.type != 0x39) tel.rejectCauses[rejectCauseName(m.rejectCause)]++;
+            if (m.regionText) tel.regionTexts++;
+            if (m.redirectArfcn > 0) tel.redirects++;
+            if (m.posTimerMin >= 0) { tel.rejectPosTimerMin = m.posTimerMin; tel.rejectPosDistKm = m.posDistKm; }
+            addEvent(c.arfcn, 3, m.name + ": " + m.text);
+            return;
+        }
         addEvent(c.arfcn, 0, m.name + (m.text.empty() ? "" : ": " + m.text));
     }
 
@@ -1260,6 +1385,27 @@ struct ThurayaReceiver::Impl {
             t.carriers.push_back(tc);
         }
         for (auto& b : beams) if (b.si.has1A || b.si.has3A) st = 3;
+        // the GBCH orbit polynomials against the almanac from the paging channel, satellite by satellite
+        t.gpsChecks.clear();
+        for (auto& b : beams) {
+            if (!b.gps.hasTime) continue;
+            for (const auto& gs : b.gps.sats) {
+                if (gs.prn < 1 || gs.prn > 32) continue;
+                double dk;
+                if (!gpsCrossCheck(gs, tel.almanac.sats[gs.prn - 1], b.gps.fitTowSec, dk)) continue;
+                bool dup = false;
+                for (auto& e : t.gpsChecks) if (e.prn == gs.prn) dup = true;
+                if (dup) continue;
+                ThurayaGpsCheck e; e.prn = gs.prn; e.diffKm = dk; e.fitTowSec = b.gps.fitTowSec; e.arfcn = b.arfcn;
+                t.gpsChecks.push_back(e);
+                if (dk > 100 && !gpsWarned[gs.prn]) {
+                    gpsWarned[gs.prn] = true;
+                    char w[200];
+                    snprintf(w, sizeof w, "GPS check: satellite %d is %.0f km from where the almanac puts it (the broadcast orbit and the almanac disagree)", gs.prn, dk);
+                    addEvent(b.arfcn, 0, w);
+                }
+            }
+        }
         t.state = st;
         t.activeCalls = calls;
         double lvl = 0; int nl = 0;

@@ -19,14 +19,36 @@ every carrier of the spot beam you are in, and the receiver works on all of them
   busy timeslots. Busy voice timeslots are counted as calls.
 - **Events**:
   - paging, with the number of terminals paged (and almanac words carried) but never the identities
-  - immediate assignments (channel type, carrier, timeslots, timing and frequency correction), rejects with their cause and wait time
+  - immediate assignments (channel type, carrier, timeslots, timing and frequency correction), rejects with their cause in words, the wait
+    time, the position reporting they ask for and, for a redirect, the carrier and satellite to go to; position checks accepted
   - cell broadcast pages
   - call setup and release in the clear: SDCCH, FACCH3, FACCH6, FACCH9 and TACCH LAPSat frames, call control, mobility and radio resource
     messages, causes in words
 - **Cell broadcast**: the texts, page by page (GSM 7-bit alphabet).
 
-Never shown: voice, short messages (only the fact that one was sent), IMSI / TMSI / IMEI, and ciphered blocks (counted only). Nothing tries to
-break the A5-GMR ciphers.
+- **Investigate** (a page of its own, with a Copy report button): what can be measured about the network itself.
+  - Satellites: each beam's satellite number and the position the network broadcasts for it, and broadcast carriers of other satellites
+    listed as "also here" (a second satellite answering in the same area shows up here).
+  - Position policy. Every Thuraya phone puts its GPS position in its first access message, before any ciphering (GMR-1 04.008 clause
+    4.3.1.3). The network decides from it whether to serve the phone. Shown:
+    - what each beam asks for: position reporting required, optional, off, or "GPS forbidden", and how often phones must report
+      (minutes and kilometres);
+    - how many accesses were refused and for which reason ("invalid position for the selected spot beam", "... for the service
+      provider", "position too old", "redirect to a new satellite"...);
+    - position checks accepted, and redirects to another satellite's carrier.
+
+    The country / region name the network sends a phone (worked out from that phone's position) is counted, never shown. The GPS
+    discriminator (a short value worked out from a phone's position) is never shown.
+  - Signals that are not GMR-1 carriers: anything in the capture that is not one 31.25 kHz carrier on the grid, with its frequency, width
+    and what the width fits (a GMR-1 3G packet carrier of 2, 4 or 5 channels, an NB-IoT / NB-NTN carrier, a narrow tone, or unknown).
+    Two GMR-1 carriers side by side are told apart by the notch between them. No GMR-1 carrier is tried inside a wide signal.
+  - GPS check: each GPS satellite's position from the GPS broadcast channel's orbit, against the position from the almanac sent in the
+    paging slots. A fresh almanac agrees to a few km; a large difference is flagged.
+  - Not known to the decoder: broadcast segments and control channel message types the decoder does not know, counted. Broadcast ones keep
+    their raw bits (the same for every terminal); control channel ones keep only their type (they could hold identities).
+
+Never shown: voice, short messages (only the fact that one was sent), IMSI / TMSI / IMEI, handset positions or anything worked out from
+them, and ciphered blocks (counted only). Nothing tries to break the A5-GMR ciphers.
 
 ## Weak signals
 

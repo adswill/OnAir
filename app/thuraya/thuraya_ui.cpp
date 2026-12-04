@@ -17,7 +17,7 @@
 namespace {
 
 struct State {
-    int view = 0;          // 0 beams, 1 carriers, 2 events, 3 cell broadcast
+    int view = 0;          // 0 beams, 1 carriers, 2 events, 3 cell broadcast, 4 investigate
     int beam = 0;
     int kinds = 0x7F;      // event kinds shown (bit per kind)
     int maxCarriers = 24;
@@ -62,6 +62,15 @@ ImVec4 kindCol(int k) {
     case 4: return pal::warnAmber();   // cell broadcast
     case 5: return pal::heading();     // clear signalling
     default: return ImGui::GetStyleColorVec4(ImGuiCol_Text);
+    }
+}
+
+const char* reportingName(int v) {   // segment 3I "Position Reporting Required" (04.008 11.5.2.82)
+    switch (v) {
+    case 0: return "required";
+    case 1: return "optional";
+    case 2: return "no reporting";
+    default: return "GPS forbidden";
     }
 }
 
@@ -115,7 +124,7 @@ void beamView(const App& a, const dect2::ThurayaTelemetry& t) {
     if (s.has3I) {
         kvRow(a, "cell broadcast", s.cbchArfcn != 2047 ? "config %d on carrier %d, timeslot %d" : "config %d (none)", s.cbchConfig, s.cbchArfcn, s.cbchTs);
         kvRow(a, "timers", "pause %.1f s, RACH access %.1f s, alert %d s, page %d s, periodic update %d min", s.pauseTimeSec, s.rachAccessTimerSec, s.alertTimerSec, s.pageTimerSec, s.periodicLuMin);
-        kvRow(a, "GPS", "update every %d min or %d km, position age %d min (paging %d min), reporting %d%s", s.gpsUpdateTimerMin, s.gpsUpdateDistKm, s.gpsPositionAgeMin, s.pageGpsPositionAgeMin, s.positionReporting, s.almanacOnPch ? ", almanac on the paging channel" : "");
+        kvRow(a, "GPS", "update every %d min or %d km, position age %d min (paging %d min), position reporting %s%s", s.gpsUpdateTimerMin, s.gpsUpdateDistKm, s.gpsPositionAgeMin, s.pageGpsPositionAgeMin, reportingName(s.positionReporting), s.almanacOnPch ? ", almanac on the paging channel" : "");
     }
     if (s.radioLinkTimeout >= 0) kvRow(a, "radio link timeout", "%d", s.radioLinkTimeout);
     if (s.nConcurrent > 0) {
@@ -268,16 +277,141 @@ void cbView(const App& a, const dect2::ThurayaTelemetry& t) {
     ImGui::EndChild();
 }
 
+// ---- Investigate: what can be measured about the network itself (no person behind any of it) ----
+
+
+// everything in the Investigate view as plain text, for the clipboard
+std::string investigateText(const dect2::ThurayaTelemetry& t) {
+    std::string s;
+    char b[400];
+    s += "OnAir Thuraya investigate report\n";
+    snprintf(b, sizeof b, "dial %.6f MHz, %.3f Msps, %.0f s, receiver error %.0f Hz\n", t.dialMhz, t.inputRate / 1e6, t.timeSec, t.cfoHz); s += b;
+    s += "\nSatellites and beams:\n";
+    for (const auto& bm : t.beams) {
+        const auto& si = bm.si;
+        if (!si.has3A) { snprintf(b, sizeof b, "  carrier %d: no segment 3A yet\n", bm.arfcn); s += b; continue; }
+        snprintf(b, sizeof b, "  carrier %d: satellite %d (system %d) at %.2f N %.1f E radius %.1f km; beam centre %.1f %.1f; network %03d-%02d LAC %d (MSC %d, beam %d)\n",
+                 bm.arfcn, si.satId, si.systemId, si.satLat, si.satLonEast, si.satRadiusKm, si.beamLat, si.beamLonEast, si.mcc, si.mnc, si.lac, si.lac >> 10, si.lac & 0x3FF);
+        s += b;
+        if (si.has3I) {
+            snprintf(b, sizeof b, "    position reporting %s; update every %d min or %d km; position age %d min (paging %d min)\n", reportingName(si.positionReporting),
+                     si.gpsUpdateTimerMin, si.gpsUpdateDistKm, si.gpsPositionAgeMin, si.pageGpsPositionAgeMin);
+            s += b;
+        }
+        for (const auto& c : si.concurrent) { snprintf(b, sizeof b, "    concurrent broadcast carrier %d: satellite %d, network %03d-%02d\n", c.arfcn, c.satId, c.mcc, c.mnc); s += b; }
+    }
+    s += "\nAccess refusals by cause:\n";
+    for (const auto& [k, v] : t.rejectCauses) { snprintf(b, sizeof b, "  %s: %llu\n", k.c_str(), (unsigned long long)v); s += b; }
+    snprintf(b, sizeof b, "  positions accepted %llu, country/region names sent %llu (not shown), redirects %llu\n", (unsigned long long)t.positionAccepted,
+             (unsigned long long)t.regionTexts, (unsigned long long)t.redirects);
+    s += b;
+    s += "\nSignals that are not GMR-1 carriers:\n";
+    for (const auto& o : t.otherSignals) {
+        snprintf(b, sizeof b, "  %.4f MHz, %.1f kHz, %.1f dB, seen %d scans (%s)\n", o.freqMhz, o.widthKhz, o.snrDb, o.scans, o.fit.c_str()); s += b;
+    }
+    s += "\nGPS broadcast orbit against the almanac:\n";
+    for (const auto& g : t.gpsChecks) { snprintf(b, sizeof b, "  PRN %d: %.1f km\n", g.prn, g.diffKm); s += b; }
+    s += "\nNot known to the decoder:\n";
+    for (const auto& u : t.unknowns) {
+        snprintf(b, sizeof b, "  %s: %llu (carrier %d)%s%s\n", u.what.c_str(), (unsigned long long)u.count, u.arfcn, u.rawHex.empty() ? "" : " raw ", u.rawHex.c_str());
+        s += b;
+    }
+    return s;
+}
+
+void investigateView(const App& a, const dect2::ThurayaTelemetry& t) {
+    ImGui::BeginChild("##thinv", ImVec2(0, 0));
+    if (ImGui::Button(tr("Copy report"))) ImGui::SetClipboardText(investigateText(t).c_str());
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Copies everything on this page as text."));
+    ImGui::SeparatorText(tr("Satellites"));
+    if (t.beams.empty()) ImGui::TextDisabled("%s", tr("no broadcast carrier yet"));
+    for (const auto& bm : t.beams) {
+        const auto& si = bm.si;
+        if (!si.has3A) continue;
+        kvRow(a, "satellite", "%d (system %d) at %.1f E, %.2f N, radius %.1f km  [carrier %d]", si.satId, si.systemId, si.satLonEast, si.satLat, si.satRadiusKm, bm.arfcn);
+        kvRow(a, "beam", "centre %s %s, location area %d (read as switching centre %d, spot beam %d: a community finding, not in the specification)",
+              latText(si.beamLat).c_str(), lonText(si.beamLonEast).c_str(), si.lac, si.lac >> 10, si.lac & 0x3FF);
+        for (const auto& c : si.concurrent) kvRow(a, "also here", "broadcast carrier %d of satellite %d, network %03d-%02d", c.arfcn, c.satId, c.mcc, c.mnc);
+    }
+    ImGui::SeparatorText(tr("Position policy"));
+    for (const auto& bm : t.beams) {
+        const auto& si = bm.si;
+        if (!si.has3I) continue;
+        kvRow(a, "position reporting", "%s  [carrier %d]", tr(reportingName(si.positionReporting)), bm.arfcn);
+        kvRow(a, "phones report", "every %d min or after %d km; a position older than %d min (%d min for a call to the phone) is measured again",
+              si.gpsUpdateTimerMin, si.gpsUpdateDistKm, si.gpsPositionAgeMin, si.pageGpsPositionAgeMin);
+    }
+    if (t.rejectPosTimerMin >= 0) kvRow(a, "in rejects", "every %d min or after %d km", t.rejectPosTimerMin, t.rejectPosDistKm);
+    if (t.rejectCauses.empty() && t.positionAccepted == 0) ImGui::TextDisabled("%s", tr("no refusal or position check yet"));
+    for (const auto& [k, v] : t.rejectCauses) kvRow(a, "refused", "%llu x %s", (unsigned long long)v, k.c_str());
+    if (t.positionAccepted || t.regionTexts || t.redirects)
+        kvRow(a, "position checks", "%llu accepted, %llu country / region names sent (never shown), %llu redirects to another carrier",
+              (unsigned long long)t.positionAccepted, (unsigned long long)t.regionTexts, (unsigned long long)t.redirects);
+    ImGui::SeparatorText(tr("Signals that are not GMR-1 carriers"));
+    if (t.otherSignals.empty()) ImGui::TextDisabled("%s", tr("none in the capture"));
+    else if (ImGui::BeginTable("##thos", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerH)) {
+        ImGui::TableSetupColumn("MHz"); ImGui::TableSetupColumn(tr("Width")); ImGui::TableSetupColumn(tr("Over floor")); ImGui::TableSetupColumn(tr("Seen"));
+        ImGui::TableSetupColumn(tr("Fits"), ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableHeadersRow();
+        for (const auto& o : t.otherSignals) {
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn(); ImGui::Text("%.4f", o.freqMhz);
+            ImGui::TableNextColumn(); ImGui::Text("%.1f kHz", o.widthKhz);
+            ImGui::TableNextColumn(); ImGui::Text("%.1f dB", o.snrDb);
+            ImGui::TableNextColumn(); ImGui::Text("%.0f s", o.lastSec - o.firstSec);
+            ImGui::TableNextColumn(); ImGui::TextUnformatted(o.fit.c_str());
+        }
+        ImGui::EndTable();
+    }
+    ImGui::SeparatorText(tr("GPS check"));
+    if (t.gpsChecks.empty()) ImGui::TextDisabled("%s", tr("needs the GPS broadcast channel and the almanac from the paging channel"));
+    else if (ImGui::BeginTable("##thgc", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerH)) {
+        ImGui::TableSetupColumn("PRN"); ImGui::TableSetupColumn(tr("Apart")); ImGui::TableSetupColumn(tr("Broadcast orbit against the almanac"), ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableHeadersRow();
+        for (const auto& g : t.gpsChecks) {
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn(); ImGui::Text("%d", g.prn);
+            ImGui::TableNextColumn(); ImGui::Text("%.1f km", g.diffKm);
+            ImGui::TableNextColumn();
+            if (g.diffKm < 20) ImGui::TextColored(pal::okGreen(), "%s", tr("agree"));
+            else if (g.diffKm < 100) ImGui::TextColored(pal::warnAmber(), "%s", tr("loose (an old almanac?)"));
+            else ImGui::TextColored(pal::badRed(), "%s", tr("disagree"));
+        }
+        ImGui::EndTable();
+    }
+    ImGui::SeparatorText(tr("Not known to the decoder"));
+    if (t.unknowns.empty()) ImGui::TextDisabled("%s", tr("nothing so far"));
+    else if (ImGui::BeginTable("##thun", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerH)) {
+        ImGui::TableSetupColumn(tr("What")); ImGui::TableSetupColumn(tr("Count")); ImGui::TableSetupColumn(tr("Carrier"));
+        ImGui::TableSetupColumn(tr("Raw (broadcast only)"), ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableHeadersRow();
+        for (const auto& u : t.unknowns) {
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn(); ImGui::TextUnformatted(u.what.c_str());
+            ImGui::TableNextColumn(); ImGui::Text("%llu", (unsigned long long)u.count);
+            ImGui::TableNextColumn(); ImGui::Text("%d", u.arfcn);
+            ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(u.rawHex.empty() ? "-" : u.rawHex.c_str()); ImGui::PopFont();
+        }
+        ImGui::EndTable();
+    }
+    ImGui::Spacing();
+    ImGui::PushTextWrapPos(0);
+    ImGui::TextDisabled("%s", tr("Network measurements only: no phone's identity or position is shown. The country / region names the network sends to phones are counted, never shown."));
+    ImGui::PopTextWrapPos();
+    ImGui::EndChild();
+}
+
 void tab(App& a) {
     loadState();
-    subNav("thv", S.view, {"Beams", "Carriers", "Events", "Cell broadcast"});
+    subNav("thv", S.view, {"Beams", "Carriers", "Events", "Cell broadcast", "Investigate"});
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? tr("starting") : tr("stopped")); return; }
     const dect2::ThurayaTelemetry& t = a.rx.thuraya;
     switch (S.view) {
     case 0: beamView(a, t); break;
     case 1: carrierView(t); break;
     case 2: eventView(a, t); break;
-    default: cbView(a, t); break;
+    case 3: cbView(a, t); break;
+    default: investigateView(a, t); break;
     }
 }
 

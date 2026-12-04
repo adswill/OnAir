@@ -2638,3 +2638,13 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
 - 10 Msps captures: the grid offset weighted channels by their excess over the floor, so weak beams lock (-2 dB: 2.3 s, before: never). The frequency error shown follows drift (tested 20 Hz/s).
 - Signal figure is now the broadcast carrier's true Es/N0 (bursts averaged in dB, decision bias calibrated out; within about 1 dB from -3 to 20 dB). The old "best burst" read 3-4 dB high when weak.
 - Checked and harmless: radio sample rates 0.25 - 20 Msps, I/Q gain/phase imbalance and DC, 8-bit samples (tiny to clipped), added tones.
+
+## 2026-12-05 (night) - Thuraya: Investigate page
+- Reject causes were read one octet early (a byte of the GPS discriminator, a value worked out from the phone's position, was shown as
+  the cause). Now per 04.008 10.1.20 / 11.5.2.56: cause in words, wait only with "lack of resources", position update values, redirect
+  target (carrier, other satellite, MSC). POSITION VERIFICATION NOTIFY decoded. Country / region names: counted, never shown (owner).
+- New Investigate page: satellites heard and the position they broadcast, position policy (segment 3I reporting required / optional /
+  off / GPS forbidden, refusals by cause), signals that are not GMR-1 carriers (width, fit; adjacent GMR-1 carriers split at the notch),
+  GBCH orbit against the paging-channel almanac, unknown broadcast segments (raw) and control message types (type only), Copy report.
+- Separate test app "OnAir Thuraya" (own bundle id and data folder) so the owner can test before 5.1.
+- Research: THURAYA-REPORT.md section 6 (MENTOR 4 / PAN, Thuraya-4 at 44.31 E, position reporting in the clear, government capacity).
