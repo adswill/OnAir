@@ -2702,3 +2702,7 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   that carrier's peak, so the NR plateau fell below the bar and was never searched. Each stretch now also gets a plateau candidate
   (half its median, when it is over 150 kHz and much wider than its peak). Test: NR found beside the whole beam at 10 Msps (fails
   without the fix).
+- Carriers on a wide signal's skirt: beside the 5G cell 20 channels were watched as GMR-1 carriers (4 without it), all on the cell's
+  roll-off. Channels within a tenth of a wide signal's width outside it, with no block and no traffic burst in 20 s, are now dropped
+  for 5 minutes. The first version (no CRC-good block) also dropped a real voice carrier, since voice bursts carry no CRC; now any
+  traffic burst keeps a carrier. Test: at most 6 carriers and both voice carriers kept after 28 s (14 watched without the fix).

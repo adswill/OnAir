@@ -906,6 +906,12 @@ struct ThurayaReceiver::Impl {
         for (const auto& e : list) if (e.scans >= 3) tel.otherSignals.push_back(e);
     }
     bool inWide(int k) const { const double f = chanCentre(k); for (auto [a, b] : wideRanges) if (f > a && f < b) return true; return false; }
+    // on the skirt of a wide signal: within a tenth of its width outside it (its roll-off is still over the floor there)
+    bool nearWide(int k) const {
+        const double f = chanCentre(k);
+        for (auto [a, b] : wideRanges) { const double m = 0.1 * (b - a); if (f > a - m && f < b + m) return true; }
+        return false;
+    }
 
     void scanChannels() {
         if (psdN == 0) return;
@@ -1021,6 +1027,9 @@ struct ThurayaReceiver::Impl {
         chans.erase(std::remove_if(chans.begin(), chans.end(), [&](const std::unique_ptr<Chan>& c) {
             if (c->role != 1 && c->snrDb < 0.6f && now - c->addedSec > 20 && now - c->lastBusySec > 20) { noLockUntil[c->idx] = now + 60; return true; }
             if (c->role != 1 && c->lastGoodSec == 0 && c->lastBusySec < 0 && inWide(c->idx)) return true;   // part of a wider signal
+            // on a wide signal's skirt and no block or traffic burst in 20 s: its roll-off, not a carrier (a real one there shows bursts and stays)
+            if (c->role != 1 && c->lastGoodSec == 0 && now - c->addedSec > 20 && nearWide(c->idx) && c->tel.voiceBursts + c->tel.keepAlive + c->tel.facchClear
+                + c->tel.facchCiphered + c->tel.sdcch + c->tel.data6 + c->tel.data9 == 0) { noLockUntil[c->idx] = now + 300; return true; }
             return c->role != 1 && now - c->lastActiveSec > 15;
         }), chans.end());
     }

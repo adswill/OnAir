@@ -153,6 +153,14 @@ int main() {
         for (const auto& o : t.otherSignals) if (o.confirmed.find(want) != std::string::npos) nrOk++;
         CHECK(nrOk == 1, "5G NR cell found in a wide signal (%s)", t.otherSignals.empty() ? "" : t.otherSignals[0].fit.c_str());
         CHECK(t.state == 3, "beam decoded beside a 5G NR cell (state %d)", t.state);
+        // the NR cell's roll-off is over the floor up to ~150 kHz outside it: those channels were watched as GMR-1 carriers (20 in all
+        // against 4 without the cell). After 20 s with no block or traffic burst they are dropped; the voice carriers near it stay
+        for (size_t n = 0; n < (size_t)(20 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        rx.telemetry(t, 0);
+        int voice = 0;
+        for (const auto& ch : t.carriers) if (ch.voiceBursts > 0) voice++;
+        CHECK(t.carriers.size() <= 6, "no carriers on the 5G cell's skirt (%zu watched)", t.carriers.size());
+        CHECK(voice >= 2, "voice carriers beside the 5G cell kept (%d)", voice);
     }
     {   // a retune starts the spectrum and the probes afresh: the same NB-NTN cell, seen again after the dial moved 5 MHz, is read again at
         // its new frequency (before, the probe list kept its offset as tried and the old spectrum stayed in the average)

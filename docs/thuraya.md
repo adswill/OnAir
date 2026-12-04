@@ -76,6 +76,8 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     a SIB1 is announced). Needs a sample rate that holds the signal (10 Msps for a 5 MHz carrier).
     A wide signal that touches a stronger carrier is still found: a stretch of spectrum wider than 150 kHz and much wider than its peak
     is also measured at half its own median level, not only at half its peak.
+    Channels on a wide signal's roll-off (up to a tenth of its width outside it) that show no block and no traffic burst in 20 s are
+    dropped and not tried again for 5 minutes; a real carrier there shows bursts and stays.
   - Any other unknown carrier (1.5 kHz to 3 MHz wide, seen in three scans): measured once from the signal alone, nothing of its
     content read. The symbol rate is the spectral line of |x|^2; the modulation order is the lowest power of x with a line (x^2 BPSK,
     x^4 QPSK or square QAM, x^8 8PSK); twin lines a symbol rate apart in x^4 mark pi/4-QPSK, twin lines in x^2 MSK / GMSK, or
