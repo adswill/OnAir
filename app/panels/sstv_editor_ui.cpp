@@ -79,7 +79,7 @@ void refreshNames(Editor& e) {
     e.namesLoaded = true;
 }
 
-ImU32 toIm(uint32_t c) { return IM_COL32((c >> 16) & 255, (c >> 8) & 255, c & 255, 255); }
+ImU32 toIm(uint32_t c) { return 0xFF000000u | ((c & 255u) << 16) | (c & 0xFF00u) | ((c >> 16) & 255u); }   // picture pixel 0xRRGGBB to ImGui ABGR, not a UI colour
 
 bool colorEdit(const char* label, uint32_t& c) {
     float f[3] = {((c >> 16) & 255) / 255.f, ((c >> 8) & 255) / 255.f, (c & 255) / 255.f};
@@ -172,7 +172,7 @@ void preview(Editor& e, int W, int H) {
     }
     if (e.sel >= 0 && e.sel < (int)e.lay.layers.size()) {
         const ed::Box b = e.rend.bounds(e.lay.layers[(size_t)e.sel]);
-        dl->AddRect(ImVec2(p0.x + b.x0 * sc, p0.y + b.y0 * sc), ImVec2(p0.x + b.x1 * sc, p0.y + b.y1 * sc), IM_COL32(255, 220, 0, 255), 0, 0, 1.5f);
+        dl->AddRect(ImVec2(p0.x + b.x0 * sc, p0.y + b.y0 * sc), ImVec2(p0.x + b.x1 * sc, p0.y + b.y1 * sc), ImGui::GetColorU32(kit::tokens().accent), 0, 0, 1.5f);
     }
 }
 
@@ -309,7 +309,7 @@ void sstvEditorPanel(TxUi& s, bool running) {
             }
         }
     }
-    if (!e.importErr.empty()) ImGui::TextColored(ImVec4(1.f, 0.4f, 0.3f, 1.f), "%s", e.importErr.c_str());
+    if (!e.importErr.empty()) ImGui::TextColored(kit::tokens().error, "%s", e.importErr.c_str());
     if (!e.importNotes.empty() && ImGui::TreeNode(trw("Import notes"))) {
         for (const std::string& n : e.importNotes) ImGui::BulletText("%s", n.c_str());
         ImGui::TreePop();
