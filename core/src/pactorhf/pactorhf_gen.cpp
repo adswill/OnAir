@@ -60,7 +60,7 @@ struct PactorHfGenerator::Impl {
         for (auto& s : sync) s = (uint8_t)(sr() % (unsigned)order);
         if (c.variant == 2 && c.frames) {
             // real packets: cycle = 9 pulse header + data pulses + control signal gap (random); the two tones swap every cycle
-            const int sl = std::max(1, std::min(4, c.sl));
+            const int sl = c.sl < 1 ? 1 : c.sl > 4 ? 4 : c.sl;
             const bool dm = c.dataMode;
             const size_t order2 = (size_t)pactorhf::p2Level(sl).order;
             const size_t cyc = (size_t)pactorhf::p2Cycle(dm), pl = (size_t)pactorhf::p2Pulses(dm);

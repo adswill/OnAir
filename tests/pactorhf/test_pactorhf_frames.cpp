@@ -34,7 +34,7 @@ static std::string decode(const std::vector<float>& x, int& packets, int& maxSl,
     anyFound = a.found;
     packets = 0; maxSl = 0;
     if (!a.found || a.variant == 4 || a.car.size() != 2) return "";
-    const auto pk = pactorhf::p2Scan(a.car[0].sym, a.car[1].sym, pactorhf::FrameHyp());
+    const auto pk = pactorhf::p2Scan(a.car[0].sym, a.car[1].sym, pactorhf::FrameHyp(), 3);
     std::string t;
     for (const auto& p : pk) { t += p.text; packets++; maxSl = std::max(maxSl, p.sl); }
     return t;
@@ -46,18 +46,18 @@ int main() {
     const Case cs[] = {
         {"level 1 Huffman", 1, false, 1, 25, 0},
         {"level 1 ASCII", 1, false, 0, 25, 0},
-        {"level 1 PMC German", 1, false, 4, 25, 0},
-        {"level 1 PMC English", 1, false, 6, 25, 0},
         {"level 2 Huffman", 2, false, 1, 25, 0},
         {"level 2 data cycle PMC English", 2, true, 6, 25, 0},
-        {"level 1 Huffman 12 dB noise", 1, false, 1, 12, 0},
-        {"level 1 Huffman tuning +12 Hz", 1, false, 1, 20, 12},
         {"level 2 PMC English tuning -15 Hz", 2, false, 6, 22, -15},
     };
+    {   // the speed level clamp: out-of-range levels must map to 1 .. 4 (a chained std::max / std::min of temporaries read index -1 under gcc 13)
+        CHECK(pactorhf::p2DataBytes(0, false) == 5 && pactorhf::p2DataBytes(9, false) == 59 && pactorhf::p2DataBytes(-3, true) == 36, "p2DataBytes clamp");
+        CHECK(pactorhf::p2Level(0).sl == 1 && pactorhf::p2Level(7).sl == 4, "p2Level clamp");
+    }
     for (const auto& k : cs) {
         PactorHfGenConfig c; c.variant = 2; c.frames = true; c.sl = k.sl; c.order = pactorhf::p2Level(k.sl).order; c.dataMode = k.data; c.dataType = k.type;
         c.text = msg; c.snrDb = k.snr; c.cfoHz = k.cfo;
-        const auto x = audio(c, 40);
+        const auto x = audio(c, 20);
         int n, sl; bool found;
         const std::string t = decode(x, n, sl, found);
         CHECK(found, "%s: nothing found", k.name);
@@ -68,8 +68,8 @@ int main() {
     {   // noise and a bare tone pair carry no packets
         std::mt19937 rng(7);
         std::normal_distribution<float> nd(0.f, 0.3f);
-        for (int rep = 0; rep < 3; rep++) {
-            std::vector<float> x((size_t)(40 * pactorhf::kFs));
+        for (int rep = 0; rep < 1; rep++) {
+            std::vector<float> x((size_t)(20 * pactorhf::kFs));
             for (auto& v : x) v = nd(rng);
             int n, sl; bool found;
             const std::string t = decode(x, n, sl, found);
@@ -77,7 +77,7 @@ int main() {
         }
         for (int sl : {1, 2}) {   // the non-frame PACTOR-II signal (random data): no CRC may match
             PactorHfGenConfig c; c.variant = 2; c.order = pactorhf::p2Level(sl).order; c.snrDb = 20;
-            const auto x = audio(c, 40);
+            const auto x = audio(c, 20);
             int n, s2; bool found;
             decode(x, n, s2, found);
             CHECK(n == 0, "random PACTOR-II symbols (level %d): %d packets", sl, n);

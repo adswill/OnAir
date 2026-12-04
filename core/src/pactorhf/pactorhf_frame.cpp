@@ -20,6 +20,8 @@ const P2Level kLevels[4] = {
 const int kBytesStd[4] = {5, 14, 32, 59};
 const int kBytesData[4] = {36, 76, 156, 276};
 
+inline int clampSl(int sl) { return sl < 1 ? 1 : sl > 4 ? 4 : sl; }   // not std::max(1, std::min(4, sl)): that chains references to temporaries
+
 constexpr unsigned kG1 = 0x1EB;   // 111101011
 constexpr unsigned kG2 = 0x171;   // 101110001
 
@@ -71,8 +73,8 @@ inline void place(int k, int bps, int pulses, bool toneMajor, int& tone, int& pu
 
 } // namespace
 
-const P2Level& p2Level(int sl) { return kLevels[std::max(1, std::min(4, sl)) - 1]; }
-int p2DataBytes(int sl, bool dm) { return (dm ? kBytesData : kBytesStd)[std::max(1, std::min(4, sl)) - 1]; }
+const P2Level& p2Level(int sl) { return kLevels[clampSl(sl) - 1]; }
+int p2DataBytes(int sl, bool dm) { return (dm ? kBytesData : kBytesStd)[clampSl(sl) - 1]; }
 
 const char* dataTypeName(int t) {
     static const char* n[] = {"ASCII", "Huffman", "Huffman (case swapped)", "reserved", "PMC German", "PMC German (case swapped)", "PMC English", "PMC English (case swapped)"};
