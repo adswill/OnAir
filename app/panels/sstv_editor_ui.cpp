@@ -4,6 +4,7 @@
 // The SSTV picture editor in the transmit panel (under "What to send" of the SSTV mode): a preview of the picture, a layer list, a header
 // bar, text and image layers, quick texts and named layouts. The picture is drawn by core/src/ham/ham_sstv_editor.cpp; with "Send the
 // editor picture" ticked it is written to a PPM in the data folder and that file becomes the picture the transmitter sends.
+#include "../ui/kit/kit.h"
 #include "../app.h"
 #include "../i18n/i18n.h"
 #include "../platform/platform.h"
@@ -179,12 +180,12 @@ void textOptions(Editor& e, ed::Layer& l) {
     bool c = false;
     c |= textRow("##ltext", l.text);
     ImGui::SameLine(); ImGui::TextUnformatted(tr("Text"));
-    ImGui::SetNextItemWidth(120);
+    ImGui::SetNextItemWidth(120 * gUi);
     c |= ImGui::SliderInt(tr("Size"), &l.sizePx, 8, 120);
     c |= colorEdit(tr("Colour"), l.color);
     ImGui::TextUnformatted(tr("Font file"));
     c |= fileRow("##lfont", l.fontPath);
-    if (ImGui::TreeNode(tr("More"))) {
+    if (ImGui::TreeNode(trw("More"))) {
         c |= ImGui::Checkbox(tr("Shadow"), &l.shadow);
         if (l.shadow) { ImGui::SameLine(); c |= colorEdit("##shc", l.shadowColor); }
         c |= ImGui::Checkbox(tr("Gradient"), &l.gradient);
@@ -192,11 +193,11 @@ void textOptions(Editor& e, ed::Layer& l) {
             ImGui::SameLine(); c |= colorEdit("##g2", l.color2);
             ImGui::SameLine();
             int dir = l.gradientVertical ? 1 : 0;
-            ImGui::SetNextItemWidth(110);
+            ImGui::SetNextItemWidth(110 * gUi);
             if (ImGui::Combo("##gdir", &dir, "Horizontal\0Vertical\0")) { l.gradientVertical = dir == 1; c = true; }
         }
         float rot = (float)l.rotation;
-        ImGui::SetNextItemWidth(140);
+        ImGui::SetNextItemWidth(140 * gUi);
         if (ImGui::SliderFloat(tr("Rotation"), &rot, -180.f, 180.f, "%.0f")) { l.rotation = rot; c = true; }
         c |= ImGui::Checkbox(tr("Vertical text"), &l.vertical);
         c |= ImGui::Checkbox(tr("Slashed zero"), &l.slashedZero);
@@ -208,9 +209,9 @@ void textOptions(Editor& e, ed::Layer& l) {
 void imageOptions(Editor& e, ed::Layer& l) {
     bool c = false;
     c |= fileRow("##lpath", l.path);
-    ImGui::SetNextItemWidth(80); c |= ImGui::InputInt(tr("Width"), &l.w, 0);
-    ImGui::SameLine(); ImGui::SetNextItemWidth(80); c |= ImGui::InputInt(tr("Height"), &l.h, 0);
-    ImGui::SetNextItemWidth(80); c |= ImGui::SliderInt(tr("Border"), &l.borderW, 0, 20);
+    ImGui::SetNextItemWidth(80 * gUi); c |= ImGui::InputInt(tr("Width"), &l.w, 0);
+    ImGui::SameLine(); ImGui::SetNextItemWidth(80 * gUi); c |= ImGui::InputInt(tr("Height"), &l.h, 0);
+    ImGui::SetNextItemWidth(80 * gUi); c |= ImGui::SliderInt(tr("Border"), &l.borderW, 0, 20);
     if (l.borderW > 0) { ImGui::SameLine(); c |= colorEdit("##bc", l.borderColor); }
     l.w = std::max(1, l.w); l.h = std::max(1, l.h);
     if (c) { e.rend.clearCaches(); e.dirty = true; }
@@ -232,7 +233,7 @@ void sstvEditorPanel(TxUi& s, bool running) {
         if (cur.empty() || !ed::fromJson(cur, e.lay, err)) e.lay = ed::defaultLayout(ONAIR_VERSION, s.callsign);
         e.outPath = plat::dataDir() + "/sstv_editor_out.ppm";
     }
-    if (!ImGui::TreeNode(tr("Picture editor"))) return;
+    if (!ImGui::TreeNode(trw("Picture editor"))) return;
     ImGui::BeginDisabled(running);
     if (ImGui::Checkbox(tr("Send the editor picture"), &e.send)) {
         e.dirty = true;
@@ -309,7 +310,7 @@ void sstvEditorPanel(TxUi& s, bool running) {
         }
     }
     if (!e.importErr.empty()) ImGui::TextColored(ImVec4(1.f, 0.4f, 0.3f, 1.f), "%s", e.importErr.c_str());
-    if (!e.importNotes.empty() && ImGui::TreeNode(tr("Import notes"))) {
+    if (!e.importNotes.empty() && ImGui::TreeNode(trw("Import notes"))) {
         for (const std::string& n : e.importNotes) ImGui::BulletText("%s", n.c_str());
         ImGui::TreePop();
     }
@@ -339,7 +340,7 @@ void sstvEditorPanel(TxUi& s, bool running) {
     // layouts
     ImGui::Separator();
     if (!e.namesLoaded) refreshNames(e);
-    ImGui::SetNextItemWidth(140);
+    ImGui::SetNextItemWidth(140 * gUi);
     if (ImGui::BeginCombo("##laylist", e.nameSel >= 0 && e.nameSel < (int)e.names.size() ? e.names[(size_t)e.nameSel].c_str() : tr("Layouts"))) {
         for (int i = 0; i < (int)e.names.size(); i++)
             if (ImGui::Selectable(e.names[(size_t)i].c_str(), e.nameSel == i)) {
