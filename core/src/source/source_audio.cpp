@@ -131,7 +131,7 @@ private:
         std::vector<cf32> iq(2048);
         auto t0 = Clock::now();
         uint64_t sent = 0;
-        const bool watch = live_ && !push_;
+        const bool watch = live_ && !push_ && dev_.board == "audio-rig";   // only a Hamlib rig's codec (#736): a VAC or WebSDR line may be silent for good
         AudioStallWatch stall;
         auto ms = [] { return (int64_t)std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now().time_since_epoch()).count(); };
         if (watch) stall.reset(ms());

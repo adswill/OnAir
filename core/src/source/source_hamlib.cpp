@@ -333,7 +333,7 @@ namespace {
 DeviceInfo audioDevFor(const DeviceInfo& ham) {
     DeviceInfo a;
     a.kind = DeviceInfo::Audio;
-    a.board = "audio";
+    a.board = "audio-rig";   // the rig's own codec: the audio source watches it for a deaf start (#736), no other sound card is touched
     if (ham.nativeArgs.empty()) {
         a.serial = "silence";
         a.name = "silence";
