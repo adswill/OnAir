@@ -2648,3 +2648,7 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   GBCH orbit against the paging-channel almanac, unknown broadcast segments (raw) and control message types (type only), Copy report.
 - Separate test app "OnAir Thuraya" (own bundle id and data folder) so the owner can test before 5.1.
 - Research: THURAYA-REPORT.md section 6 (MENTOR 4 / PAN, Thuraya-4 at 44.31 E, position reporting in the clear, government capacity).
+- Wide signals: found on an 8 kHz smoothed spectrum with a noise-based bar, width read at half power (= symbol rate), labelled against
+  the GMR-1 3G widths (TS 101 376-5-5 table 4.3: 2, 4, 5, 10 x 31.25 kHz; even widths 15.625 kHz above the grid). Found to ~2 dB. Tones
+  next to a carrier split out. Undecoded carriers inside a wide signal dropped (they were miscounted as GMR-1 carriers).
+- FCCH3 (3G twelve-slot chirp) searched on carriers with nothing decoded; found to ~0.5 dB over the floor, data carriers score 5 vs 14.
