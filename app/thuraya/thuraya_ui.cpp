@@ -22,7 +22,18 @@ struct State {
     int kinds = 0x7F;      // event kinds shown (bit per kind)
     int maxCarriers = 24;
     bool loaded = false;
+    bool sweep = false;    // step the dial across the whole Thuraya downlink band
+    int sweepStep = 0, sweepDwell = 60;
+    double sweepAt = 0;
 };
+
+// the dial frequencies that cover 1525 - 1559 MHz (the Thuraya / L-band MSS downlink) with 80 % of the sample rate each
+std::vector<double> sweepPlan(double rate) {
+    std::vector<double> c;
+    const double span = std::max(0.8 * rate, 0.5e6), lo = 1525e6, hi = 1559e6;
+    for (double f = lo + span / 2; f - span / 2 < hi; f += span) c.push_back(f);
+    return c;
+}
 State S;
 
 bool live(const App& a) { return a.rx.standard == 912; }   // the engine reports its standard code minus one (engine standard 913)
@@ -418,7 +429,7 @@ void investigateView(const App& a, const dect2::ThurayaTelemetry& t) {
             ImGui::TableNextColumn(); ImGui::Text("%.1f kHz", o.widthKhz);
             ImGui::TableNextColumn(); ImGui::Text("%.1f dB", o.snrDb);
             ImGui::TableNextColumn(); ImGui::Text("%.0f s", o.lastSec - o.firstSec);
-            ImGui::TableNextColumn(); ImGui::TextWrapped("%s", o.fit.c_str());
+            ImGui::TableNextColumn(); ImGui::PushTextWrapPos(0); ImGui::TextUnformatted(o.fit.c_str()); ImGui::PopTextWrapPos();   // a result, not help: wrapped in its cell
         }
         ImGui::EndTable();
     }
@@ -575,6 +586,18 @@ void decoder(App& a, bool&) {
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("How many 31.25 kHz carriers of the capture are demodulated at once (the strongest first). More costs CPU."));
     flowNext();
     if (resultsClearButton("thuraya")) a.engine.thuraya().clearResults();
+    const auto plan = sweepPlan(a.tune.sampleRate);
+    if (ImGui::Checkbox(tr("Sweep the band"), &S.sweep)) { S.sweepStep = 0; S.sweepAt = 0; }
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip("%s", tr("Steps the radio across the whole Thuraya downlink band, 1525 - 1559 MHz, and stays on each part a while: every "
+                                   "carrier and unknown signal there is found and measured. The events keep what was found."));
+    if (S.sweep) {
+        flowNext();
+        ImGui::SetNextItemWidth(110 * gUi);
+        ImGui::SliderInt(tr("seconds each"), &S.sweepDwell, 20, 300);
+        ImGui::TextDisabled(tr("part %d of %zu: %.1f MHz (%.1f MHz wide each)"), S.sweepStep % (int)std::max<size_t>(plan.size(), 1) + 1, plan.size(),
+                            plan.empty() ? 0.0 : plan[(size_t)S.sweepStep % plan.size()] / 1e6, 0.8 * a.tune.sampleRate / 1e6);
+    }
 }
 
 void synth(App& a, bool& changed) {
@@ -608,6 +631,21 @@ void tick(App& a) {
     loadState();
     static int pushed = -1;
     if (pushed != S.maxCarriers) { pushed = S.maxCarriers; a.engine.thuraya().setMaxCarriers(S.maxCarriers); }
+    // the band sweep (a radio only)
+    if (S.sweep && a.engine.running() && a.devices[a.devIdx].isRadio()) {
+        const auto plan = sweepPlan(a.tune.sampleRate);
+        const double t = ImGui::GetTime();
+        if (S.sweepAt == 0 || t - S.sweepAt >= S.sweepDwell) {
+            if (S.sweepAt != 0) S.sweepStep = (S.sweepStep + 1) % (int)plan.size();
+            S.sweepAt = t;
+            const double f = plan[(size_t)S.sweepStep % plan.size()];
+            if (std::fabs(a.tune.centerHz - f) > 1) {
+                a.freqMhz = f / 1e6;
+                a.tune.centerHz = f;
+                a.engine.retune(a.tune);
+            }
+        }
+    }
 }
 
 } // namespace

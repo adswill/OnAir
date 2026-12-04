@@ -153,6 +153,23 @@ int main() {
         CHECK(nrOk == 1, "5G NR cell found in a wide signal (%s)", t.otherSignals.empty() ? "" : t.otherSignals[0].fit.c_str());
         CHECK(t.state == 3, "beam decoded beside a 5G NR cell (state %d)", t.state);
     }
+    {   // a retune starts the spectrum and the probes afresh: the same NB-NTN cell, seen again after the dial moved 5 MHz, is read again at
+        // its new frequency (before, the probe list kept its offset as tried and the old spectrum stayed in the average)
+        SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[4] = 1;
+        const double rate = 2e6;
+        auto syn = makeThurayaSynth(c, rate);
+        ThurayaReceiver rx; rx.configure(rate); rx.setDialFreqHz(kThurayaGenDialHz);
+        std::vector<cf32> b(32768);
+        for (size_t n = 0; n < (size_t)(12 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        rx.setDialFreqHz(kThurayaGenDialHz + 5e6);
+        for (size_t n = 0; n < (size_t)(12 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        ThurayaTelemetry t; rx.telemetry(t, 0);
+        char want[96];
+        snprintf(want, sizeof want, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.3f", (kThurayaGenDialHz + 5e6 + 625e3) / 1e6);
+        int again = 0;
+        for (const auto& e : t.events) if (e.text.rfind(want, 0) == 0) again++;
+        CHECK(again == 1, "after a retune the NB-NTN cell is read again at its new frequency (%d)", again);
+    }
     {   // an unknown carrier beside the beam: its symbol rate and modulation measured from the signal (nothing of its content)
         SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[6] = 1;
         auto syn = makeThurayaSynth(c, 1e6);

@@ -2686,3 +2686,9 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   the frame rate made by the unique words repeated in every burst. Lines with neighbours of their own strength are now a comb: the
   frame period is shown (a 10 ms-in-40 ms burst carrier reads 40.0 ms) and the modulation is not claimed. pi/2-BPSK is told from MSK
   by its |x|^2 line (both have twin x^2 lines).
+- Retune bug: a dial change only dropped the carriers; the averaged spectrum, the other-signal list and the probed offsets stayed, so
+  after a retune the old spectrum mixed into the new one and a carrier at an offset already probed was never probed again. Now a dial
+  change starts all of that afresh (results kept). Test: the NB-NTN cell is read again after a 5 MHz retune (fails without the fix).
+- "Sweep the band" in the Thuraya panel: steps the radio over 1525-1559 MHz (80 % of the sample rate per part, 20-300 s each); the
+  events keep what each part showed. Web schema and Android tables regenerated for the Thuraya telemetry; a TextWrapped call in a
+  results table replaced (UI ratchet).

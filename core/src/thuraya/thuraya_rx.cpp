@@ -496,6 +496,20 @@ struct ThurayaReceiver::Impl {
         otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear(); nrp.active = false; nrp.buf.clear(); nrTried.clear(); bp.active = false; bp.buf.clear(); bp.pre.clear(); bpTried.clear();
     }
 
+    // a new frequency: the averaged spectrum, the carriers, the grid, the other signals and the probes (and which offsets were probed)
+    // belonged to the old one. Results (beams, events, satellite tracks) stay.
+    void dialChanged() {
+        std::fill(psd.begin(), psd.end(), 0.0); psdN = 0;
+        chans.clear();
+        gridKnown = false; gridShift = 0; gridCand = 1e9;
+        noLockUntil.clear(); pendingAssign.clear(); shiftVotes.clear(); chanShift = 0;
+        otherSeen.clear(); wideRanges.clear();
+        nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear();
+        nrp.active = false; nrp.buf.clear(); nrTried.clear();
+        bp.active = false; bp.buf.clear(); bp.pre.clear(); bpTried.clear();
+        nextScan = now + kScanSec;
+    }
+
     void clearResults() {
         beams.clear(); events.clear(); cbchTexts.clear();
         ThurayaTelemetry z; tel = z;
@@ -1867,7 +1881,7 @@ ThurayaReceiver::ThurayaReceiver() : p_(std::make_unique<Impl>()) {}
 ThurayaReceiver::~ThurayaReceiver() = default;
 void ThurayaReceiver::configure(double r) { std::lock_guard<std::mutex> lk(p_->procMu); p_->configure(r); }
 void ThurayaReceiver::setSignalOffset(double hz) { std::lock_guard<std::mutex> lk(p_->procMu); if (hz != p_->sigOff) { p_->sigOff = hz; p_->chans.clear(); p_->gridKnown = false; } }
-void ThurayaReceiver::setDialFreqHz(double hz) { std::lock_guard<std::mutex> lk(p_->procMu); if (hz != p_->dialHz) { p_->dialHz = hz; p_->chans.clear(); p_->gridKnown = false; } }
+void ThurayaReceiver::setDialFreqHz(double hz) { std::lock_guard<std::mutex> lk(p_->procMu); if (hz != p_->dialHz) { p_->dialHz = hz; p_->dialChanged(); } }
 void ThurayaReceiver::setWallClock(bool on) { std::lock_guard<std::mutex> lk(p_->procMu); p_->wallClock = on; }
 void ThurayaReceiver::setMaxCarriers(int n) { std::lock_guard<std::mutex> lk(p_->procMu); p_->maxCarriers = std::clamp(n, 1, 128); }
 bool ThurayaReceiver::ready() const { return p_->isReady; }
