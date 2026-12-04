@@ -155,6 +155,28 @@ void detail(App& a) {
     if (c.cellRest.present)
         ImGui::Text(tr("Cell reselection: CBQ %s, reselect offset %d dB, temporary offset %d dB, penalty time code %d"), c.cellRest.cbq ? tr("set") : tr("not set"),
                     c.cellRest.reselOffset * 2, c.cellRest.tempOffset * 10, c.cellRest.penaltyTime);
+    {
+        const auto& e = c.ext;
+        const auto& r3 = e.hasSi3 ? e.si3 : e.si4;
+        if (e.hasSi3 || e.hasSi4)
+            ImGui::Text(tr("GPRS / EDGE: %s%s"), r3.gprs ? tr("yes") : tr("no"), r3.gprs ? (std::string(", RA colour ") + std::to_string(r3.raColour)).c_str() : "");
+        if (e.gprsOpts.present)
+            ImGui::Text(tr("GPRS: network mode of operation %d, T3168 code %d, T3192 code %d, DRX timer max %d, BS_CV_MAX %d"), e.gprsOpts.nmo + 1, e.gprsOpts.t3168, e.gprsOpts.t3192, e.gprsOpts.drxTimerMax, e.gprsOpts.bsCvMax);
+        if (e.si2ter.hasFdd) ImGui::Text(tr("3G neighbour (SI2ter): UARFCN %d"), e.si2ter.fddUarfcn);
+        if (e.cbch.hasChannel) ImGui::Text(tr("Cell broadcast channel (SI4): type %d, timeslot %d, TSC %d, %s"), e.cbch.chanType, e.cbch.tn, e.cbch.tsc, e.cbch.hopping ? tr("hopping") : (std::string("ARFCN ") + std::to_string(e.cbch.arfcn)).c_str());
+        char hh[64]; snprintf(hh, sizeof hh, "%s##si_ext%d_%d", tr("More cell parameters"), c.arfcn, c.bsic);
+        if ((e.hasSi3 || e.hasSi4 || e.si2ter.present || e.si2q.present || e.gprsPower.present) && ImGui::TreeNode(hh)) {
+            if (e.hasSi3) {
+                ImGui::Text(tr("SI3: power offset %s, early classmark %s, SI2quater on %s BCCH, SI13 on %s BCCH"), e.si3.hasPowerOffset ? std::to_string(e.si3.powerOffset).c_str() : "-",
+                            e.si3.earlyClassmark ? tr("yes") : tr("no"), e.si3.si2qOnExt ? "extended" : "normal", e.si3.si13OnExt ? "extended" : "normal");
+            }
+            if (e.hasSi4 && e.si4.hasCbq3) ImGui::Text(tr("SI4: CBQ3 %d"), e.si4.cbq3);
+            if (e.si2ter.present) ImGui::Text(tr("SI2ter: index %d of %d, 3G change mark %d, Qsearch_I code %d"), e.si2ter.index, e.si2ter.count, e.si2ter.threeGChangeMark, e.si2ter.qsearchI);
+            if (e.si2q.present) ImGui::Text(tr("SI2quater: index %d of %d, BA_IND %d, 3G_BA_IND %d"), e.si2q.index, e.si2q.count, e.si2q.baInd, e.si2q.threeGBaInd);
+            if (e.gprsPower.present) ImGui::Text(tr("GPRS power control: alpha code %d, T_AVG_W %d, T_AVG_T %d, N_AVG_I %d"), e.gprsPower.alpha, e.gprsPower.tAvgW, e.gprsPower.tAvgT, e.gprsPower.nAvgI);
+            ImGui::TreePop();
+        }
+    }
     const dect2::gsmr::Frame23* si13 = nullptr;
     for (const auto& r : c.rawSi) if (r.type == dect2::gsmr::kSi13) si13 = &r.frame;
     if (c.hasSi13 && si13) {
