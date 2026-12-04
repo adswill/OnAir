@@ -435,7 +435,7 @@ private:
         int i = 0;
         for (int l = 3; l <= 13; l++)
             for (int k = 0; k < 12; k++) {
-                if (nb::nrsRe(l, k, id)) { nbSf0_[(size_t)(l * 12 + k)] = nb::nrsValue(l, k, id); continue; }
+                if (nb::nrsRe(l, k, id)) { nbSf0_[(size_t)(l * 12 + k)] = nb::nrsValue(l, k, id, 0); continue; }
                 if (!nb::npbchDataRe(l, k, id)) continue;
                 const size_t q = (size_t)(200 * j + 2 * i);
                 const double re = (e[q] ^ c[q]) ? -0.70710678 : 0.70710678, im = (e[q + 1] ^ c[q + 1]) ? -0.70710678 : 0.70710678;
@@ -463,7 +463,7 @@ private:
         int i = 0;
         for (int l = 0; l <= 13; l++)
             for (int k = 0; k < 12; k++) {
-                if (nb::nrsRe(l, k, id)) { nbSf4_[(size_t)(l * 12 + k)] = nb::nrsValue(l, k, id); continue; }
+                if (nb::nrsRe(l, k, id)) { nbSf4_[(size_t)(l * 12 + k)] = nb::nrsValue(l, k, id, 4); continue; }
                 if (!nb::sib1DataRe(l, k, id, 1, 0)) continue;
                 const size_t q = (size_t)(sfi * 320 + 2 * i);
                 nbSf4_[(size_t)(l * 12 + k)] = std::complex<double>((nbSib1Bits_[q] ^ c[q]) ? -0.70710678 : 0.70710678,

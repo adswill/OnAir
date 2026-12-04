@@ -18,9 +18,9 @@ std::vector<uint8_t> gold(uint32_t cinit, int len);
 // ports 2000 / 2001 are assumed present; all of them fall on k mod 3 == cellId mod 3 in symbols 4 - 8 and 11 - 13). 100 per subframe.
 bool npbchDataRe(int l, int k, int cellId);
 
-// the narrowband reference signal of antenna port 2000 in subframe 0: present at (l, k)? Its value then.
+// the narrowband reference signal of antenna port 2000: present at (l, k)? Its value then.
 bool nrsRe(int l, int k, int cellId);
-std::complex<float> nrsValue(int l, int k, int cellId);
+std::complex<float> nrsValue(int l, int k, int cellId, int subframe);   // its seed uses the slot in the frame (2 subframe + l / 7)
 
 // the per-frame phase pattern theta_f(i), i = 0 .. 99, for radio frame nf (36.211 clause 10.2.4.4): 1, -1, j or -j
 std::array<std::complex<float>, 100> npbchTheta(int cellId, int nf);
@@ -49,7 +49,9 @@ int sib1Reps(int schedulingInfoSib1);
 int sib1Tbs(int schedulingInfoSib1);
 int sib1StartFrame(int reps, int cellId);
 bool sib1Frame(int nf, int reps, int cellId, int& rep, int& sfIndex);   // frame nf carries SIB1 in subframe 4: which repetition, which part
-uint32_t sib1ScramblingInit(int cellId, int nfFirst);                     // 2^15 ((nf mod 61) + 1) + cell ID, nf: the repetition's first frame
+// nfFirst: the repetition's first frame. Release 14 on: 0xFFFF 2^15 + (ID + 1)((nf mod 61) + 1); Release 13 cells used the general
+// NPDSCH rule with SI-RNTI (rel13 = 1)
+uint32_t sib1ScramblingInit(int cellId, int nfFirst, int rel13 = 0);
 bool sib1DataRe(int l, int k, int cellId, int ports, int dataStart);
 std::vector<uint8_t> npdschEncode(const std::vector<uint8_t>& tb, int E);
 bool npdschDecode(const std::vector<float>& soft, int tbs, std::vector<uint8_t>& tb, float& agree);

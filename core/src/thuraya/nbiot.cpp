@@ -35,8 +35,8 @@ bool nrsRe(int l, int k, int cellId) {
     return k % 6 == off;
 }
 
-std::complex<float> nrsValue(int l, int k, int cellId) {
-    const int ns = l / 7, ls = l % 7, m = k / 6, mp = m + 110 - 1;   // m' = m + N_RB^max,DL - 1
+std::complex<float> nrsValue(int l, int k, int cellId, int subframe) {
+    const int ns = 2 * subframe + l / 7, ls = l % 7, m = k / 6, mp = m + 110 - 1;   // m' = m + N_RB^max,DL - 1
     const uint32_t cinit = (uint32_t)((1u << 10) * (uint32_t)(7 * (ns + 1) + ls + 1) * (uint32_t)(2 * cellId + 1) + (uint32_t)(2 * cellId) + 1u);
     const auto c = gold(cinit, 2 * mp + 2);
     const float s = 0.70710678f;
@@ -219,10 +219,15 @@ bool sib1Frame(int nf, int reps, int cellId, int& rep, int& sf) {
     sf = inRep / 2;
     return true;
 }
-uint32_t sib1ScramblingInit(int cellId, int nf) { return (uint32_t)(((nf % 61) + 1) << 15) + (uint32_t)cellId; }
+uint32_t sib1ScramblingInit(int cellId, int nf, int rel13) {
+    if (rel13)   // the general NPDSCH rule with SI-RNTI: n_RNTI 2^14 + (nf mod 2) 2^13 + floor(ns / 2) 2^9 + ID, first slot 8 (subframe 4)
+        return (uint32_t)((0xFFFFu << 14) + (uint32_t)(nf % 2) * (1u << 13) + 4u * (1u << 9) + (uint32_t)cellId) & 0x7FFFFFFFu;
+    return ((0xFFFFu << 15) + (uint32_t)(cellId + 1) * (uint32_t)((nf % 61) + 1)) & 0x7FFFFFFFu;   // BCCH, Release 14 on
+}
 
 bool sib1DataRe(int l, int k, int cellId, int ports, int dataStart) {
     if (l < dataStart || l > 13 || k < 0 || k > 11) return false;
+    if (dataStart > 0 && (l == 4 || l == 7 || l == 11) && k % 3 == cellId % 3) return false;   // in-band: LTE CRS (2 ports, same PCI)
     const int ls = l % 7;
     if (ls == 5 || ls == 6) {
         if (ports >= 2) { if (k % 3 == cellId % 3) return false; }

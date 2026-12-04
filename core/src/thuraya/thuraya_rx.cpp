@@ -294,7 +294,7 @@ bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbiot
     std::vector<cf> sym(128);
     std::complex<float> ref[14][12];
     for (int l = 0; l < 14; l++)
-        for (int k = 0; k < 12; k++) ref[l][k] = nbiot::nrsRe(l, k, cellId) ? nbiot::nrsValue(l, k, cellId) : std::complex<float>(0);
+        for (int k = 0; k < 12; k++) ref[l][k] = nbiot::nrsRe(l, k, cellId) ? nbiot::nrsValue(l, k, cellId, 0) : std::complex<float>(0);
     for (size_t s0 = sub0; s0 + 1920 <= x.size(); s0 += T) {
         std::complex<float> g[14][12];
         for (int l = 3; l <= 13; l++) {
@@ -325,38 +325,44 @@ bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbiot
     scale = 200.f * (float)fr.size() / std::max(scale, 1e-30f);
     const auto c = nbiot::gold((uint32_t)cellId, 1600);
     std::array<std::array<std::complex<float>, 100>, 8> th;
-    for (int f = 0; f < 8; f++) th[(size_t)f] = nbiot::npbchTheta(cellId, f);
     float bestAgree = 0;
-    for (int h64 = 0; h64 < 64; h64++) {
-        const int groups = (int)((h64 + (int)fr.size() - 1) / 64) + 1;
-        for (int gi = 0; gi < groups; gi++) {
-            std::vector<float> soft(1600, 0.f);
-            int used = 0;
-            for (size_t f = 0; f < fr.size(); f++) {
-                const int nf = h64 + (int)f;
-                if (nf / 64 != gi) continue;
-                const int j = (nf % 64) / 8;
-                const auto& t = th[(size_t)(nf % 8)];
-                for (int i = 0; i < 100; i++) {
-                    const std::complex<float> v = fr[f][(size_t)i] * std::conj(t[(size_t)i]) * scale;
-                    const size_t q = (size_t)(200 * j + 2 * i);
-                    soft[q] += c[q] ? -v.real() : v.real();
-                    soft[q + 1] += c[q + 1] ? -v.imag() : v.imag();
+    for (int rot = 1; rot >= 0; rot--) {   // the per-frame rotation (Release 14 on), then none (early Release 13 cells)
+        for (int f = 0; f < 8; f++) {
+            th[(size_t)f] = nbiot::npbchTheta(cellId, f);
+            if (!rot) th[(size_t)f].fill(std::complex<float>(1.f, 0.f));
+        }
+        for (int h64 = 0; h64 < 64; h64++) {
+            const int groups = (int)((h64 + (int)fr.size() - 1) / 64) + 1;
+            for (int gi = 0; gi < groups; gi++) {
+                std::vector<float> soft(1600, 0.f);
+                int used = 0;
+                for (size_t f = 0; f < fr.size(); f++) {
+                    const int nf = h64 + (int)f;
+                    if (nf / 64 != gi) continue;
+                    const int j = (nf % 64) / 8;
+                    const auto& t = th[(size_t)(nf % 8)];
+                    for (int i = 0; i < 100; i++) {
+                        const std::complex<float> v = fr[f][(size_t)i] * std::conj(t[(size_t)i]) * scale;
+                        const size_t q = (size_t)(200 * j + 2 * i);
+                        soft[q] += c[q] ? -v.real() : v.real();
+                        soft[q + 1] += c[q + 1] ? -v.imag() : v.imag();
+                    }
+                    used++;
                 }
-                used++;
-            }
-            if (used < 8) continue;
-            std::vector<uint8_t> mib;
-            int p = 0;
-            float agree = 0;
-            if (nbiot::npbchDecode(soft, mib, p, agree) && agree > 0.75f && agree > bestAgree) {
-                bestAgree = agree;
-                out = nbiot::parseMibNb(mib);
-                ports = p;
-                // the buffer's first frame is frame h64 of a cycle whose high bits are those of group gi
-                sfn = ((out.sfnMsb - gi) & 15) * 64 + h64;
+                if (used < 8) continue;
+                std::vector<uint8_t> mib;
+                int p = 0;
+                float agree = 0;
+                if (nbiot::npbchDecode(soft, mib, p, agree) && agree > 0.75f && agree > bestAgree) {
+                    bestAgree = agree;
+                    out = nbiot::parseMibNb(mib);
+                    ports = p;
+                    // the buffer's first frame is frame h64 of a cycle whose high bits are those of group gi
+                    sfn = ((out.sfnMsb - gi) & 15) * 64 + h64;
+                }
             }
         }
+        if (bestAgree > 0) break;
     }
     return bestAgree > 0;
 }
@@ -375,56 +381,58 @@ bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, cons
     const int E = 8 * 2 * nRe;
     const size_t T = 19200;
     const size_t sub0 = (size_t)((sub5 - 9600 + (int)T) % (int)T);
-    std::vector<float> soft((size_t)E, 0.f);
-    std::map<int, std::vector<uint8_t>> scr;   // a repetition's first frame -> its scrambling bits
-    Fft fft(128);
-    std::vector<cf> sym(128);
-    int parts = 0;
-    for (size_t f = 0; sub0 + f * T + 5 * 1920 <= x.size(); f++) {
-        const int nf = (int)((sfn0 + (int)f) % 1024);
-        int rep = 0, sfi = 0;
-        if (!nbiot::sib1Frame(nf, reps, cellId, rep, sfi)) continue;
-        const size_t s4 = sub0 + f * T + 4 * 1920;
-        std::complex<float> g[14][12];
-        for (int l = 0; l <= 13; l++) {
-            const int cp = (l == 0 || l == 7) ? 10 : 9;
-            for (int i = 0; i < 128; i++) {
-                const size_t at = s4 + (size_t)st[l] + (size_t)cp + (size_t)i;
-                sym[(size_t)i] = x[at] * std::polar(1.0f, (float)(-2 * kPi * fHz * (double)at / fsN - 2 * kPi * 7500.0 * i / fsN));
+    for (int rel13 = 0; rel13 < 2; rel13++) {
+        std::vector<float> soft((size_t)E, 0.f);
+        std::map<int, std::vector<uint8_t>> scr;   // a repetition's first frame -> its scrambling bits
+        Fft fft(128);
+        std::vector<cf> sym(128);
+        int parts = 0;
+        for (size_t f = 0; sub0 + f * T + 5 * 1920 <= x.size(); f++) {
+            const int nf = (int)((sfn0 + (int)f) % 1024);
+            int rep = 0, sfi = 0;
+            if (!nbiot::sib1Frame(nf, reps, cellId, rep, sfi)) continue;
+            const size_t s4 = sub0 + f * T + 4 * 1920;
+            std::complex<float> g[14][12];
+            for (int l = 0; l <= 13; l++) {
+                const int cp = (l == 0 || l == 7) ? 10 : 9;
+                for (int i = 0; i < 128; i++) {
+                    const size_t at = s4 + (size_t)st[l] + (size_t)cp + (size_t)i;
+                    sym[(size_t)i] = x[at] * std::polar(1.0f, (float)(-2 * kPi * fHz * (double)at / fsN - 2 * kPi * 7500.0 * i / fsN));
+                }
+                fft.forward(sym.data());
+                for (int k = 0; k < 12; k++) g[l][k] = sym[(size_t)((k - 6 + 128) % 128)];
             }
-            fft.forward(sym.data());
-            for (int k = 0; k < 12; k++) g[l][k] = sym[(size_t)((k - 6 + 128) % 128)];
+            std::complex<float> h[2] = {0, 0};
+            for (int l = 5; l <= 13; l++)
+                for (int k = 0; k < 12; k++)
+                    if (nbiot::nrsRe(l, k, cellId)) h[l / 7] += g[l][k] * std::conj(nbiot::nrsValue(l, k, cellId, 4));
+            const int first = (nf - 2 * sfi + 1024) % 1024;
+            auto it = scr.find(first);
+            if (it == scr.end()) it = scr.emplace(first, nbiot::gold(nbiot::sib1ScramblingInit(cellId, first, rel13), E)).first;
+            const auto& c = it->second;
+            int i = 0;
+            float mag = 0;
+            std::vector<std::complex<float>> d;
+            for (int l = 0; l <= 13; l++) {
+                const std::complex<float> hl = h[0] + (h[1] - h[0]) * (float)((l - 5.5) / 7.0);
+                for (int k = 0; k < 12; k++)
+                    if (nbiot::sib1DataRe(l, k, cellId, 1, dataStart)) { d.push_back(g[l][k] * std::conj(hl)); mag += std::abs(d.back()); }
+            }
+            const float sc = (float)d.size() * 1.41f / std::max(mag, 1e-30f);
+            for (const auto& v : d) {
+                const size_t q = (size_t)(sfi * 2 * nRe + 2 * i);
+                soft[q] += (c[q] ? -v.real() : v.real()) * sc;
+                soft[q + 1] += (c[q + 1] ? -v.imag() : v.imag()) * sc;
+                i++;
+            }
+            parts++;
         }
-        std::complex<float> h[2] = {0, 0};
-        for (int l = 5; l <= 13; l++)
-            for (int k = 0; k < 12; k++)
-                if (nbiot::nrsRe(l, k, cellId)) h[l / 7] += g[l][k] * std::conj(nbiot::nrsValue(l, k, cellId));
-        const int first = (nf - 2 * sfi + 1024) % 1024;
-        auto it = scr.find(first);
-        if (it == scr.end()) it = scr.emplace(first, nbiot::gold(nbiot::sib1ScramblingInit(cellId, first), E)).first;
-        const auto& c = it->second;
-        int i = 0;
-        float mag = 0;
-        std::vector<std::complex<float>> d;
-        for (int l = 0; l <= 13; l++) {
-            const std::complex<float> hl = h[0] + (h[1] - h[0]) * (float)((l - 5.5) / 7.0);
-            for (int k = 0; k < 12; k++)
-                if (nbiot::sib1DataRe(l, k, cellId, 1, dataStart)) { d.push_back(g[l][k] * std::conj(hl)); mag += std::abs(d.back()); }
-        }
-        const float sc = (float)d.size() * 1.41f / std::max(mag, 1e-30f);
-        for (const auto& v : d) {
-            const size_t q = (size_t)(sfi * 2 * nRe + 2 * i);
-            soft[q] += (c[q] ? -v.real() : v.real()) * sc;
-            soft[q + 1] += (c[q + 1] ? -v.imag() : v.imag()) * sc;
-            i++;
-        }
-        parts++;
+        if (parts < 8) return false;
+        std::vector<uint8_t> tb;
+        float agree = 0;
+        if (nbiot::npdschDecode(soft, tbs, tb, agree) && nbiot::parseSib1Nb(tb, out)) return true;
     }
-    if (parts < 8) return false;
-    std::vector<uint8_t> tb;
-    float agree = 0;
-    if (!nbiot::npdschDecode(soft, tbs, tb, agree)) return false;
-    return nbiot::parseSib1Nb(tb, out);
+    return false;
 }
 
 // GMR-1 3G FCCH3 (TS 101 376-5-4 V3.2.1 clause 8.2.1): the same real chirp over +-7.488 kHz, but spanning twelve slots (468 symbols), four
