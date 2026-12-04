@@ -219,7 +219,8 @@ struct IridiumReceiver::Impl {
                 } else if (f.type != IridiumType::Voice) {
                     t.blocksBad++;
                 }
-                if (f.type == IridiumType::IDA || (f.type >= IridiumType::IIP && f.type <= IridiumType::IMS) || f.type == IridiumType::ITL || f.type == IridiumType::MSG) {
+                if (f.type == IridiumType::IBC || f.type == IridiumType::IAQ || !f.lcwName.empty()) { netStats.feed(f, bb.timeSec); t.net = netStats.snapshot(bb.timeSec); }
+                if (f.type == IridiumType::IDA || (f.type >= IridiumType::IIP && f.type <= IridiumType::IMS) || f.type == IridiumType::I38 || f.type == IridiumType::I36 || f.type == IridiumType::ITL || f.type == IridiumType::MSG) {
                     IridiumFrameRec fr;
                     fr.serial = frameTag; fr.time = bb.timeSec; fr.freqHz = bb.freqHz; fr.wall = (int64_t)wallNow(); fr.downlink = bb.downlink;
                     fr.type = (uint8_t)f.type; fr.ok = f.ok; fr.crcOk = f.crcOk; fr.corrected = f.corrected; fr.ctr = f.idaCtr; fr.cont = f.idaCont;
@@ -412,6 +413,7 @@ struct IridiumReceiver::Impl {
         const size_t from = dots.size() > 2000 ? dots.size() - 2000 : 0;
         for (size_t i = from; i < dots.size(); i++) t.scatter.push_back(IridiumBurstDot{(float)std::max(0.0, now - dots[i].t), dots[i].fk, dots[i].kind});
     }
+    IridiumNetStats netStats;
     uint64_t burstsFound = 0;   // (mu)
     double lastReportAt = 0;    // (mu)
 
@@ -419,7 +421,7 @@ struct IridiumReceiver::Impl {
         to.ringAlerts = std::move(from.ringAlerts); to.ibc = std::move(from.ibc); to.messages = std::move(from.messages);
         to.positions = std::move(from.positions); to.acars = std::move(from.acars);
         to.aircraft = std::move(from.aircraft); to.packets = std::move(from.packets); to.frameDump = std::move(from.frameDump);
-        to.pagedTotal = from.pagedTotal; to.sbdPackets = from.sbdPackets;
+        to.net = std::move(from.net); to.pagedTotal = from.pagedTotal; to.sbdPackets = from.sbdPackets;
         to.acarsSerial = from.acarsSerial; to.acarsDuplicates = from.acarsDuplicates; to.acarsCrcBad = from.acarsCrcBad; to.acarsParityBad = from.acarsParityBad;
         from.ringAlerts.clear(); from.ibc.clear(); from.messages.clear(); from.positions.clear(); from.acars.clear();
         from.aircraft.clear(); from.packets.clear(); from.frameDump.clear();

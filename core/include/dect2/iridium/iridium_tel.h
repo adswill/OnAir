@@ -4,6 +4,7 @@
 // Iridium receiver telemetry, shared by the receiver and the UI. Every vector is capped; a report stays well below 100 kB.
 // The first members are copied into RxTelemetry (history plot, top bar): keep them and their meaning.
 #pragma once
+#include "dect2/iridium/iridium_net.h"
 #include "iridium_safetycast.h"
 #include <cstdint>
 #include <cstdio>
@@ -14,9 +15,9 @@
 namespace dect2 {
 
 // Frame type counters: the index is (int)IridiumType of iridium_frame.h (0 = not recognised).
-constexpr int kIridiumTypeSlots = 13;
+constexpr int kIridiumTypeSlots = 16;
 inline const char* iridiumTypeLabel(int i) {
-    static const char* n[kIridiumTypeSlots] = {"other", "IRA", "IBC", "ISY", "ITL", "MSG", "IDA", "IIP", "IIQ", "IIR", "IIU", "IMS", "voice"};
+    static const char* n[kIridiumTypeSlots] = {"other", "IRA", "IBC", "ISY", "ITL", "MSG", "IDA", "IIP", "IIQ", "IIR", "IIU", "IMS", "voice", "I38", "I36", "IAQ"};
     return i >= 0 && i < kIridiumTypeSlots ? n[i] : "?";
 }
 
@@ -214,6 +215,7 @@ struct IridiumTelemetry {
     uint64_t acarsSerial = 0;                  // serial of the newest listed ACARS message
     std::vector<IridiumSafetyCastMsg> safetycast;   // SafetyCast messages, newest last, at most 200 (inferred carrier, see iridium_safetycast.h)
     uint64_t safetycastSerial = 0;
+    IridiumNetwork net;                        // beam load, access classes, handoffs, link quality (iridium_net.h)
     uint64_t acarsDuplicates = 0;              // retransmitted blocks dropped
     uint64_t acarsCrcBad = 0, acarsParityBad = 0;
 };
