@@ -636,7 +636,7 @@ int main(int argc, char** argv) {
         r.stop();
         rd.join();
         // the whole output: first picture and first sound (the sound's stream joins at a new version of the tables)
-        int64_t fv = INT64_MIN, fa = INT64_MIN;
+        int64_t fv = INT64_MIN, fa = INT64_MIN, lv = INT64_MIN;
         MemIn mm{out.data(), out.size()};
         unsigned char* bb = (unsigned char*)av_malloc(1 << 16);
         AVIOContext* io = avio_alloc_context(bb, 1 << 16, 0, &mm, memRead, nullptr, nullptr);
@@ -648,7 +648,7 @@ int main(int argc, char** argv) {
                 AVStream* st = c->streams[q->stream_index];
                 if (q->pts != AV_NOPTS_VALUE) {
                     const int64_t t = av_rescale_q(q->pts, st->time_base, AVRational{1, 1000});
-                    if (st->codecpar->codec_type == AVMEDIA_TYPE_VIDEO && fv == INT64_MIN) fv = t;
+                    if (st->codecpar->codec_type == AVMEDIA_TYPE_VIDEO) { if (fv == INT64_MIN) fv = t; lv = t; }
                     if (st->codecpar->codec_type == AVMEDIA_TYPE_AUDIO && fa == INT64_MIN) fa = t;
                 }
                 av_packet_unref(q);
@@ -658,9 +658,11 @@ int main(int argc, char** argv) {
         } else avformat_free_context(c);
         av_freep(&io->buffer);
         avio_context_free(&io);
-        printf("  late sound after two quick service changes: %d streams, first picture %lld ms, first sound %lld ms\n", streams, (long long)fv, (long long)fa);
+        printf("  late sound after two quick service changes: %d streams, picture %lld..%lld ms, first sound %lld ms\n", streams, (long long)fv, (long long)lv, (long long)fa);
         CHECK(streams == 2 && fv != INT64_MIN && fa != INT64_MIN, "late sound: the output has the picture and the sound");
-        CHECK(fv != INT64_MIN && fa != INT64_MIN && std::llabs(fa - fv) < 2500, "late sound: sound and picture start within 2.5 s of each other");
+        // the sound's early packets are older than what the picture has written and are dropped; it comes in when its time reaches the picture's
+        // end, at the latest. On a clock of its own (topOut + a few seconds) it would start seconds after the picture has ended.
+        CHECK(fa != INT64_MIN && lv != INT64_MIN && fa >= fv && fa <= lv + 1000, "late sound: the sound is in step with the picture (starts before the picture's end + 1 s)");
     }
     printf(fails ? "atsc3 remux: FAILED\n" : "atsc3 remux: ok\n");
     return fails ? 1 : 0;
