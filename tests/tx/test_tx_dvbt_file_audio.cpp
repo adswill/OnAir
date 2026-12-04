@@ -91,7 +91,23 @@ static double residual(const std::vector<float>& x, int rate, size_t from, size_
     return xx > 0 ? std::max(0.0, (xx - explained) / xx) : 1.0;
 }
 
-
+// the payload bytes of one PID in order, and the continuity-counter gaps and packet count on it
+static void pidStream(const std::string& path, int pid, std::vector<uint8_t>& bytes, int& ccGaps, int& packets) {
+    bytes.clear(); ccGaps = 0; packets = 0;
+    FILE* f = fopen(path.c_str(), "rb");
+    if (!f) return;
+    uint8_t pk[188];
+    int last = -1;
+    while (fread(pk, 1, 188, f) == 188) {
+        if (pk[0] != 0x47 || (((pk[1] & 0x1F) << 8) | pk[2]) != pid) continue;
+        const int afc = (pk[3] >> 4) & 3, cc = pk[3] & 15;
+        if (!(afc & 1)) continue;
+        if (last >= 0 && cc != ((last + 1) & 15)) ccGaps++;
+        last = cc; packets++;
+        for (int i = (afc & 2) ? 5 + pk[4] : 4; i < 188; i++) bytes.push_back(pk[i]);
+    }
+    fclose(f);
+}
 
 int main() {
     const TmpPath wav = tmpPath("onair_tx_dvbt_audio_722.wav"), inPath = tmpPath("onair_tx_dvbt_audio_722_in.ts"), outPath = tmpPath("onair_tx_dvbt_audio_722_out.ts");
@@ -170,7 +186,7 @@ int main() {
             pesCount++;
             uint32_t h = 2166136261u;
             for (int i = pos + 14; i < 188; i++) h = (h ^ pk[i]) * 16777619u;
-            payloadHashes.insert(h);
+            if (pesCount <= 60) payloadHashes.insert(h);   // the file is 2 s (about 75 audio PES): compare one pass, the file then loops
         }
     }
     fclose(f);
@@ -178,7 +194,24 @@ int main() {
     CHECK(pmtAudio, "the PMT lists the audio stream");
     CHECK(pesCount > 50, "audio PES packets arrive: %d", pesCount);
     CHECK(ptsBad == 0, "audio PTS rises steadily: %d jumps", ptsBad);
-    CHECK((int)payloadHashes.size() > pesCount * 9 / 10, "the audio payloads differ over time, not one fragment repeated: %zu of %d", payloadHashes.size(), pesCount);
+    CHECK((int)payloadHashes.size() > std::min(pesCount, 60) * 9 / 10, "the audio payloads differ over time, not one fragment repeated: %zu of %d", payloadHashes.size(), std::min(pesCount, 60));
+
+    {   // the audio bytes that come out are the audio bytes that went in: no packet lost, repeated or reordered
+        std::vector<uint8_t> A, B;
+        int gA = 0, nA = 0, gB = 0, nB = 0;
+        pidStream(inPath, audioPid, A, gA, nA);
+        pidStream(outPath, audioPid, B, gB, nB);
+        printf("audio packets: file %d (cc gaps %d), received %d (cc gaps %d)\n", nA, gA, nB, gB);
+        size_t at = 0;
+        bool found = false;
+        if (B.size() > 1400 && A.size() > 400)
+            for (; at + 200 < A.size() && !found; at++) found = memcmp(&A[at], &B[1000], 200) == 0;
+        size_t same = 0;
+        if (found) { at--; while (same < B.size() - 1000 && at + same < A.size() && A[at + same] == B[1000 + same]) same++; }
+        printf("received audio bytes from 1000 match the file from %zu for %zu bytes (the file's pass has %zu)\n", at, same, A.size() - at);
+        CHECK(gB == 0, "no continuity gaps on the audio PID: %d", gB);
+        CHECK(found && same + 400 >= A.size() - at, "the audio bytes of the first pass equal the file's: %zu of %zu", same, A.size() - at);
+    }
 
     std::vector<int> rates;
     const auto aud = decodeAudio(outPath, rates);
