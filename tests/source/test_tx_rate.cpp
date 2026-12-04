@@ -205,7 +205,7 @@ static void sstvOnePass() {
     int best = -1; double bestT = 1e9;
     for (int k = 0; k < sstvModeCount(); k++) { const SstvModeInfo& mi = sstvModeInfo(k); if (std::string(mi.name).find("B&W") != std::string::npos) continue;
         const double t = mi.lineMs * (mi.width > 320 && mi.height > 300 ? mi.height / 2 : mi.height); if (t < bestT) { bestT = t; best = k; } }
-    const double pic = sstvSeconds(best) + 0.4 + 1.5;   // VIS and image, plus the lead and the tail
+    const double pic = ham::sstvSeconds(best) + 0.4 + 1.5;   // VIS and image, plus the lead and the tail
     TxRequest r; r.callsign = "K1ABC"; r.variant = best;
     std::string err;
     auto once = narrowGen("sstv", r, err);   // loop off
