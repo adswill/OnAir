@@ -166,7 +166,7 @@ void detail(App& a) {
         if (e.si2ter.hasFdd) ImGui::Text(tr("3G neighbour (SI2ter): UARFCN %d"), e.si2ter.fddUarfcn);
         if (e.cbch.hasChannel) ImGui::Text(tr("Cell broadcast channel (SI4): type %d, timeslot %d, TSC %d, %s"), e.cbch.chanType, e.cbch.tn, e.cbch.tsc, e.cbch.hopping ? tr("hopping") : (std::string("ARFCN ") + std::to_string(e.cbch.arfcn)).c_str());
         char hh[64]; snprintf(hh, sizeof hh, "%s##si_ext%d_%d", tr("More cell parameters"), c.arfcn, c.bsic);
-        if ((e.hasSi3 || e.hasSi4 || e.si2ter.present || e.si2q.present || e.gprsPower.present) && ImGui::TreeNode(hh)) {
+        if ((e.hasSi3 || e.hasSi4 || e.si2ter.present || e.si2q.present || e.gprsPower.present || e.hasSi9 || e.hasSi21) && ImGui::TreeNode(hh)) {
             if (e.hasSi3) {
                 ImGui::Text(tr("SI3: power offset %s, early classmark %s, SI2quater on %s BCCH, SI13 on %s BCCH"), e.si3.hasPowerOffset ? std::to_string(e.si3.powerOffset).c_str() : "-",
                             e.si3.earlyClassmark ? tr("yes") : tr("no"), e.si3.si2qOnExt ? "extended" : "normal", e.si3.si13OnExt ? "extended" : "normal");
@@ -174,8 +174,46 @@ void detail(App& a) {
             if (e.hasSi4 && e.si4.hasCbq3) ImGui::Text(tr("SI4: CBQ3 %d"), e.si4.cbq3);
             if (e.si2ter.present) ImGui::Text(tr("SI2ter: index %d of %d, 3G change mark %d, Qsearch_I code %d"), e.si2ter.index, e.si2ter.count, e.si2ter.threeGChangeMark, e.si2ter.qsearchI);
             if (e.si2q.present) ImGui::Text(tr("SI2quater: index %d of %d, BA_IND %d, 3G_BA_IND %d"), e.si2q.index, e.si2q.count, e.si2q.baInd, e.si2q.threeGBaInd);
+            if (e.hasSi9) {
+                static const int kRetrans[4] = {1, 2, 4, 7};
+                ImGui::Text(tr("SI9 RACH control: max %d retransmissions, tx-integer code %d, %s, access classes barred: 0x%04X"), kRetrans[e.si9Info.maxRetrans & 3], e.si9Info.txInteger,
+                            e.si9Info.cellBarAccess ? tr("cell access barred") : tr("cell access open"), (unsigned)e.si9Info.acBarred);
+                std::string h; char hb[4];
+                for (size_t i = 6; i < e.si9.size(); i++) { snprintf(hb, sizeof hb, i > 6 ? " %02X" : "%02X", e.si9[i]); h += hb; }
+                ImGui::TextDisabled(tr("SI9 rest octets (not decoded): %s"), h.c_str());
+            }
+            if (e.hasSi21 && e.si21Rest.present) {
+                ImGui::Text(tr("SI21: change mark %d, index %d of %d"), e.si21Rest.changeMark, e.si21Rest.index, e.si21Rest.count);
+                if (e.si21Rest.hasEab) ImGui::Text(tr("Extended access barring: classes 0 - 9 barred mask 0x%03X, subcategory %d"), e.si21Rest.eabMask, e.si21Rest.eabSubcategory);
+            }
             if (e.gprsPower.present) ImGui::Text(tr("GPRS power control: alpha code %d, T_AVG_W %d, T_AVG_T %d, N_AVG_I %d"), e.gprsPower.alpha, e.gprsPower.tAvgW, e.gprsPower.tAvgT, e.gprsPower.nAvgI);
             ImGui::TreePop();
+        }
+    }
+    {   // 3G / 4G neighbours from SI2quater: collapsed by default
+        int n3 = 0, n4 = 0;
+        for (const auto& q : c.ext.si2qParts) { n3 += (int)q.threeG.size(); n4 += (int)q.eutran.size(); }
+        if (n3 + n4 > 0) {
+            char nh[96]; snprintf(nh, sizeof nh, "%s (%d 3G, %d 4G)##si2q%d_%d", tr("3G / 4G neighbours"), n3, n4, c.arfcn, c.bsic);
+            if (ImGui::TreeNode(nh)) {
+                for (const auto& q : c.ext.si2qParts) {
+                    for (const auto& f : q.threeG) {
+                        std::string cells;
+                        for (const auto& cl : f.cells) {
+                            cells += (cells.empty() ? "" : ", ") + std::to_string(cl.code) + (cl.diversity ? "d" : "");
+                            if (cells.size() > 400) { cells += " ..."; break; }
+                        }
+                        ImGui::Text(f.tdd ? tr("3G TDD UARFCN %d: cell parameters %s") : tr("3G FDD UARFCN %d: scrambling codes %s"), f.uarfcn, cells.empty() ? "-" : cells.c_str());
+                    }
+                    for (const auto& g : q.eutran) {
+                        std::string fr;
+                        for (const auto& f : g.freqs) fr += (fr.empty() ? "" : ", ") + std::to_string(f.earfcn);
+                        ImGui::Text(tr("4G EARFCN %s%s"), fr.c_str(), g.hasPriority ? (std::string(", priority ") + std::to_string(g.priority)).c_str() : "");
+                    }
+                }
+                ImGui::TextDisabled("%s", tr("d: diversity. Only broadcast neighbour lists; nothing about users."));
+                ImGui::TreePop();
+            }
         }
     }
     const dect2::gsmr::Frame23* si13 = nullptr;
@@ -192,6 +230,7 @@ void detail(App& a) {
         }
     }
     for (const auto& r : c.rawSi) {
+        if (r.type == dect2::gsmr::kSi2quater || r.type == dect2::gsmr::kSi21 || r.type == dect2::gsmr::kSi9) continue;   // decoded above
         ImGui::TextDisabled("%s, %s", dect2::gsmr::siName(r.type), tr("contents not decoded, raw octets:"));
         ImGui::TextUnformatted(frameHex(r.frame).c_str());
     }

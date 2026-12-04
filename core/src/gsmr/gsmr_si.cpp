@@ -147,6 +147,8 @@ int rangeValue(const std::vector<int>& w, int k, int rootBits) {
 
 } // namespace
 
+int rangeFormulaValue(const std::vector<int>& w, int k, int rootBits) { return rangeValue(w, k, rootBits); }
+
 bool decodeFreqList(const uint8_t* cd, std::vector<int>& out) {
     out.clear();
     std::vector<char> in(1024, 0);
