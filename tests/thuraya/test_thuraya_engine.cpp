@@ -117,6 +117,27 @@ int main() {
         // its flat 180 kHz must not pull the 31.25 kHz grid half a channel off (it did: the broadcast carrier then never locked)
         CHECK(t.state == 3 && t.beams.size() == 1 && t.beams[0].si.has3A, "beam decoded beside an NB-NTN carrier (state %d)", t.state);
     }
+    {   // two NB-NTN carriers side by side (200 kHz apart) merge into one 380 kHz signal: each carrier is probed and read on its own
+        SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[4] = 2;
+        const double rate = 2e6;
+        auto syn = makeThurayaSynth(c, rate);
+        ThurayaReceiver rx; rx.configure(rate); rx.setDialFreqHz(kThurayaGenDialHz);
+        std::vector<cf32> b(32768);
+        for (size_t n = 0; n < (size_t)(20 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        ThurayaTelemetry t; rx.telemetry(t, 0);
+        int both = 0;
+        char f1[40], f2[40];
+        snprintf(f1, sizeof f1, "at %.4f MHz: ", (kThurayaGenDialHz + 625e3) / 1e6);
+        snprintf(f2, sizeof f2, "at %.4f MHz: ", (kThurayaGenDialHz + 825e3) / 1e6);
+        const std::string id1 = "physical cell ID " + std::to_string(kThurayaGenNbCellId), id2 = "physical cell ID " + std::to_string(kThurayaGenNbCellId + 1);
+        for (const auto& o : t.otherSignals) {
+            const size_t a = o.confirmed.find(f1), b2 = o.confirmed.find(f2);
+            if (a != std::string::npos && b2 != std::string::npos && o.confirmed.find(id1) != std::string::npos && o.confirmed.find(id2) != std::string::npos &&
+                o.confirmed.find("SIB1: network") != std::string::npos && o.widthKhz > 340 && o.widthKhz < 420) both++;
+        }
+        CHECK(both == 1, "two NB-NTN carriers side by side, both read (%s)", t.otherSignals.empty() ? "" : t.otherSignals[0].fit.c_str());
+        CHECK(t.state == 3, "beam decoded beside two NB-NTN carriers (state %d)", t.state);
+    }
     {   // ordinary phones barred, three special classes open: one event says which
         SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[3] = 0xA7FF;   // classes 0 - 9, emergency calls, 13 and 15 barred
         auto syn = makeThurayaSynth(c, 1e6);

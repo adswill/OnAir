@@ -491,13 +491,13 @@ struct ThurayaReceiver::Impl {
         gridKnown = false; gridShift = 0; gridCand = 1e9; addDb = 0.6f;
         noLockUntil.clear();
         pendingAssign.clear(); shiftVotes.clear(); chanShift = 0; invert = false; invertFlips = 0; mirrorProven = false;
-        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear();
+        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear();
     }
 
     void clearResults() {
         beams.clear(); events.clear(); cbchTexts.clear();
         ThurayaTelemetry z; tel = z;
-        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear();
+        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear(); nbQueue.clear();
         for (auto& c : chans) {
             ThurayaCarrier z2; z2.role = c->tel.role; c->tel = z2;
             c->beam = -1;
@@ -544,7 +544,14 @@ struct ThurayaReceiver::Impl {
     std::vector<ThurayaOtherSignal> otherSeen;          // every candidate, shown once seen in three scans
     // the NB-NTN sync search on one candidate: its signal moved to 0 Hz (less the receiver's measured error) and resampled to 1.92 Msps
     struct NbProbe { bool active = false; double offHz = 0, ph = 0; ExactResampler rs; std::vector<cf> buf; } nb;
-    std::vector<double> nbTried;
+    std::vector<double> nbTried, nbQueue;
+    // n carriers of 180 kHz side by side, 180 kHz (in-band grid) or 200 kHz (standalone channels) apart: their width at half power
+    static bool nbSideBySide(double w, int& n, int& spacing) {
+        for (int nn = 2; nn <= 8; nn++)
+            for (int sp : {180000, 200000})
+                if (std::fabs(w - ((nn - 1) * sp + 180e3)) < 0.03 * w + 5e3) { n = nn; spacing = sp; return true; }
+        return false;
+    }
     void nbFeed(const cf32* x, size_t n) {
         const double f = nb.offHz;   // where it is in the raw input (its offset holds the receiver error already)
         const double w = -2 * kPi * f / fs;
@@ -568,7 +575,8 @@ struct ThurayaReceiver::Impl {
         nb.buf.clear(); nb.buf.shrink_to_fit();
         if (pk < 14.f) return;
         for (auto& e : otherSeen)
-            if (std::fabs(e.offsetHz - nb.offHz) < 20e3 && e.widthKhz > 100) {
+            if (std::fabs(e.offsetHz - nb.offHz) < e.widthKhz * 500 + 20e3 && e.widthKhz > 100) {
+                const double cMhz = ((dialHz > 0 ? dialHz : 0) + nb.offHz + cr.cfoHz - sigOff) / 1e6;
                 char t[1024];
                 if (haveMib)
                     snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: physical cell ID %d, master block read (%d antenna port%s, frame %d): %s%s%s", pci,
@@ -576,12 +584,18 @@ struct ThurayaReceiver::Impl {
                              haveSib1 ? nbntn::sib1NbText(sib1).c_str() : "");
                 else if (pci >= 0) snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signals (NPSS, NSSS) found, physical cell ID %d", pci);
                 else snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signal (NPSS) found, every 10 ms");
-                e.confirmed = t; e.fit = t;
+                if (e.widthKhz <= 200) e.confirmed = t;
+                else {   // one of several side by side: each carrier's result, by frequency
+                    char at[48];
+                    snprintf(at, sizeof at, "at %.4f MHz: ", cMhz);
+                    e.confirmed += (e.confirmed.empty() ? "" : " | ") + std::string(at) + t;
+                }
+                e.fit = e.confirmed;
                 char w2[1024];
-                if (haveMib) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: physical cell ID %d, %s%s%s", e.freqMhz, pci,
+                if (haveMib) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: physical cell ID %d, %s%s%s", cMhz, pci,
                                       nbntn::mibNbText(mib).c_str(), haveSib1 ? "; " : "", haveSib1 ? nbntn::sib1NbText(sib1).c_str() : "");
-                else if (pci >= 0) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: sync signals found, physical cell ID %d", e.freqMhz, pci);
-                else snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: its sync signal found", e.freqMhz);
+                else if (pci >= 0) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: sync signals found, physical cell ID %d", cMhz, pci);
+                else snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: its sync signal found", cMhz);
                 addEvent(0, 0, w2);
             }
     }
@@ -683,6 +697,8 @@ struct ThurayaReceiver::Impl {
                 if (m3g && gridOff < 4000)
                     snprintf(t, sizeof t, "a GMR-1 3G packet carrier: %.1f kHz, %.1f ksymbol/s", m3g * kChanSpacing / 1000, m3g * kSymRate / 1000);
                 else if (w >= 160e3 && w <= 200e3) snprintf(t, sizeof t, "the width of an NB-IoT / NB-NTN carrier (180 kHz)");
+                else if (int nc = 0, sp = 0; nbSideBySide(w, nc, sp))
+                    snprintf(t, sizeof t, "the width of %d NB-IoT / NB-NTN carriers side by side (%d kHz apart)", nc, sp / 1000);
                 else if (m3g) snprintf(t, sizeof t, "the width of a GMR-1 3G packet carrier (%d channels), but %.1f kHz off its grid", m3g, gridOff / 1000);
                 else snprintf(t, sizeof t, "unknown");
             }
@@ -701,15 +717,24 @@ struct ThurayaReceiver::Impl {
             }
             m->scans++; m->lastSec = now;
             if (!m->confirmed.empty()) m->fit = m->confirmed;
-            // a carrier of NB-IoT / NB-NTN width: look for its sync signal once (one at a time)
-            if (m->scans >= 3 && m->fit.find("NB-IoT") != std::string::npos && !nb.active && fs >= 1.92e6) {
-                bool tried = false;
-                for (double f : nbTried) if (std::fabs(f - m->offsetHz) < 20e3) tried = true;
-                if (!tried) {
-                    nbTried.push_back(m->offsetHz);
-                    nb.active = true; nb.offHz = m->offsetHz; nb.ph = 0; nb.buf.clear();
-                    nb.rs.configure(fs, 1.92e6, 8);
+            // a signal of NB-IoT / NB-NTN width (or several side by side): look for each carrier's sync signal once, one at a time
+            if (m->scans >= 3 && m->fit.find("NB-IoT") != std::string::npos && fs >= 1.92e6) {
+                std::vector<double> centres{m->offsetHz};
+                int nc = 0, sp = 0;
+                if (m->widthKhz > 200 && nbSideBySide(m->widthKhz * 1000, nc, sp)) {
+                    centres.clear();
+                    for (int i = 0; i < nc; i++) centres.push_back(m->offsetHz + (i - (nc - 1) / 2.0) * sp);
                 }
+                for (double c : centres) {
+                    bool tried = false;
+                    for (double f : nbTried) if (std::fabs(f - c) < 20e3) tried = true;
+                    if (!tried) { nbTried.push_back(c); nbQueue.push_back(c); }
+                }
+            }
+            if (!nb.active && !nbQueue.empty()) {
+                nb.active = true; nb.offHz = nbQueue.front(); nb.ph = 0; nb.buf.clear();
+                nbQueue.erase(nbQueue.begin());
+                nb.rs.configure(fs, 1.92e6, 8);
             }
             if (m->scans == 3 && !m->reported) {
                 m->reported = true;

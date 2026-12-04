@@ -311,7 +311,7 @@ public:
         scenario_ = std::clamp(cfg.modeOpt[0], 0, 3);
         inclined_ = cfg.modeOpt[2] != 0;
         access_ = (unsigned)cfg.modeOpt[3] & 0xFFFF;
-        nbIot_ = cfg.modeOpt[4] != 0;
+        nbIot_ = std::clamp(cfg.modeOpt[4], 0, 2);   // NB-IoT cells: 0, 1 or 2 (side by side, 200 kHz apart)
         const int bOff = cfg.modeOpt[1] ? cfg.modeOpt[1] : -2;
         const int base = 480;
         struct Plan { int off; int role; };
@@ -377,12 +377,23 @@ public:
         }
     }
 private:
-    // a 3GPP NB-IoT downlink 625 kHz above the dial frequency (36.211 clause 10.2.7: 12 subcarriers at (k + 1/2) x 15 kHz, 1.92 Msps
-    // symbol timing, NPSS in subframe 5 symbols 3 - 13, random QPSK elsewhere), about 3 times one GMR-1 carrier's power
+    // 3GPP NB-IoT downlinks: cell kThurayaGenNbCellId 625 kHz above the dial frequency, with modeOpt[4] = 2 a second (cell ID + 1) 200 kHz
+    // above it (36.211 clause 10.2.7: 12 subcarriers at (k + 1/2) x 15 kHz, 1.92 Msps symbol timing; NPBCH, SIB1, NPSS, NSSS, random
+    // QPSK elsewhere), each about 3 times one GMR-1 carrier's power
+    struct NbCell {
+        int id = 0;
+        double fOff = 0;
+        int64_t fr0 = -1, fr4 = -1;
+        std::array<std::complex<double>, 168> sf0{}, sf4{};
+        std::vector<uint8_t> sib1Bits;
+    };
     void addNbIot(cf32* out, size_t n) {
         static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
         static const int S[11] = {1, 1, 1, 1, -1, -1, 1, 1, 1, -1, 1};
-        const double f0 = 20 * kChanSpacing + cfg_.cfoHz, g = amp_ * 1.7 / std::sqrt(12.0);
+        if (nbCells_.empty()) {
+            for (int c = 0; c < nbIot_; c++) { NbCell cell; cell.id = kThurayaGenNbCellId + c; cell.fOff = 20 * kChanSpacing + 200e3 * c; nbCells_.push_back(cell); }
+        }
+        const double g = amp_ * 1.7 / std::sqrt(12.0);
         for (size_t i = 0; i < n; i++, nbK_++) {
             const double t = (double)nbK_ / rate_;
             const int64_t fr = (int64_t)(t / 0.01);
@@ -392,40 +403,41 @@ private:
             int l = 13;
             while (l > 0 && u < st[l]) l--;
             const double ul = u - st[l] - ((l == 0 || l == 7) ? 10 : 9);
-            std::complex<double> v = 0;
-            for (int k = 0; k < 12; k++) {
-                std::complex<double> a;
-                if (sf == 0) {   // NPBCH and port 2000's NRS (36.211 10.2.4, 10.2.6); the CRS places stay empty (standalone)
-                    if (fr != nbFr_) nbSubframe0(fr);
-                    a = nbSf0_[(size_t)(l * 12 + k)];
-                } else if (sf == 4 && nbSib1(fr)) {   // SIB1-NB and port 2000's NRS
-                    a = nbSf4_[(size_t)(l * 12 + k)];
-                } else if (sf == 5 && l >= 3) { if (k == 11) continue; a = (double)S[l - 3] * std::polar(1.0, -kPi * 5 * k * (k + 1) / 11.0); }
-                else if (sf == 9 && l >= 3 && fr % 2 == 0) {   // NSSS, cell ID kThurayaGenNbCellId (36.211 clause 10.2.7.2)
-                    static const int hrow[4] = {0, 31, 63, 127};
-                    const int id = kThurayaGenNbCellId, u = id % 126 + 3, q = id / 126, nn = 12 * (l - 3) + k, np = nn % 131, m = nn % 128;
-                    const double th = 33.0 / 132.0 * (double)((fr / 2) % 4);
-                    const int bq = (__builtin_popcount((unsigned)(hrow[q] & m)) & 1) ? -1 : 1;
-                    a = (double)bq * std::polar(1.0, -2 * kPi * th * nn - kPi * u * np * (np + 1) / 131.0);
-                } else {
-                    uint32_t h = (uint32_t)(fr * 7919 + sf * 131 + l * 17 + k);
-                    h ^= h >> 16; h *= 0x7feb352du; h ^= h >> 15; h *= 0x846ca68bu; h ^= h >> 16;
-                    a = std::complex<double>((h & 1) ? 0.707 : -0.707, (h & 2) ? 0.707 : -0.707);
+            for (NbCell& cell : nbCells_) {
+                std::complex<double> v = 0;
+                const bool sib1 = sf == 4 && nbSib1(cell, fr);
+                if (sf == 0 && fr != cell.fr0) nbSubframe0(cell, fr);
+                for (int k = 0; k < 12; k++) {
+                    std::complex<double> a;
+                    if (sf == 0) a = cell.sf0[(size_t)(l * 12 + k)];   // NPBCH and port 2000's NRS (36.211 10.2.4, 10.2.6); CRS places empty
+                    else if (sib1) a = cell.sf4[(size_t)(l * 12 + k)];   // SIB1-NB and port 2000's NRS
+                    else if (sf == 5 && l >= 3) { if (k == 11) continue; a = (double)S[l - 3] * std::polar(1.0, -kPi * 5 * k * (k + 1) / 11.0); }
+                    else if (sf == 9 && l >= 3 && fr % 2 == 0) {   // NSSS (36.211 clause 10.2.7.2)
+                        static const int hrow[4] = {0, 31, 63, 127};
+                        const int id = cell.id, uu = id % 126 + 3, q = id / 126, nn = 12 * (l - 3) + k, np = nn % 131, m = nn % 128;
+                        const double th = 33.0 / 132.0 * (double)((fr / 2) % 4);
+                        const int bq = (__builtin_popcount((unsigned)(hrow[q] & m)) & 1) ? -1 : 1;
+                        a = (double)bq * std::polar(1.0, -2 * kPi * th * nn - kPi * uu * np * (np + 1) / 131.0);
+                    } else {
+                        uint32_t h = (uint32_t)(fr * 7919 + sf * 131 + l * 17 + k + cell.id * 104729);
+                        h ^= h >> 16; h *= 0x7feb352du; h ^= h >> 15; h *= 0x846ca68bu; h ^= h >> 16;
+                        a = std::complex<double>((h & 1) ? 0.707 : -0.707, (h & 2) ? 0.707 : -0.707);
+                    }
+                    v += a * std::polar(1.0, 2 * kPi * (k - 6 + 0.5) * 15e3 * ul / 1.92e6);
                 }
-                v += a * std::polar(1.0, 2 * kPi * (k - 6 + 0.5) * 15e3 * ul / 1.92e6);
+                v *= std::polar(g, 2 * kPi * (cell.fOff + cfg_.cfoHz) * t);
+                out[i] += cf32((float)v.real(), (float)v.imag());
             }
-            v *= std::polar(g, 2 * kPi * f0 * t);
-            out[i] += cf32((float)v.real(), (float)v.imag());
         }
     }
 
     // subframe 0 of frame fr: MIB-NB (standalone, SFN high bits from fr, value tag kThurayaGenNbValueTag), piece (fr mod 64) / 8 of the
     // 1600 scrambled bits, rotated by theta_f; NRS of port 2000
-    void nbSubframe0(int64_t fr) {
+    void nbSubframe0(NbCell& cell, int64_t fr) {
         namespace nb = dect2::nbntn;
-        const int id = kThurayaGenNbCellId;
-        nbFr_ = fr;
-        nbSf0_.fill(0);
+        const int id = cell.id;
+        cell.fr0 = fr;
+        cell.sf0.fill(0);
         nb::MibNb m;
         m.sfnMsb = (int)((fr >> 6) & 15); m.hsfnLsb = 1; m.sib1Sched = 4; m.valueTag = kThurayaGenNbValueTag; m.opMode = 3;
         const auto e = nb::npbchEncode(nb::buildMibNb(m), 1);
@@ -435,39 +447,39 @@ private:
         int i = 0;
         for (int l = 3; l <= 13; l++)
             for (int k = 0; k < 12; k++) {
-                if (nb::nrsRe(l, k, id)) { nbSf0_[(size_t)(l * 12 + k)] = nb::nrsValue(l, k, id, 0); continue; }
+                if (nb::nrsRe(l, k, id)) { cell.sf0[(size_t)(l * 12 + k)] = nb::nrsValue(l, k, id, 0); continue; }
                 if (!nb::npbchDataRe(l, k, id)) continue;
                 const size_t q = (size_t)(200 * j + 2 * i);
                 const double re = (e[q] ^ c[q]) ? -0.70710678 : 0.70710678, im = (e[q + 1] ^ c[q + 1]) ? -0.70710678 : 0.70710678;
-                nbSf0_[(size_t)(l * 12 + k)] = std::complex<double>(th[(size_t)i]) * std::complex<double>(re, im);
+                cell.sf0[(size_t)(l * 12 + k)] = std::complex<double>(th[(size_t)i]) * std::complex<double>(re, im);
                 i++;
             }
     }
 
     // subframe 4 of frame fr, if it carries SIB1-NB (8 repetitions, TBS 328: schedulingInfoSIB1 4; standalone, one port: 160 REs from
-    // symbol 0); the repetition is scrambled from its first frame
-    bool nbSib1(int64_t fr) {
+    // symbol 0); the repetition is scrambled from its first frame (the Release 14 seed)
+    bool nbSib1(NbCell& cell, int64_t fr) {
         namespace nb = dect2::nbntn;
-        const int id = kThurayaGenNbCellId, nf = (int)(fr % 1024);
+        const int id = cell.id, nf = (int)(fr % 1024);
         int rep = 0, sfi = 0;
         if (!nb::sib1Frame(nf, 8, id, rep, sfi)) return false;
-        if (nbFr4_ == fr) return true;
-        nbFr4_ = fr;
-        if (nbSib1Bits_.empty()) {
+        if (cell.fr4 == fr) return true;
+        cell.fr4 = fr;
+        if (cell.sib1Bits.empty()) {
             nb::Sib1Nb sb;
-            sb.plmns = {kThurayaGenNbPlmn}; sb.tac = kThurayaGenNbTac; sb.cellIdentity = 0x0ABCD01u; sb.band = 255; sb.qRxLevMin = -64; sb.qQualMin = -20;
-            nbSib1Bits_ = nb::npdschEncode(nb::buildSib1Nb(sb, nb::sib1Tbs(4)), 8 * 2 * 160);
+            sb.plmns = {kThurayaGenNbPlmn}; sb.tac = kThurayaGenNbTac; sb.cellIdentity = 0x0ABCD00u + (uint32_t)id; sb.band = 255; sb.qRxLevMin = -64; sb.qQualMin = -20;
+            cell.sib1Bits = nb::npdschEncode(nb::buildSib1Nb(sb, nb::sib1Tbs(4)), 8 * 2 * 160);
         }
         const auto c = nb::gold(nb::sib1ScramblingInit(id, nf - 2 * sfi), 8 * 2 * 160);
-        nbSf4_.fill(0);
+        cell.sf4.fill(0);
         int i = 0;
         for (int l = 0; l <= 13; l++)
             for (int k = 0; k < 12; k++) {
-                if (nb::nrsRe(l, k, id)) { nbSf4_[(size_t)(l * 12 + k)] = nb::nrsValue(l, k, id, 4); continue; }
+                if (nb::nrsRe(l, k, id)) { cell.sf4[(size_t)(l * 12 + k)] = nb::nrsValue(l, k, id, 4); continue; }
                 if (!nb::sib1DataRe(l, k, id, 1, 0)) continue;
                 const size_t q = (size_t)(sfi * 320 + 2 * i);
-                nbSf4_[(size_t)(l * 12 + k)] = std::complex<double>((nbSib1Bits_[q] ^ c[q]) ? -0.70710678 : 0.70710678,
-                                                                    (nbSib1Bits_[q + 1] ^ c[q + 1]) ? -0.70710678 : 0.70710678);
+                cell.sf4[(size_t)(l * 12 + k)] = std::complex<double>((cell.sib1Bits[q] ^ c[q]) ? -0.70710678 : 0.70710678,
+                                                                     (cell.sib1Bits[q + 1] ^ c[q + 1]) ? -0.70710678 : 0.70710678);
                 i++;
             }
         return true;
@@ -596,11 +608,9 @@ private:
     int scenario_ = 0;
     bool inclined_ = false;
     unsigned access_ = 0;
-    bool nbIot_ = false;
-    int64_t nbK_ = 0, nbFr_ = -1;
-    std::array<std::complex<double>, 168> nbSf0_{}, nbSf4_{};
-    int64_t nbFr4_ = -1;
-    std::vector<uint8_t> nbSib1Bits_;
+    int nbIot_ = 0;
+    int64_t nbK_ = 0;
+    std::vector<NbCell> nbCells_;
     std::vector<Carrier> carriers_;
     std::vector<int> roles_;
     float amp_ = 0.12f, sigma_ = 0.f;
