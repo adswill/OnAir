@@ -4,6 +4,7 @@
 // "Monitor audio": the tuned channel of any mode demodulated to the speaker / a second device / a TCP stream. A fake sink stands in for the sound
 // devices: USB, LSB, NFM and AM tones at an offset from the capture centre, a wrong shift, yielding to a mode that plays, the TCP stream, device list.
 #include "dect2/audio/audio_monitor.h"
+#include "dect2/audio/audio_control.h"
 #include "dect2/audio/audioout.h"
 #include "dect2/audio/hf_demod.h"
 #include <chrono>
@@ -196,6 +197,56 @@ int main() {
         AudioOut o; o.setDevice("no such device"); o.setMonitorRole(true);
         CHECK(o.start(48000), "a missing device did not fall back to the default");
         o.stop();
+    }
+
+    {   // #682: the audio panel's squelch also gates "Hear this channel": noise alone stays silent, a tone burst passes, the hang keeps its tail
+        AudioControlConfig& g = AudioControlConfig::global();
+        const actl::AudioControlSettings saved = g.get();
+        auto rms = [](const std::vector<float>& v, size_t a, size_t b) { double e = 0; size_t n = 0; for (size_t i = a; i < b && i < v.size(); i++, n++) e += (double)v[i] * v[i]; return std::sqrt(e / std::max<size_t>(1, n)); };
+        auto build = [&](double toneFrom, double toneTo) {   // 3 s of noise, a narrow-FM carrier with a 1 kHz tone between toneFrom and toneTo seconds
+            std::vector<cf32> x((size_t)(kRate * 3));
+            unsigned r = 7; double fph = 0;
+            for (size_t i = 0; i < x.size(); i++) {
+                r = r * 1103515245u + 12345u; const double a = ((r >> 9) & 0xffff) / 65536.0 - 0.5;
+                r = r * 1103515245u + 12345u; const double b = ((r >> 9) & 0xffff) / 65536.0 - 0.5;
+                std::complex<double> v(0.01 * a, 0.01 * b);
+                const double t = i / kRate;
+                if (t >= toneFrom && t < toneTo) { fph += 2 * M_PI * 3000 * std::sin(2 * M_PI * 1000 * t) / kRate; v += std::polar(0.5, fph); }
+                x[i] = cf32((float)v.real(), (float)v.imag());
+            }
+            return x;
+        };
+        auto go = [&](bool squelch, const std::vector<cf32>& x) {
+            actl::AudioControlSettings s; s.on = squelch; s.sqKind = actl::SquelchKind::Snr; s.sqOpenDb = 12.f; s.sqHystDb = 4.f; s.sqHangMs = 250.f;
+            g.set(s);
+            AudioMonitor m; std::vector<float> out;
+            m.setSink([&](const float* p, int n) { out.insert(out.end(), p, p + 2 * n); });
+            MonitorConfig c; c.on = true; c.demod = 2; c.yield = false; m.configure(c);
+            for (size_t i = 0; i < x.size(); i += 24000) m.processBlock(x.data() + i, std::min<size_t>(24000, x.size() - i), kRate, 0);
+            return out;
+        };
+        const auto noise = build(10, 10), burst = build(1.0, 1.5);
+        const auto open = go(false, noise);
+        CHECK(rms(open, 48000, open.size()) > 1e-4, "the noise should be audible with the squelch off (rms %g)", rms(open, 48000, open.size()));
+        const auto shut = go(true, noise);
+        CHECK(rms(shut, 48000, shut.size()) < 1e-5, "squelch on: noise alone should be silent (rms %g)", rms(shut, 48000, shut.size()));
+        const auto b = go(true, burst);   // stereo 48 kHz: frame index * 2
+        CHECK(rms(b, 2 * 48000 + 9600, 2 * 72000) > 0.05, "squelch on: the tone burst should pass (rms %g)", rms(b, 2 * 48000 + 9600, 2 * 72000));
+        CHECK(rms(b, 2 * 96000, b.size()) < 1e-5, "squelch on: after the hang the noise should be silent again (rms %g)", rms(b, 2 * 96000, b.size()));
+        g.set(saved);
+    }
+    {   // #761: the app's volume slider scales "Hear this channel" (output 1)
+        AudioMonitor m; std::vector<float> a, b;
+        MonitorConfig c; c.on = true; c.demod = 0; c.yield = false; m.configure(c);
+        const auto x = make(0, 0, 1.0);
+        m.setSink([&](const float* p, int n) { a.insert(a.end(), p, p + 2 * n); });
+        for (size_t i = 0; i < x.size(); i += 24000) m.processBlock(x.data() + i, std::min<size_t>(24000, x.size() - i), kRate, 0);
+        AudioMonitor m2; m2.configure(c); m2.setMasterVolume(0.25f);
+        m2.setSink([&](const float* p, int n) { b.insert(b.end(), p, p + 2 * n); });
+        for (size_t i = 0; i < x.size(); i += 24000) m2.processBlock(x.data() + i, std::min<size_t>(24000, x.size() - i), kRate, 0);
+        double ea = 0, eb = 0;
+        for (size_t i = 48000; i < a.size() && i < b.size(); i++) { ea += (double)a[i] * a[i]; eb += (double)b[i] * b[i]; }
+        CHECK(ea > 0 && std::fabs(std::sqrt(eb / ea) - 0.25) < 0.02, "volume 0.25 should scale the monitor to a quarter (ratio %g)", ea > 0 ? std::sqrt(eb / ea) : -1.0);
     }
     printf(fails ? "audio_monitor: %d FAILED\n" : "audio_monitor: all passed\n", fails);
     return fails ? 1 : 0;
