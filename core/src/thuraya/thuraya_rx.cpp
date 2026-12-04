@@ -220,7 +220,8 @@ struct Chan {
     int provHits = 0, provTries = 0;
     double cfoPre = 0;
     std::deque<Soft> bcchHist;   // recent BCCH bursts (soft bits) for combining repeats of the same block
-    std::deque<Soft> gbchHist;   // recent GBCH block pairs (both bursts' soft bits, newest first) for combining repeats
+    std::deque<Soft> gbchHist[2];   // recent GBCH block pairs (both bursts' soft bits, newest first), by the parity of block 0's frame
+    int gbchPar = -1;               // which parity of our frame counter carries GBCH block 0 (-1: not known yet)
     std::deque<Soft> dc6Hist;    // recent DC6 bursts that failed (cell broadcast and repeated messages come back)
     double nextAcqSec = 0;
     double cfoFixAt = 0;         // samples before this index were mixed with the old offset
@@ -617,7 +618,7 @@ struct ThurayaReceiver::Impl {
         (void)endIdx;
         c.fcchMiss = 0;
         c.lastGoodSec = now;
-        c.bcchHist.clear(); c.gbchHist.clear();
+        c.bcchHist.clear(); c.gbchHist[0].clear(); c.gbchHist[1].clear(); c.gbchPar = -1;
     }
 
     // a provisional lock is real: the beam, its events, and the carriers waiting for frame timing
@@ -802,22 +803,28 @@ struct ThurayaReceiver::Impl {
 
     // The GBCH sends the same visibility list, Dopplers, code phases and orbits in every cycle (at most 64 frames, 32 pairs; only the time
     // changes): a pair that failed is added to earlier ones at every lag up to a cycle, and to two at a lag and its double.
-    Decoded combineGbch(const Chan& c, const Soft& cur) {
+    Decoded combineGbch(const std::deque<Soft>& hist, const Soft& cur) {
         auto dec = [](const Soft& p) { return decodeDc2(Soft(p.begin(), p.begin() + 132), Soft(p.begin() + 132, p.end())); };
         auto enc = [](const Decoded& d) { const auto e = encodeDc2(d.octets.data()); Bits b = e[0]; b.insert(b.end(), e[1].begin(), e[1].end()); return b; };
         auto ok = [](const Decoded& d) { return d.ok && d.octets.size() == 14 && (d.octets[0] >> 7) == 0; };
-        const size_t n = c.gbchHist.size();
+        const size_t n = hist.size();
         Soft sum(cur.size());
         for (size_t L = 1; L <= std::min<size_t>(n, 32); L++) {
-            const Soft& a = c.gbchHist[L - 1];
+            const Soft& a = hist[L - 1];
             for (size_t i = 0; i < sum.size(); i++) sum[i] = cur[i] + a[i];
             Decoded d = dec(sum);
             if (ok(d) && agrees(enc(d), {&cur, &a})) { tel.gbchCombined++; return d; }
             if (2 * L <= n) {
-                const Soft& b = c.gbchHist[2 * L - 1];
+                const Soft& b = hist[2 * L - 1];
                 for (size_t i = 0; i < sum.size(); i++) sum[i] += b[i];
                 d = dec(sum);
                 if (ok(d) && agrees(enc(d), {&cur, &a, &b})) { tel.gbchCombined++; return d; }
+                if (3 * L <= n) {   // four copies (6 dB)
+                    const Soft& e = hist[3 * L - 1];
+                    for (size_t i = 0; i < sum.size(); i++) sum[i] += e[i];
+                    d = dec(sum);
+                    if (ok(d) && agrees(enc(d), {&cur, &a, &b, &e})) { tel.gbchCombined++; return d; }
+                }
             }
         }
         return Decoded{};
@@ -921,40 +928,51 @@ struct ThurayaReceiver::Impl {
     // even number. Its place is known, so a beam that announces it (segment 1A) is demodulated on a low unique word bar; a block counts only
     // when its CRC passes. False when the slot holds no GBCH burst (then it is scanned as traffic).
     bool gbchSlot(Chan& c, int64_t f, double s, double fStart) {
-        const int64_t fn = fnOf(c, f);
-        if (fn < 0 || c.beam < 0 || c.provisional) return false;
+        if (c.beam < 0 || c.provisional) return false;
         ThurayaBeam& bm = beams[(size_t)c.beam];
         const bool known = bm.si.gbchPresent || bm.gps.blocks > 0;
         const float th = known ? 0.4f : scanThreshold(BurstType::Dc2);
         if (uwScore(c.buf, s, BurstType::Dc2, 3) < th) return false;
-        const BurstResult r = demodBurst(c.buf, s, BurstType::Dc2, 3, th, hintFor(c, fStart + kGbchTn * kSlotSamples), atLoop(c));
+        const BurstResult r = demodBurst(c.buf, s, BurstType::Dc2, 3, th, hintFor(c, fStart + kGbchTn * kSlotSamples),
+                                         atLoop(c) && c.timUpdates >= 30);   // at the predicted place once the slot timing has settled
         if (!r.found) return false;
         SlotState& st = c.slots[kGbchTn];
-        if (fn % 2 == 0) { st.dc2 = r.soft; st.dc2Frame = f; st.dc2Uw = r.uwCorr; st.dc2Tim = r.timingSyms; return true; }
-        if (st.dc2Frame != f - 1) return true;
+        // block 0 goes in a frame with an even number. Before segment 2A gives the frame number, both pairings are tried (the CRC decides)
+        // and the first good pair sets which of our frames start a pair.
+        const int64_t fn = fnOf(c, f);
+        const int b0 = fn >= 0 ? (int)((fn - f) & 1) : c.gbchPar;   // the parity of our frame counter that carries block 0
+        const bool prev = st.dc2Frame == f - 1;
+        const Soft prevSoft = st.dc2;
+        const float prevUw = st.dc2Uw, prevTim = st.dc2Tim;
+        st.dc2 = r.soft; st.dc2Frame = f; st.dc2Uw = r.uwCorr; st.dc2Tim = r.timingSyms;
+        if (!prev || (b0 >= 0 && (int)((f - 1) & 1) != b0)) return true;   // this burst starts a pair (or has no first half)
         st.dc2Frame = -10;
-        Soft pair = st.dc2;
+        const int par = (int)((f - 1) & 1);
+        Soft pair = prevSoft;
         pair.resize(132);
         pair.insert(pair.end(), r.soft.begin(), r.soft.end());
         pair.resize(264);
         Decoded d;
         {
-            ListDecoding ld(std::min(st.dc2Uw, r.uwCorr) >= 0.6f ? kListSize : 1);
-            d = decodeDc2(st.dc2, r.soft);
+            ListDecoding ld(std::min(prevUw, r.uwCorr) >= 0.6f ? kListSize : 1);
+            d = decodeDc2(prevSoft, r.soft);
         }
-        if (!d.ok) d = combineGbch(c, pair);
-        c.gbchHist.push_front(pair);
-        if (c.gbchHist.size() > 64) c.gbchHist.pop_back();
+        auto& hist = c.gbchHist[par];
+        if (!d.ok) d = combineGbch(hist, pair);
+        hist.push_front(pair);
+        if (hist.size() > 96) hist.pop_back();
+        if (b0 < 0) st.dc2Frame = f;   // pairing unknown: this burst may still be the first half of the next pair
         c.tel.bursts++;
-        if (!d.ok) { c.tel.crcBad++; return true; }
+        if (!d.ok) { if (b0 >= 0) c.tel.crcBad++; return true; }
         const bool hadTime = bm.gps.hasTime;
         const int seq = bm.gps.sequence;
         if (!gmr1::parseGbch(d.octets.data(), bm.gps)) return true;
+        if (c.gbchPar < 0) { c.gbchPar = par; c.gbchHist[par ^ 1].clear(); }
         c.tel.crcOk++; tel.blocksOk++; tel.gbchBlocks++;
         bm.lastSec = now;
-        {   // both bursts' timing feeds the timing loop (twelve more updates a second); a DC2 burst is short, so lightly
-            const double e = std::clamp((double)(st.dc2Tim + r.timingSyms) * 0.5 * kSps, -4.0, 4.0);
-            c.frameRef += 0.05 * e; c.driftPerFrame += 0.001 * e;
+        {   // both bursts' timing trains the slot timing offset, as clear traffic bursts do (a broadcast-only carrier has no others)
+            const double e = std::clamp((double)(prevTim + r.timingSyms) * 0.5 * kSps, -3.0, 3.0);
+            c.timOff += 0.05 * e; c.timUpdates++;
         }
         if ((!hadTime && bm.gps.hasTime) || (seq >= 0 && seq != bm.gps.sequence)) {
             char b[160];

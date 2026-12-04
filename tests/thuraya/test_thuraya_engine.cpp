@@ -109,6 +109,11 @@ int main() {
         CHECK(sats && t.gbchCombined >= 20, "Es/N0 -1 dB: GBCH %llu blocks (%llu combined), %d satellites", (unsigned long long)t.gbchBlocks,
               (unsigned long long)t.gbchCombined, g.visible());
     }
+    {   // GBCH at Es/N0 -2 dB: its bursts are paired before segment 2A gives the frame number (both pairings tried, the CRC decides), and
+        // good pairs train the slot timing (a broadcast-only carrier has no traffic bursts to do it)
+        const ThurayaTelemetry t = run(1000000.0, 0, -2, 25, 1);
+        CHECK(t.gbchBlocks >= 5, "Es/N0 -2 dB: %llu GBCH blocks", (unsigned long long)t.gbchBlocks);
+    }
     {   // Es/N0 1 dB: once the lock has settled, the broadcast carrier's blocks are demodulated where the timing loop puts them (one weak burst's
         // own timing estimate is noisier): more paging and assignment blocks come through
         const ThurayaTelemetry t = run(1000000.0, 300, 1, 20, 1);

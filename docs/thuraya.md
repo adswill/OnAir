@@ -61,7 +61,7 @@ On the test signal (Es/N0 per carrier):
 | Clear call setup and release | about 0 to 2 dB |
 | Assignments | about 0 dB |
 | Paging | about 2 dB (every page is different, so nothing to combine) |
-| GPS satellites in view, Dopplers, orbits (repeats combined) | about -1 to -2 dB |
+| GPS satellites in view, Dopplers, orbits (repeats combined) | about -2 dB (a few blocks a minute at -3 dB) |
 | GPS time | about 0 dB (the time changes, so nothing to combine) |
 
 ## In the app
