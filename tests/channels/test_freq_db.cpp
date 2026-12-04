@@ -141,6 +141,18 @@ static void testSearch() {
     CHECK(freqModeIdValid("meshtastic") && freqModeIdValid("fm") && freqModeIdValid("ft8") && !freqModeIdValid("mesh") && !freqModeIdValid("pager") && !freqModeIdValid("nonsense"), "mode id validity");
 }
 
+static void testSaqGrimeton() {
+    const auto& db = builtinFrequencies();
+    bool found = false;
+    for (const FreqEntry& e : db)
+        if (e.name.rfind("SAQ Grimeton", 0) == 0) {
+            found = true;
+            CHECK(e.hz == 17200 && e.bwHz == 250, "SAQ is 17.2 kHz with a 250 Hz filter (%llu Hz, %.0f Hz)", (unsigned long long)e.hz, e.bwHz);
+            CHECK(e.mode == "general" && e.notes.find("CW") != std::string::npos && e.notes.find("not MSK") != std::string::npos, "SAQ is CW through the General demodulator, not an MSK mode");
+        }
+    CHECK(found, "SAQ Grimeton is in the frequency database");
+}
+
 static void testParser() {
     FreqParseReport rep;
     const std::string t = "# c\n@mode ft8\n@region EU\n@category amateur\n@source test\n14.074|FT8 20 m|3|usb\n\n"
@@ -244,6 +256,7 @@ int main() {
     testVdesAsmChannels();
     testData();
     testSearch();
+    testSaqGrimeton();
     testParser();
     testIo();
     if (fails) { printf("%d FAILED\n", fails); return 1; }
