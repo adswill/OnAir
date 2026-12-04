@@ -11,7 +11,7 @@ transmitted, probed, joined or decrypted; data frames are counted only. `std` 56
 | `wifi_rx.cpp` | the receiver: 802.11b DSSS chain (2.4 GHz), one OFDM receiver per 20 MHz channel, the network table, telemetry |
 | `wifi_ofdm.cpp`, `wifi_ofdm_rx.cpp` | OFDM PHY (clause 17): tables, convolutional code, Viterbi, scrambler, transmit side for the test signal; receiver (short-training detect, offset estimate, long-training sync, equaliser, SIGNAL, DATA, FCS) |
 | `wifi_proto.cpp` | DSSS PHY pieces, frame parser (beacon, probe response, FILS discovery), beacon builder |
-| `wifi_elems.cpp` | element parsers: HT / VHT / HE / EHT capability and operation, 6 GHz operation information, Reduced Neighbor Report, RSN AKM suites and PMF, country, power constraint, mobility domain; plain-words capability text and rates |
+| `wifi_elems.cpp` | element parsers: HT / VHT / HE / EHT capability and operation, 6 GHz operation information, Reduced Neighbor Report, RSN AKM suites and PMF, country with per-channel power limits, power constraint, mobility domain, BSS Load, Extended Capabilities TWT; plain-words capability text and rates |
 | `wifi_chan.cpp` | channel plans (2.4 / 5 / 6 GHz), regulatory domains, UNII / DFS / PSC, operating classes, 40 / 80 / 160 / 320 MHz centre channels |
 | `wifi_mk.cpp` | builders for the elements and the FILS discovery frame (test signal) |
 | `wifi_gen.cpp`, `wifi_gen56.cpp` | test signal generator (DSSS and OFDM, carrier offset, clock error, noise, position in a wide capture, duplicates); the 2.4 GHz and the 5 / 6 GHz scenes |

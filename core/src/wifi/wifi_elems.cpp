@@ -151,6 +151,16 @@ int parseElements(const uint8_t* p, size_t n, Elems& o) {
         switch (id) {
         case 7:
             if (len >= 3) { o.country.assign(3, ' '); for (int k = 0; k < 3; k++) o.country[(size_t)k] = e[k] >= 0x20 && e[k] < 0x7F ? (char)e[k] : '?'; }
+            // subband triplets after the 3 country octets: first channel, number of channels, max transmit power (dBm); first >= 201 is an operating triplet, skipped
+            o.chanLimits.clear();
+            for (size_t k = 3; len >= 3 && k + 3 <= len; k += 3)
+                if (e[k] < 201 && e[k + 1] > 0) o.chanLimits.push_back({e[k], e[k + 1], (int)(int8_t)e[k + 2]});
+            break;
+        case 11:   // BSS Load: station count (2), channel utilisation (1), available admission capacity (2)
+            if (len >= 5) { o.bssLoad = true; o.bssStations = (int)le16(e); o.bssUtil = e[2]; o.bssAdmission = (int)le16(e + 3); }
+            break;
+        case 127:   // Extended Capabilities: bit 77 TWT requester, bit 78 TWT responder (octet 9, bits 5 and 6)
+            if (len >= 10) { o.extTwtReq = e[9] >> 5 & 1; o.extTwtResp = e[9] >> 6 & 1; }
             break;
         case 32: if (len >= 1) o.powerConstraint = e[0]; break;
         case 45:   // HT Capabilities: capability info (2), A-MPDU (1), supported MCS set (16) whose first four octets are the Rx masks for MCS 0 - 31

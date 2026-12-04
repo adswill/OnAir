@@ -55,6 +55,15 @@ struct Elems {
     // others
     std::string country;        // "DE" plus the environment letter (I indoor, O outdoor, space any), e.g. "DE I"
     int powerConstraint = -1;   // dB below the regulatory maximum
+    struct ChanLimit { int first = 0, count = 0, maxDbm = 0; };   // Country element subband triplet: channels first .. first + count - 1 (step 1; 5 / 6 GHz step in the element), max EIRP dBm
+    std::vector<ChanLimit> chanLimits;
+    // BSS Load (9.4.2.26, element 11): how busy the AP is
+    bool bssLoad = false;
+    int bssStations = 0;        // associated stations
+    int bssUtil = 0;            // channel utilisation 0 - 255 (x / 255 of the time busy)
+    int bssAdmission = 0;       // available admission capacity, units of 32 us per s
+    // TWT from the Extended Capabilities element (127): bit 77 requester, bit 78 responder
+    bool extTwtReq = false, extTwtResp = false;
     bool mobility = false;
     int mdid = 0;
     int rsnVersion = 0;

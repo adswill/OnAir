@@ -211,6 +211,49 @@ int main() {
         Frame fb;
         CHECK(parseFrame(rb.data(), rb.size() - 4, fb, Band5) && fb.el.rnr.size() == 1 && fb.el.rnr[0].channel == 5 && fb.el.rnr[0].coLocated, "RNR in a beacon");
     }
+    // ---- BSS Load, Country limits, Extended Capabilities TWT, Reduced Neighbor Report: byte-exact (802.11-2020 9.4.2.26 / 9.4.2.9 / 9.4.2.26 ext caps / 9.4.2.170)
+    {
+        std::vector<uint8_t> f = el(11, {0x07, 0x00, 0x80, 0x34, 0x12});   // 7 stations, utilisation 128, admission 0x1234
+        cat(f, el(7, {'D', 'E', ' ', 1, 13, 20, 36, 4, 23, 52, 1, 0xFE}));   // ch 1-13 20 dBm, ch 36-39 23 dBm, ch 52 -2 dBm
+        cat(f, el(127, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0x60}));            // bits 77 and 78
+        Elems e;
+        CHECK(parseElements(f.data(), f.size(), e) == 3 && e.bssLoad && e.bssStations == 7 && e.bssUtil == 128 && e.bssAdmission == 0x1234, "BSS Load");
+        CHECK(e.chanLimits.size() == 3 && e.chanLimits[0].first == 1 && e.chanLimits[0].count == 13 && e.chanLimits[0].maxDbm == 20 && e.chanLimits[1].first == 36 &&
+              e.chanLimits[1].maxDbm == 23 && e.chanLimits[2].maxDbm == -2, "Country limits");
+        CHECK(e.extTwtReq && e.extTwtResp, "extended capabilities TWT");
+        Elems e2;
+        const auto g = el(127, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0x20});
+        parseElements(g.data(), g.size(), e2);
+        CHECK(e2.extTwtReq && !e2.extTwtResp, "TWT requester only");
+        Elems e3;
+        const auto sh = el(11, {1, 0, 3});   // too short: ignored
+        parseElements(sh.data(), sh.size(), e3);
+        CHECK(!e3.bssLoad, "BSS Load truncated");
+        // RNR: one Neighbor AP Information field, TBTT length 13 (offset, BSSID, short SSID, parameters, 20 MHz PSD), count 2, 6 GHz class 131 channel 5
+        std::vector<uint8_t> r = {0x00 | 0x10 | (13 << 8 & 0), 13, 131, 5};   // header: type 0, count - 1 = 1 in B4-7, length 13 in B8-15
+        r[0] = 0x10;
+        for (int k = 0; k < 2; k++) {
+            r.push_back(0xFF);
+            for (int b = 0; b < 6; b++) r.push_back((uint8_t)(0x10 * (k + 1) + b));
+            r.insert(r.end(), {0x78, 0x56, 0x34, 0x12, 0x42, 0x00});   // short SSID 0x12345678, parameters: same SSID, co-located
+        }
+        const auto rn = el(201, r);
+        Elems er;
+        parseElements(rn.data(), rn.size(), er);
+        CHECK(er.rnr.size() == 2 && er.rnr[0].channel == 5 && er.rnr[0].opClass == 131 && er.rnr[0].hasBssid && er.rnr[0].bssid[0] == 0x10 && er.rnr[1].bssid[5] == 0x25 &&
+              er.rnr[0].shortSsid == 0x12345678 && er.rnr[0].coLocated && er.rnr[0].sameSsid, "RNR two neighbours");
+        // malformed: the header promises 2 entries but only 1 is present; the element is dropped whole, nothing over-read
+        std::vector<uint8_t> bad(r.begin(), r.begin() + 4 + 13);
+        for (size_t k = 0; k <= bad.size(); k++) { Elems x; parseElements(el(201, std::vector<uint8_t>(bad.begin(), bad.begin() + (long)k)).data(), k + 2, x); CHECK(x.rnr.empty(), "RNR truncated %zu", k); }
+        Elems eb;
+        const auto be = el(201, bad);
+        parseElements(be.data(), be.size(), eb);
+        CHECK(eb.rnr.empty(), "RNR count over the data");
+        const auto z = el(201, {0x00, 0x00, 131, 5});   // TBTT length 0
+        Elems ez;
+        parseElements(z.data(), z.size(), ez);
+        CHECK(ez.rnr.empty(), "RNR zero length");
+    }
     // ---- no element parser reads past its end: every prefix of a rich beacon and of random bytes
     {
         ApSpec a;

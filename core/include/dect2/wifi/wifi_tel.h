@@ -48,6 +48,9 @@ struct WifiAp {
     std::string country;               // "DE I"
     int powerConstraint = -1;          // dB
     int mdid = -1;                     // mobility domain
+    int bssStations = -1, bssUtilPct = -1, bssAdmission = -1;   // BSS Load: stations, channel busy %, spare admission capacity (-1 not sent)
+    std::string chanLimits;            // Country element power limits in words: "ch 1-13 20 dBm"
+    bool twtExt = false;               // TWT announced in the Extended Capabilities
     int he6Reg = -1;                   // 6 GHz: 0 indoor, 1 standard power, 2 very low power AP
     std::string neighbors;             // the Reduced Neighbor Report in words (the co-located 6 GHz APs on a 2.4 / 5 GHz beacon)
     bool fils = false;                 // FILS discovery frames heard (6 GHz)
