@@ -8,6 +8,8 @@
 #include "dect2/thuraya/gmr1_l1.h"
 #include "dect2/thuraya/gmr1_l3.h"
 #include "dect2/thuraya/gmr1_phy.h"
+#include "dect2/thuraya/nb_ntn.h"
+#include "dect2/nbiot/nbiot_phy.h"
 #include <cmath>
 #include <cstring>
 #include <random>
@@ -276,6 +278,36 @@ int main() {
         CHECK(dect2::gmr1::gpsCrossCheck(s, a, 101000, dk) && std::fabs(dk - 500) < 1, "GPS check 500 km apart: %.1f km", dk);
         s.prn = 8;
         CHECK(!dect2::gmr1::gpsCrossCheck(s, a, 101000, dk), "GPS check needs the same satellite");
+    }
+    {   // the NB-NTN reader on the NB-IoT mode's own test cell (written separately, Release 13 forms): cell ID, MIB, frame number and
+        // SIB1 for every deployment, every SIB1 repetition count, and two antenna ports (MIB only: SIB1 with two ports is not read)
+        struct Case { int mode, ports, sched; float snr; } cases[] = {{3, 1, 4, 10}, {3, 1, 0, 10}, {3, 1, 11, 10}, {2, 1, 4, 10}, {0, 1, 4, 10},
+                                                                       {1, 1, 4, 10}, {3, 1, 9, 3}, {3, 2, 4, 10}};
+        std::normal_distribution<float> n01(0, 1);
+        for (const Case& c : cases) {
+            dect2::nbiot::GenCfg g;
+            g.pci = 301; g.ports = c.ports; g.mib.sched = c.sched; g.mib.valueTag = 9; g.mib.mode = c.mode; g.mib.ab = true; g.sfn0 = 100;
+            g.sib1.plmns = {dect2::cell::Plmn{1, 1, 2, false}}; g.sib1.tac = 777; g.sib1.cellId = 0x1234567; g.sib1.band = 255;
+            dect2::nbiot::Generator gen(g);
+            std::vector<std::complex<float>> x;
+            std::vector<dect2::cf32> fr(19200);
+            for (int f = 0; f < 80; f++) { gen.nextFrame(fr.data()); for (auto v : fr) x.push_back({v.real(), v.imag()}); }
+            double p = 0;
+            for (auto& v : x) p += std::norm(v);
+            const float sd = (float)std::sqrt(p / (double)x.size() / std::pow(10.0, c.snr / 10) / 2);
+            for (auto& v : x) v += std::complex<float>(sd * n01(rng), sd * n01(rng));
+            const auto r = dect2::nbntn::readCell(x);
+            CHECK(r.pci == 301 && r.mibOk && r.ports == c.ports && r.sfn == 100 && r.mib.sib1Sched == c.sched && r.mib.valueTag == 9 &&
+                  r.mib.abEnabled && r.mib.opMode == c.mode, "NB cell (mode %d, %d port, sched %d): pci %d, MIB %d, ports %d, frame %d",
+                  c.mode, c.ports, c.sched, r.pci, r.mibOk, r.ports, r.sfn);
+            if (c.ports == 1)
+                CHECK(r.sib1Ok && r.sib1.plmns.size() == 1 && r.sib1.plmns[0] == "001-01" && r.sib1.tac == 777 && r.sib1.cellIdentity == 0x1234567 &&
+                      r.sib1.band == 255, "NB cell (mode %d, sched %d) SIB1: %s", c.mode, c.sched, r.sib1Ok ? dect2::nbntn::sib1NbText(r.sib1).c_str() : "not read");
+        }
+        // noise only: nothing
+        std::vector<std::complex<float>> x(1536000);
+        for (auto& v : x) v = {n01(rng), n01(rng)};
+        CHECK(dect2::nbntn::readCell(x).pci < 0, "NB reader on noise finds no cell");
     }
     return testSummary("thuraya_coding");
 }

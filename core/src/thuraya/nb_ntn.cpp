@@ -2,10 +2,13 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #include "dect2/thuraya/nb_ntn.h"
+#include "dect2/dsp/fftutil.h"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <map>
+#include <mutex>
 
 namespace dect2::nbntn {
 
@@ -228,9 +231,16 @@ uint32_t sib1ScramblingInit(int cellId, int nf, int rel13) {
     return ((0xFFFFu << 15) + (uint32_t)(cellId + 1) * (uint32_t)((nf % 61) + 1)) & 0x7FFFFFFFu;   // BCCH, Release 14 on
 }
 
-bool sib1DataRe(int l, int k, int cellId, int ports, int dataStart) {
+bool sib1DataRe(int l, int k, int cellId, int ports, int dataStart, int crsPorts, int crsShift) {
     if (l < dataStart || l > 13 || k < 0 || k > 11) return false;
-    if (dataStart > 0 && (l == 4 || l == 7 || l == 11) && k % 3 == cellId % 3) return false;   // in-band: LTE CRS (2 ports, same PCI)
+    // in-band: the LTE cell's own CRS, ports 0 .. crsPorts-1 (36.211 6.10.1.2)
+    const int ll = l % 7, slot = l / 7;
+    for (int p = 0; p < crsPorts; p++) {
+        int v = -1;
+        if (p <= 1 && (ll == 0 || ll == 4)) v = (p == 0) == (ll == 0) ? 0 : 3;
+        else if (p >= 2 && ll == 1) v = p == 2 ? 3 * slot : 3 + 3 * slot;
+        if (v >= 0 && k % 6 == (v + crsShift) % 6) return false;
+    }
     const int ls = l % 7;
     if (ls == 5 || ls == 6) {
         if (ports >= 2) { if (k % 3 == cellId % 3) return false; }
@@ -349,6 +359,345 @@ std::string sib1NbText(const Sib1Nb& s) {
     t += x;
     if (s.hasPMax) { snprintf(x, sizeof x, ", phone power cap %d dBm", s.pMax); t += x; }
     return t;
+}
+
+// ---------------------------------------------------------------- reading a cell from 1.92 Msps samples
+namespace {
+using cf = std::complex<float>;
+constexpr double kPi = 3.14159265358979323846;
+
+// 3GPP NB-IoT / NB-NTN narrowband primary sync signal (36.211 clause 10.2.7.1): subframe 5 of every 10 ms frame, OFDM symbols 3 - 13, a
+// length-11 Zadoff-Chu sequence (root 5) on subcarriers 0 - 10 with the cover code S(l). At 1.92 Msps: 128-point symbols, cyclic prefix 10
+// samples for symbols 0 and 7, 9 for the others. The 12 subcarriers sit (k + 1/2) x 15 kHz from the carrier centre, k = -6 .. 5 (the half
+// subcarrier, and the receiver's error, are covered by the frequency search). Returns the folded peak in units of the noise spread.
+float npssSearch(const std::vector<cf>& x, double& foundHz, int& foundPos) {
+    constexpr double fsN = 1.92e6;
+    static std::vector<cf> tpl;
+    static std::once_flag once;
+    std::call_once(once, [] {
+        static const int S[11] = {1, 1, 1, 1, -1, -1, 1, 1, 1, -1, 1};
+        for (int l = 3; l <= 13; l++) {
+            const int cp = (l == 7) ? 10 : 9;
+            for (int i = -cp; i < 128; i++) {
+                std::complex<double> v = 0;
+                for (int n = 0; n <= 10; n++) {
+                    const double zc = -kPi * 5 * n * (n + 1) / 11.0;
+                    const double f = (n - 6 + 0.5) * 15e3;
+                    v += (double)S[l - 3] * std::polar(1.0, zc + 2 * kPi * f * i / fsN);
+                }
+                tpl.push_back(cf((float)v.real(), (float)v.imag()));
+            }
+        }
+    });
+    const size_t L = tpl.size(), T = 19200;   // 10 ms
+    foundHz = 0;
+    if (x.size() < 4 * T) return 0;
+    int N = 1;
+    while ((size_t)N < x.size() + L) N <<= 1;
+    Fft fft(N);
+    std::vector<cf> X(x.begin(), x.end()); X.resize((size_t)N);
+    fft.forward(X.data());
+    float best = 0;
+    for (double fo = -12000; fo <= 12000; fo += 750) {
+        std::vector<cf> R((size_t)N);
+        for (size_t i = 0; i < L; i++) R[i] = tpl[i] * std::polar(1.0f, (float)(2 * kPi * fo * (double)i / fsN));
+        fft.forward(R.data());
+        for (int i = 0; i < N; i++) R[(size_t)i] = X[(size_t)i] * std::conj(R[(size_t)i]);
+        fft.inverse(R.data());
+        std::vector<float> fold(T, 0.f);
+        for (size_t s = 0; s + L < x.size(); s++) fold[s % T] += std::norm(R[s]);
+        std::vector<float> tmp(fold);
+        std::nth_element(tmp.begin(), tmp.begin() + (long)T / 2, tmp.end());
+        const float med = tmp[T / 2];
+        for (auto& v : tmp) v = std::fabs(v - med);
+        std::nth_element(tmp.begin(), tmp.begin() + (long)T / 2, tmp.end());
+        const float mad = std::max(tmp[T / 2], 1e-20f);
+        const auto mx = std::max_element(fold.begin(), fold.end());
+        const float pk = (*mx - med) / (1.4826f * mad);
+        if (pk > best) { best = pk; foundHz = fo; foundPos = (int)(mx - fold.begin()); }
+    }
+    return best;
+}
+
+// The NB-IoT physical cell ID from the narrowband secondary sync signal (36.211 clause 10.2.7.2): subframe 9 of even frames, symbols 3 - 13,
+// all 12 subcarriers, d(n) = b_q(n mod 128) exp(-j 2 pi theta_f n) exp(-j pi u n'(n'+1) / 131), n' = n mod 131, u = ID mod 126 + 3,
+// q = ID / 126 (b_q: Hadamard rows 0, 31, 63, 127), theta_f = 33/132 x (n_f / 2 mod 4). The NPSS gives subframe 5 (sub5, samples at 1.92 Msps
+// from the buffer start, modulo 10 ms) and the frequency (fHz, refined here to 25 Hz). Returns the ID (-1: none clear) and its score in
+// units of the spread of the other IDs' scores.
+int nsssCellId(const std::vector<cf>& x, int sub5, double& fHz, float& score) {
+    constexpr double fsN = 1.92e6;
+    static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
+    static std::vector<std::complex<float>> cand;   // [id * 4 + shift][132]
+    static std::once_flag once;
+    std::call_once(once, [] {
+        static const int hrow[4] = {0, 31, 63, 127};
+        cand.resize(504 * 4 * 132);
+        for (int id = 0; id < 504; id++)
+            for (int sh = 0; sh < 4; sh++)
+                for (int n = 0; n < 132; n++) {
+                    const int u = id % 126 + 3, q = id / 126, np = n % 131, m = n % 128;
+                    const int b = (__builtin_popcount((unsigned)(hrow[q] & m)) & 1) ? -1 : 1;   // Hadamard row hrow[q], column m
+                    const double ph = -2 * kPi * (33.0 / 132.0) * sh * n - kPi * u * np * (np + 1) / 131.0;
+                    cand[((size_t)id * 4 + (size_t)sh) * 132 + (size_t)n] = (float)b * std::polar(1.0f, (float)ph);
+                }
+    });
+    score = 0;
+    const size_t T = 19200;
+    // the frequency to 25 Hz on the NPSS itself (its template: subframe 5 symbols 3 - 13)
+    {
+        static const int S[11] = {1, 1, 1, 1, -1, -1, 1, 1, 1, -1, 1};
+        double bestE = -1, bestF = fHz;
+        for (double f = fHz - 400; f <= fHz + 400; f += 25) {
+            double e = 0;
+            for (size_t s0 = (size_t)sub5; s0 + 1920 < x.size(); s0 += T) {
+                std::complex<double> acc = 0;
+                for (int l = 3; l <= 13; l++) {
+                    const int cp = l == 7 ? 10 : 9;
+                    for (int i = 0; i < 128; i += 2) {
+                        const size_t at = s0 + (size_t)st[l] + (size_t)cp + (size_t)i;
+                        std::complex<double> tv = 0;
+                        for (int n = 0; n <= 10; n++)
+                            tv += (double)S[l - 3] * std::polar(1.0, -kPi * 5 * n * (n + 1) / 11.0 + 2 * kPi * (n - 5.5) * 15e3 * i / fsN);
+                        acc += std::complex<double>(x[at]) * std::conj(tv) * std::polar(1.0, -2 * kPi * f * (double)at / fsN);
+                    }
+                }
+                e += std::norm(acc);
+            }
+            if (e > bestE) { bestE = e; bestF = f; }
+        }
+        fHz = bestF;
+    }
+    // every subframe 9: its 132 resource elements, then every ID's best shift
+    std::vector<double> tot(504, 0.0);
+    Fft fft(128);
+    std::vector<cf> sym(128);
+    int used = 0;
+    for (size_t s9 = (size_t)sub5 + 4 * 1920; s9 + 1920 <= x.size(); s9 += T) {
+        std::vector<std::complex<float>> r(132);
+        for (int l = 3; l <= 13; l++) {
+            const int cp = l == 7 ? 10 : 9;
+            for (int i = 0; i < 128; i++) {
+                const size_t at = s9 + (size_t)st[l] + (size_t)cp + (size_t)i;
+                // the carrier's offset (absolute time, one phase across the subframe), then the half subcarrier (within the symbol)
+                sym[(size_t)i] = x[at] * std::polar(1.0f, (float)(-2 * kPi * fHz * (double)at / fsN - 2 * kPi * 7500.0 * i / fsN));
+            }
+            fft.forward(sym.data());
+            for (int k = 0; k < 12; k++) r[(size_t)(12 * (l - 3) + k)] = sym[(size_t)((k - 6 + 128) % 128)];
+        }
+        used++;
+        for (int id = 0; id < 504; id++) {
+            double bestS = 0;
+            for (int sh = 0; sh < 4; sh++) {
+                const std::complex<float>* d = &cand[((size_t)id * 4 + (size_t)sh) * 132];
+                std::complex<float> acc = 0;
+                for (int n = 0; n < 132; n++) acc += r[(size_t)n] * std::conj(d[n]);
+                bestS = std::max(bestS, (double)std::norm(acc));
+            }
+            tot[(size_t)id] += bestS;
+        }
+    }
+    if (used < 4) return -1;
+    std::vector<double> tmp(tot);
+    std::nth_element(tmp.begin(), tmp.begin() + 252, tmp.end());
+    const double med = tmp[252];
+    for (auto& v : tmp) v = std::fabs(v - med);
+    std::nth_element(tmp.begin(), tmp.begin() + 252, tmp.end());
+    const double mad = std::max(tmp[252], 1e-30);
+    const int best = (int)(std::max_element(tot.begin(), tot.end()) - tot.begin());
+    score = (float)((tot[(size_t)best] - med) / (1.4826 * mad));
+    return score > 12 ? best : -1;
+}
+
+// The NB-IoT master information block (MIB-NB) on the NPBCH (36.211 clause 10.2.4, 36.212 clause 6.4.1): subframe 0 of every frame, 100
+// QPSK symbols, one eighth of the 1600 coded bits per 8 frames, a new block every 64 frames (640 ms). The channel from port 2000's NRS
+// (one antenna port assumed), then every place of the first frame in the 64-frame cycle is tried (piece and phase pattern follow from
+// it); each 640 ms block in the buffer is decoded on its own. Decoded = CRC passes (1 or 2 antenna ports) and over 75 % of the hard
+// decisions agree with the re-encoded block (noise: never in tests). sfn: the first frame's number when found.
+bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, MibNb& out, int& ports, int& sfn) {
+    constexpr double fsN = 1.92e6;
+    static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
+    const size_t T = 19200;
+    const size_t sub0 = (size_t)((sub5 - 9600 + (int)T) % (int)T);
+    // every frame's 100 equalised data symbols
+    std::vector<std::array<std::complex<float>, 100>> fr;
+    Fft fft(128);
+    std::vector<cf> sym(128);
+    std::complex<float> ref[14][12];
+    for (int l = 0; l < 14; l++)
+        for (int k = 0; k < 12; k++) ref[l][k] = nrsRe(l, k, cellId) ? nrsValue(l, k, cellId, 0) : std::complex<float>(0);
+    for (size_t s0 = sub0; s0 + 1920 <= x.size(); s0 += T) {
+        std::complex<float> g[14][12];
+        for (int l = 3; l <= 13; l++) {
+            const int cp = l == 7 ? 10 : 9;
+            for (int i = 0; i < 128; i++) {
+                const size_t at = s0 + (size_t)st[l] + (size_t)cp + (size_t)i;
+                sym[(size_t)i] = x[at] * std::polar(1.0f, (float)(-2 * kPi * fHz * (double)at / fsN - 2 * kPi * 7500.0 * i / fsN));
+            }
+            fft.forward(sym.data());
+            for (int k = 0; k < 12; k++) g[l][k] = sym[(size_t)((k - 6 + 128) % 128)];
+        }
+        std::complex<float> h[2] = {0, 0};
+        for (int l = 5; l <= 13; l++)
+            for (int k = 0; k < 12; k++)
+                if (ref[l][k] != std::complex<float>(0)) h[l / 7] += g[l][k] * std::conj(ref[l][k]);
+        std::array<std::complex<float>, 100> d{};
+        int i = 0;
+        for (int l = 3; l <= 13; l++) {
+            const std::complex<float> hl = h[0] + (h[1] - h[0]) * (float)((l - 5.5) / 7.0);
+            for (int k = 0; k < 12; k++)
+                if (npbchDataRe(l, k, cellId)) d[(size_t)i++] = g[l][k] * std::conj(hl);
+        }
+        fr.push_back(d);
+    }
+    if (fr.size() < 8) return false;
+    float scale = 0;
+    for (auto& d : fr) for (auto& v : d) scale += std::fabs(v.real()) + std::fabs(v.imag());
+    scale = 200.f * (float)fr.size() / std::max(scale, 1e-30f);
+    const auto c = gold((uint32_t)cellId, 1600);
+    std::array<std::array<std::complex<float>, 100>, 8> th;
+    float bestAgree = 0;
+    double bestCorr = 0;
+    for (int rot = 1; rot >= 0; rot--) {   // the per-frame rotation (Release 14 on), then none (early Release 13 cells)
+        for (int f = 0; f < 8; f++) {
+            th[(size_t)f] = npbchTheta(cellId, f);
+            if (!rot) th[(size_t)f].fill(std::complex<float>(1.f, 0.f));
+        }
+        for (int h64 = 0; h64 < 64; h64++) {
+            const int groups = (int)((h64 + (int)fr.size() - 1) / 64) + 1;
+            for (int gi = 0; gi < groups; gi++) {
+                std::vector<float> soft(1600, 0.f);
+                int used = 0;
+                for (size_t f = 0; f < fr.size(); f++) {
+                    const int nf = h64 + (int)f;
+                    if (nf / 64 != gi) continue;
+                    const int j = (nf % 64) / 8;
+                    const auto& t = th[(size_t)(nf % 8)];
+                    for (int i = 0; i < 100; i++) {
+                        const std::complex<float> v = fr[f][(size_t)i] * std::conj(t[(size_t)i]) * scale;
+                        const size_t q = (size_t)(200 * j + 2 * i);
+                        soft[q] += c[q] ? -v.real() : v.real();
+                        soft[q + 1] += c[q + 1] ? -v.imag() : v.imag();
+                    }
+                    used++;
+                }
+                if (used < 8) continue;
+                std::vector<uint8_t> mib;
+                int p = 0;
+                float agree = 0;
+                if (!npbchDecode(soft, mib, p, agree) || agree <= 0.75f) continue;
+                // without the rotation, alignments a few frames off decode too: the one whose soft values best match the re-encoded
+                // block (all frames counted) is the right one
+                const auto e = npbchEncode(mib, p);
+                double corr = 0;
+                for (int q = 0; q < 1600; q++) corr += e[(size_t)q] ? -soft[(size_t)q] : soft[(size_t)q];
+                if (corr > bestCorr) {
+                    bestCorr = corr;
+                    bestAgree = agree;
+                    out = parseMibNb(mib);
+                    ports = p;
+                    // the buffer's first frame is frame h64 of a cycle whose high bits are those of group gi
+                    sfn = ((out.sfnMsb - gi) & 15) * 64 + h64;
+                }
+            }
+        }
+        if (bestAgree > 0) break;
+    }
+    return bestAgree > 0;
+}
+
+// SIB1-NB (36.213 16.4.1.3 - 16.4.1.5.2): with the MIB read (frame number, schedule, deployment, one antenna port), every subframe 4 that
+// carries it is taken: 8 parts per repetition (every other frame for 16 frames), each repetition descrambled from its own first frame,
+// all summed, then CRC24A and the network fields (BCCH-DL-SCH-Message-NB up to the band). sfn0: the buffer's first frame.
+bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, const MibNb& mib, int ports, int sfn0, Sib1Nb& out) {
+    constexpr double fsN = 1.92e6;
+    static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
+    const int reps = sib1Reps(mib.sib1Sched), tbs = sib1Tbs(mib.sib1Sched);
+    if (ports != 1 || reps == 0 || tbs == 0 || sfn0 < 0) return false;
+    const int dataStart = mib.opMode <= 1 ? 3 : 0;
+    // in-band: the LTE CRS (same PCI: as many ports as the NRS, shifted by the cell ID; different PCI: one or four ports per the MIB,
+    // the shift unknown, all six tried)
+    struct Crs { int ports, shift; };
+    std::vector<Crs> crsTry;
+    if (mib.opMode == 0) crsTry.push_back({ports, cellId % 6});
+    else if (mib.opMode == 1) for (int sh = 0; sh < 6; sh++) crsTry.push_back({((mib.opInfo >> 4) & 1) ? 4 : ports, sh});
+    else crsTry.push_back({0, 0});
+    for (const Crs& crs : crsTry) {
+        int nRe = 0;
+        for (int l = 0; l < 14; l++) for (int k = 0; k < 12; k++) nRe += sib1DataRe(l, k, cellId, 1, dataStart, crs.ports, crs.shift);
+        const int E = 8 * 2 * nRe;
+        const size_t T = 19200;
+        const size_t sub0 = (size_t)((sub5 - 9600 + (int)T) % (int)T);
+        for (int rel13 = 0; rel13 < 2; rel13++) {
+            std::vector<float> soft((size_t)E, 0.f);
+            std::map<int, std::vector<uint8_t>> scr;   // a repetition's first frame -> its scrambling bits
+            Fft fft(128);
+            std::vector<cf> sym(128);
+            int parts = 0;
+            for (size_t f = 0; sub0 + f * T + 5 * 1920 <= x.size(); f++) {
+                const int nf = (int)((sfn0 + (int)f) % 1024);
+                int rep = 0, sfi = 0;
+                if (!sib1Frame(nf, reps, cellId, rep, sfi)) continue;
+                const size_t s4 = sub0 + f * T + 4 * 1920;
+                std::complex<float> g[14][12];
+                for (int l = 0; l <= 13; l++) {
+                    const int cp = (l == 0 || l == 7) ? 10 : 9;
+                    for (int i = 0; i < 128; i++) {
+                        const size_t at = s4 + (size_t)st[l] + (size_t)cp + (size_t)i;
+                        sym[(size_t)i] = x[at] * std::polar(1.0f, (float)(-2 * kPi * fHz * (double)at / fsN - 2 * kPi * 7500.0 * i / fsN));
+                    }
+                    fft.forward(sym.data());
+                    for (int k = 0; k < 12; k++) g[l][k] = sym[(size_t)((k - 6 + 128) % 128)];
+                }
+                std::complex<float> h[2] = {0, 0};
+                for (int l = 5; l <= 13; l++)
+                    for (int k = 0; k < 12; k++)
+                        if (nrsRe(l, k, cellId)) h[l / 7] += g[l][k] * std::conj(nrsValue(l, k, cellId, 4));
+                const int first = (nf - 2 * sfi + 1024) % 1024;
+                auto it = scr.find(first);
+                if (it == scr.end()) it = scr.emplace(first, gold(sib1ScramblingInit(cellId, first, rel13), E)).first;
+                const auto& c = it->second;
+                int i = 0;
+                float mag = 0;
+                std::vector<std::complex<float>> d;
+                for (int l = 0; l <= 13; l++) {
+                    const std::complex<float> hl = h[0] + (h[1] - h[0]) * (float)((l - 5.5) / 7.0);
+                    for (int k = 0; k < 12; k++)
+                        if (sib1DataRe(l, k, cellId, 1, dataStart, crs.ports, crs.shift)) { d.push_back(g[l][k] * std::conj(hl)); mag += std::abs(d.back()); }
+                }
+                const float sc = (float)d.size() * 1.41f / std::max(mag, 1e-30f);
+                for (const auto& v : d) {
+                    const size_t q = (size_t)(sfi * 2 * nRe + 2 * i);
+                    soft[q] += (c[q] ? -v.real() : v.real()) * sc;
+                    soft[q + 1] += (c[q + 1] ? -v.imag() : v.imag()) * sc;
+                    i++;
+                }
+                parts++;
+            }
+            if (parts < 8) continue;
+            std::vector<uint8_t> tb;
+            float agree = 0;
+            if (npdschDecode(soft, tbs, tb, agree) && parseSib1Nb(tb, out)) return true;
+        }
+    }
+    return false;
+}
+
+}  // namespace
+
+CellRead readCell(const std::vector<std::complex<float>>& x) {
+    CellRead r;
+    const size_t headN = std::min(x.size(), (size_t)(0.2 * 1.92e6));
+    const std::vector<cf> head(x.begin(), x.begin() + (long)headN);
+    int pos = 0;
+    r.npss = npssSearch(head, r.cfoHz, pos);
+    if (r.npss < 14.f) return r;
+    r.sub5 = ((pos - 412) % 19200 + 19200) % 19200;
+    float sc = 0;
+    r.pci = nsssCellId(head, r.sub5, r.cfoHz, sc);
+    if (r.pci < 0) return r;
+    r.mibOk = mibNbRead(x, r.sub5, r.cfoHz, r.pci, r.mib, r.ports, r.sfn);
+    if (r.mibOk) r.sib1Ok = sib1NbRead(x, r.sub5, r.cfoHz, r.pci, r.mib, r.ports, r.sfn, r.sib1);
+    return r;
 }
 
 }  // namespace dect2::nbntn

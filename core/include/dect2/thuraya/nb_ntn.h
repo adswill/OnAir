@@ -56,7 +56,7 @@ bool sib1Frame(int nf, int reps, int cellId, int& rep, int& sfIndex);   // frame
 // nfFirst: the repetition's first frame. Release 14 on: 0xFFFF 2^15 + (ID + 1)((nf mod 61) + 1); Release 13 cells used the general
 // NPDSCH rule with SI-RNTI (rel13 = 1)
 uint32_t sib1ScramblingInit(int cellId, int nfFirst, int rel13 = 0);
-bool sib1DataRe(int l, int k, int cellId, int ports, int dataStart);
+bool sib1DataRe(int l, int k, int cellId, int ports, int dataStart, int crsPorts = 0, int crsShift = 0);   // crsPorts: in-band LTE CRS
 std::vector<uint8_t> npdschEncode(const std::vector<uint8_t>& tb, int E);
 bool npdschDecode(const std::vector<float>& soft, int tbs, std::vector<uint8_t>& tb, float& agree);
 
@@ -71,5 +71,19 @@ struct Sib1Nb {
 bool parseSib1Nb(const std::vector<uint8_t>& bits, Sib1Nb& s);   // the BCCH-DL-SCH-Message-NB up to the band
 std::vector<uint8_t> buildSib1Nb(const Sib1Nb& s, int tbs);       // for the test signal
 std::string sib1NbText(const Sib1Nb& s);
+
+// Everything a cell broadcasts to all, from about 0.8 s of samples at 1.92 Msps with the 180 kHz carrier near 0 Hz (within 12 kHz):
+// NPSS (on the first 0.2 s; npss = its folded peak in noise spreads, 14 or more = found), NSSS cell ID, MIB-NB (every place in the
+// 64-frame cycle, with and without the Release 14 rotation), SIB1-NB (one antenna port; Release 14 and 13 seeds; in-band CRS).
+struct CellRead {
+    float npss = 0;
+    double cfoHz = 0;
+    int sub5 = 0, pci = -1;
+    bool mibOk = false, sib1Ok = false;
+    MibNb mib;
+    int ports = 0, sfn = -1;      // sfn: the buffer's first frame
+    Sib1Nb sib1;
+};
+CellRead readCell(const std::vector<std::complex<float>>& x);
 
 }  // namespace dect2::nbntn
