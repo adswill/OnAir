@@ -341,7 +341,8 @@ BurstResult demodBurst(const std::vector<cf>& x, double start, BurstType t, int 
         A = 1;
     }
     // decision-directed phase tracking (first order), and the error vector. A light touch: the fit above has the phase already, and at low SNR
-    // a faster loop follows wrong decisions (0.02 against 0.05: about a fifth more blocks at Es/N0 0 dB, and better with phase noise too)
+    // a faster loop follows wrong decisions (0.02 against 0.05: about 2% more blocks at Es/N0 0 - 2 dB over a range of frequency errors, with
+    // and without oscillator phase noise)
     double ph = 0, err2 = 0; int nerr = 0;
     const double g = 0.02;
     for (int k = 0; k < nsym; k++) {
