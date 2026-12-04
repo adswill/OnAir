@@ -35,7 +35,29 @@ public:
     double sampleRate() const override { return s_->actual; }
     bool realtime() const override { return false; }
 };
-static TxRequest request(double rate = 0) {
+static TxRequest request(double rate);
+// a sound card / IQ file / network sink: takes the signal as made, so a narrow mode needs only its own bandwidth as a rate
+class BasebandSink final : public TxSink {
+    std::shared_ptr<State> s_;
+public:
+    explicit BasebandSink(std::shared_ptr<State> s) : s_(std::move(s)) {}
+    bool open(const TxTune& t, std::string&) override { ++s_->opens; s_->actual = t.sampleRate; s_->opened = true; return true; }
+    bool write(const cf32*, size_t n, std::string&) override { s_->samples += n; return true; }
+    void close() override { if (s_->opened.exchange(false)) ++s_->closes; }
+    double sampleRate() const override { return s_->actual; }
+    bool realtime() const override { return false; }
+    bool basebandOnly() const override { return true; }
+};
+static void baseband(const char* id, double rate, bool expectOk) {
+    auto s = std::make_shared<State>(); TxSession tx; std::string err;
+    TxRequest r = request(rate); r.modeId = id; r.tune.centerHz = 999e3;
+    const bool ok = tx.start(std::make_unique<BasebandSink>(s), r, {}, err);
+    const bool minimum = err.find("needs at least") != std::string::npos;
+    if (expectOk) CHECK(ok && !minimum, id << " at " << rate << " Hz to a baseband sink must start: " << err);
+    else CHECK(!ok && minimum, id << " at " << rate << " Hz must still be refused with a minimum rate: " << err);
+    tx.stop();
+}
+static TxRequest request(double rate) {
     TxRequest r; r.modeId = "dab"; r.tune.sampleRate = rate; r.tune.centerHz = 220e6;
     r.loop = false; r.onceSeconds = 0.1; return r;
 }
@@ -58,7 +80,7 @@ static void transmitted(double requested, double readback, double expectedReques
 int main() {
     const auto* dab = txModeById("dab");
     if (!dab) return 2;
-    CHECK(txRequestRate(*dab, request(), {2.1e6, 61.44e6}) == 2.1e6, "automatic rate respects radio minimum");
+    CHECK(txRequestRate(*dab, request(0), {2.1e6, 61.44e6}) == 2.1e6, "automatic rate respects radio minimum");
     CHECK(txRequestRate(*dab, request(4e6), {2.1e6, 3e6}) == 4e6, "manual request is never silently clamped");
     rejected(request(-1), {}, "finite positive");
     rejected(request(std::numeric_limits<double>::quiet_NaN()), {}, "finite positive");
@@ -79,6 +101,15 @@ int main() {
         CHECK(!tx.start(std::make_unique<MemorySink>(s, 8e6), request(4e6), {2.1e6, 61.44e6}, err), "manual rate may not silently adopt a different clock");
         CHECK(err.find("not the requested TX rate") != std::string::npos && s->closes == 1 && s->samples == 0,
               "different readback closes without sending: " << err);
+    }
+    baseband("sstv", 48000, true);
+    baseband("cquam", 48000, true);
+    baseband("atsc", 48000, false);
+    baseband("dvbs", 48000, false);
+    {   // the same narrow mode into a radio sink keeps the radio's rule
+        auto s = std::make_shared<State>(); TxSession tx; std::string err;
+        TxRequest r = request(48000); r.modeId = "sstv";
+        CHECK(!tx.start(std::make_unique<MemorySink>(s), r, {}, err) && err.find("needs at least") != std::string::npos, "sstv at 48 kHz into a radio is still refused: " << err);
     }
     printf("TX rate: %s (%d failures)\n", failures ? "FAILED" : "passed", failures);
     return failures ? 1 : 0;
