@@ -138,7 +138,7 @@ FcchHit fcchSearchFast(const std::vector<cf>& x, int periods) {
 // length-11 Zadoff-Chu sequence (root 5) on subcarriers 0 - 10 with the cover code S(l). At 1.92 Msps: 128-point symbols, cyclic prefix 10
 // samples for symbols 0 and 7, 9 for the others. The 12 subcarriers sit (k + 1/2) x 15 kHz from the carrier centre, k = -6 .. 5 (the half
 // subcarrier, and the receiver's error, are covered by the frequency search). Returns the folded peak in units of the noise spread.
-float npssSearch(const std::vector<cf>& x, double& foundHz) {
+float npssSearch(const std::vector<cf>& x, double& foundHz, int& foundPos) {
     constexpr double fsN = 1.92e6;
     static std::vector<cf> tpl;
     static std::once_flag once;
@@ -180,10 +180,100 @@ float npssSearch(const std::vector<cf>& x, double& foundHz) {
         for (auto& v : tmp) v = std::fabs(v - med);
         std::nth_element(tmp.begin(), tmp.begin() + (long)T / 2, tmp.end());
         const float mad = std::max(tmp[T / 2], 1e-20f);
-        const float pk = (*std::max_element(fold.begin(), fold.end()) - med) / (1.4826f * mad);
-        if (pk > best) { best = pk; foundHz = fo; }
+        const auto mx = std::max_element(fold.begin(), fold.end());
+        const float pk = (*mx - med) / (1.4826f * mad);
+        if (pk > best) { best = pk; foundHz = fo; foundPos = (int)(mx - fold.begin()); }
     }
     return best;
+}
+
+// The NB-IoT physical cell ID from the narrowband secondary sync signal (36.211 clause 10.2.7.2): subframe 9 of even frames, symbols 3 - 13,
+// all 12 subcarriers, d(n) = b_q(n mod 128) exp(-j 2 pi theta_f n) exp(-j pi u n'(n'+1) / 131), n' = n mod 131, u = ID mod 126 + 3,
+// q = ID / 126 (b_q: Hadamard rows 0, 31, 63, 127), theta_f = 33/132 x (n_f / 2 mod 4). The NPSS gives subframe 5 (sub5, samples at 1.92 Msps
+// from the buffer start, modulo 10 ms) and the frequency (fHz, refined here to 25 Hz). Returns the ID (-1: none clear) and its score in
+// units of the spread of the other IDs' scores.
+int nsssCellId(const std::vector<cf>& x, int sub5, double& fHz, float& score) {
+    constexpr double fsN = 1.92e6;
+    static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
+    static std::vector<std::complex<float>> cand;   // [id * 4 + shift][132]
+    static std::once_flag once;
+    std::call_once(once, [] {
+        static const int hrow[4] = {0, 31, 63, 127};
+        cand.resize(504 * 4 * 132);
+        for (int id = 0; id < 504; id++)
+            for (int sh = 0; sh < 4; sh++)
+                for (int n = 0; n < 132; n++) {
+                    const int u = id % 126 + 3, q = id / 126, np = n % 131, m = n % 128;
+                    const int b = (__builtin_popcount((unsigned)(hrow[q] & m)) & 1) ? -1 : 1;   // Hadamard row hrow[q], column m
+                    const double ph = -2 * kPi * (33.0 / 132.0) * sh * n - kPi * u * np * (np + 1) / 131.0;
+                    cand[((size_t)id * 4 + (size_t)sh) * 132 + (size_t)n] = (float)b * std::polar(1.0f, (float)ph);
+                }
+    });
+    score = 0;
+    const size_t T = 19200;
+    // the frequency to 25 Hz on the NPSS itself (its template: subframe 5 symbols 3 - 13)
+    {
+        static const int S[11] = {1, 1, 1, 1, -1, -1, 1, 1, 1, -1, 1};
+        double bestE = -1, bestF = fHz;
+        for (double f = fHz - 400; f <= fHz + 400; f += 25) {
+            double e = 0;
+            for (size_t s0 = (size_t)sub5; s0 + 1920 < x.size(); s0 += T) {
+                std::complex<double> acc = 0;
+                for (int l = 3; l <= 13; l++) {
+                    const int cp = l == 7 ? 10 : 9;
+                    for (int i = 0; i < 128; i += 2) {
+                        const size_t at = s0 + (size_t)st[l] + (size_t)cp + (size_t)i;
+                        std::complex<double> tv = 0;
+                        for (int n = 0; n <= 10; n++)
+                            tv += (double)S[l - 3] * std::polar(1.0, -kPi * 5 * n * (n + 1) / 11.0 + 2 * kPi * (n - 5.5) * 15e3 * i / fsN);
+                        acc += std::complex<double>(x[at]) * std::conj(tv) * std::polar(1.0, -2 * kPi * f * (double)at / fsN);
+                    }
+                }
+                e += std::norm(acc);
+            }
+            if (e > bestE) { bestE = e; bestF = f; }
+        }
+        fHz = bestF;
+    }
+    // every subframe 9: its 132 resource elements, then every ID's best shift
+    std::vector<double> tot(504, 0.0);
+    Fft fft(128);
+    std::vector<cf> sym(128);
+    int used = 0;
+    for (size_t s9 = (size_t)sub5 + 4 * 1920; s9 + 1920 <= x.size(); s9 += T) {
+        std::vector<std::complex<float>> r(132);
+        for (int l = 3; l <= 13; l++) {
+            const int cp = l == 7 ? 10 : 9;
+            for (int i = 0; i < 128; i++) {
+                const size_t at = s9 + (size_t)st[l] + (size_t)cp + (size_t)i;
+                // the carrier's offset (absolute time, one phase across the subframe), then the half subcarrier (within the symbol)
+                sym[(size_t)i] = x[at] * std::polar(1.0f, (float)(-2 * kPi * fHz * (double)at / fsN - 2 * kPi * 7500.0 * i / fsN));
+            }
+            fft.forward(sym.data());
+            for (int k = 0; k < 12; k++) r[(size_t)(12 * (l - 3) + k)] = sym[(size_t)((k - 6 + 128) % 128)];
+        }
+        used++;
+        for (int id = 0; id < 504; id++) {
+            double bestS = 0;
+            for (int sh = 0; sh < 4; sh++) {
+                const std::complex<float>* d = &cand[((size_t)id * 4 + (size_t)sh) * 132];
+                std::complex<float> acc = 0;
+                for (int n = 0; n < 132; n++) acc += r[(size_t)n] * std::conj(d[n]);
+                bestS = std::max(bestS, (double)std::norm(acc));
+            }
+            tot[(size_t)id] += bestS;
+        }
+    }
+    if (used < 4) return -1;
+    std::vector<double> tmp(tot);
+    std::nth_element(tmp.begin(), tmp.begin() + 252, tmp.end());
+    const double med = tmp[252];
+    for (auto& v : tmp) v = std::fabs(v - med);
+    std::nth_element(tmp.begin(), tmp.begin() + 252, tmp.end());
+    const double mad = std::max(tmp[252], 1e-30);
+    const int best = (int)(std::max_element(tot.begin(), tot.end()) - tot.begin());
+    score = (float)((tot[(size_t)best] - med) / (1.4826 * mad));
+    return score > 12 ? best : -1;
 }
 
 // GMR-1 3G FCCH3 (TS 101 376-5-4 V3.2.1 clause 8.2.1): the same real chirp over +-7.488 kHz, but spanning twelve slots (468 symbols), four
@@ -610,16 +700,23 @@ struct ThurayaReceiver::Impl {
         if (nb.buf.size() < (size_t)(0.2 * 1.92e6)) return;
         nb.active = false;
         double fo = 0;
-        const float pk = npssSearch(nb.buf, fo);
+        int pos = 0;
+        const float pk = npssSearch(nb.buf, fo, pos);
+        int pci = -1;
+        float pciScore = 0;
+        double fFine = fo;
+        if (pk >= 14.f) pci = nsssCellId(nb.buf, ((pos - 412) % 19200 + 19200) % 19200, fFine, pciScore);
         nb.buf.clear(); nb.buf.shrink_to_fit();
         if (pk < 14.f) return;
         for (auto& e : otherSeen)
             if (std::fabs(e.offsetHz - nb.offHz) < 20e3 && e.widthKhz > 100) {
                 char t[160];
-                snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signal (NPSS) found, every 10 ms (%.1f kHz off)", (fo) / 1000);
+                if (pci >= 0) snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signals (NPSS, NSSS) found, physical cell ID %d", pci);
+                else snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signal (NPSS) found, every 10 ms");
                 e.confirmed = t; e.fit = t;
                 char w2[240];
-                snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: its sync signal found", e.freqMhz);
+                if (pci >= 0) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: sync signals found, physical cell ID %d", e.freqMhz, pci);
+                else snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: its sync signal found", e.freqMhz);
                 addEvent(0, 0, w2);
             }
     }

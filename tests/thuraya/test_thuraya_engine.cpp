@@ -97,6 +97,9 @@ int main() {
             if (o.confirmed.find("NPSS") != std::string::npos) { nbFound++; CHECK(std::fabs(o.freqMhz - (kThurayaGenDialHz + 625e3) / 1e6) < 0.01 && o.widthKhz > 150 && o.widthKhz < 200,
                                                                          "NB-NTN carrier at %.4f MHz, %.1f kHz", o.freqMhz, o.widthKhz); }
         CHECK(nbFound == 1, "NB-NTN carrier proved by its NPSS (%d of %zu other signals)", nbFound, t.otherSignals.size());
+        int idOk = 0;
+        for (const auto& o : t.otherSignals) if (o.confirmed.find("physical cell ID " + std::to_string(kThurayaGenNbCellId)) != std::string::npos) idOk++;
+        CHECK(idOk == 1, "NB-NTN physical cell ID %d from the NSSS", kThurayaGenNbCellId);
         // its flat 180 kHz must not pull the 31.25 kHz grid half a channel off (it did: the broadcast carrier then never locked)
         CHECK(t.state == 3 && t.beams.size() == 1 && t.beams[0].si.has3A, "beam decoded beside an NB-NTN carrier (state %d)", t.state);
     }

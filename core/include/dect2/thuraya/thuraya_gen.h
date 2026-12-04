@@ -17,12 +17,14 @@
 // BCCH carrier offset from carrier 480 in channels (0 = -2); modeOpt[2] = 1: the satellite's broadcast latitude (segment 3A) climbs 0.1 degree
 // every 10 s, as an inclined satellite's would (much faster, for tests); modeOpt[3] = the access classes of segment 1A (a set bit bars a
 // class; 0, every class allowed, by default); modeOpt[4] = 1: a 3GPP NB-IoT / NB-NTN downlink (180 kHz, with its NPSS) 625 kHz above the
-// dial frequency (needs 2 Msps or more).
+// dial frequency (needs 2 Msps or more), physical cell ID kThurayaGenNbCellId.
 #pragma once
 #include "dect2/engine/mode_synth.h"
 #include <memory>
 
 namespace dect2 {
+
+constexpr int kThurayaGenNbCellId = 301;   // the NB-IoT test carrier's physical cell ID (q = 2: a cover sequence other than all ones)
 
 constexpr double kThurayaGenDialHz = 1540.0e6;   // carrier 480
 constexpr int kThurayaGenBcchArfcn = 478;

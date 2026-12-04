@@ -394,7 +394,13 @@ private:
             for (int k = 0; k < 12; k++) {
                 std::complex<double> a;
                 if (sf == 5 && l >= 3) { if (k == 11) continue; a = (double)S[l - 3] * std::polar(1.0, -kPi * 5 * k * (k + 1) / 11.0); }
-                else {
+                else if (sf == 9 && l >= 3 && fr % 2 == 0) {   // NSSS, cell ID kThurayaGenNbCellId (36.211 clause 10.2.7.2)
+                    static const int hrow[4] = {0, 31, 63, 127};
+                    const int id = kThurayaGenNbCellId, u = id % 126 + 3, q = id / 126, nn = 12 * (l - 3) + k, np = nn % 131, m = nn % 128;
+                    const double th = 33.0 / 132.0 * (double)((fr / 2) % 4);
+                    const int bq = (__builtin_popcount((unsigned)(hrow[q] & m)) & 1) ? -1 : 1;
+                    a = (double)bq * std::polar(1.0, -2 * kPi * th * nn - kPi * u * np * (np + 1) / 131.0);
+                } else {
                     uint32_t h = (uint32_t)(fr * 7919 + sf * 131 + l * 17 + k);
                     h ^= h >> 16; h *= 0x7feb352du; h ^= h >> 15; h *= 0x846ca68bu; h ^= h >> 16;
                     a = std::complex<double>((h & 1) ? 0.707 : -0.707, (h & 2) ? 0.707 : -0.707);
