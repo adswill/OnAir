@@ -135,6 +135,11 @@ int main() {
         const ThurayaTelemetry h = run(2000000.0, 1500, 12, 8, 1);
         CHECK(std::fabs(h.snrDb - 12) < 1, "Es/N0 12 dB shown as %.1f dB", h.snrDb);
     }
+    {   // the whole beam at Es/N0 0 dB: how many blocks pass in 20 s. The in-burst phase loop is kept light (a faster one follows wrong decisions
+        // at this SNR: about 208 blocks with the old gain, about 244 now)
+        const ThurayaTelemetry t = run(2000000.0, 1500, 0, 20, 0);
+        CHECK(t.blocksOk >= 228, "Es/N0 0 dB, whole beam: %llu blocks in 20 s", (unsigned long long)t.blocksOk);
+    }
     {   // weak: Es/N0 -1 dB and 4 kHz off at 2 Msps: the carrier is found (0.4 dB over the floor), locked, and the system information comes from
         // combining repeats
         const ThurayaTelemetry t = run(2000000.0, 4000, -1, 30, 1);
