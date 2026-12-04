@@ -117,6 +117,19 @@ inline double tetrapolChannelHz(double ccHz, int ccChannel, int channel, int spa
     return ccHz + (double)(channel - ccChannel) * (double)spacingHz;
 }
 
+// Which grant to follow: the clear call (verdict 1) that was heard most recently, within maxAgeS seconds, newer than seenWall, and not on the control
+// channel itself. The list is in order of FIRST sight (a repeated grant of a running call keeps its place), so the first match is not the newest:
+// following it tuned the channel of an older call, which is silent now. Returns an index into acts, or -1.
+inline int tetrapolPickFollow(const std::vector<TetrapolActivation>& acts, int ccChannel, int64_t seenWall, int64_t nowWall, int maxAgeS = 10) {
+    int best = -1;
+    for (size_t i = 0; i < acts.size(); i++) {
+        const TetrapolActivation& a = acts[i];
+        if (a.verdict != 1 || a.channelId < 0 || a.channelId == ccChannel || a.lastWall <= seenWall || nowWall - a.lastWall > maxAgeS) continue;
+        if (best < 0 || a.lastWall > acts[(size_t)best].lastWall) best = (int)i;
+    }
+    return best;
+}
+
 constexpr size_t kTetrapolLogMax = 300;
 constexpr size_t kTetrapolMax = 200;
 constexpr size_t kTetrapolCallsMax = 50;

@@ -465,6 +465,18 @@ int main() {
     CHECK(std::fabs(tetrapolChannelHz(400.0e6, 10, 14, 10000) - 400.04e6) < 1, "10 kHz raster, +4 channels");
     CHECK(std::fabs(tetrapolChannelHz(400.0e6, 10, 6, 12500) - 399.95e6) < 1, "12.5 kHz raster, -4 channels");
     CHECK(tetrapolChannelHz(400.0e6, -1, 6, 10000) < 0, "control channel number unknown");
+    // a French network: control channel 2181 at 390455 kHz, grant on channel 2486 -> 393505 kHz at 10 kHz (the 12.5 kHz raster would give 394267.5)
+    CHECK(std::fabs(tetrapolChannelHz(390455e3, 2181, 2486, 10000) - 393505e3) < 1, "reporter: 2181@390455 kHz, 2486 -> 393505 kHz");
+    CHECK(std::fabs(tetrapolChannelHz(390455e3, 2181, 2486, 12500) - 394267.5e3) < 1, "same grant on 12.5 kHz");
+    {   // which grant is followed: the most recently heard clear one, not the first in the list, and not a stale one
+        auto act = [](int ch, int64_t wall, int verdict) { TetrapolActivation a; a.channelId = ch; a.lastWall = wall; a.verdict = verdict; return a; };
+        std::vector<TetrapolActivation> v = {act(2400, 995, 1), act(2486, 1000, 1)};   // list order = first sight; 2400 sits first but was last heard 5 s earlier
+        CHECK(tetrapolPickFollow(v, 2181, 0, 1001) == 1, "the first list entry is not the newest heard: follow 2486, not 2400");
+        CHECK(tetrapolPickFollow(v, 2181, 0, 1100) < 0, "stale grants (older than 10 s) are not followed");
+        CHECK(tetrapolPickFollow(v, 2181, 1000, 1001) < 0, "already followed (seenWall)");
+        v = {act(2181, 1000, 1), act(2486, 999, 2)};
+        CHECK(tetrapolPickFollow(v, 2181, 0, 1001) < 0, "control channel itself and encrypted calls never");
+    }
     testTables();
     testFrames();
     testStream();
