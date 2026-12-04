@@ -2629,3 +2629,12 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
 - Fixed on the way: a second beam's FCCH moved the frequency grid and pulled the first (locked) beam off; now only the first beam moves it.
 - Tests: thuraya_coding, thuraya_engine (two-beam, weak, clock-error, noise-only cases), thuraya_mode. docs/thuraya.md has the recording command (HackRF, 1540.015625 MHz, 10 Msps).
 - Not done: no real Thuraya recording tested yet (the GBCH half-octet bit order is a reading of the spec); BACH alerts (6PSK) not decoded.
+
+## 2026-12-04 (evening) - Thuraya: real-world robustness (feat51-thuraya)
+- Frame number taken only from a block that carries segment 2A itself (a combined block may hold an older repeat's number).
+- Carrier numbers corrected from the channel assignments: a receiver error over half a channel, or a dial frequency entered wrongly (any distance, e.g. 1 MHz = 32 channels), is caught after three agreeing assignments; the slot must carry the assigned kind of channel, and a slot that started just after the assignment wins.
+- GBCH last half octet learnt from the signal (satellites 5 and 11 carry their Doppler twice), so the spec's open bit order no longer matters.
+- Inverted spectrum (I and Q swapped): failed broadcast bursts are also tried mirrored while nothing decodes; a CRC pass that parses turns the input round in about 1.5 s; a 20 s statistic covers weak signals.
+- 10 Msps captures: the grid offset weighted channels by their excess over the floor, so weak beams lock (-2 dB: 2.3 s, before: never). The frequency error shown follows drift (tested 20 Hz/s).
+- Signal figure is now the broadcast carrier's true Es/N0 (bursts averaged in dB, decision bias calibrated out; within about 1 dB from -3 to 20 dB). The old "best burst" read 3-4 dB high when weak.
+- Checked and harmless: radio sample rates 0.25 - 20 Msps, I/Q gain/phase imbalance and DC, 8-bit samples (tiny to clipped), added tones.
