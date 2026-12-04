@@ -331,7 +331,8 @@ std::string investigateText(const dect2::ThurayaTelemetry& t) {
     s += b;
     s += "\nSignals that are not GMR-1 carriers:\n";
     for (const auto& o : t.otherSignals) {
-        snprintf(b, sizeof b, "  %.4f MHz, %.1f kHz, %.1f dB, seen %d scans (%s)\n", o.freqMhz, o.widthKhz, o.snrDb, o.scans, o.fit.c_str()); s += b;
+        snprintf(b, sizeof b, "  %.4f MHz, %.1f kHz, %.1f dB, seen %d scans (", o.freqMhz, o.widthKhz, o.snrDb, o.scans);
+        s += b + o.fit + ")\n";
     }
     s += "\nGPS broadcast orbit against the almanac:\n";
     for (const auto& g : t.gpsChecks) { snprintf(b, sizeof b, "  PRN %d: %.1f km\n", g.prn, g.diffKm); s += b; }
@@ -417,7 +418,7 @@ void investigateView(const App& a, const dect2::ThurayaTelemetry& t) {
             ImGui::TableNextColumn(); ImGui::Text("%.1f kHz", o.widthKhz);
             ImGui::TableNextColumn(); ImGui::Text("%.1f dB", o.snrDb);
             ImGui::TableNextColumn(); ImGui::Text("%.0f s", o.lastSec - o.firstSec);
-            ImGui::TableNextColumn(); ImGui::TextUnformatted(o.fit.c_str());
+            ImGui::TableNextColumn(); ImGui::TextWrapped("%s", o.fit.c_str());
         }
         ImGui::EndTable();
     }

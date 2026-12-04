@@ -25,7 +25,9 @@
 namespace dect2 {
 
 constexpr int kThurayaGenNbCellId = 301;
-constexpr int kThurayaGenNbValueTag = 7;   // its MIB-NB system information value tag (standalone, access barring off)   // the NB-IoT test carrier's physical cell ID (q = 2: a cover sequence other than all ones)
+constexpr int kThurayaGenNbValueTag = 7;
+constexpr const char* kThurayaGenNbPlmn = "001-01";   // its SIB1-NB network: the 3GPP test network, band 255, tracking area 4321
+constexpr int kThurayaGenNbTac = 4321;   // its MIB-NB system information value tag (standalone, access barring off)   // the NB-IoT test carrier's physical cell ID (q = 2: a cover sequence other than all ones)
 
 constexpr double kThurayaGenDialHz = 1540.0e6;   // carrier 480
 constexpr int kThurayaGenBcchArfcn = 478;

@@ -361,6 +361,72 @@ bool mibNbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, nbiot
     return bestAgree > 0;
 }
 
+// SIB1-NB (36.213 16.4.1.3 - 16.4.1.5.2): with the MIB read (frame number, schedule, deployment, one antenna port), every subframe 4 that
+// carries it is taken: 8 parts per repetition (every other frame for 16 frames), each repetition descrambled from its own first frame,
+// all summed, then CRC24A and the network fields (BCCH-DL-SCH-Message-NB up to the band). sfn0: the buffer's first frame.
+bool sib1NbRead(const std::vector<cf>& x, int sub5, double fHz, int cellId, const nbiot::MibNb& mib, int ports, int sfn0, nbiot::Sib1Nb& out) {
+    constexpr double fsN = 1.92e6;
+    static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
+    const int reps = nbiot::sib1Reps(mib.sib1Sched), tbs = nbiot::sib1Tbs(mib.sib1Sched);
+    if (ports != 1 || reps == 0 || tbs == 0 || sfn0 < 0) return false;
+    const int dataStart = mib.opMode <= 1 ? 3 : 0;
+    int nRe = 0;
+    for (int l = 0; l < 14; l++) for (int k = 0; k < 12; k++) nRe += nbiot::sib1DataRe(l, k, cellId, 1, dataStart);
+    const int E = 8 * 2 * nRe;
+    const size_t T = 19200;
+    const size_t sub0 = (size_t)((sub5 - 9600 + (int)T) % (int)T);
+    std::vector<float> soft((size_t)E, 0.f);
+    std::map<int, std::vector<uint8_t>> scr;   // a repetition's first frame -> its scrambling bits
+    Fft fft(128);
+    std::vector<cf> sym(128);
+    int parts = 0;
+    for (size_t f = 0; sub0 + f * T + 5 * 1920 <= x.size(); f++) {
+        const int nf = (int)((sfn0 + (int)f) % 1024);
+        int rep = 0, sfi = 0;
+        if (!nbiot::sib1Frame(nf, reps, cellId, rep, sfi)) continue;
+        const size_t s4 = sub0 + f * T + 4 * 1920;
+        std::complex<float> g[14][12];
+        for (int l = 0; l <= 13; l++) {
+            const int cp = (l == 0 || l == 7) ? 10 : 9;
+            for (int i = 0; i < 128; i++) {
+                const size_t at = s4 + (size_t)st[l] + (size_t)cp + (size_t)i;
+                sym[(size_t)i] = x[at] * std::polar(1.0f, (float)(-2 * kPi * fHz * (double)at / fsN - 2 * kPi * 7500.0 * i / fsN));
+            }
+            fft.forward(sym.data());
+            for (int k = 0; k < 12; k++) g[l][k] = sym[(size_t)((k - 6 + 128) % 128)];
+        }
+        std::complex<float> h[2] = {0, 0};
+        for (int l = 5; l <= 13; l++)
+            for (int k = 0; k < 12; k++)
+                if (nbiot::nrsRe(l, k, cellId)) h[l / 7] += g[l][k] * std::conj(nbiot::nrsValue(l, k, cellId));
+        const int first = (nf - 2 * sfi + 1024) % 1024;
+        auto it = scr.find(first);
+        if (it == scr.end()) it = scr.emplace(first, nbiot::gold(nbiot::sib1ScramblingInit(cellId, first), E)).first;
+        const auto& c = it->second;
+        int i = 0;
+        float mag = 0;
+        std::vector<std::complex<float>> d;
+        for (int l = 0; l <= 13; l++) {
+            const std::complex<float> hl = h[0] + (h[1] - h[0]) * (float)((l - 5.5) / 7.0);
+            for (int k = 0; k < 12; k++)
+                if (nbiot::sib1DataRe(l, k, cellId, 1, dataStart)) { d.push_back(g[l][k] * std::conj(hl)); mag += std::abs(d.back()); }
+        }
+        const float sc = (float)d.size() * 1.41f / std::max(mag, 1e-30f);
+        for (const auto& v : d) {
+            const size_t q = (size_t)(sfi * 2 * nRe + 2 * i);
+            soft[q] += (c[q] ? -v.real() : v.real()) * sc;
+            soft[q + 1] += (c[q + 1] ? -v.imag() : v.imag()) * sc;
+            i++;
+        }
+        parts++;
+    }
+    if (parts < 8) return false;
+    std::vector<uint8_t> tb;
+    float agree = 0;
+    if (!nbiot::npdschDecode(soft, tbs, tb, agree)) return false;
+    return nbiot::parseSib1Nb(tb, out);
+}
+
 // GMR-1 3G FCCH3 (TS 101 376-5-4 V3.2.1 clause 8.2.1): the same real chirp over +-7.488 kHz, but spanning twelve slots (468 symbols), four
 // times slower. One burst carries four times the energy of the GMR-1 FCCH, so one is enough: the up and the down chirp correlations,
 // paired within +-1.5 kHz of frequency error, against the median + MAD of the pairing score over the whole buffer. Returns the peak in
@@ -782,7 +848,7 @@ struct ThurayaReceiver::Impl {
         std::vector<cf32> out;
         nb.rs.process(m.data(), n, out);
         nb.buf.insert(nb.buf.end(), out.begin(), out.end());
-        if (nb.buf.size() < (size_t)(0.7 * 1.92e6)) return;   // the sync search on the first 0.2 s, the MIB-NB on all of it
+        if (nb.buf.size() < (size_t)(0.8 * 1.92e6)) return;   // the sync search on the first 0.2 s, MIB-NB and SIB1-NB on all of it
         nb.active = false;
         double fo = 0;
         int pos = 0;
@@ -796,20 +862,23 @@ struct ThurayaReceiver::Impl {
         nbiot::MibNb mib;
         int ports = 0, sfn = -1;
         const bool haveMib = pci >= 0 && mibNbRead(nb.buf, sub5, fFine, pci, mib, ports, sfn);
+        nbiot::Sib1Nb sib1;
+        const bool haveSib1 = haveMib && sib1NbRead(nb.buf, sub5, fFine, pci, mib, ports, sfn, sib1);
         nb.buf.clear(); nb.buf.shrink_to_fit();
         if (pk < 14.f) return;
         for (auto& e : otherSeen)
             if (std::fabs(e.offsetHz - nb.offHz) < 20e3 && e.widthKhz > 100) {
-                char t[512];
+                char t[1024];
                 if (haveMib)
-                    snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: physical cell ID %d, master block read (%d antenna port%s, frame %d): %s", pci,
-                             ports, ports == 1 ? "" : "s", sfn, nbiot::mibNbText(mib).c_str());
+                    snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: physical cell ID %d, master block read (%d antenna port%s, frame %d): %s%s%s", pci,
+                             ports, ports == 1 ? "" : "s", sfn, nbiot::mibNbText(mib).c_str(), haveSib1 ? "; SIB1: " : "",
+                             haveSib1 ? nbiot::sib1NbText(sib1).c_str() : "");
                 else if (pci >= 0) snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signals (NPSS, NSSS) found, physical cell ID %d", pci);
                 else snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signal (NPSS) found, every 10 ms");
                 e.confirmed = t; e.fit = t;
-                char w2[640];
-                if (haveMib) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: physical cell ID %d, %s", e.freqMhz, pci,
-                                      nbiot::mibNbText(mib).c_str());
+                char w2[1024];
+                if (haveMib) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: physical cell ID %d, %s%s%s", e.freqMhz, pci,
+                                      nbiot::mibNbText(mib).c_str(), haveSib1 ? "; " : "", haveSib1 ? nbiot::sib1NbText(sib1).c_str() : "");
                 else if (pci >= 0) snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: sync signals found, physical cell ID %d", e.freqMhz, pci);
                 else snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: its sync signal found", e.freqMhz);
                 addEvent(0, 0, w2);

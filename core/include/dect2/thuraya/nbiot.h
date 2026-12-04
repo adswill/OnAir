@@ -43,4 +43,27 @@ MibNb parseMibNb(const std::vector<uint8_t>& b34);
 std::vector<uint8_t> buildMibNb(const MibNb& m);
 std::string mibNbText(const MibNb& m);
 
+// SystemInformationBlockType1-NB on the NPDSCH (36.213 16.4.1.3 - 16.4.1.5.2; 36.211 10.2.3): subframe 4 of every other frame for 16
+// frames, repeated 4, 8 or 16 times in 256 frames; CRC24A, the same convolutional code; each repetition scrambled on its own
+int sib1Reps(int schedulingInfoSib1);
+int sib1Tbs(int schedulingInfoSib1);
+int sib1StartFrame(int reps, int cellId);
+bool sib1Frame(int nf, int reps, int cellId, int& rep, int& sfIndex);   // frame nf carries SIB1 in subframe 4: which repetition, which part
+uint32_t sib1ScramblingInit(int cellId, int nfFirst);                     // 2^15 ((nf mod 61) + 1) + cell ID, nf: the repetition's first frame
+bool sib1DataRe(int l, int k, int cellId, int ports, int dataStart);
+std::vector<uint8_t> npdschEncode(const std::vector<uint8_t>& tb, int E);
+bool npdschDecode(const std::vector<float>& soft, int tbs, std::vector<uint8_t>& tb, float& agree);
+
+struct Sib1Nb {
+    int hsfnMsb = 0;
+    std::vector<std::string> plmns;   // "MCC-MNC"
+    int tac = 0;
+    uint32_t cellIdentity = 0;
+    bool barred = false, intraFreqResel = true, hasPMax = false;
+    int qRxLevMin = -70, qQualMin = -34, pMax = 0, band = 1;
+};
+bool parseSib1Nb(const std::vector<uint8_t>& bits, Sib1Nb& s);   // the BCCH-DL-SCH-Message-NB up to the band
+std::vector<uint8_t> buildSib1Nb(const Sib1Nb& s, int tbs);       // for the test signal
+std::string sib1NbText(const Sib1Nb& s);
+
 }  // namespace dect2::nbiot

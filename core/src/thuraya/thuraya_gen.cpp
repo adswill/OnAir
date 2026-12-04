@@ -398,6 +398,8 @@ private:
                 if (sf == 0) {   // NPBCH and port 2000's NRS (36.211 10.2.4, 10.2.6); the CRS places stay empty (standalone)
                     if (fr != nbFr_) nbSubframe0(fr);
                     a = nbSf0_[(size_t)(l * 12 + k)];
+                } else if (sf == 4 && nbSib1(fr)) {   // SIB1-NB and port 2000's NRS
+                    a = nbSf4_[(size_t)(l * 12 + k)];
                 } else if (sf == 5 && l >= 3) { if (k == 11) continue; a = (double)S[l - 3] * std::polar(1.0, -kPi * 5 * k * (k + 1) / 11.0); }
                 else if (sf == 9 && l >= 3 && fr % 2 == 0) {   // NSSS, cell ID kThurayaGenNbCellId (36.211 clause 10.2.7.2)
                     static const int hrow[4] = {0, 31, 63, 127};
@@ -440,6 +442,35 @@ private:
                 nbSf0_[(size_t)(l * 12 + k)] = std::complex<double>(th[(size_t)i]) * std::complex<double>(re, im);
                 i++;
             }
+    }
+
+    // subframe 4 of frame fr, if it carries SIB1-NB (8 repetitions, TBS 328: schedulingInfoSIB1 4; standalone, one port: 160 REs from
+    // symbol 0); the repetition is scrambled from its first frame
+    bool nbSib1(int64_t fr) {
+        namespace nb = dect2::nbiot;
+        const int id = kThurayaGenNbCellId, nf = (int)(fr % 1024);
+        int rep = 0, sfi = 0;
+        if (!nb::sib1Frame(nf, 8, id, rep, sfi)) return false;
+        if (nbFr4_ == fr) return true;
+        nbFr4_ = fr;
+        if (nbSib1Bits_.empty()) {
+            nb::Sib1Nb sb;
+            sb.plmns = {kThurayaGenNbPlmn}; sb.tac = kThurayaGenNbTac; sb.cellIdentity = 0x0ABCD01u; sb.band = 255; sb.qRxLevMin = -64; sb.qQualMin = -20;
+            nbSib1Bits_ = nb::npdschEncode(nb::buildSib1Nb(sb, nb::sib1Tbs(4)), 8 * 2 * 160);
+        }
+        const auto c = nb::gold(nb::sib1ScramblingInit(id, nf - 2 * sfi), 8 * 2 * 160);
+        nbSf4_.fill(0);
+        int i = 0;
+        for (int l = 0; l <= 13; l++)
+            for (int k = 0; k < 12; k++) {
+                if (nb::nrsRe(l, k, id)) { nbSf4_[(size_t)(l * 12 + k)] = nb::nrsValue(l, k, id); continue; }
+                if (!nb::sib1DataRe(l, k, id, 1, 0)) continue;
+                const size_t q = (size_t)(sfi * 320 + 2 * i);
+                nbSf4_[(size_t)(l * 12 + k)] = std::complex<double>((nbSib1Bits_[q] ^ c[q]) ? -0.70710678 : 0.70710678,
+                                                                    (nbSib1Bits_[q + 1] ^ c[q + 1]) ? -0.70710678 : 0.70710678);
+                i++;
+            }
+        return true;
     }
 
     void put(Carrier& c, int tn, const std::vector<cf>& b) {
@@ -567,7 +598,9 @@ private:
     unsigned access_ = 0;
     bool nbIot_ = false;
     int64_t nbK_ = 0, nbFr_ = -1;
-    std::array<std::complex<double>, 168> nbSf0_{};
+    std::array<std::complex<double>, 168> nbSf0_{}, nbSf4_{};
+    int64_t nbFr4_ = -1;
+    std::vector<uint8_t> nbSib1Bits_;
     std::vector<Carrier> carriers_;
     std::vector<int> roles_;
     float amp_ = 0.12f, sigma_ = 0.f;

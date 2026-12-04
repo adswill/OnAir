@@ -108,6 +108,12 @@ int main() {
                 o.confirmed.find(tag) != std::string::npos && o.confirmed.find("access barring off") != std::string::npos &&
                 o.confirmed.find("SIB1 sent 8 times") != std::string::npos) mibOk++;
         CHECK(mibOk == 1, "NB-NTN master block read (%s)", t.otherSignals.empty() ? "" : t.otherSignals[0].confirmed.c_str());
+        // and its SIB1-NB from subframe 4: the network (test PLMN), band 255 (satellite L-band), tracking area
+        int sibOk = 0;
+        const std::string net = std::string("SIB1: network ") + kThurayaGenNbPlmn + "; band 255", ta = "tracking area " + std::to_string(kThurayaGenNbTac) + ",";
+        for (const auto& o : t.otherSignals)
+            if (o.confirmed.find(net) != std::string::npos && o.confirmed.find(ta) != std::string::npos && o.confirmed.find("cell open") != std::string::npos) sibOk++;
+        CHECK(sibOk == 1, "NB-NTN SIB1 read (%s)", t.otherSignals.empty() ? "" : t.otherSignals[0].confirmed.c_str());
         // its flat 180 kHz must not pull the 31.25 kHz grid half a channel off (it did: the broadcast carrier then never locked)
         CHECK(t.state == 3 && t.beams.size() == 1 && t.beams[0].si.has3A, "beam decoded beside an NB-NTN carrier (state %d)", t.state);
     }

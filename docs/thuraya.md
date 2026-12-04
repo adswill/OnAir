@@ -63,6 +63,9 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     640 ms block): frame number, how it is deployed (standalone, LTE guard band or inside an LTE carrier), access barring on or off,
     system information version, SIB1 repetitions, antenna ports (1 or 2, from the CRC mask), and whether spare bits are set (a newer
     release's field). Channel from the reference signal of port 2000 (one port assumed); read down to about 1.5 dB over the floor.
+    With the master block read (one antenna port), SIB1-NB is read from the same 0.8 s (subframe 4, 36.213 clause 16.4.1.3; CRC24A):
+    the network (MCC-MNC), the band (255 = satellite L-band), tracking area, cell identity, whether the cell is barred, the lowest
+    level a phone may use it at, and the phone power cap if sent. Network fields only; nothing about any phone.
   - GMR-1 3G broadcast carriers: a carrier on the grid with nothing decoded is searched for the GMR-1 3G frequency correction burst
     (FCCH3: the same chirp, twelve timeslots long; TS 101 376-5-4 V3.2.1 clause 8.2.1) every 10 s. One that has it is listed under "not
     known to the decoder" (found down to about 0.5 dB over the floor).
