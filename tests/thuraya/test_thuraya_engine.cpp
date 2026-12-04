@@ -138,13 +138,14 @@ int main() {
         CHECK(both == 1, "two NB-NTN carriers side by side, both read (%s)", t.otherSignals.empty() ? "" : t.otherSignals[0].fit.c_str());
         CHECK(t.state == 3, "beam decoded beside two NB-NTN carriers (state %d)", t.state);
     }
-    {   // a 5G NR cell beside the beam (as NR-NTN on Thuraya-4 would be): the wide signal is searched for SS blocks on the sync raster
-        SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[5] = 1;
+    {   // a 5G NR cell beside the whole beam (as NR-NTN on Thuraya-4 would be): the wide signal is searched for SS blocks on the sync raster.
+        // It touches a stronger GMR-1 carrier at its lower edge: measured at half that carrier's peak, the NR plateau was lost
+        SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 0; c.modeOpt[5] = 1;
         const double rate = 10e6;
         auto syn = makeThurayaSynth(c, rate);
         ThurayaReceiver rx; rx.configure(rate); rx.setDialFreqHz(kThurayaGenDialHz);
         std::vector<cf32> b(65536);
-        for (size_t n = 0; n < (size_t)(6 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        for (size_t n = 0; n < (size_t)(8 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
         ThurayaTelemetry t; rx.telemetry(t, 0);
         int nrOk = 0;
         char want[80];

@@ -782,11 +782,28 @@ struct ThurayaReceiver::Impl {
                 o.fit = "narrow (a tone, a beacon or a spur)";
                 found.push_back(o);
             }
-            double pk = 0, pk2 = 0;
-            for (double f = a; f <= b; f += binHz) if (!nearTone(f)) { pk = std::max(pk, ex8At(f)); pk2 = std::max(pk2, exAt(f)); }
-            const double bar = 0.5 * pk;
-            double lo = b, hi = a;
-            for (double f = a; f <= b; f += binHz) if (!nearTone(f) && exAt(f) > bar && ex8At(f) > bar) { lo = std::min(lo, f); hi = std::max(hi, f); }
+            double pk0 = 0, pk20 = 0;
+            for (double f = a; f <= b; f += binHz) if (!nearTone(f)) { pk0 = std::max(pk0, ex8At(f)); pk20 = std::max(pk20, exAt(f)); }
+            // the strongest thing in the run (its width at half its peak) and, when the run is much wider than that, its plateau: a wide
+            // flat signal (an LTE or NR carrier) touching a stronger narrow one (a GMR-1 carrier beside it) was lost below the half-peak bar
+            struct Cand { double lo, hi, pk, pk2; };
+            std::vector<Cand> cands;
+            {
+                double lo = b, hi = a;
+                for (double f = a; f <= b; f += binHz) if (!nearTone(f) && exAt(f) > 0.5 * pk0 && ex8At(f) > 0.5 * pk0) { lo = std::min(lo, f); hi = std::max(hi, f); }
+                cands.push_back({lo, hi, pk0, pk20});
+                if (hi >= lo && b - a > 150e3 && b - a > 3 * (hi - lo + binHz)) {
+                    std::vector<double> lv;
+                    for (double f = a; f <= b; f += binHz) if (!nearTone(f)) lv.push_back(ex8At(f));
+                    std::nth_element(lv.begin(), lv.begin() + (long)lv.size() / 2, lv.end());
+                    const double plateau = lv[lv.size() / 2];
+                    double lo2 = b, hi2 = a;
+                    for (double f = a; f <= b; f += binHz) if (!nearTone(f) && ex8At(f) > 0.5 * plateau) { lo2 = std::min(lo2, f); hi2 = std::max(hi2, f); }
+                    if (plateau > runBar && hi2 - lo2 > 3 * (hi - lo + binHz)) cands.push_back({lo2, hi2, plateau, plateau});
+                }
+            }
+            for (const Cand& cd : cands) {
+            const double lo = cd.lo, hi = cd.hi, pk = cd.pk, pk2 = cd.pk2;
             if (hi < lo || pk < runBar) continue;
             const double w = hi - lo + binHz, mid = 0.5 * (lo + hi);
             if (std::fabs(mid - sigOff) < 3000 && w < 8000) continue;          // the radio's own DC spike
@@ -817,6 +834,7 @@ struct ThurayaReceiver::Impl {
             o.fit = t;
             found.push_back(o);
             if (w > 40e3) wideRanges.push_back({lo - 8e3, hi + 8e3});
+            }
         }
         auto& list = otherSeen;
         for (const auto& o : found) {

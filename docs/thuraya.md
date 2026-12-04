@@ -74,6 +74,8 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     searched for SS blocks at every point of the global sync raster inside it (N x 1.2 MHz + 50 / 150 / 250 kHz, 38.104 5.4.3.1),
     15 and 30 kHz subcarriers, with the NR mode's own search: PCI, where the SS block is, and its MIB (frame number, barred, whether
     a SIB1 is announced). Needs a sample rate that holds the signal (10 Msps for a 5 MHz carrier).
+    A wide signal that touches a stronger carrier is still found: a stretch of spectrum wider than 150 kHz and much wider than its peak
+    is also measured at half its own median level, not only at half its peak.
   - Any other unknown carrier (1.5 kHz to 3 MHz wide, seen in three scans): measured once from the signal alone, nothing of its
     content read. The symbol rate is the spectral line of |x|^2; the modulation order is the lowest power of x with a line (x^2 BPSK,
     x^4 QPSK or square QAM, x^8 8PSK); twin lines a symbol rate apart in x^4 mark pi/4-QPSK, twin lines in x^2 MSK / GMSK, or

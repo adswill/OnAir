@@ -2698,3 +2698,7 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   port 2001 has port 2000's two symbol shifts swapped). Before, only port 0's channel was used: the cross-check passed only because
   the reference cell sent both ports with nearly the same channel. With port 1 stronger and turned (1.4, 2 rad) the old reading lost
   even the master block in every deployment; now MIB and SIB1 read in all of them, and at 3 dB.
+- Wide signal beside a carrier: with the whole beam on, a 5G NR cell whose lower edge touched a GMR-1 carrier was measured at half
+  that carrier's peak, so the NR plateau fell below the bar and was never searched. Each stretch now also gets a plateau candidate
+  (half its median, when it is over 150 kHz and much wider than its peak). Test: NR found beside the whole beam at 10 Msps (fails
+  without the fix).
