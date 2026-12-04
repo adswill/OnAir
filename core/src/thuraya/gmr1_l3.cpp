@@ -256,6 +256,20 @@ bool parseBcch(const uint8_t* b, SystemInfo& si) {
     return true;
 }
 
+// where a BCCH block's segment sits, and its name ("3A", "2B", "4C"...; "1A" is the header part of a type 1 block)
+std::string bcchSegment(const uint8_t* b, bool& type1, int& start, int& len) {
+    Br r(b, 192);
+    r.u(4);
+    type1 = r.u(1) == 1;
+    start = type1 ? 72 : 8;
+    len = type1 ? 120 : 184;
+    r.pos = start;
+    if (r.u(1) == 0) return "3" + std::string(1, (char)('A' + r.u(4)));
+    if (r.u(1) == 0) return "2" + std::string(1, (char)('A' + r.u(4)));
+    if (r.u(1) == 0) return "4" + std::string(1, (char)('A' + r.u(4)));
+    return "class 111";
+}
+
 // ---- CCCH ----
 const char* rrMessageName(int t) {
     switch (t) {

@@ -81,6 +81,8 @@ struct SystemInfo {
 const char* segmentName(int idx);   // the index used in segmentsSeen
 // Apply one 24-octet BCCH block; returns false when it is not a known system information block
 bool parseBcch(const uint8_t* b24, SystemInfo& si);
+// where a BCCH block's segment sits (bits from the block start) and its name ("3A", "2B", "4C"...; segment 1A of a type 1 block is bits 8 - 71)
+std::string bcchSegment(const uint8_t* b24, bool& type1, int& start, int& len);
 
 // The full TDMA frame number from segment 2A of a block received in frame (SIRFN mod 8 = 2): -1 if not known
 int frameNumber(const SystemInfo& si);

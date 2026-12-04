@@ -87,6 +87,15 @@ struct ThurayaSatTrack {
     bool movedNoted = false;                     // an event said its latitude moves
 };
 
+// a broadcast segment whose content changed (Investigate): the network changing what it tells every terminal (access barring, position
+// policy, neighbours, power control...). A new content counts once it is seen twice.
+struct ThurayaSiChange {
+    double sec = 0;
+    int arfcn = 0;
+    std::string segment;         // "1A", "3I"...
+    std::string before, after;   // the segment's bits, hex
+};
+
 struct ThurayaTelemetry {
     uint64_t seq = 0;
     int state = 0;               // 0 nothing, 1 carriers seen, 2 an FCCH found (frame lock), 3 system information decoded
@@ -115,6 +124,7 @@ struct ThurayaTelemetry {
     std::vector<ThurayaUnknown> unknowns;
     std::vector<ThurayaGpsCheck> gpsChecks;
     std::vector<ThurayaSatTrack> satTracks;
+    std::vector<ThurayaSiChange> siChanges;    // oldest first, at most 100
     gmr1::GpsAlmanac almanac;    // the GPS almanac sent in unused paging slots (the same in every beam)
     std::vector<ThurayaCarrier> carriers;
     std::vector<ThurayaBeam> beams;

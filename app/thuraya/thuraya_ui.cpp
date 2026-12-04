@@ -335,6 +335,11 @@ std::string investigateText(const dect2::ThurayaTelemetry& t) {
     }
     s += "\nGPS broadcast orbit against the almanac:\n";
     for (const auto& g : t.gpsChecks) { snprintf(b, sizeof b, "  PRN %d: %.1f km\n", g.prn, g.diffKm); s += b; }
+    s += "\nBroadcast changes:\n";
+    for (const auto& c : t.siChanges) {
+        snprintf(b, sizeof b, "  %.0f s carrier %d segment %s: %s -> %s\n", c.sec, c.arfcn, c.segment.c_str(), c.before.c_str(), c.after.c_str());
+        s += b;
+    }
     s += "\nNot known to the decoder:\n";
     for (const auto& u : t.unknowns) {
         snprintf(b, sizeof b, "  %s: %llu (carrier %d)%s%s\n", u.what.c_str(), (unsigned long long)u.count, u.arfcn, u.rawHex.empty() ? "" : " raw ", u.rawHex.c_str());
@@ -423,6 +428,21 @@ void investigateView(const App& a, const dect2::ThurayaTelemetry& t) {
             if (g.diffKm < 20) ImGui::TextColored(pal::okGreen(), "%s", tr("agree"));
             else if (g.diffKm < 100) ImGui::TextColored(pal::warnAmber(), "%s", tr("loose (an old almanac?)"));
             else ImGui::TextColored(pal::badRed(), "%s", tr("disagree"));
+        }
+        ImGui::EndTable();
+    }
+    ImGui::SeparatorText(tr("Broadcast changes"));
+    if (t.siChanges.empty()) ImGui::TextDisabled("%s", tr("none: every beam broadcasts what it did in its first minute"));
+    else if (ImGui::BeginTable("##thsc", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerH)) {
+        ImGui::TableSetupColumn(tr("At")); ImGui::TableSetupColumn(tr("Carrier")); ImGui::TableSetupColumn(tr("Segment"));
+        ImGui::TableSetupColumn(tr("Before / after (bits, hex)"), ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableHeadersRow();
+        for (auto it = t.siChanges.rbegin(); it != t.siChanges.rend(); ++it) {
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn(); ImGui::Text("%.0f s", it->sec);
+            ImGui::TableNextColumn(); ImGui::Text("%d", it->arfcn);
+            ImGui::TableNextColumn(); ImGui::TextUnformatted(it->segment.c_str());
+            ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::Text("%s\n%s", it->before.c_str(), it->after.c_str()); ImGui::PopFont();
         }
         ImGui::EndTable();
     }

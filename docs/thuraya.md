@@ -29,6 +29,13 @@ every carrier of the spot beam you are in, and the receiver works on all of them
 - **Investigate** (a page of its own, with a Copy report button): what can be measured about the network itself.
   - Satellites: each beam's satellite number and the position the network broadcasts for it, and broadcast carriers of other satellites
     listed as "also here" (a second satellite answering in the same area shows up here).
+  - Does each satellite move? The range of the position its beams broadcast (segment 3A sends the latitude in 0.1 degree steps) and its
+    broadcast carrier's frequency every 30 s for up to 24 h, with an event once the latitude moves. An inclined satellite moves north
+    and south once a day (Thuraya-2, also at 44 E, is inclined about 8 - 9 degrees); Thuraya-4 should stay at 0. The receiver's own
+    drift is in the frequency too.
+  - Broadcast changes: every form of each broadcast segment seen in a beam's first minute is known (some segments rotate); after that a
+    new form seen twice is listed with its bits before and after, and an event says so. A segment that keeps changing is listed five
+    times, then marked as such. Access barring, position policy, neighbours or power control changing during a recording show here.
   - Position policy. Every Thuraya phone puts its GPS position in its first access message, before any ciphering (GMR-1 04.008 clause
     4.3.1.3). The network decides from it whether to serve the phone. Shown:
     - what each beam asks for: position reporting required, optional, off, or "GPS forbidden", and how often phones must report

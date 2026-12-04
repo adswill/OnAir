@@ -14,6 +14,7 @@
 #include <deque>
 #include <mutex>
 #include <map>
+#include <set>
 #include <mutex>
 
 namespace dect2 {
@@ -363,6 +364,44 @@ struct ThurayaReceiver::Impl {
     bool gpsWarned[33] = {};
 
     // a message or segment the decoder does not know: counted per kind, the first one announced as an event
+    // broadcast segments by carrier and name: every form seen in the first minute (a network may rotate several forms of one segment,
+    // neighbour lists for one) is known; after that, a new form seen twice is a change
+    struct SegState { std::vector<std::string> known; std::string cand; double firstSec = 0; int changes = 0; };
+    std::map<std::pair<int, std::string>, SegState> segSeen;
+    std::set<int> accessNoted;   // beams whose access was looked at once (the event above; later changes are in the change list)
+    static std::string bitsHex(const uint8_t* b, int start, int len) {
+        std::string h;
+        for (int i = 0; i < len; i += 4) {
+            int v = 0;
+            for (int k = 0; k < 4; k++) { const int bit = start + i + k; v = v << 1 | (i + k < len ? (b[bit >> 3] >> (7 - (bit & 7))) & 1 : 0); }
+            h += "0123456789ABCDEF"[v];
+        }
+        return h;
+    }
+    void noteSegment(int arfcn, const uint8_t* b) {
+        bool type1; int start, len;
+        const std::string name = gmr1::bcchSegment(b, type1, start, len);
+        auto check = [&](const std::string& seg, int form, const std::string& hex) {
+            if (seg == "2A") return;                       // holds the frame number
+            SegState& st = segSeen[{arfcn * 4 + form, seg}];
+            if (st.known.empty()) { st.known.push_back(hex); st.firstSec = now; return; }
+            if (std::find(st.known.begin(), st.known.end(), hex) != st.known.end()) return;
+            if (now - st.firstSec < 60) { if (st.known.size() < 16) st.known.push_back(hex); return; }
+            if (hex != st.cand) { st.cand = hex; return; }  // seen once: wait for a second
+            st.cand.clear();
+            ThurayaSiChange ch; ch.sec = now; ch.arfcn = arfcn; ch.segment = seg; ch.before = st.known.back(); ch.after = hex;
+            if (st.known.size() < 16) st.known.push_back(hex); else st.known.back() = hex;
+            // a segment that keeps changing holds something live (a counter, a time): listed five times, then once more as such
+            if (++st.changes > 6) return;
+            if (st.changes == 6) { ch.segment = seg + " keeps changing (no longer listed)"; ch.after.clear(); }
+            tel.siChanges.push_back(ch);
+            if (tel.siChanges.size() > 100) tel.siChanges.erase(tel.siChanges.begin());
+            if (st.changes < 6) addEvent(arfcn, 0, "the network changed broadcast segment " + seg + " (before and after in the Investigate list)");
+        };
+        if (type1) check("1A", 0, bitsHex(b, 8, 64));
+        check(name, type1 ? 1 : 2, bitsHex(b, start, len));   // a type 1 block holds a shorter form of a segment: kept apart
+    }
+
     void noteUnknown(int arfcn, const std::string& what, const std::string& raw) {
         for (auto& u : tel.unknowns) if (u.what == what) { u.count++; u.lastSec = now; if (!raw.empty()) u.rawHex = raw; return; }
         if (tel.unknowns.size() >= 40) return;
@@ -416,13 +455,13 @@ struct ThurayaReceiver::Impl {
         gridKnown = false; gridShift = 0; gridCand = 1e9; addDb = 0.6f;
         noLockUntil.clear();
         pendingAssign.clear(); shiftVotes.clear(); chanShift = 0; invert = false; invertFlips = 0; mirrorProven = false;
-        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false);
+        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear();
     }
 
     void clearResults() {
         beams.clear(); events.clear(); cbchTexts.clear();
         ThurayaTelemetry z; tel = z;
-        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false);
+        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear();
         for (auto& c : chans) {
             ThurayaCarrier z2; z2.role = c->tel.role; c->tel = z2;
             c->beam = -1;
@@ -1004,6 +1043,25 @@ struct ThurayaReceiver::Impl {
                 const bool had2A = bm.si.has2A;
                 parseBcch(d.octets.data(), bm.si);
                 bm.lastSec = now;
+                noteSegment(c.arfcn, d.octets.data());
+                // unusual access: a test cell, a barred beam, or ordinary phones (classes 0 - 9) barred while special classes are not
+                if (bm.si.has1A && !accessNoted.count(c.arfcn)) {
+                    accessNoted.insert(c.arfcn);
+                    const int ac = bm.si.accessClasses;
+                    std::string w;
+                    if (bm.si.testCell) w += "a test cell (only test terminals may use it); ";
+                    if (bm.si.cellBarred) w += "barred to all terminals; ";
+                    if ((ac & 0x3FF) == 0x3FF && (ac & 0xF800) != 0xF800) {
+                        static const char* sp[5] = {"operator use", "security services", "public utilities", "emergency services", "operator staff"};
+                        w += "ordinary phones barred, open to:";
+                        for (int k = 11; k <= 15; k++) if (!(ac >> k & 1)) { w += " "; w += sp[k - 11]; w += ","; }
+                        w.back() = ';'; w += " ";
+                    } else if (ac & 0x3FF) {
+                        char q[80]; snprintf(q, sizeof q, "%d of the 10 ordinary access classes barred; ", __builtin_popcount((unsigned)(ac & 0x3FF)));
+                        w += q;
+                    }
+                    if (!w.empty()) { w.resize(w.size() - 2); addEvent(c.arfcn, 0, "unusual access on this beam: " + w); }
+                }
                 if (!bm.si.unknownSegment.empty()) {
                     std::string hex;
                     for (int i = 0; i < 24; i++) { char h[4]; snprintf(h, sizeof h, "%02X", d.octets[(size_t)i]); hex += h; }

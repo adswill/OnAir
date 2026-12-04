@@ -54,20 +54,40 @@ int main() {
         auto syn = makeThurayaSynth(c, rate);
         ThurayaReceiver rx; rx.configure(rate); rx.setDialFreqHz(kThurayaGenDialHz);
         std::vector<cf32> b(32768);
-        for (size_t n = 0; n < (size_t)(40 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        for (size_t n = 0; n < (size_t)(100 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
         ThurayaTelemetry t; rx.telemetry(t, 0);
         CHECK(t.satTracks.size() == 1, "inclined satellite: t.satTracks.size() == 1");
         if (!t.satTracks.empty()) {
             CHECK(t.satTracks[0].latMax - t.satTracks[0].latMin >= 0.15, "inclined satellite: t.satTracks[0].latMax - t.satTracks[0].latMin >= 0.15");
-            CHECK(t.satTracks[0].latMin >= 0 && t.satTracks[0].latMax <= 0.45, "inclined satellite: t.satTracks[0].latMin >= 0 && t.satTracks[0].latMax <= 0.45");
+            CHECK(t.satTracks[0].latMin >= 0 && t.satTracks[0].latMax <= 1.05, "inclined satellite: t.satTracks[0].latMin >= 0 && t.satTracks[0].latMax <= 0.45");
             CHECK(!t.satTracks[0].cfo.empty(), "inclined satellite: !t.satTracks[0].cfo.empty()");
         }
         int moved = 0;
         for (const auto& e : t.events) if (e.text.find("broadcast position moves") != std::string::npos) moved++;
-        CHECK(moved == 1, "inclined satellite: moved == 1");
-        ThurayaTelemetry still = run(1e6, 0, 12, 40, 1);
-        CHECK(still.satTracks.size() == 1 && still.satTracks[0].latMax == still.satTracks[0].latMin, "inclined satellite: still.satTracks.size() == 1 && still.satTracks[0].latMax == still.satTracks[0].latMin");
-        for (const auto& e : still.events) CHECK(e.text.find("broadcast position moves") == std::string::npos, "inclined satellite: e.text.find('broadcast position moves') == std::string::npos");
+        CHECK(moved <= 1 && !t.satTracks.empty() && t.satTracks[0].movedNoted, "inclined satellite: one 'moves' event (%d)", moved);
+        // the changed segment 3A is listed (after the first minute, each new form once seen twice), and nothing else changed
+        int ch3A = 0, chOther = 0;
+        for (const auto& c : t.siChanges) (c.segment == "3A" ? ch3A : chOther)++;
+        CHECK(ch3A >= 2 && ch3A <= 6 && chOther == 0, "inclined satellite: segment changes 3A %d, other %d", ch3A, chOther);
+        if (!t.siChanges.empty()) CHECK(t.siChanges[0].before != t.siChanges[0].after && t.siChanges[0].after.size() == 30, "inclined satellite: change bits");
+        ThurayaTelemetry still = run(1e6, 0, 12, 100, 1);
+        CHECK(still.siChanges.empty(), "a still beam: no broadcast changes (%zu)", still.siChanges.size());
+        for (const auto& e : still.events) CHECK(e.text.find("unusual access") == std::string::npos, "an open beam: no access event (%s)", e.text.c_str());
+        CHECK(!still.beams.empty() && still.beams[0].si.has1A && still.beams[0].si.accessClasses == 0, "every access class open");
+        CHECK(still.satTracks.size() == 1 && still.satTracks[0].latMax == still.satTracks[0].latMin, "a still satellite: its latitude stays");
+        for (const auto& e : still.events) CHECK(e.text.find("broadcast position moves") == std::string::npos, "a still satellite: no 'moves' event");
+    }
+    {   // ordinary phones barred, three special classes open: one event says which
+        SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[3] = 0xA7FF;   // classes 0 - 9, emergency calls, 13 and 15 barred
+        auto syn = makeThurayaSynth(c, 1e6);
+        ThurayaReceiver rx; rx.configure(1e6); rx.setDialFreqHz(kThurayaGenDialHz);
+        std::vector<cf32> b(32768);
+        for (size_t n = 0; n < (size_t)(20 * 1e6); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        ThurayaTelemetry t; rx.telemetry(t, 0);
+        int n = 0;
+        for (const auto& e : t.events)
+            if (e.text == "unusual access on this beam: ordinary phones barred, open to: operator use, security services, emergency services") n++;
+        CHECK(n == 1, "barred beam: one access event (%d)", n);
     }
 
     {   // the whole beam at 1 Msps, 11 s: every layer

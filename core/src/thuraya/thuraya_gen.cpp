@@ -36,10 +36,10 @@ unsigned westTenths(double east) { double w = -east; while (w < 0) w += 360; ret
 
 void header(Bw& w, bool type1) { w.u(0, 4); w.u(type1 ? 1 : 0, 1); w.u(0, 2); w.u(0, 1); }
 
-void seg1A(Bw& w) {
+void seg1A(Bw& w, unsigned access = 0) {
     w.u(1, 3); w.u(2, 4);           // class 2 / 3 versions
     w.u(0, 5); w.s(0, 6); w.s(0, 8);
-    w.u(3, 2); w.u(0xFFFF, 16); w.u(0, 1);
+    w.u(3, 2); w.u(access, 16); w.u(0, 1);   // access classes (0: every class allowed; a set bit bars a class)
     w.u(4, 4); w.u(0, 1); w.u(0, 1); w.u(1, 1); w.u(0, 1); w.u(0, 11);   // GBCH present
 }
 
@@ -84,12 +84,12 @@ void gbchMessage(int64_t fn, uint8_t o[14]) {
 void neighbour(Bw& w, int arfcn, int stn, int rel) { w.u((unsigned)arfcn, 11); w.u((unsigned)stn, 5); w.u((unsigned)rel, 3); }
 
 // one of the eight system information blocks of the rotation
-void siBlock(int idx, int64_t fn, uint8_t out[24], int lac = kThurayaGenLac, int satLatTenths = 0) {
+void siBlock(int idx, int64_t fn, uint8_t out[24], int lac = kThurayaGenLac, int satLatTenths = 0, unsigned access = 0) {
     std::memset(out, 0, 24);
     Bw w(out);
     switch (idx % 8) {
     case 0: {   // type 1: 1A + 3A
-        header(w, true); seg1A(w);
+        header(w, true); seg1A(w, access);
         w.u(0, 1); w.u(0, 4);
         const int mcc = kThurayaGenMcc, mnc = kThurayaGenMnc;
         w.u((unsigned)(((mcc / 10) % 10) << 4 | (mcc / 100)), 8);
@@ -114,7 +114,7 @@ void siBlock(int idx, int64_t fn, uint8_t out[24], int lac = kThurayaGenLac, int
         break;
     }
     case 2: {   // type 1: 1A + 3I
-        header(w, true); seg1A(w);
+        header(w, true); seg1A(w, access);
         w.u(0, 1); w.u(9, 4);
         w.u(0, 2); w.u(1, 4); w.u((unsigned)kThurayaGenBcchArfcn, 11); w.u(0, 5);
         w.u(30, 8); w.u(50, 8); w.u(60, 8); w.u(20, 8); w.u(1, 1);   // almanac on the PCH
@@ -128,7 +128,7 @@ void siBlock(int idx, int64_t fn, uint8_t out[24], int lac = kThurayaGenLac, int
         break;
     }
     case 4: {   // type 1: 1A + 3J
-        header(w, true); seg1A(w);
+        header(w, true); seg1A(w, access);
         w.u(0, 1); w.u(10, 4);
         const double off[6][2] = {{2.1, 0.0}, {1.0, 1.9}, {-1.0, 1.9}, {-2.1, 0.0}, {-1.0, -1.9}, {1.0, -1.9}};
         for (auto& o : off) { w.s((int)std::lround(o[0] * 10), 9); w.s((int)std::lround(-o[1] * 10), 9); }
@@ -308,6 +308,7 @@ public:
     ThurayaSynth(const SynthConfig& cfg, double rate) : rate_(rate), cfg_(cfg), noise_(7), rng_(12345) {
         scenario_ = std::clamp(cfg.modeOpt[0], 0, 3);
         inclined_ = cfg.modeOpt[2] != 0;
+        access_ = (unsigned)cfg.modeOpt[3] & 0xFFFF;
         const int bOff = cfg.modeOpt[1] ? cfg.modeOpt[1] : -2;
         const int base = 480;
         struct Plan { int off; int role; };
@@ -407,7 +408,7 @@ private:
             put(c, 8, modulateBurst(BurstType::Dc2, encodeDc2(g)[(size_t)(fn & 1)]));
         }
         if (m8 == 0) { put(c, 0, fcchBurst()); return; }
-        if (m8 == 2) { siBlock((int)(cycle % 8), fn, o, lac, inclined_ ? (int)std::min<int64_t>(F / 250, 120) : 0); put(c, 0, modulateBurst(BurstType::Bcch, encodeBcch(o))); return; }
+        if (m8 == 2) { siBlock((int)(cycle % 8), fn, o, lac, inclined_ ? (int)std::min<int64_t>(F / 250, 120) : 0, access_); put(c, 0, modulateBurst(BurstType::Bcch, encodeBcch(o))); return; }
         bool have = false;
         if (m8 == 4) { if (cycle % 2) ccchPaging3(o, rng_, almIdx_); else ccchPaging(o, rng_); have = true; }
         else if (m8 == 6 && cycle % 4 == 1) { ccchAssignment(o, 485, 6, 1); have = true; }
@@ -494,6 +495,7 @@ private:
     int almIdx_ = 0;
     int scenario_ = 0;
     bool inclined_ = false;
+    unsigned access_ = 0;
     std::vector<Carrier> carriers_;
     std::vector<int> roles_;
     float amp_ = 0.12f, sigma_ = 0.f;
