@@ -100,6 +100,7 @@ struct BankBase {
     virtual void setMaxCarriers(int n) = 0;
     virtual void setCpuBudget(double f) = 0;
     virtual void setPriorsAbs(std::vector<double> hz, bool only) = 0;
+    virtual void setKnownAbs(std::vector<double> hz) = 0;
     virtual std::string startRecording(int id, const std::string& dir) = 0;
     virtual void stopRecording(int id) = 0;
     virtual void setLoadOverride(double v) = 0;
@@ -126,6 +127,7 @@ template <class Rx, class Tel> struct Bank : BankBase {
     void setMaxCarriers(int n) override { b.setMaxCarriers(n); }
     void setCpuBudget(double f) override { b.setCpuBudget(f); }
     void setPriorsAbs(std::vector<double> hz, bool only) override { b.setPriorsAbs(std::move(hz), only); }
+    void setKnownAbs(std::vector<double> hz) override { b.setKnownAbs(std::move(hz)); }
     std::string startRecording(int id, const std::string& dir) override { return b.startRecording(id, dir); }
     void stopRecording(int id) override { b.stopRecording(id); }
     void setLoadOverride(double v) override { b.setLoadOverride(v); }
