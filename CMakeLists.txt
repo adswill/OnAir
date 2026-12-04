@@ -472,6 +472,7 @@ target_include_directories(dect2core PRIVATE third_party/uat_fec)
 target_sources(dect2core PRIVATE core/src/tv/media_probe.cpp core/src/tv/videogen_params.cpp core/src/tv/videogen_overlay.cpp core/src/tv/videogen.cpp core/src/tv/videogen_hub.cpp core/src/tv/videogen_rtmp.cpp core/src/tv/ts_remux.cpp
                                  core/src/tv/dvb_modes.cpp core/src/tv/ts_udp_in.cpp)   # live UDP transport-stream input of the transmitters (ts_udp_in.h); its tab "Digital Television Mode Selector" (dvb_modes.h)
 set_source_files_properties(core/src/tv/videogen_overlay.cpp PROPERTIES INCLUDE_DIRECTORIES "${ONAIR_ROOT}/third_party/imgui")
+set_source_files_properties(core/src/ham/ham_sstv_editor.cpp PROPERTIES INCLUDE_DIRECTORIES "${ONAIR_ROOT}/third_party/imgui")
 set_source_files_properties(third_party/uat_fec/fec.c third_party/uat_fec/decode_rs_char.c third_party/uat_fec/init_rs_char.c
   core/src/uat/uat_fec_bridge.c core/src/uat/uat_decode.c PROPERTIES LANGUAGE C)
 file(GLOB DECT2_ATSC3_SYNTH_SRC CONFIGURE_DEPENDS core/src/atsc3/atsc3_synth*.cpp)
@@ -3865,6 +3866,9 @@ if(DECT2_BUILD_TESTS)
       target_compile_definitions(${t} PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
     endif()
   endforeach()
+  if(TARGET test_ham_sstveditor)   # reads a bundled font from the source tree
+    target_compile_definitions(test_ham_sstveditor PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
+  endif()
   if(TARGET test_multitone_real)
     target_compile_definitions(test_multitone_real PRIVATE DECT2_SOURCE_DIR="${ONAIR_ROOT}")
   endif()
