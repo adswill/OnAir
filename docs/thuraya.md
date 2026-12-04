@@ -1,0 +1,69 @@
+# Thuraya (GMR-1)
+
+Receive only. Thuraya satellite phone downlink (satellite to phone), 1525 - 1559 MHz, ETSI GMR-1 (TS 101 376): carriers on a 31.25 kHz grid
+(f = 1525 MHz + 31.25 kHz x carrier number), pi/4-CQPSK at 23.4 ksymbol/s, 40 ms frames of 24 timeslots. One capture of a few MHz holds
+every carrier of the spot beam you are in, and the receiver works on all of them at once.
+
+## What it shows
+
+- **Beams**: every broadcast carrier found, with its system information. That includes the network (MCC, MNC), location area, and the
+  satellite position and beam centre that segment 3A sends. You also get the neighbour beams, the cell broadcast carrier, the radio link
+  timeout and the power control tables. The frame number comes from segment 2A.
+- **Carriers**: every active carrier in the capture with its role (broadcast, traffic, signalling), signal to noise, frequency error and the
+  busy timeslots. Busy voice timeslots are counted as calls.
+- **Events**:
+  - paging, with the number of terminals paged but never the identities
+  - immediate assignments (channel type, carrier, timeslots, timing and frequency correction), rejects with their cause and wait time
+  - cell broadcast pages
+  - call setup and release in the clear: SDCCH, FACCH3, FACCH6 and FACCH9 LAPSat frames, call control, mobility and radio resource
+    messages, causes in words
+- **Cell broadcast**: the texts, page by page (GSM 7-bit alphabet).
+
+Never shown: voice, short messages (only the fact that one was sent), IMSI / TMSI / IMEI, and ciphered blocks (counted only). Nothing tries to
+break the A5-GMR ciphers.
+
+## Weak signals
+
+- FCCH (the frequency correction chirp) is found by correlation with the up and down chirps, folded over three repeats, with a CFAR
+  threshold. A carrier is added once it stands 0.6 dB over the noise.
+- A carrier is first locked provisionally. It becomes a broadcast carrier after three more chirps at the predicted place or one block with
+  a good CRC.
+- BCCH blocks that fail are summed with earlier ones that repeat the same segment (every 8 or 16 blocks). Failed paging blocks are summed
+  the same way. A sum is accepted only when the CRC passes, the message parses, and the re-encoded bits agree with every burst that went
+  into it.
+- Traffic carriers take their timing, frame number and frequency error from their beam's broadcast carrier. They need no FCCH of their own.
+
+On the test signal (Es/N0 per carrier), the FCCH and the system information come through at about -1 dB, assignments at about 0 dB and
+paging at 3 - 4 dB.
+
+## In the app
+
+Pick Thuraya in the mode list (Satellites). Tune the middle of the beam's carriers (1540 MHz on the test signal). Use 0.25 Msps or more: 2 - 10
+Msps takes in more of the beam. Decoder: the most carriers followed at once (more carriers cost more CPU), and Clear results. Results (events,
+cell broadcast texts, counters) are saved with the other results files.
+
+## Recording
+
+Any L-band patch for 1525 - 1559 MHz (an Inmarsat patch works; a GPS antenna filters this band out), pointed at the satellite. Thuraya-4
+is at 44 E. For example, with a HackRF:
+
+```bash
+hackrf_transfer -r thuraya.cs8 -f 1540000000 -s 10000000 -a 1 -l 32 -g 20 -n 600000000
+```
+
+This takes 60 s at 10 Msps, centre 1540 MHz. Then open the file in OnAir with the file source. If the carriers are elsewhere in the band, a
+quick look at the waterfall shows them: about 30 kHz wide, in groups, with the broadcast carrier always on.
+
+## Test signal
+
+The synthetic source plays one made-up spot beam:
+- a broadcast carrier: FCCH, eight system information segments, paging, assignments, a reject and a two-page cell broadcast
+- two voice carriers: calls with setup and release in the clear, then ciphered
+- a signalling carrier: SDCCH and data bursts
+
+Scenarios: the whole beam, broadcast carrier only, noise only. Simulated signals only: no real Thuraya recording has been tested yet.
+
+## Sources
+
+ETSI TS 101 376 (GMR-1) parts 4-x and 5-x: frame structure, bursts, channel coding, layer 3. The osmo-gmr project (Sylvain Munaut, AGPL)
+was read for orientation only; no code was copied. Code: core/src/thuraya. Tests: `thuraya_coding`, `thuraya_engine`, `thuraya_mode`.

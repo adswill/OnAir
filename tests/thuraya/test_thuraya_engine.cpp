@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
+// Thuraya (GMR-1) receiver on the engine's test signal (a made-up spot beam: broadcast carrier, paging, assignments, a reject, a two-page cell
+// broadcast, calls with clear call setup, SDCCH and data): system information fields, events, cell broadcast texts, clear signalling,
+// frequency errors, sample rates, weak signals (repeats combined), noise only (nothing found), results save / load, clear, too low a rate.
+#include "dect2/thuraya/thuraya_gen.h"
+#include "dect2/thuraya/thuraya_rx.h"
+#include "dect2/thuraya/thuraya_tel.h"
+#include "dect2/source/source.h"
+#include <cmath>
+#include <string>
+#include <vector>
+using namespace dect2;
+#include "../common/test_util.h"
+
+static ThurayaTelemetry run(double rate, double cfo, double snr, double secs, int scenario = 0, ThurayaReceiver* keep = nullptr) {
+    SynthConfig c; c.cfoHz = cfo; c.snrDb = snr; c.modeOpt[0] = scenario;
+    auto syn = makeThurayaSynth(c, rate);
+    ThurayaReceiver local; ThurayaReceiver& rx = keep ? *keep : local;
+    rx.configure(rate);
+    rx.setDialFreqHz(kThurayaGenDialHz);
+    std::vector<cf32> b(32768);
+    for (size_t n = 0; n < (size_t)(secs * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+    ThurayaTelemetry t; rx.telemetry(t, 0); return t;
+}
+
+static bool hasEvent(const ThurayaTelemetry& t, int kind, const char* text) {
+    for (const auto& e : t.events) if (e.kind == kind && e.text.find(text) != std::string::npos) return true;
+    return false;
+}
+
+static bool siOk(const ThurayaTelemetry& t) {
+    if (t.beams.empty()) return false;
+    const auto& b = t.beams.front();
+    const auto& s = b.si;
+    return b.arfcn == kThurayaGenBcchArfcn && s.has1A && s.has2A && s.has3A && s.has3I && s.mcc == kThurayaGenMcc && s.mnc == kThurayaGenMnc &&
+           s.lac == kThurayaGenLac && std::fabs(s.satLonEast - kThurayaGenSatLonEast) < 0.05 && std::fabs(s.beamLat - kThurayaGenBeamLat) < 0.05 &&
+           std::fabs(s.beamLonEast - kThurayaGenBeamLonEast) < 0.05 && b.fn >= 0 && s.neighbours.size() == 6 && s.neighbours[0].arfcn == 466 &&
+           s.neighbours[4].arfcn == -1 && s.cbchArfcn == kThurayaGenBcchArfcn && s.radioLinkTimeout == 36 && s.powerControl.size() == 20;
+}
+
+int main() {
+    {   // the whole beam at 1 Msps, 11 s: every layer
+        const ThurayaTelemetry t = run(1000000.0, -1500, 15, 11);
+        CHECK(t.state == 3 && std::fabs(t.cfoHz + 1500) < 60, "lock: state %d, frequency error %.0f Hz (-1500)", t.state, t.cfoHz);
+        CHECK(siOk(t), "system information of the beam");
+        CHECK(t.bcchBlocks >= 20 && t.pages >= 20 && t.assignments >= 10 && t.rejects >= 1, "blocks: %llu BCCH, %llu pages, %llu assignments, %llu rejects",
+              (unsigned long long)t.bcchBlocks, (unsigned long long)t.pages, (unsigned long long)t.assignments, (unsigned long long)t.rejects);
+        CHECK(hasEvent(t, 2, "TCH3 (voice) on carrier 485") && hasEvent(t, 2, "SDCCH (frames xx00) on carrier 492"), "assignments decoded");
+        CHECK(hasEvent(t, 3, "reject cause 2, wait 15 s"), "reject decoded");
+        CHECK(t.cbchTexts.size() == 2 && hasEvent(t, 4, "page 1/2") && hasEvent(t, 4, "page 2/2") && hasEvent(t, 4, "Nothing here is real"), "cell broadcast: %zu texts", t.cbchTexts.size());
+        CHECK(hasEvent(t, 5, "FACCH9 in the clear") && hasEvent(t, 5, "CC RELEASE, cause 16 normal call clearing"), "FACCH9 release in the clear");
+        CHECK(hasEvent(t, 5, "SDCCH in the clear") && hasEvent(t, 5, "MM AUTHENTICATION REQUEST") && hasEvent(t, 5, "RR CIPHERING MODE COMMAND"), "SDCCH in the clear");
+        CHECK(hasEvent(t, 5, "FACCH3 in the clear") && hasEvent(t, 5, "CC CALL PROCEEDING") && hasEvent(t, 5, "CC CONNECT"), "FACCH3 call setup in the clear");
+        CHECK(t.cipheredBlocks >= 5 && t.voiceBursts >= 300 && t.dataBursts >= 300, "traffic: %llu ciphered, %llu voice, %llu data bursts",
+              (unsigned long long)t.cipheredBlocks, (unsigned long long)t.voiceBursts, (unsigned long long)t.dataBursts);
+        CHECK(t.activeCalls >= 3 && t.activeCalls <= 7, "%d busy channels", t.activeCalls);
+        bool roles = false;
+        for (const auto& c : t.carriers) if (c.arfcn == kThurayaGenBcchArfcn && c.role == 1 && c.locked) roles = true;
+        CHECK(roles && t.carriers.size() == 4, "%zu carriers, broadcast carrier found", t.carriers.size());
+        // privacy: no paging identity is ever printed
+        bool idFree = true;
+        for (const auto& e : t.events) if (e.kind == 1 && e.text.find("identities not shown") == std::string::npos) idFree = false;
+        CHECK(idFree, "paging events carry no identities");
+    }
+    for (double cfo : {4000.0, -5500.0}) {
+        const ThurayaTelemetry t = run(2000000.0, cfo, 12, 6, 1);
+        CHECK(t.state == 3 && std::fabs(t.cfoHz - cfo) < 80 && siOk(t), "cfo %.0f: state %d, measured %.0f", cfo, t.state, t.cfoHz);
+    }
+    { const ThurayaTelemetry t = run(250000.0, 1500, 15, 6, 0); CHECK(t.state == 3 && siOk(t), "250 ksps: state %d", t.state); }
+    {   // weak: Es/N0 1 dB, the system information comes from combining repeats
+        const ThurayaTelemetry t = run(1000000.0, 800, 1, 24, 1);
+        CHECK(t.state == 3 && t.bcchBlocks >= 15 && t.bcchCombined >= 5 && siOk(t), "Es/N0 1 dB: state %d, %llu BCCH blocks (%llu combined)", t.state,
+              (unsigned long long)t.bcchBlocks, (unsigned long long)t.bcchCombined);
+    }
+    {   // noise only: nothing
+        const ThurayaTelemetry t = run(1000000.0, 0, 10, 8, 2);
+        CHECK(t.state <= 1 && t.beams.empty() && t.events.empty() && t.blocksOk == 0, "noise only: state %d, %zu events", t.state, t.events.size());
+    }
+    { ThurayaReceiver rx; rx.configure(200000.0); CHECK(!rx.ready(), "too low a rate is refused"); }
+    {   // results file: save, load into a fresh receiver, clear
+        ThurayaReceiver rx; const ThurayaTelemetry t = run(1000000.0, 0, 20, 5, 1, &rx);
+        const std::string blob = rx.saveResults();
+        ThurayaReceiver rx2; rx2.configure(1000000.0);
+        CHECK(rx2.loadResults(blob), "results load");
+        ThurayaTelemetry l; rx2.telemetry(l, 0);
+        CHECK(l.events.size() == t.events.size() && l.blocksOk == t.blocksOk && l.cbchTexts == t.cbchTexts, "loaded %zu events (saved %zu)", l.events.size(), t.events.size());
+        CHECK(!rx2.loadResults("not a results blob"), "damaged blob refused");
+        rx2.clearResults(); ThurayaTelemetry z; rx2.telemetry(z, 0); CHECK(z.events.empty() && z.blocksOk == 0, "clear");
+    }
+    return testSummary("thuraya_engine");
+}

@@ -3176,3 +3176,23 @@ case 911: {
     { Table tb({"Utc", "Time Sec", "Sync", "Base", "Blocks", "Crc Ok", "Hex", "Ascii"}); int n = 0; for (auto it = t.frames.rbegin(); it != t.frames.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.sync), cell(e.base), cell(e.blocks), cell(e.crcOk), cell(e.hex), cell(e.ascii)}); } if (n) addTable(o, "Frames", tb); }
     break;
 }
+case 912: {
+    const auto& t = rx.thuraya; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Dial Mhz", t.dialMhz);
+    cardIf(o, "Ppm", t.ppm);
+    cardIf(o, "Carriers Seen", t.carriersSeen);
+    cardIf(o, "Carriers Active", t.carriersActive);
+    cardIf(o, "Bcch Blocks", t.bcchBlocks);
+    { Table tb({"Arfcn", "Freq Mhz", "Offset Hz", "Snr Db", "Role", "Cfo Hz", "Burst Snr Db", "Last Text"}); int n = 0; for (auto it = t.carriers.rbegin(); it != t.carriers.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.arfcn), cell(e.freqMhz), cell(e.offsetHz), cell(e.snrDb), cell(e.role), cell(e.cfoHz), cell(e.burstSnrDb), cell(e.lastText)}); } if (n) addTable(o, "Carriers", tb); }
+    { Table tb({"Arfcn", "Fn", "Last Sec"}); int n = 0; for (auto it = t.beams.rbegin(); it != t.beams.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.arfcn), cell(e.fn), cell(e.lastSec)}); } if (n) addTable(o, "Beams", tb); }
+    { Table tb({"Utc", "Time Sec", "Arfcn", "Kind", "Text"}); int n = 0; for (auto it = t.events.rbegin(); it != t.events.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.arfcn), cell(e.kind), cell(e.text)}); } if (n) addTable(o, "Events", tb); }
+    { Table tb({"Item"}); int n = 0; for (auto it = t.cbchTexts.rbegin(); it != t.cbchTexts.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e)}); } if (n) addTable(o, "Cbch Texts", tb); }
+    break;
+}

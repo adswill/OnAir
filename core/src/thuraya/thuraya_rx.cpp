@@ -1,0 +1,979 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
+// Thuraya (GMR-1) downlink receiver. See thuraya_rx.h.
+#include "dect2/thuraya/thuraya_rx.h"
+#include "dect2/thuraya/gmr1_l1.h"
+#include "dect2/thuraya/gmr1_phy.h"
+#include "dect2/dsp/exact_resampler.h"
+#include "dect2/dsp/fftutil.h"
+#include "dect2/results/results_io.h"
+#include <algorithm>
+#include <chrono>
+#include <cmath>
+#include <deque>
+#include <mutex>
+#include <map>
+#include <mutex>
+
+namespace dect2 {
+
+using namespace gmr1;
+
+namespace {
+
+constexpr double kPi = 3.14159265358979323846;
+constexpr int kFrameSamples = kFrameSyms * kSps;   // 3744
+constexpr int kSlotSamples = kSlotSyms * kSps;     // 156
+constexpr double kPublishSec = 0.25;
+constexpr double kScanSec = 0.5;
+
+int64_t wallNow() { return (int64_t)std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count(); }
+
+// how well soft bits agree with a re-encoded block (0.5 = not at all): a combined decode must agree with each burst on its own
+double agreement(const Soft& soft, const Bits& bits) {
+    if (soft.size() != bits.size() || soft.empty()) return 0;
+    size_t a = 0;
+    for (size_t i = 0; i < soft.size(); i++) a += ((soft[i] > 0) == (bits[i] == 0));
+    return (double)a / (double)soft.size();
+}
+
+constexpr int kFcchPeriod = 8 * kFrameSamples;   // the FCCH repeats every 8 frames
+constexpr int kAcqPeriods = 3;                   // acquisition folds this many repeats (about 1 s of signal)
+
+// FCCH acquisition over a whole buffer: FFT correlations with the up and the down chirp, folded over kAcqPeriods repeats (the chirp
+// comes back every 8 frames), the two peaks paired (their spacing is the frequency error), and a detection threshold taken from the
+// noise of the folded correlation itself (median + 10 x MAD) rather than a fixed level: weak beams are found as long as the chirp
+// stands above its own background.
+FcchHit fcchSearchFast(const std::vector<cf>& x, int periods) {
+    static std::vector<cf> up, dn;
+    static int n0 = 0;
+    static std::once_flag once;
+    std::call_once(once, [] {
+        n0 = (int)std::ceil(2.5 * kSps);
+        const int n1 = (int)std::floor(114.5 * kSps);
+        for (int i = n0; i <= n1; i++) {
+            const double t = (double)i / kSps - 58.5;
+            const double p = 2 * kPi * 0.32 * t * t / 117.0;
+            up.push_back(cf((float)std::cos(p), (float)std::sin(p)));
+            dn.push_back(cf((float)std::cos(p), (float)-std::sin(p)));
+        }
+    });
+    FcchHit h;
+    const size_t L = up.size();
+    const size_t T = (size_t)kFcchPeriod;
+    if (x.size() < (size_t)periods * T + L + 512) return h;
+    int N = 1;
+    while ((size_t)N < x.size() + L) N <<= 1;
+    Fft fft(N);
+    std::vector<cf> X(x.begin(), x.end()); X.resize((size_t)N);
+    fft.forward(X.data());
+    auto corr = [&](const std::vector<cf>& ref) {
+        std::vector<cf> R((size_t)N);
+        for (size_t i = 0; i < L; i++) R[i] = ref[i];
+        fft.forward(R.data());
+        for (int i = 0; i < N; i++) R[(size_t)i] = X[(size_t)i] * std::conj(R[(size_t)i]);
+        fft.inverse(R.data());
+        return R;   // R[s] = N * sum x[s + i] conj(ref[i])
+    };
+    const auto cu = corr(up), cd = corr(dn);
+    const size_t n = x.size() - L;
+    // normalise by the mean power of the whole buffer (at low SNR that is the noise: the folded statistic is then a plain SNR)
+    double pw = 0;
+    for (const cf& v : x) pw += std::norm(v);
+    pw = std::max(pw / (double)x.size(), 1e-30);
+    const double sc = 1.0 / ((double)N * std::sqrt((double)L * pw));
+    // fold: index j in [0, T + 256) collects positions j + p T
+    constexpr size_t kPair = 400;
+    const size_t W = T + kPair + 8;
+    std::vector<float> fu(W, 0.f), fd(W, 0.f);
+    for (int p = 0; p < periods; p++)
+        for (size_t j = 0; j < W; j++) {
+            const size_t s = j + (size_t)p * T;
+            if (s >= n) break;
+            fu[j] += (float)(std::abs(cu[s]) * sc); fd[j] += (float)(std::abs(cd[s]) * sc);
+        }
+    // pair: the up peak at j with the strongest down peak within +-kPair samples (sliding maximum): +-6.2 kHz of frequency error
+    std::vector<float> score(T, 0.f);
+    std::vector<int> partner(T, 0);
+    {
+        std::deque<size_t> dq;
+        size_t hi = 0;
+        for (size_t j = 0; j < T; j++) {
+            const size_t lo = j >= kPair ? j - kPair : 0;
+            while (hi < W && hi <= j + kPair) { while (!dq.empty() && fd[dq.back()] <= fd[hi]) dq.pop_back(); dq.push_back(hi); hi++; }
+            while (!dq.empty() && dq.front() < lo) dq.pop_front();
+            score[j] = fu[j] + fd[dq.front()];
+            partner[j] = (int)dq.front();
+        }
+    }
+    std::vector<float> tmp(score);
+    std::nth_element(tmp.begin(), tmp.begin() + (long)tmp.size() / 2, tmp.end());
+    const float med = tmp[tmp.size() / 2];
+    for (auto& v : tmp) v = std::fabs(v - med);
+    std::nth_element(tmp.begin(), tmp.begin() + (long)tmp.size() / 2, tmp.end());
+    const float mad = std::max(tmp[tmp.size() / 2], 1e-9f);
+    size_t bj = 0;
+    for (size_t j = 1; j < T; j++) if (score[j] > score[bj]) bj = j;
+    h.peak = (score[bj] - med) / (1.4826f * mad);
+    if (h.peak < 10.f) return h;
+    const size_t bd = (size_t)partner[bj];
+    auto refine = [&](const std::vector<float>& c, size_t i) {
+        if (i == 0 || i + 1 >= c.size()) return (double)i;
+        const double a = c[i - 1], b = c[i], dd = c[i + 1], den = a - 2 * b + dd;
+        return den < 0 ? (double)i + std::clamp(0.5 * (a - dd) / den, -0.5, 0.5) : (double)i;
+    };
+    const double su = refine(fu, bj), sd = refine(fd, bd);
+    // the newest repeat that lies wholly inside the buffer
+    int p = periods - 1;
+    while (p > 0 && (size_t)(0.5 * (su + sd)) + (size_t)p * T + L >= x.size()) p--;
+    h.start = 0.5 * (su + sd) - n0 + (double)p * T;
+    h.cfoHz = 0.5 * (sd - su) / kChanRate * (0.64 / 117.0 * kSymRate * kSymRate);
+    h.found = true;
+    return h;
+}
+
+// burst types tried in the slot scan, the strongest unique words first
+const BurstType kScanTypes[] = {BurstType::Nt9Facch, BurstType::Nt9Data, BurstType::Nt6Facch, BurstType::Nt6Data, BurstType::Dc6,
+                                BurstType::Sdcch0, BurstType::Sdcch1, BurstType::Sdcch2, BurstType::Sdcch3, BurstType::Dc2,
+                                BurstType::Nt3Facch0, BurstType::Nt3Facch1, BurstType::Nt3Speech};
+
+float scanThreshold(BurstType t) {
+    switch (t) {
+    case BurstType::Nt3Speech: return 0.86f;   // 6 symbols: a high bar
+    case BurstType::Nt3Facch0: case BurstType::Nt3Facch1: return 0.86f;
+    case BurstType::Dc2: return 0.82f;
+    default: return 0.72f;
+    }
+}
+
+struct SlotState {               // per carrier and timeslot: blocks waiting for their partners
+    std::vector<Soft> facch;     // FACCH3 blocks (96 bits each), same unique word type
+    int facchType = -1;
+    int64_t lastFrame = -10;
+    Soft sd[4]; int64_t sdFrame[4] = {-10, -10, -10, -10};   // SDCCH first halves per subchannel
+    Soft dc2; int64_t dc2Frame = -10;
+    double lastTraffic = -100;
+    double hits = 0;             // bursts seen lately (decays by half a second): a slot is busy only with a steady stream of them
+    double hitsAt = 0;
+    int kind = 0;                // 1 voice, 2 data, 3 signalling
+    Soft grp[4];    // FACCH3 blocks by B = FN mod 4 (when the frame number is known)
+    int64_t grpFrame[4] = {-10, -10, -10, -10};
+};
+
+struct Chan {
+    int idx = 0;                 // grid index (channel k of the capture)
+    int arfcn = 0;
+    double offHz = 0;            // centre against the capture centre
+    int bin = 0;
+    double residHz = 0;
+    ExactResampler rs;
+    std::vector<cf> rsOut;
+    double ncoPh = 0;
+    double cfoHz = 0;            // removed by the NCO on top of residHz
+    std::vector<cf> hist;        // matched filter history
+    std::vector<cf> buf;         // matched-filtered samples at 93.6 kHz
+    int64_t base = 0;            // absolute index of buf[0]
+    int64_t t0 = 0;              // absolute index of this carrier's first sample
+    int64_t produced = 0;
+    // state
+    int role = 0;
+    bool locked = false;
+    double frameRef = 0;         // absolute sample index of the PC6d start of an FCCH frame (BCCH carriers) / a frame start (others)
+    int64_t nextFrame = 0;       // next frame (relative to frameRef) to work on
+    int fcchMiss = 0, acqTries = 0;
+    double lastGoodSec = 0;      // the last block that passed its CRC
+    int leader = -1;             // traffic carriers: the broadcast carrier (grid index) whose timing, frame number and frequency error they follow
+    bool provisional = false;    // FCCH found, not confirmed yet (by more FCCHs or a BCCH block)
+    int provHits = 0, provTries = 0;
+    double cfoPre = 0;
+    std::deque<Soft> bcchHist;   // recent BCCH bursts (soft bits) for combining repeats of the same block
+    std::deque<Soft> dc6Hist;    // recent DC6 bursts that failed (cell broadcast and repeated messages come back)
+    double nextAcqSec = 0;
+    double cfoFixAt = 0;         // samples before this index were mixed with the old offset
+    double cfoBefore = 0;
+    int64_t fnBase = -1;         // FN of frame 0 (relative to frameRef), from segment 2A
+    float powerDb = -200, snrDb = 0;
+    double lastActiveSec = 0;
+    ThurayaCarrier tel;
+    SlotState slots[24];
+    int beam = -1;               // index into beams (BCCH carriers)
+};
+
+} // namespace
+
+struct ThurayaReceiver::Impl {
+    std::mutex procMu, telMu;
+    std::function<void(const std::string&)> log;
+    double fs = 0, sigOff = 0, dialHz = 0;
+    bool isReady = false, wallClock = false;
+    int maxCarriers = 24;
+    // channeliser
+    int NF = 0, M = 0, H = 0;
+    double binHz = 0, fo = 0;
+    std::unique_ptr<Fft> fftBig, fftSmall;
+    std::vector<cf> inBuf, work, small;
+    size_t inFill = 0;
+    std::vector<cf> Hf;          // channel filter over M bins (with the delay)
+    int64_t blocks = 0;
+    double absPos = 0;           // absolute 93.6 kHz sample count of the channel streams
+    // spectrum
+    std::vector<double> psd;
+    int psdN = 0;
+    double gridShift = 0;        // measured offset of the carrier grid (receiver frequency error), Hz
+    bool gridKnown = false;
+    double now = 0, nextScan = kScanSec, nextPublish = kPublishSec;
+    std::vector<std::unique_ptr<Chan>> chans;
+    std::vector<ThurayaBeam> beams;
+    std::deque<ThurayaEvent> events;
+    std::deque<std::string> cbchTexts;
+    CbchAssembler cbch;
+    ThurayaTelemetry tel;        // counters live here
+    std::vector<cf> lastSyms;
+    float bestSnr = 0;
+    double lastBcchOk = -100;
+    std::vector<float> spectrumDb;
+    double spectrumStart = 0;
+    uint64_t seq = 0;
+    ThurayaTelemetry pub;
+
+    void addEvent(int arfcn, int kind, const std::string& text) {
+        ThurayaEvent e;
+        e.utc = wallClock ? wallNow() : 0;
+        e.timeSec = now; e.arfcn = arfcn; e.kind = kind; e.text = text;
+        events.push_front(e);
+        while (events.size() > kThurayaEventsMax) events.pop_back();
+        if (log) log("Thuraya " + std::to_string(arfcn) + ": " + text);
+    }
+
+    void configure(double rate) {
+        fs = rate;
+        isReady = fs >= thurayaTuning().minSampleRate - 1;
+        if (!isReady) return;
+        NF = 512;
+        while (NF < (1 << 18) && fs / NF > 1000.0) NF <<= 1;
+        binHz = fs / NF;
+        M = 64;
+        while (M < NF && binHz * M < 100e3) M <<= 1;
+        H = NF / 2;
+        fo = binHz * M;
+        fftBig = std::make_unique<Fft>(NF);
+        fftSmall = std::make_unique<Fft>(M);
+        inBuf.assign((size_t)NF, cf());
+        work.assign((size_t)NF, cf());
+        small.assign((size_t)M, cf());
+        // channel filter: flat to 18 kHz, raised-cosine to zero at 36 kHz, delayed by M / 4 output samples (overlap-save validity)
+        Hf.assign((size_t)M, cf());
+        for (int j = -M / 2; j < M / 2; j++) {
+            const double f = std::fabs(j * binHz);
+            double g = f <= 18e3 ? 1 : f >= 36e3 ? 0 : 0.5 + 0.5 * std::cos(kPi * (f - 18e3) / 18e3);
+            const double ph = -2 * kPi * j * 0.25;
+            Hf[(size_t)((j + M) % M)] = cf((float)(g * std::cos(ph) / NF), (float)(g * std::sin(ph) / NF));
+        }
+        psd.assign((size_t)NF, 0.0);
+        resetState();
+    }
+
+    void resetState() {
+        inFill = 0; blocks = 0; absPos = 0; psdN = 0;
+        std::fill(psd.begin(), psd.end(), 0.0);
+        chans.clear();
+        now = 0; nextScan = kScanSec; nextPublish = kPublishSec;
+        gridKnown = false; gridShift = 0;
+    }
+
+    void clearResults() {
+        beams.clear(); events.clear(); cbchTexts.clear();
+        ThurayaTelemetry z; tel = z;
+        for (auto& c : chans) {
+            ThurayaCarrier z2; z2.role = c->tel.role; c->tel = z2;
+            c->beam = -1;
+            if (c->locked && c->role == 1 && !c->provisional) {   // a beam still received starts again with empty system information
+                ThurayaBeam bm; bm.arfcn = c->arfcn;
+                beams.push_back(bm);
+                c->beam = (int)beams.size() - 1;
+            }
+        }
+        publish();
+    }
+
+    // ---- channel grid ----
+    double chanCentre(int k) const {
+        // with a dial frequency: carrier N sits at 1525 MHz + 31.25 kHz N; the grid index k is the carrier number then
+        if (dialHz > 0) return arfcnToHz(k) - dialHz + gridShift + sigOff;
+        return k * kChanSpacing + gridShift + sigOff;
+    }
+    int arfcnOf(int k) const { return dialHz > 0 && k >= 1 && k <= 1087 ? k : 0; }
+
+    void gridRange(int& k0, int& k1) const {
+        const double half = fs / 2 - 40e3;
+        if (dialHz > 0) {
+            k0 = (int)std::ceil((dialHz - sigOff - half - gridShift - kDownlinkBaseHz) / kChanSpacing);
+            k1 = (int)std::floor((dialHz - sigOff + half - gridShift - kDownlinkBaseHz) / kChanSpacing);
+            k0 = std::max(k0, 1); k1 = std::min(k1, 1087);
+        } else {
+            k0 = (int)std::ceil((-sigOff - half - gridShift) / kChanSpacing);
+            k1 = (int)std::floor((-sigOff + half - gridShift) / kChanSpacing);
+        }
+    }
+
+    double binPower(double centreHz, double halfW) const {
+        double p = 0;
+        const int b0 = (int)std::ceil((centreHz - halfW) / binHz), b1 = (int)std::floor((centreHz + halfW) / binHz);
+        for (int b = b0; b <= b1; b++) p += psd[(size_t)(((b % NF) + NF) % NF)];
+        return p / std::max(1, b1 - b0 + 1);
+    }
+
+    void scanChannels() {
+        if (psdN == 0) return;
+        // the grid offset (the receiver's frequency error): the shift that puts the most power into the channel centres
+        bool locked = false;
+        for (auto& c : chans) if (c->locked && c->role == 1) locked = true;
+        if (!locked) {
+            double best = -1, bestShift = 0;
+            const double saved = gridShift;
+            for (double s = -15625; s < 15625; s += std::max(binHz, 250.0)) {
+                gridShift = s;
+                int k0, k1; gridRange(k0, k1);
+                std::vector<double> pw;
+                // a carrier's power sits in its middle (RRC, 0.35 roll-off: 15.8 kHz each side), the gaps between carriers are low: the centre
+                // against both edges, symmetric so that no shift is favoured
+                for (int k = k0; k <= k1; k++) {
+                    const double cc = chanCentre(k);
+                    pw.push_back(binPower(cc, 8e3) - 0.5 * (binPower(cc + 15625, 2.5e3) + binPower(cc - 15625, 2.5e3)));
+                }
+                double sh = 0;
+                for (double v : pw) sh += std::max(0.0, v);
+                if (sh > best) { best = sh; bestShift = s; }
+            }
+            gridShift = best > 0 ? bestShift : saved;
+            gridKnown = best > 0;
+            if (std::fabs(gridShift - saved) > 1.0)
+                for (auto& c : chans) if (!c->locked) { retune(*c); c->base += (int64_t)c->buf.size(); c->buf.clear(); }   // old samples were mixed elsewhere
+        }
+        int k0, k1; gridRange(k0, k1);
+        std::vector<std::pair<double, int>> pw;
+        std::vector<double> all;
+        spectrumDb.clear();
+        spectrumStart = (dialHz > 0 ? dialHz : 0) + chanCentre(k0) - sigOff;
+        for (int k = k0; k <= k1; k++) {
+            const double p = binPower(chanCentre(k), 12e3);
+            pw.push_back({p, k});
+            all.push_back(p);
+            spectrumDb.push_back((float)(10 * std::log10(p + 1e-30)));
+        }
+        if (all.empty()) return;
+        std::vector<double> sorted = all;
+        std::sort(sorted.begin(), sorted.end());
+        const double floor = sorted[sorted.size() / 5];
+        int active = 0;
+        for (auto& [p, k] : pw) {
+            const double snr = 10 * std::log10(std::max(p / std::max(floor, 1e-30), 1e-6));
+            Chan* c = find(k);
+            // the spectrum is averaged over about 2 s (thousands of FFTs): a carrier 0.5 dB above the floor is already certain
+            if (snr > 1) active++;
+            if (c) { c->powerDb = (float)(10 * std::log10(p + 1e-30)); c->snrDb = (float)snr; if (snr > 0.6) c->lastActiveSec = now; }
+        }
+        tel.carriersSeen = (int)pw.size();
+        tel.carriersActive = active;
+        // add the strongest active carriers not watched yet
+        std::sort(pw.begin(), pw.end(), [](auto& a, auto& b) { return a.first > b.first; });
+        for (auto& [p, k] : pw) {
+            if ((int)chans.size() >= maxCarriers) break;
+            const double snr = 10 * std::log10(std::max(p / std::max(floor, 1e-30), 1e-6));
+            if (snr < 0.6) break;
+            if (find(k)) continue;
+            addChan(k, (float)snr);
+        }
+        // drop carriers quiet for 15 s (not broadcast carriers)
+        chans.erase(std::remove_if(chans.begin(), chans.end(), [&](const std::unique_ptr<Chan>& c) {
+            return c->role != 1 && now - c->lastActiveSec > 15;
+        }), chans.end());
+    }
+
+    Chan* find(int k) { for (auto& c : chans) if (c->idx == k) return c.get(); return nullptr; }
+
+    void addChan(int k, float snr) {
+        auto c = std::make_unique<Chan>();
+        c->idx = k; c->arfcn = arfcnOf(k);
+        retune(*c);
+        c->rs.configure(fo, kChanRate, 8);
+        c->t0 = (int64_t)std::llround(absPos);
+        c->base = c->t0;
+        c->snrDb = snr; c->lastActiveSec = now;
+        c->nextAcqSec = now + 0.4;
+        chans.push_back(std::move(c));
+    }
+
+    void retune(Chan& c) {
+        c.offHz = chanCentre(c.idx);
+        c.bin = (int)std::lround(c.offHz / binHz);
+        c.residHz = c.offHz - c.bin * binHz;
+    }
+
+    // ---- input ----
+    void feed(const cf32* x, size_t n) {
+        if (!isReady) return;
+        while (n > 0) {
+            const size_t need = (size_t)NF - inFill;
+            const size_t take = std::min(need, n);
+            std::copy(x, x + take, inBuf.begin() + (long)inFill);
+            inFill += take; x += take; n -= take;
+            if (inFill == (size_t)NF) {
+                block();
+                std::copy(inBuf.begin() + H, inBuf.end(), inBuf.begin());
+                inFill = (size_t)(NF - H);
+            }
+        }
+    }
+
+    void block() {
+        std::copy(inBuf.begin(), inBuf.end(), work.begin());
+        fftBig->forward(work.data());
+        psdN++;
+        const double a = std::max(1.0 / psdN, (H / fs) / 2.0);   // a running mean, then an average over about 2 s
+        for (int i = 0; i < NF; i++) psd[(size_t)i] += a * (std::norm(work[(size_t)i]) / ((double)NF * NF) - psd[(size_t)i]);
+        const double dt = H / fs;
+        now += dt;
+        for (auto& cp : chans) extract(*cp);
+        absPos += H / fs * kChanRate;
+        blocks++;
+        for (auto& cp : chans) process(*cp);
+        if (now >= nextScan) { scanChannels(); nextScan = now + kScanSec; }
+        if (now >= nextPublish) { publish(); nextPublish = now + kPublishSec; }
+    }
+
+    void extract(Chan& c) {
+        for (int j = -M / 2; j < M / 2; j++) {
+            const int b = ((c.bin + j) % NF + NF) % NF;
+            small[(size_t)((j + M) % M)] = work[(size_t)b] * Hf[(size_t)((j + M) % M)];
+        }
+        fftSmall->inverse(small.data());
+        const float sgn = ((int64_t)c.bin * blocks) & 1 ? -1.f : 1.f;
+        for (int i = M / 2; i < M; i++) small[(size_t)i] *= sgn;
+        c.rsOut.clear();
+        c.rs.process(small.data() + M / 2, (size_t)(M / 2), c.rsOut);
+        // fine mix (grid remainder + measured offset), then the matched filter
+        const auto& h = rrcTaps();
+        const size_t L = h.size();
+        const double w = -2 * kPi * (c.residHz + c.cfoHz) / kChanRate;
+        if (c.hist.size() != L) c.hist.assign(L, cf());
+        for (const cf& v0 : c.rsOut) {
+            const cf v = v0 * cf((float)std::cos(c.ncoPh), (float)std::sin(c.ncoPh));
+            c.ncoPh += w;
+            if (c.ncoPh > kPi) c.ncoPh -= 2 * kPi; else if (c.ncoPh < -kPi) c.ncoPh += 2 * kPi;
+            std::rotate(c.hist.begin(), c.hist.begin() + 1, c.hist.end());
+            c.hist.back() = v;
+            cf a;
+            for (size_t i = 0; i < L; i++) a += c.hist[i] * h[L - 1 - i];
+            c.buf.push_back(a);
+        }
+        c.produced += (int64_t)c.rsOut.size();
+    }
+
+    // ---- per carrier ----
+    double bufIdx(const Chan& c, double absIdx) const { return absIdx - (double)c.base; }
+
+    void process(Chan& c) {
+        const int64_t end = c.base + (int64_t)c.buf.size();
+        if (!c.locked) {
+            // a broadcast carrier from another beam's frame lock? try the FCCH on our own data first
+            const size_t acqLen = (size_t)(kAcqPeriods * kFcchPeriod + 1024);
+            if (now >= c.nextAcqSec && c.buf.size() >= acqLen) {
+                std::vector<cf> seg(c.buf.end() - (long)acqLen, c.buf.end());
+                const FcchHit h = fcchSearchFast(seg, kAcqPeriods);
+                c.acqTries++;
+                if (h.found) {
+                    const double abs = (double)(end - (int64_t)seg.size()) + h.start;
+                    lockBroadcast(c, abs, h.cfoHz);
+                } else {
+                    c.nextAcqSec = now + (c.acqTries < 4 ? 0.5 : 10.0);
+                    if (c.acqTries >= 2 && c.role == 0) c.role = 2;
+                }
+            }
+            if (!c.locked && c.role == 2) followBeamTiming(c);
+        }
+        if (c.locked && c.leader >= 0) {
+            // follow the broadcast carrier: its timing (the sample clock drifts), its frame number and its frequency error
+            const Chan* L = find(c.leader);
+            if (L && L->locked && !L->provisional) {
+                c.frameRef = L->frameRef;
+                c.fnBase = L->fnBase;
+                if (std::fabs(L->cfoHz - c.cfoHz) > 2) {
+                    c.cfoBefore = L->cfoHz - c.cfoHz; c.cfoFixAt = (double)end; c.cfoHz = L->cfoHz;
+                }
+            } else { c.locked = false; c.leader = -1; c.tel.role = 0; }
+        }
+        if (c.locked) runFrames(c, end);
+        // keep about nine frames
+        const size_t keep = (size_t)(kAcqPeriods * kFcchPeriod + 2 * kFrameSamples);
+        if (c.buf.size() > keep + (size_t)kFrameSamples) {
+            const size_t drop = c.buf.size() - keep;
+            c.buf.erase(c.buf.begin(), c.buf.begin() + (long)drop);
+            c.base += (int64_t)drop;
+        }
+    }
+
+    void followBeamTiming(Chan& c) {
+        // traffic carriers take the frame timing of a locked broadcast carrier (frames are aligned across a beam's carriers)
+        for (auto& o : chans) {
+            if (o.get() == &c || !o->locked || o->role != 1 || o->provisional) continue;
+            c.locked = true;
+            c.leader = o->idx;
+            c.frameRef = o->frameRef;
+            c.cfoBefore = o->cfoHz - c.cfoHz;   // what the samples already buffered still carry
+            c.cfoHz = o->cfoHz;   // the same receiver error
+            c.cfoFixAt = (double)(c.base + (int64_t)c.buf.size());
+            c.nextFrame = (int64_t)std::floor(((double)c.base - c.frameRef) / kFrameSamples) + 1;   // from the oldest whole frame buffered
+            c.fnBase = o->fnBase;
+            c.tel.role = 2;
+            return;
+        }
+    }
+
+    void lockBroadcast(Chan& c, double absStart, double cfo) {
+        c.locked = true;
+        c.role = 1;
+        c.provisional = true; c.provHits = 0; c.provTries = 0; c.cfoPre = c.cfoHz;
+        c.frameRef = absStart;
+        c.cfoBefore = cfo;
+        c.cfoFixAt = (double)(c.base + (int64_t)c.buf.size());
+        c.cfoHz += cfo;
+        const int64_t endIdx = c.base + (int64_t)c.buf.size();
+        // start with the frames still in the buffer (the BCCH two frames after this FCCH)
+        c.nextFrame = std::max<int64_t>(0, (int64_t)std::floor(((double)c.base - c.frameRef) / kFrameSamples) + 1);
+        (void)endIdx;
+        c.fcchMiss = 0;
+        c.lastGoodSec = now;
+        c.bcchHist.clear();
+    }
+
+    // a provisional lock is real: the beam, its events, and the carriers waiting for frame timing
+    void confirmBroadcast(Chan& c) {
+        if (!c.provisional) return;
+        c.provisional = false;
+        c.tel.role = 1;
+        tel.fcchBursts++;
+        // the grid now follows the measured offset: every other carrier is placed again (unlocked ones start their buffers afresh); this one
+        // keeps the same total mix (its bin moves, its fine offset goes back by as much)
+        const double delta = c.cfoHz;
+        if (std::fabs(delta) > 1) {
+            gridShift += delta;
+            gridKnown = true;
+            for (auto& o : chans) {
+                if (o.get() == &c) { retune(*o); o->cfoHz -= delta; continue; }
+                retune(*o);
+                if (!o->locked) { o->base += (int64_t)o->buf.size(); o->buf.clear(); }
+            }
+        }
+        // the receiver's offset seen on this carrier: the grid shift plus what the FCCH measured
+        const double total = c.cfoHz + gridShift;
+        tel.cfoHz = total;
+        if (dialHz > 0) tel.ppm = total / dialHz * 1e6;
+        char b[160];
+        snprintf(b, sizeof b, "FCCH found: frame lock, frequency error %.0f Hz", total);
+        addEvent(c.arfcn, 0, b);
+        if (c.beam < 0) {
+            ThurayaBeam bm; bm.arfcn = c.arfcn;
+            beams.push_back(bm);
+            c.beam = (int)beams.size() - 1;
+        }
+        // other carriers waiting for timing
+        for (auto& o : chans) if (o.get() != &c && !o->locked && o->role == 2) followBeamTiming(*o);
+    }
+
+    double hintFor(const Chan& c, double absIdx) const { return absIdx < c.cfoFixAt ? c.cfoBefore : 0.0; }
+
+    void runFrames(Chan& c, int64_t endIdx) {
+        for (int guard = 0; guard < 8; guard++) {
+            const double fStart = c.frameRef + (double)c.nextFrame * kFrameSamples;
+            if (fStart + 34 * kSlotSamples + 64 > (double)endIdx) return;
+            if (fStart - 64 < (double)c.base) { c.nextFrame++; continue; }
+            if (c.role == 1) broadcastFrame(c, c.nextFrame, fStart);
+            trafficFrame(c, c.nextFrame, fStart);
+            c.nextFrame++;
+        }
+    }
+
+    int64_t fnOf(const Chan& c, int64_t f) const { return c.fnBase >= 0 ? (c.fnBase + f) % 313344 : -1; }
+
+    void broadcastFrame(Chan& c, int64_t f, double fStart) {
+        const double s = fStart - (double)c.base;
+        const int m8 = (int)(((f % 8) + 8) % 8);
+        if (m8 == 0) {
+            // FCCH: follow the timing and the frequency
+            // (the window is narrow, so a low threshold is safe; the loops are slow because a weak chirp gives a noisy estimate)
+            const FcchHit h = findFcch(c.buf, (size_t)std::max(0.0, s - 16), (size_t)std::max(0.0, s + 17), 0.3f);
+            if (h.found) {
+                const double err = h.start - s;
+                const double w = std::clamp((double)h.peak, 0.3, 1.0);
+                c.frameRef += 0.3 * w * std::clamp(err, -4.0, 4.0);
+                const double hint = hintFor(c, fStart);
+                const double d = h.cfoHz - hint;
+                if (std::fabs(d) < 400) { const double g = 0.4 * w * d; c.cfoHz += g; c.cfoBefore = g; c.cfoFixAt = (double)(c.base + (int64_t)c.buf.size()); }
+                c.fcchMiss = 0;
+                tel.fcchBursts++;
+                if (c.provisional && ++c.provHits >= 3) confirmBroadcast(c);
+            }
+            if (c.provisional && ++c.provTries >= 5) {
+                // not the chirp after all (a data carrier's pattern): back to a traffic carrier, try again much later
+                c.locked = false; c.provisional = false; c.role = 2; c.tel.role = 0; c.cfoHz = c.cfoPre; c.nextAcqSec = now + 15;
+                return;
+            }
+            if (h.found) return;
+            if (++c.fcchMiss > 25 && now - c.lastGoodSec > 8) {
+                c.locked = false; c.role = 0; c.tel.role = 0; c.acqTries = 0; c.nextAcqSec = now;
+                addEvent(c.arfcn, 0, "FCCH lost");
+            }
+            return;
+        }
+        if (m8 == 2) {
+            const BurstResult r = demodBurst(c.buf, s, BurstType::Bcch, 6, 0.2f, hintFor(c, fStart));
+            c.tel.bursts++;
+            if (!r.found) { c.tel.crcBad++; tel.blocksBad++; return; }
+            Decoded d = decodeBcch(r.soft);
+            c.tel.burstSnrDb = r.snrDb;
+            if (!d.ok) d = combineBcch(c, r.soft);
+            c.bcchHist.push_front(r.soft);
+            if (c.bcchHist.size() > 32) c.bcchHist.pop_back();
+            if (!d.ok) { c.tel.crcBad++; tel.blocksBad++; return; }
+            confirmBroadcast(c);
+            c.tel.crcOk++; tel.blocksOk++; tel.bcchBlocks++;
+            c.lastGoodSec = now;
+            lastBcchOk = now; bestSnr = std::max(bestSnr * 0.9f, r.snrDb);
+            lastSyms = r.syms;
+            c.frameRef += 0.2 * r.timingSyms * kSps;
+            if (c.beam >= 0) {
+                ThurayaBeam& bm = beams[(size_t)c.beam];
+                const bool had3A = bm.si.has3A;
+                const int v2 = bm.si.class2Version, v3 = bm.si.class3Version;
+                const bool had2A = bm.si.has2A;
+                parseBcch(d.octets.data(), bm.si);
+                bm.lastSec = now;
+                const int fn = frameNumber(bm.si);
+                if (bm.si.has2A && fn >= 0) { bm.fn = fn; c.fnBase = ((int64_t)fn - f % 313344 + 313344 * 4) % 313344; }
+                char b[200];
+                if (!had3A && bm.si.has3A) {
+                    snprintf(b, sizeof b, "system information: network %03d-%02d, location area %d, satellite %d at %.1f E, beam centre %.1f %s %.1f %s",
+                             bm.si.mcc, bm.si.mnc, bm.si.lac, bm.si.satId, bm.si.satLonEast, std::fabs(bm.si.beamLat), bm.si.beamLat >= 0 ? "N" : "S",
+                             std::fabs(bm.si.beamLonEast), bm.si.beamLonEast >= 0 ? "E" : "W");
+                    addEvent(c.arfcn, 0, b);
+                }
+                if (!had2A && bm.si.has2A) {
+                    snprintf(b, sizeof b, "frame number %d, BCCH in timeslot %d, paging config %d", fn, bm.si.bcchStn, bm.si.pchConfig);
+                    addEvent(c.arfcn, 0, b);
+                }
+                if (had3A && (v2 != bm.si.class2Version || v3 != bm.si.class3Version)) addEvent(c.arfcn, 0, "system information changed");
+            }
+            return;
+        }
+        // PCH / AGCH (DC6) in the other frames of the PC6d
+        // the timing is known: every slot is decoded and the CRC decides (an empty frame only counts as bad when a burst was clearly there)
+        const BurstResult r = demodBurst(c.buf, s, BurstType::Dc6, 4, 0.2f, hintFor(c, fStart));
+        if (!r.found) return;
+        Decoded d = decodeDc6(r.soft);
+        if (!d.ok && r.snrDb > -2) {
+            d = combineDc6(c, r.soft);
+            c.dc6Hist.push_front(r.soft);
+            if (c.dc6Hist.size() > 24) c.dc6Hist.pop_back();
+        }
+        if (!d.ok) { if (r.uwCorr > 0.6f && r.snrDb > 3) { c.tel.bursts++; c.tel.crcBad++; tel.blocksBad++; } return; }
+        c.tel.bursts++;
+        c.tel.crcOk++; tel.blocksOk++;
+        c.lastGoodSec = now;
+        confirmBroadcast(c);
+        handleCcch(c, d.octets.data(), f);
+    }
+
+    // The network repeats its system information blocks in a fixed rotation: a block that failed is added (soft bits) to earlier ones at
+    // every lag, and to two earlier ones at a lag and its double; a sum that passes the CRC and parses as system information is taken.
+    // Two copies gain 3 dB, three about 4.8 dB.
+    static bool agrees(const Bits& e, std::initializer_list<const Soft*> parts) {
+        for (const Soft* p : parts) if (agreement(*p, e) < 0.7) return false;
+        return true;
+    }
+
+    Decoded combineBcch(const Chan& c, const Soft& cur) {
+        const size_t n = c.bcchHist.size();
+        Soft sum(cur.size());
+        auto ok = [](const Decoded& d) { return d.ok && d.octets.size() == 24 && (d.octets[0] >> 4) == 0; };
+        for (size_t L = 1; L <= n; L++) {
+            const Soft& a = c.bcchHist[L - 1];
+            if (a.size() != cur.size()) continue;
+            for (size_t i = 0; i < sum.size(); i++) sum[i] = cur[i] + a[i];
+            Decoded d = decodeBcch(sum);
+            if (ok(d) && agrees(encodeBcch(d.octets.data()), {&cur, &a})) { tel.bcchCombined++; return d; }
+            if (2 * L <= n) {
+                const Soft& b = c.bcchHist[2 * L - 1];
+                if (b.size() != cur.size()) continue;
+                for (size_t i = 0; i < sum.size(); i++) sum[i] += b[i];
+                d = decodeBcch(sum);
+                if (ok(d) && agrees(encodeBcch(d.octets.data()), {&cur, &a, &b})) { tel.bcchCombined++; return d; }
+            }
+        }
+        return Decoded{};
+    }
+
+    // The same for the paging / access grant / cell broadcast blocks: a sum must pass the CRC and be a known message or a cell broadcast block.
+    Decoded combineDc6(const Chan& c, const Soft& cur) {
+        Soft sum(cur.size());
+        auto ok = [](const Decoded& d) {
+            if (!d.ok || d.octets.size() < 24) return false;
+            if (parseCcch(d.octets.data()).valid) return true;
+            return ((d.octets[0] >> 5) & 3) == 1 && (d.octets[0] & 0x0F) <= 3;
+        };
+        for (size_t L = 1; L <= c.dc6Hist.size(); L++) {
+            const Soft& a = c.dc6Hist[L - 1];
+            if (a.size() != cur.size()) continue;
+            for (size_t i = 0; i < sum.size(); i++) sum[i] = cur[i] + a[i];
+            const Decoded d = decodeDc6(sum);
+            if (ok(d) && agrees(encodeDc6(d.octets.data()), {&cur, &a})) { tel.dc6Combined++; return d; }
+        }
+        return Decoded{};
+    }
+
+    void handleCcch(Chan& c, const uint8_t* o, int64_t f) {
+        (void)f;
+        const CcchMessage m = parseCcch(o);
+        if (!m.valid) {
+            // the cell broadcast uses its own block format
+            CbchPage pg;
+            if (cbch.push(o, pg)) {
+                tel.cbchPages++;
+                // a page repeats every few seconds: list each text once (the newest first)
+                const auto it = std::find(cbchTexts.begin(), cbchTexts.end(), pg.text);
+                if (it != cbchTexts.end()) { cbchTexts.erase(it); cbchTexts.push_front(pg.text); return; }
+                cbchTexts.push_front(pg.text);
+                while (cbchTexts.size() > 50) cbchTexts.pop_front();
+                char b[120];
+                snprintf(b, sizeof b, "cell broadcast (message %d, page %d/%d): ", pg.messageId, pg.page, pg.pages);
+                addEvent(c.arfcn, 4, b + pg.text);
+            }
+            return;
+        }
+        if (m.pagedTerminals > 0) { tel.pages++; tel.pagedTerminals += (uint64_t)m.pagedTerminals; addEvent(c.arfcn, 1, m.name + ": " + m.text); return; }
+        if (m.type == 0x3F || m.type == 0x3E) { tel.assignments++; addEvent(c.arfcn, 2, m.name + ": " + m.text); return; }
+        if (m.type == 0x3A || m.type == 0x3B || m.type == 0x3C) { tel.rejects++; addEvent(c.arfcn, 3, m.name + ": " + m.text); return; }
+        addEvent(c.arfcn, 0, m.name + (m.text.empty() ? "" : ": " + m.text));
+    }
+
+    // every timeslot of the frame: traffic and dedicated signalling bursts
+    void trafficFrame(Chan& c, int64_t f, double fStart) {
+        int skipUntil = -1;
+        // the broadcast carrier's own PC6d (6 slots from the FCCH-relative start) is handled above
+        for (int tn = 0; tn < 24; tn++) {
+            if (tn <= skipUntil) continue;
+            if (c.role == 1 && tn < 6) continue;
+            const double s = fStart + tn * kSlotSamples - (double)c.base;
+            BurstType bestT = BurstType::Count; float best = 0;
+            for (BurstType t : kScanTypes) {
+                if (c.role == 1 && burstFormat(t).slots + tn > 24 + 6) continue;
+                const float sc = uwScore(c.buf, s, t, 3);
+                const float th = scanThreshold(t);
+                if (sc >= th && sc - th > best) { best = sc - th; bestT = t; }
+            }
+            if (bestT == BurstType::Count) continue;
+            const BurstResult r = demodBurst(c.buf, s, bestT, 3, scanThreshold(bestT), hintFor(c, fStart + tn * kSlotSamples));
+            if (!r.found || r.snrDb < 4) continue;
+            skipUntil = tn + burstFormat(bestT).slots - 1;
+            handleTraffic(c, f, tn, bestT, r);
+        }
+        // calls now: timeslots with traffic in the last 2 s
+        int act = 0;
+        for (auto& st : c.slots) if (now - st.lastTraffic < 2 && st.hits * std::exp2(-(now - st.hitsAt) / 0.5) > 8) act++;
+        c.tel.activeSlots = act;
+    }
+
+    void handleTraffic(Chan& c, int64_t f, int tn, BurstType t, const BurstResult& r) {
+        SlotState& st = c.slots[tn];
+        st.lastTraffic = now;
+        st.hits = st.hits * std::exp2(-(now - st.hitsAt) / 0.5) + 1;
+        st.hitsAt = now;
+        c.lastActiveSec = now;
+        c.tel.burstSnrDb = r.snrDb;
+        const int arf = c.arfcn;
+        switch (t) {
+        case BurstType::Nt3Speech:
+            c.tel.voiceBursts++; tel.voiceBursts++; st.kind = 1;
+            return;
+        case BurstType::Nt6Data: c.tel.data6++; tel.dataBursts++; st.kind = 2; return;
+        case BurstType::Nt9Data: c.tel.data9++; tel.dataBursts++; st.kind = 2; return;
+        case BurstType::Nt3Facch0: case BurstType::Nt3Facch1: {
+            const int64_t fn = fnOf(c, f);
+            if (fn >= 0) {
+                // B = FN mod 4 orders the four blocks of a FACCH3 message (05.003 clause 4.5)
+                const int B = (int)(fn % 4);
+                st.grp[B] = nt3FacchStrip(r.soft); st.grpFrame[B] = f;
+                st.kind = 3;
+                if (B != 3) return;
+                for (int i = 0; i < 4; i++) if (st.grpFrame[i] != f - 3 + i) return;   // a block is missing: nothing to say
+                const Soft* p[4] = {&st.grp[0], &st.grp[1], &st.grp[2], &st.grp[3]};
+                const Decoded d = decodeFacch3(p);
+                if (d.ok) clearSignalling(c, "FACCH3", d.octets, 76);
+                else { c.tel.facchCiphered++; tel.cipheredBlocks++; }
+                return;
+            }
+            const int ty = t == BurstType::Nt3Facch0 ? 0 : 1;
+            if (ty != st.facchType || f != st.lastFrame + 1) st.facch.clear();
+            st.facchType = ty; st.lastFrame = f;
+            st.facch.push_back(nt3FacchStrip(r.soft));
+            if (st.facch.size() < 4) return;
+            // B = FN mod 4 orders the blocks; without the frame number every rotation is tried (the CRC decides)
+            bool ok = false;
+            for (int rot = 0; rot < 4 && !ok; rot++) {
+                const Soft* p[4];
+                for (int B = 0; B < 4; B++) p[B] = &st.facch[(size_t)((B + rot) % 4)];
+                const Decoded d = decodeFacch3(p);
+                if (d.ok) { ok = true; clearSignalling(c, "FACCH3", d.octets, 76); }
+            }
+            if (!ok) { c.tel.facchCiphered++; tel.cipheredBlocks++; }
+            st.facch.clear();
+            st.kind = 3;
+            return;
+        }
+        case BurstType::Nt6Facch: case BurstType::Nt9Facch: {
+            const int N = t == BurstType::Nt6Facch ? 6 : 9;
+            const Soft x = ntnStrip(r.soft, N);
+            const Decoded d = N == 6 ? decodeFacch6(x) : decodeFacch9(x);
+            if (d.ok) clearSignalling(c, N == 6 ? "FACCH6" : "FACCH9", d.octets, N == 6 ? 188 : 300);
+            else { c.tel.facchCiphered++; tel.cipheredBlocks++; }
+            st.kind = 3;
+            return;
+        }
+        case BurstType::Sdcch0: case BurstType::Sdcch1: case BurstType::Sdcch2: case BurstType::Sdcch3: {
+            const int sub = (int)t - (int)BurstType::Sdcch0;
+            c.tel.sdcch++;
+            if (st.sdFrame[sub] == f - 1) {
+                Decoded d = decodeSdcch(st.sd[sub], r.soft);
+                if (!d.ok) d = decodeSdcch(r.soft, st.sd[sub]);
+                if (d.ok) clearSignalling(c, "SDCCH", d.octets, 84);
+                else { c.tel.facchCiphered++; tel.cipheredBlocks++; }
+                st.sdFrame[sub] = -10;
+            } else { st.sd[sub] = r.soft; st.sdFrame[sub] = f; }
+            st.kind = 3;
+            return;
+        }
+        case BurstType::Dc2: {
+            if (st.dc2Frame == f - 1) {
+                Decoded d = decodeDc2(st.dc2, r.soft);
+                if (!d.ok) d = decodeDc2(r.soft, st.dc2);
+                if (d.ok) {
+                    c.tel.crcOk++; tel.blocksOk++;
+                    addEvent(arf, 0, "GPS broadcast / terminal-to-terminal block (DC2)");
+                }
+                st.dc2Frame = -10;
+            } else { st.dc2 = r.soft; st.dc2Frame = f; }
+            return;
+        }
+        case BurstType::Dc6: {
+            const Decoded d = decodeDc6(r.soft);
+            c.tel.bursts++;
+            if (d.ok) { c.tel.crcOk++; tel.blocksOk++; handleCcch(c, d.octets.data(), f); c.tel.role = c.tel.role ? c.tel.role : 3; }
+            else { c.tel.crcBad++; }
+            return;
+        }
+        default: return;
+        }
+    }
+
+    void clearSignalling(Chan& c, const char* ch, const std::vector<uint8_t>& o, int bits) {
+        c.tel.facchClear++; tel.clearSignalling++; tel.blocksOk++;
+        const std::string s = describeDcch(o, bits);
+        c.tel.lastText = s;
+        addEvent(c.arfcn, 5, std::string(ch) + " in the clear: " + s);
+    }
+
+    void publish() {
+        ThurayaTelemetry& t = tel;
+        t.timeSec = now; t.inputRate = fs; t.dialMhz = dialHz / 1e6;
+        t.dataValid = now - lastBcchOk < 5;
+        t.snrDb = bestSnr;
+        int st = chans.empty() ? 0 : 1;
+        int calls = 0;
+        t.carriers.clear();
+        for (auto& c : chans) {
+            if (c->locked && c->role == 1) st = std::max(st, 2);
+            ThurayaCarrier tc = c->tel;
+            tc.arfcn = c->arfcn;
+            tc.offsetHz = c->offHz;
+            tc.freqMhz = ((dialHz > 0 ? dialHz : 0) + c->offHz - sigOff) / 1e6;
+            tc.snrDb = c->snrDb;
+            tc.locked = c->locked;
+            tc.role = c->tel.role ? c->tel.role : (c->role == 1 ? 1 : 0);
+            tc.cfoHz = c->cfoHz + gridShift;
+            tc.lastSeenSec = c->lastActiveSec;
+            calls += tc.activeSlots;
+            t.carriers.push_back(tc);
+        }
+        for (auto& b : beams) if (b.si.has1A || b.si.has3A) st = 3;
+        t.state = st;
+        t.activeCalls = calls;
+        double lvl = 0; int nl = 0;
+        for (auto& c : chans) { lvl += std::pow(10.0, c->powerDb / 10); nl++; }
+        t.levelDb = nl ? (float)(10 * std::log10(lvl / nl + 1e-30)) : -200.f;
+        std::lock_guard<std::mutex> lk(telMu);
+        pub = t;
+        pub.beams = beams;
+        pub.events.assign(events.begin(), events.end());
+        pub.cbchTexts.assign(cbchTexts.begin(), cbchTexts.end());
+        pub.symbols.assign(lastSyms.begin(), lastSyms.begin() + (long)std::min(lastSyms.size(), kThurayaSymbolPts));
+        pub.spectrum = spectrumDb;
+        pub.spectrumStartMhz = spectrumStart / 1e6;
+        pub.seq = ++seq;
+    }
+};
+
+ThurayaReceiver::ThurayaReceiver() : p_(std::make_unique<Impl>()) {}
+ThurayaReceiver::~ThurayaReceiver() = default;
+void ThurayaReceiver::configure(double r) { std::lock_guard<std::mutex> lk(p_->procMu); p_->configure(r); }
+void ThurayaReceiver::setSignalOffset(double hz) { std::lock_guard<std::mutex> lk(p_->procMu); if (hz != p_->sigOff) { p_->sigOff = hz; p_->chans.clear(); p_->gridKnown = false; } }
+void ThurayaReceiver::setDialFreqHz(double hz) { std::lock_guard<std::mutex> lk(p_->procMu); if (hz != p_->dialHz) { p_->dialHz = hz; p_->chans.clear(); p_->gridKnown = false; } }
+void ThurayaReceiver::setWallClock(bool on) { std::lock_guard<std::mutex> lk(p_->procMu); p_->wallClock = on; }
+void ThurayaReceiver::setMaxCarriers(int n) { std::lock_guard<std::mutex> lk(p_->procMu); p_->maxCarriers = std::clamp(n, 1, 128); }
+bool ThurayaReceiver::ready() const { return p_->isReady; }
+void ThurayaReceiver::reset() { std::lock_guard<std::mutex> lk(p_->procMu); if (p_->isReady) p_->resetState(); }
+void ThurayaReceiver::feed(const cf32* x, size_t n) { std::lock_guard<std::mutex> lk(p_->procMu); p_->feed(x, n); }
+bool ThurayaReceiver::telemetry(ThurayaTelemetry& out, uint64_t lastSeq) {
+    std::lock_guard<std::mutex> lk(p_->telMu);
+    if (p_->pub.seq == lastSeq) return false;
+    out = p_->pub;
+    return true;
+}
+void ThurayaReceiver::clearResults() { std::lock_guard<std::mutex> lk(p_->procMu); p_->clearResults(); }
+std::string ThurayaReceiver::saveResults() const {
+    std::lock_guard<std::mutex> lk(p_->procMu);
+    const auto& t = p_->tel;
+    std::vector<ThurayaEvent> ev(p_->events.begin(), p_->events.end());
+    std::vector<std::string> cb(p_->cbchTexts.begin(), p_->cbchTexts.end());
+    return results::pack(ev, cb, t.blocksOk, t.blocksBad, t.bcchBlocks, t.pages, t.pagedTerminals, t.assignments, t.rejects, t.cbchPages,
+                         t.clearSignalling, t.cipheredBlocks);
+}
+bool ThurayaReceiver::loadResults(const std::string& blob) {
+    std::vector<ThurayaEvent> ev; std::vector<std::string> cb;
+    uint64_t c[10] = {};
+    if (!results::unpack(blob, ev, cb, c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9])) return false;
+    std::lock_guard<std::mutex> lk(p_->procMu);
+    auto& t = p_->tel;
+    p_->events.assign(ev.begin(), ev.end());
+    while (p_->events.size() > kThurayaEventsMax) p_->events.pop_back();
+    p_->cbchTexts.assign(cb.begin(), cb.end());
+    t.blocksOk = c[0]; t.blocksBad = c[1]; t.bcchBlocks = c[2]; t.pages = c[3]; t.pagedTerminals = c[4]; t.assignments = c[5]; t.rejects = c[6];
+    t.cbchPages = c[7]; t.clearSignalling = c[8]; t.cipheredBlocks = c[9];
+    p_->publish();
+    return true;
+}
+void ThurayaReceiver::setLogCallback(std::function<void(const std::string&)> cb) { std::lock_guard<std::mutex> lk(p_->procMu); p_->log = std::move(cb); }
+
+ModeTuning thurayaTuning() {
+    ModeTuning t;
+    t.stdMode = 913; t.id = "thuraya"; t.name = "Thuraya";
+    t.minMhz = 1525; t.maxMhz = 1559; t.defMhz = 1540;
+    t.sampleRate = 4000000;
+    t.basebandHz = 0;
+    t.bandwidthMhz = 4;
+    t.minSampleRate = 250000;
+    t.tuneOffsetHz = 0;
+    return t;
+}
+
+} // namespace dect2

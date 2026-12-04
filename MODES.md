@@ -2,7 +2,7 @@
 
 Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/mode_table.cpp` by `tools/gen_modes_list.py`; don't edit by hand. The quick gate fails when this file is out of date.
 
-**409 modes.**
+**410 modes.**
 
 ## TV (20)
 
@@ -106,12 +106,13 @@ Every mode in OnAir's mode list, grouped as in the app. Generated from `app/ui/m
 - **SBAS** - SBAS: the correction messages of the geostationary augmentation satellites
 - **RTK radio (RTCM3)** - RTK radio links: RTCM 3 corrections, base position and message counts (receive only)
 
-## Mobile & Data Satellites (15)
+## Mobile & Data Satellites (16)
 
 - **Inmarsat-C** - Inmarsat-C: satellite safety and news broadcasts, needs an L-band antenna
 - **Inmarsat Aero** - Inmarsat Aero: aircraft satellite data link, needs an L-band antenna
 - **Iridium** - Iridium satellite downlink bursts, needs an L-band antenna
 - **Orbcomm** - Orbcomm satellite downlinks: satellite IDs, positions, channel assignments, messages
+- **Thuraya** - Thuraya: spot beams, system information, paging, assignments, calls (receive only)
 - **Globalstar** - Globalstar: channel activity and Doppler (content is not decoded)
 - **UHF SATCOM skimmer** - Active channels on UHF military satellites (detection only)
 - **Fleet Broadcast (UHF SATCOM)** - Fleet Broadcast: 16 x 75 Bd UHF SATCOM multiplex, framing and channel activity (receive only, nothing decoded)

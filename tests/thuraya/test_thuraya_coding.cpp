@@ -1,0 +1,140 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
+// GMR-1 layer 1 (gmr1_l1, gmr1_phy) and layer 3 (gmr1_l3): every channel coding through noise and back, CRCs refusing random bits,
+// every burst type through the modulator, a channel with noise and a frequency error and the demodulator, and the layer 3 parsers on
+// hand-made blocks (paging without identities, an immediate assignment, LAPSat call control with a cause, a short message never shown).
+#include "dect2/thuraya/gmr1_l1.h"
+#include "dect2/thuraya/gmr1_l3.h"
+#include "dect2/thuraya/gmr1_phy.h"
+#include <cmath>
+#include <cstring>
+#include <random>
+#include <vector>
+using namespace dect2::gmr1;
+#include "../common/test_util.h"
+
+static std::mt19937 rng(7);
+
+static Soft noisy(const Bits& b, float sigma) {
+    std::normal_distribution<float> n(0, 1);
+    Soft s(b.size());
+    for (size_t i = 0; i < b.size(); i++) s[i] = (b[i] ? -1.f : 1.f) + sigma * n(rng);
+    return s;
+}
+
+// a burst through a channel: noise at this Es/N0, a frequency error, then the matched filter
+static std::vector<cf> channel(const std::vector<cf>& b, int pre, double cfo, double esn0Db, double phase) {
+    std::normal_distribution<float> n(0, 1);
+    std::vector<cf> x(b.size() + 2 * (size_t)pre);
+    for (size_t i = 0; i < b.size(); i++) x[i + (size_t)pre] = b[i];
+    double sig = 0;
+    for (auto& v : b) sig += std::norm(v);
+    sig /= (double)b.size();
+    const float sd = (float)std::sqrt(sig / std::pow(10, esn0Db / 10) * kSps / 2);
+    for (size_t i = 0; i < x.size(); i++) {
+        const double p = 2 * 3.14159265358979 * cfo * (double)i / kChanRate + phase;
+        x[i] = x[i] * cf((float)std::cos(p), (float)std::sin(p)) + cf(sd * n(rng), sd * n(rng));
+    }
+    const auto& h = rrcTaps();
+    const int hl = (int)h.size() / 2;
+    std::vector<cf> y(x.size());
+    for (int i = 0; i < (int)x.size(); i++) {
+        cf a;
+        for (int k = 0; k < (int)h.size(); k++) { const int j = i + k - hl; if (j >= 0 && j < (int)x.size()) a += x[(size_t)j] * h[(size_t)k]; }
+        y[(size_t)i] = a;
+    }
+    return y;
+}
+
+int main() {
+    uint8_t m[38];
+    for (auto& v : m) v = (uint8_t)rng();
+    {   // channel codings through soft noise (sigma 0.6 for rate 1/2, 0.8 for rate 1/4: about 3 dB and 0.9 dB Eb/N0)
+        int ok[7] = {};
+        for (int t = 0; t < 40; t++) {
+            { auto d = decodeBcch(noisy(encodeBcch(m), 0.6f)); ok[0] += d.ok && std::memcmp(d.octets.data(), m, 24) == 0; }
+            { auto d = decodeDc6(noisy(encodeDc6(m), 0.6f)); ok[1] += d.ok && std::memcmp(d.octets.data(), m, 24) == 0; }
+            { auto e = encodeSdcch(m); auto d = decodeSdcch(noisy(e[0], 0.8f), noisy(e[1], 0.8f)); ok[2] += d.ok && d.octets[3] == m[3]; }
+            { auto e = encodeFacch3(m); Soft s[4]; const Soft* p[4]; for (int i = 0; i < 4; i++) { s[i] = noisy(e[(size_t)i], 0.8f); p[i] = &s[i]; } auto d = decodeFacch3(p); ok[3] += d.ok && d.octets[2] == m[2]; }
+            { auto d = decodeFacch9(noisy(encodeFacch9(m), 0.6f)); ok[4] += d.ok && d.octets[30] == m[30]; }
+            { auto d = decodeFacch6(noisy(encodeFacch6(m), 0.6f)); ok[5] += d.ok && d.octets[20] == m[20]; }
+            { auto e = encodeDc2(m); auto d = decodeDc2(noisy(e[0], 0.6f), noisy(e[1], 0.6f)); ok[6] += d.ok && d.octets[10] == m[10]; }
+        }
+        const char* nm[7] = {"BCCH", "DC6", "SDCCH", "FACCH3", "FACCH9", "FACCH6", "DC2"};
+        for (int i = 0; i < 7; i++) CHECK(ok[i] >= 36, "%s: %d/40 through noise", nm[i], ok[i]);
+        int pass = 0;
+        std::normal_distribution<float> n(0, 1);
+        for (int t = 0; t < 2000; t++) { Soft r(424); for (auto& x : r) x = n(rng); pass += decodeBcch(r).ok; }
+        CHECK(pass <= 1, "random soft bits pass the BCCH CRC %d times in 2000", pass);
+        { const Bits one(8, 1), zero(8, 0); CHECK(crc(one.data(), 8, 16) != crc(zero.data(), 8, 16), "CRC depends on the data"); }
+    }
+    {   // every burst type: modulator, channel (Es/N0 6 dB, 150 Hz error, the hint as the receiver would have it), demodulator, decoder
+        int ok = 0, n = 0;
+        for (int t = 0; t < 10; t++) {
+            { auto y = channel(modulateBurst(BurstType::Bcch, encodeBcch(m)), 400, 150, 6, t); auto r = demodBurst(y, 402, BurstType::Bcch, 8, 0.4f, 140); n++; ok += r.found && decodeBcch(r.soft).ok; }
+            { auto y = channel(modulateBurst(BurstType::Dc6, encodeDc6(m)), 400, 150, 6, t); auto r = demodBurst(y, 398, BurstType::Dc6, 8, 0.4f, 140); n++; ok += r.found && decodeDc6(r.soft).ok; }
+            {
+                auto e = encodeSdcch(m); Soft s[2]; bool all = true;
+                for (int b = 0; b < 2; b++) { auto y = channel(modulateBurst(BurstType::Sdcch1, e[(size_t)b]), 300, 150, 6, t + b); auto r = demodBurst(y, 300, BurstType::Sdcch1, 4, 0.4f, 140); all &= r.found; s[b] = r.soft; }
+                n++; ok += all && decodeSdcch(s[0], s[1]).ok;
+            }
+        }
+        CHECK(ok >= n - 2, "bursts through the channel: %d/%d decoded", ok, n);
+        // the FCCH chirp is found and its frequency error measured
+        std::vector<cf> fc = fcchBurst();
+        auto y = channel(fc, 600, -900, 3, 0.3);
+        const FcchHit h = findFcch(y, 400, 800);
+        CHECK(h.found && std::fabs(h.start - 600) < 3 && std::fabs(h.cfoHz + 900) < 120, "FCCH: found %d at %.1f (600), %.0f Hz (-900)", h.found, h.start, h.cfoHz);
+    }
+    {   // layer 3: paging (identities counted, never shown), an immediate assignment, a reject
+        uint8_t o[24];
+        std::memset(o, 0x2B, 24);
+        o[0] = (19 << 2) | 1; o[1] = 0x06; o[2] = 0x21;
+        for (int i = 3; i < 20; i++) o[i] = (uint8_t)(0x11 * i);
+        CcchMessage p = parseCcch(o);
+        CHECK(p.valid && p.pagedTerminals == 2 && p.text.find("not shown") != std::string::npos, "paging: %s", p.text.c_str());
+        std::memset(o, 0x2B, 24);
+        o[0] = (18 << 2) | 1; o[1] = 0x06; o[2] = 0x3F; o[3] = 0; o[4] = 0x23; o[5] = 0x21; o[6] = 0x12; o[7] = 0x34;
+        const int kab = 5, rx = 6, arfcn = 485, tx = 14, ct = 1;
+        o[8] = (uint8_t)(kab << 2 | (rx >> 3)); o[9] = (uint8_t)((rx & 7) << 5 | (arfcn >> 6)); o[10] = (uint8_t)((arfcn & 63) << 2 | (tx >> 3)); o[11] = (uint8_t)((tx & 7) << 5 | ct);
+        o[12] = 0; o[13] = 0; o[14] = 0; o[15] = 0;
+        p = parseCcch(o);
+        CHECK(p.valid && p.assignArfcn == 485 && p.assignRxTn == 6 && p.assignChanType == 1 && p.kabLocation == 5, "assignment: %s", p.text.c_str());
+        o[2] = 0x3A; o[6] = 3; o[7] = 20;
+        p = parseCcch(o);
+        CHECK(p.valid && p.text.find("cause 3, wait 20 s") != std::string::npos, "reject: %s", p.text.c_str());
+        o[1] = 0x05;
+        CHECK(!parseCcch(o).valid, "another protocol is not taken for RR");
+    }
+    {   // dedicated channels: LAPSat I frame, call control DISCONNECT with cause 17; a short message (SAPI 3) is never shown
+        std::vector<uint8_t> f = {0x80, 0x00, 0x00, 0x05, 0x03, 0x25, 0x02, 0xE0, 0x91, 0x2B};
+        const std::string d = describeDcch(f, 76);
+        CHECK(d.find("CC DISCONNECT") != std::string::npos && d.find("cause 17 user busy") != std::string::npos, "DCCH: %s", d.c_str());
+        std::vector<uint8_t> sms = {0x8C, 0x00, 0x00, 0x05, 0x09, 0x01, 0x48, 0x45, 0x4C, 0x4C};
+        const std::string s = describeDcch(sms, 76);
+        CHECK(s.find("short message (content not shown)") != std::string::npos && s.find("HELL") == std::string::npos, "SMS hidden: %s", s.c_str());
+    }
+    {   // cell broadcast: four blocks make a page
+        CbchAssembler a;
+        uint8_t page[88] = {};
+        page[0] = 0x40; page[1] = 0x01; page[2] = 0x00; page[3] = 0x32; page[4] = 0x0F; page[5] = 0x11;
+        const char* txt = "HELLO";
+        for (int i = 0; i < 5; i++) {   // GSM 7-bit packing
+            const unsigned v = (unsigned)txt[i];
+            const int bit = i * 7, by = bit / 8, sh = bit % 8;
+            page[6 + by] |= (uint8_t)(v << sh);
+            if (sh > 1) page[6 + by + 1] |= (uint8_t)(v >> (8 - sh));
+        }
+        CbchPage out;
+        bool done = false;
+        for (int s = 0; s < 4; s++) {
+            uint8_t b[24] = {};
+            b[0] = (uint8_t)(0x20 | (s == 3 ? 0x10 : 0) | s);
+            std::memcpy(b + 1, page + s * 22, 22);
+            done = a.push(b, out);
+        }
+        CHECK(done && out.messageId == 50 && out.page == 1 && out.pages == 1 && out.text.rfind("HELLO", 0) == 0, "cell broadcast: '%s'", out.text.c_str());
+    }
+    return testSummary("thuraya_coding");
+}

@@ -335,6 +335,8 @@ void Engine::placeNarrowReceivers(const DeviceInfo& dev, const TuneSettings& tun
         rxMobitex_.setSignalOffset(o);
         rxSidewalk_.setSignalOffset(o);
         rxP3i_.setSignalOffset(o);
+        rxThuraya_.setSignalOffset(o);
+        rxThuraya_.setDialFreqHz(tune.centerHz);   // carrier numbers come from the tuned frequency (a recording: the frequency set for it)
         rxLrfhss_.setSignalOffset(o);
         rxAuracast_.setSignalOffset(o);
         rxXf_.setSignalOffset(o);
@@ -767,6 +769,9 @@ void Engine::configureDataReceivers(const DeviceInfo& dev, const TuneSettings& t
     rxSidewalk_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxP3i_.configure(rate_);
     rxP3i_.setLogCallback([this](const std::string& s) { rxLog(s); });
+    rxThuraya_.configure(rate_);
+    rxThuraya_.setWallClock(true);
+    rxThuraya_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxDvbNip_.configure(rate_);
     rxDvbNip_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxLrfhss_.configure(rate_);

@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
+
+// Thuraya (GMR-1) test signal. Nothing is transmitted: the samples only exist in memory or in a file.
+//
+// One spot beam as the network would send it, built with the transmit side of gmr1_l1 / gmr1_phy:
+//  - a broadcast carrier: FCCH every 8 frames, BCCH system information (segments 1A, 2A, 2B, 3A, 3I, 3J, 4A, 4C) in frames 2 mod 8,
+//    paging, immediate assignments and an access reject in the other frames, and a two-page cell broadcast message;
+//  - a voice carrier: calls (NT3 speech bursts) on timeslots 6 and 15, with the call setup (FACCH3) in the clear, then ciphered FACCH;
+//  - a signalling carrier: SDCCH (location updating in the clear, then ciphered blocks) and data bursts (NT6 / NT9) on other timeslots;
+//  - a second voice carrier with one call.
+// The carriers sit on the 31.25 kHz grid around the dial frequency 1540 MHz (carrier 480), the broadcast carrier on carrier 478.
+//
+// SynthConfig: snrDb = Es/N0 per carrier (symbol energy over the noise density); cfoHz = frequency error of the whole capture (the receiver's
+// clock error); modeOpt[0] = scenario: 0 the full beam, 1 broadcast carrier only, 2 silence (noise only); modeOpt[1] = the BCCH carrier
+// offset from carrier 480 in channels (0 = -2).
+#pragma once
+#include "dect2/engine/mode_synth.h"
+#include <memory>
+
+namespace dect2 {
+
+constexpr double kThurayaGenDialHz = 1540.0e6;   // carrier 480
+constexpr int kThurayaGenBcchArfcn = 478;
+// the system information the generator broadcasts (the tests compare with these)
+constexpr int kThurayaGenMcc = 901, kThurayaGenMnc = 5, kThurayaGenLac = 4321;
+constexpr double kThurayaGenSatLonEast = 44.0, kThurayaGenBeamLat = 25.1, kThurayaGenBeamLonEast = 55.3;
+
+std::unique_ptr<ModeSynth> makeThurayaSynth(const SynthConfig& cfg, double sampleRate);
+
+} // namespace dect2

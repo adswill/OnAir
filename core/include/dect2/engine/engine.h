@@ -157,6 +157,7 @@
 #include "dect2/mobitex/mobitex_rcv.h"
 #include "dect2/sidewalk/sidewalk_rx.h"
 #include "dect2/p3i/p3i_rx.h"
+#include "dect2/thuraya/thuraya_rx.h"
 #include "dect2/dvbnip/dvbnip_rx.h"
 #include "dect2/lrfhss/lrfhss_rx.h"
 #include "dect2/auracast/auracast_rx.h"
@@ -348,7 +349,7 @@ public:
     // 8 = DVB-S/S2, 9 = DTMB, 10 = analog TV, 11 = DMR, 12 = DRM, 13 = ADS-B, 14 = GNSS,
     // 15 = radiosonde, 16 = AIS, 17 = marine, 18 = ACARS, 19 = Inmarsat-C, 20 = Inmarsat Aero, 21 = Iridium, 22 = mesh,
     // 23 = HD Radio, 24 = CDR, 25 = pagers, 26 = APRS / packet, 27 = HF digital, 28 = airband, 29 = VDL Mode 2, 30 = ISM sensors, 32 = VOR / ILS, 33 = M17, 34 = cell towers, 35 = D-STAR, 36 = CW, 37 = HFDL, 38 = PSK31, 39 = JS8Call, 42 = DVB-C, 46 = Orbcomm, 40 = NXDN, 41 = GSM-R, 45 = Mode S uplink, 47 = dPMR, 51 = HF ALE, 48 = TETRA, 49 = MAC, 50 = radio astronomy, 51 = HF ALE, 52 = P25, 53 = Bluetooth LE, 54 = ionospheric sounders
-    static constexpr int kPollSeqSlots = 911;   // pollMode() seqs[] indices; LBJ uses slot 76
+    static constexpr int kPollSeqSlots = 912;   // pollMode() seqs[] indices; LBJ uses slot 76
     void setStandard(int m) { stdMode_ = m; stdReq_ = true; refreshIdle(); }
     int standardMode() const { return stdMode_.load(); }
     int activeStandard() const { return activeStd_.load(); }  // 0 = DVB-T2, 1 = DVB-T, 2 = ATSC, 3 = DAB, 4 = ATSC 3.0, 5 = ISDB-T, 6 = FM, 7 = DVB-S/S2, 8 = DTMB, 9 = analog TV, 10 = DMR, 11 = DRM, 12 = ADS-B, 13 = GNSS, 14 to 27 = radiosonde, AIS, marine, ACARS, Inmarsat-C, Inmarsat Aero, Iridium, mesh, HD Radio, CDR, pagers, APRS / packet, HF digital, airband, VDL Mode 2, ISM sensors, VOR / ILS, M17, 34 = D-STAR, 35 = CW, 36 = HFDL, 37 = PSK31, 38 = JS8Call, 41 = DVB-C, 44 = Mode S uplink, 45 = Orbcomm, 46 = dPMR, 39 = NXDN, 47 = TETRA, 48 = MAC, 49 = radio astronomy, 50 = HF ALE, 51 = P25, 52 = Bluetooth LE, 53 = ionospheric sounders , 54 = QO-100, 55 = Wi-Fi networks, 56 = general receiver (always the standard code minus one)
@@ -658,6 +659,7 @@ public:
     CatsReceiver& cats() { return rxCats_; }   // CATS (family 900): clear the results (telemetry through latestRx)
     RcLinkReceiver& crossfire() { return rxXf_; }   // TBS Crossfire (family 906): identification only (telemetry through latestRx, the RC link layout)
     SidewalkReceiver& sidewalk() { return rxSidewalk_; }   // Amazon Sidewalk (family 905): clear the results (telemetry through latestRx)
+    ThurayaReceiver& thuraya() { return rxThuraya_; }   // Thuraya GMR-1 (family 911): carriers at once, clear (telemetry through latestRx)
     P3iReceiver& p3i() { return rxP3i_; }   // PilotAware P3i (family 909): receiver position, expiry, clear (telemetry through latestRx)
     WhartReceiver& whart() { return rxWhart_; }   // WirelessHART (family 907): clear the tables, channel mask (telemetry through latestRx)
     MuseReceiver& muse() { return rxMuse_; }   // MUSE Hi-Vision (family 908): pictures (telemetry through latestRx)
@@ -1187,6 +1189,7 @@ private:
     MobitexReceiver rxMobitex_;   // MOBITEX (family 910)
     SidewalkReceiver rxSidewalk_;   // Amazon Sidewalk (family 905)
     P3iReceiver rxP3i_;   // PilotAware P3i (family 909)
+    ThurayaReceiver rxThuraya_;   // Thuraya GMR-1 (family 911)
     DvbNipReceiver rxDvbNip_;   // DVB-NIP (family 904)
     WhartReceiver rxWhart_;   // WirelessHART (family 907)
     MuseReceiver rxMuse_;   // MUSE (family 908)

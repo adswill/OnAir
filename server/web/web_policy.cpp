@@ -108,6 +108,7 @@ const std::set<std::string>& restrictedKnownKinds() {
     "crossfire",    // 4.8: TBS Crossfire identification; blocked until the owner approves it for web listeners
     "sidewalk",     // 4.8: Amazon Sidewalk FSK link; blocked until the owner approves it for web listeners
     "p3i",          // 4.8: PilotAware P3i traffic awareness; blocked until the owner approves it for web listeners
+    "thuraya",      // 5.1: Thuraya GMR-1 satellite phone downlink; blocked until the owner approves it for web listeners
     "auracast",     // 4.8: Auracast (LE Audio broadcast); blocked until the owner approves it for web listeners
     "lrfhss",   // 4.8: LR-FHSS (LoRa satellite uplink); blocked until the owner approves it for web listeners
     "whart",        // 4.8: WirelessHART monitor; blocked until the owner approves it for web listeners
