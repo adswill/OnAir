@@ -54,6 +54,10 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     the width at half power is the symbol rate, and an even-width carrier sits 15.625 kHz above the grid), an NB-IoT / NB-NTN
     carrier, a narrow tone (also one right next to a carrier), or unknown. Two GMR-1 carriers side by side are told apart by the notch
     between them. No GMR-1 carrier is tried inside a wide signal. Found down to about 2 dB over the floor.
+  - 3GPP NB-IoT / NB-NTN carriers (Skylo's direct-to-device service runs on Thuraya-4 from 2026): a signal of their width (about 180
+    kHz) is searched once for its narrowband sync signal (NPSS, 36.211 clause 10.2.7.1, every 10 ms) on 0.2 s of it at 1.92 Msps;
+    one that has it is named so, with an event. Found down to about 1 dB over the floor (2 Msps or more). Such a carrier next to the
+    GMR-1 ones no longer pulls the receiver's channel grid off (the grid is scored on the centre against the higher channel edge).
   - GMR-1 3G broadcast carriers: a carrier on the grid with nothing decoded is searched for the GMR-1 3G frequency correction burst
     (FCCH3: the same chirp, twelve timeslots long; TS 101 376-5-4 V3.2.1 clause 8.2.1) every 10 s. One that has it is listed under "not
     known to the decoder" (found down to about 0.5 dB over the floor).

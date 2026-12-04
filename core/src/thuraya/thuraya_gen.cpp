@@ -309,6 +309,7 @@ public:
         scenario_ = std::clamp(cfg.modeOpt[0], 0, 3);
         inclined_ = cfg.modeOpt[2] != 0;
         access_ = (unsigned)cfg.modeOpt[3] & 0xFFFF;
+        nbIot_ = cfg.modeOpt[4] != 0;
         const int bOff = cfg.modeOpt[1] ? cfg.modeOpt[1] : -2;
         const int base = 480;
         struct Plan { int off; int role; };
@@ -354,6 +355,7 @@ public:
                 if (c.outPos > 1 << 20) { c.outBuf.erase(c.outBuf.begin(), c.outBuf.begin() + (long)c.outPos); c.outPos = 0; }
             }
         }
+        if (nbIot_) addNbIot(out, n);
         if (sigma_ > 0.f) {
             // the shared noise table, turned by a new random frequency every 4096 samples: read from a table alone, the averaged spectrum keeps
             // the table's own ripple (a few per cent per bin), which real noise does not have
@@ -373,6 +375,37 @@ public:
         }
     }
 private:
+    // a 3GPP NB-IoT downlink 625 kHz above the dial frequency (36.211 clause 10.2.7: 12 subcarriers at (k + 1/2) x 15 kHz, 1.92 Msps
+    // symbol timing, NPSS in subframe 5 symbols 3 - 13, random QPSK elsewhere), about 3 times one GMR-1 carrier's power
+    void addNbIot(cf32* out, size_t n) {
+        static const int st[14] = {0, 138, 275, 412, 549, 686, 823, 960, 1098, 1235, 1372, 1509, 1646, 1783};
+        static const int S[11] = {1, 1, 1, 1, -1, -1, 1, 1, 1, -1, 1};
+        const double f0 = 20 * kChanSpacing + cfg_.cfoHz, g = amp_ * 1.7 / std::sqrt(12.0);
+        for (size_t i = 0; i < n; i++, nbK_++) {
+            const double t = (double)nbK_ / rate_;
+            const int64_t fr = (int64_t)(t / 0.01);
+            const double tf = t - (double)fr * 0.01;
+            const int sf = std::min(9, (int)(tf / 1e-3));
+            const double u = (tf - sf * 1e-3) * 1.92e6;
+            int l = 13;
+            while (l > 0 && u < st[l]) l--;
+            const double ul = u - st[l] - ((l == 0 || l == 7) ? 10 : 9);
+            std::complex<double> v = 0;
+            for (int k = 0; k < 12; k++) {
+                std::complex<double> a;
+                if (sf == 5 && l >= 3) { if (k == 11) continue; a = (double)S[l - 3] * std::polar(1.0, -kPi * 5 * k * (k + 1) / 11.0); }
+                else {
+                    uint32_t h = (uint32_t)(fr * 7919 + sf * 131 + l * 17 + k);
+                    h ^= h >> 16; h *= 0x7feb352du; h ^= h >> 15; h *= 0x846ca68bu; h ^= h >> 16;
+                    a = std::complex<double>((h & 1) ? 0.707 : -0.707, (h & 2) ? 0.707 : -0.707);
+                }
+                v += a * std::polar(1.0, 2 * kPi * (k - 6 + 0.5) * 15e3 * ul / 1.92e6);
+            }
+            v *= std::polar(g, 2 * kPi * f0 * t);
+            out[i] += cf32((float)v.real(), (float)v.imag());
+        }
+    }
+
     void put(Carrier& c, int tn, const std::vector<cf>& b) {
         const size_t at = (size_t)tn * kSlotSamples;
         for (size_t i = 0; i < b.size() && at + i < c.frame.size(); i++) c.frame[at + i] += b[i];
@@ -496,6 +529,8 @@ private:
     int scenario_ = 0;
     bool inclined_ = false;
     unsigned access_ = 0;
+    bool nbIot_ = false;
+    int64_t nbK_ = 0;
     std::vector<Carrier> carriers_;
     std::vector<int> roles_;
     float amp_ = 0.12f, sigma_ = 0.f;

@@ -83,6 +83,23 @@ int main() {
               t.activity.size(), t.activity.empty() ? 0u : t.activity[0].pages);
         for (const auto& e : t.events) CHECK(e.text.find("activity ") != 0, "steady beam: %s", e.text.c_str());
     }
+    {   // a 3GPP NB-IoT / NB-NTN carrier beside the beam: found by its width, then proved by its sync signal (NPSS); a 180 kHz carrier of
+        // another kind (the beam's own made-up 180 kHz block is not there: the plain beam is checked for nothing above) is not
+        SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[4] = 1;
+        const double rate = 2e6;
+        auto syn = makeThurayaSynth(c, rate);
+        ThurayaReceiver rx; rx.configure(rate); rx.setDialFreqHz(kThurayaGenDialHz);
+        std::vector<cf32> b(32768);
+        for (size_t n = 0; n < (size_t)(20 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        ThurayaTelemetry t; rx.telemetry(t, 0);
+        int nbFound = 0;
+        for (const auto& o : t.otherSignals)
+            if (o.confirmed.find("NPSS") != std::string::npos) { nbFound++; CHECK(std::fabs(o.freqMhz - (kThurayaGenDialHz + 625e3) / 1e6) < 0.01 && o.widthKhz > 150 && o.widthKhz < 200,
+                                                                         "NB-NTN carrier at %.4f MHz, %.1f kHz", o.freqMhz, o.widthKhz); }
+        CHECK(nbFound == 1, "NB-NTN carrier proved by its NPSS (%d of %zu other signals)", nbFound, t.otherSignals.size());
+        // its flat 180 kHz must not pull the 31.25 kHz grid half a channel off (it did: the broadcast carrier then never locked)
+        CHECK(t.state == 3 && t.beams.size() == 1 && t.beams[0].si.has3A, "beam decoded beside an NB-NTN carrier (state %d)", t.state);
+    }
     {   // ordinary phones barred, three special classes open: one event says which
         SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[3] = 0xA7FF;   // classes 0 - 9, emergency calls, 13 and 15 barred
         auto syn = makeThurayaSynth(c, 1e6);

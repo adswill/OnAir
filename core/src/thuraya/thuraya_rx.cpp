@@ -134,6 +134,58 @@ FcchHit fcchSearchFast(const std::vector<cf>& x, int periods) {
     return h;
 }
 
+// 3GPP NB-IoT / NB-NTN narrowband primary sync signal (36.211 clause 10.2.7.1): subframe 5 of every 10 ms frame, OFDM symbols 3 - 13, a
+// length-11 Zadoff-Chu sequence (root 5) on subcarriers 0 - 10 with the cover code S(l). At 1.92 Msps: 128-point symbols, cyclic prefix 10
+// samples for symbols 0 and 7, 9 for the others. The 12 subcarriers sit (k + 1/2) x 15 kHz from the carrier centre, k = -6 .. 5 (the half
+// subcarrier, and the receiver's error, are covered by the frequency search). Returns the folded peak in units of the noise spread.
+float npssSearch(const std::vector<cf>& x, double& foundHz) {
+    constexpr double fsN = 1.92e6;
+    static std::vector<cf> tpl;
+    static std::once_flag once;
+    std::call_once(once, [] {
+        static const int S[11] = {1, 1, 1, 1, -1, -1, 1, 1, 1, -1, 1};
+        for (int l = 3; l <= 13; l++) {
+            const int cp = (l == 7) ? 10 : 9;
+            for (int i = -cp; i < 128; i++) {
+                std::complex<double> v = 0;
+                for (int n = 0; n <= 10; n++) {
+                    const double zc = -kPi * 5 * n * (n + 1) / 11.0;
+                    const double f = (n - 6 + 0.5) * 15e3;
+                    v += (double)S[l - 3] * std::polar(1.0, zc + 2 * kPi * f * i / fsN);
+                }
+                tpl.push_back(cf((float)v.real(), (float)v.imag()));
+            }
+        }
+    });
+    const size_t L = tpl.size(), T = 19200;   // 10 ms
+    foundHz = 0;
+    if (x.size() < 4 * T) return 0;
+    int N = 1;
+    while ((size_t)N < x.size() + L) N <<= 1;
+    Fft fft(N);
+    std::vector<cf> X(x.begin(), x.end()); X.resize((size_t)N);
+    fft.forward(X.data());
+    float best = 0;
+    for (double fo = -12000; fo <= 12000; fo += 750) {
+        std::vector<cf> R((size_t)N);
+        for (size_t i = 0; i < L; i++) R[i] = tpl[i] * std::polar(1.0f, (float)(2 * kPi * fo * (double)i / fsN));
+        fft.forward(R.data());
+        for (int i = 0; i < N; i++) R[(size_t)i] = X[(size_t)i] * std::conj(R[(size_t)i]);
+        fft.inverse(R.data());
+        std::vector<float> fold(T, 0.f);
+        for (size_t s = 0; s + L < x.size(); s++) fold[s % T] += std::norm(R[s]);
+        std::vector<float> tmp(fold);
+        std::nth_element(tmp.begin(), tmp.begin() + (long)T / 2, tmp.end());
+        const float med = tmp[T / 2];
+        for (auto& v : tmp) v = std::fabs(v - med);
+        std::nth_element(tmp.begin(), tmp.begin() + (long)T / 2, tmp.end());
+        const float mad = std::max(tmp[T / 2], 1e-20f);
+        const float pk = (*std::max_element(fold.begin(), fold.end()) - med) / (1.4826f * mad);
+        if (pk > best) { best = pk; foundHz = fo; }
+    }
+    return best;
+}
+
 // GMR-1 3G FCCH3 (TS 101 376-5-4 V3.2.1 clause 8.2.1): the same real chirp over +-7.488 kHz, but spanning twelve slots (468 symbols), four
 // times slower. One burst carries four times the energy of the GMR-1 FCCH, so one is enough: the up and the down chirp correlations,
 // paired within +-1.5 kHz of frequency error, against the median + MAD of the pairing score over the whole buffer. Returns the peak in
@@ -489,13 +541,13 @@ struct ThurayaReceiver::Impl {
         gridKnown = false; gridShift = 0; gridCand = 1e9; addDb = 0.6f;
         noLockUntil.clear();
         pendingAssign.clear(); shiftVotes.clear(); chanShift = 0; invert = false; invertFlips = 0; mirrorProven = false;
-        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear();
+        otherSeen.clear(); wideRanges.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear();
     }
 
     void clearResults() {
         beams.clear(); events.clear(); cbchTexts.clear();
         ThurayaTelemetry z; tel = z;
-        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear();
+        otherSeen.clear(); std::fill(std::begin(gpsWarned), std::end(gpsWarned), false); segSeen.clear(); accessNoted.clear(); nb.active = false; nb.buf.clear(); nbTried.clear();
         for (auto& c : chans) {
             ThurayaCarrier z2; z2.role = c->tel.role; c->tel = z2;
             c->beam = -1;
@@ -540,6 +592,37 @@ struct ThurayaReceiver::Impl {
     // edge (RRC 0.35 at 23.4 ksym/s ends at 15.8 kHz, the grid step is 31.25 kHz): a run is cut there when the edge sits 5 dB under both
     // channel centres. What is left and is not one carrier on the grid is reported, once it has been there for three scans.
     std::vector<ThurayaOtherSignal> otherSeen;          // every candidate, shown once seen in three scans
+    // the NB-NTN sync search on one candidate: its signal moved to 0 Hz (less the receiver's measured error) and resampled to 1.92 Msps
+    struct NbProbe { bool active = false; double offHz = 0, ph = 0; ExactResampler rs; std::vector<cf> buf; } nb;
+    std::vector<double> nbTried;
+    void nbFeed(const cf32* x, size_t n) {
+        const double f = nb.offHz;   // where it is in the raw input (its offset holds the receiver error already)
+        const double w = -2 * kPi * f / fs;
+        std::vector<cf32> m(n);
+        for (size_t i = 0; i < n; i++) {
+            const cf32 v = invert ? std::conj(x[i]) : x[i];
+            m[i] = v * cf32((float)std::cos(nb.ph), (float)std::sin(nb.ph));
+            nb.ph = std::remainder(nb.ph + w, 2 * kPi);
+        }
+        std::vector<cf32> out;
+        nb.rs.process(m.data(), n, out);
+        nb.buf.insert(nb.buf.end(), out.begin(), out.end());
+        if (nb.buf.size() < (size_t)(0.2 * 1.92e6)) return;
+        nb.active = false;
+        double fo = 0;
+        const float pk = npssSearch(nb.buf, fo);
+        nb.buf.clear(); nb.buf.shrink_to_fit();
+        if (pk < 14.f) return;
+        for (auto& e : otherSeen)
+            if (std::fabs(e.offsetHz - nb.offHz) < 20e3 && e.widthKhz > 100) {
+                char t[160];
+                snprintf(t, sizeof t, "a 3GPP NB-IoT / NB-NTN carrier: its sync signal (NPSS) found, every 10 ms (%.1f kHz off)", (fo) / 1000);
+                e.confirmed = t; e.fit = t;
+                char w2[240];
+                snprintf(w2, sizeof w2, "3GPP narrowband carrier (NB-IoT / NB-NTN, as Skylo uses) at %.4f MHz: its sync signal found", e.freqMhz);
+                addEvent(0, 0, w2);
+            }
+    }
     std::vector<std::pair<double, double>> wideRanges;   // offsets (Hz) covered by wide signals: no GMR-1 carrier is tried there
     double psdAt(double offHz) const { return psd[(size_t)((((long)std::lround(offHz / binHz)) % NF + NF) % NF)]; }
     void detectOther() {
@@ -650,8 +733,22 @@ struct ThurayaReceiver::Impl {
             ThurayaOtherSignal* m = nullptr;
             for (auto& e : list) if (std::fabs(e.offsetHz - o.offsetHz) < std::max(5000.0, 0.4 * o.widthKhz * 1000)) { m = &e; break; }
             if (!m) { list.push_back(o); m = &list.back(); m->firstSec = now; m->scans = 0; }
-            else { const double f = m->firstSec; const int sc = m->scans; const bool rep = m->reported; *m = o; m->firstSec = f; m->scans = sc; m->reported = rep; }
+            else {
+                const double f = m->firstSec; const int sc = m->scans; const bool rep = m->reported; const std::string cf3 = m->confirmed;
+                *m = o; m->firstSec = f; m->scans = sc; m->reported = rep; m->confirmed = cf3;
+            }
             m->scans++; m->lastSec = now;
+            if (!m->confirmed.empty()) m->fit = m->confirmed;
+            // a carrier of NB-IoT / NB-NTN width: look for its sync signal once (one at a time)
+            if (m->scans >= 3 && m->fit.find("NB-IoT") != std::string::npos && !nb.active && fs >= 1.92e6) {
+                bool tried = false;
+                for (double f : nbTried) if (std::fabs(f - m->offsetHz) < 20e3) tried = true;
+                if (!tried) {
+                    nbTried.push_back(m->offsetHz);
+                    nb.active = true; nb.offHz = m->offsetHz; nb.ph = 0; nb.buf.clear();
+                    nb.rs.configure(fs, 1.92e6, 8);
+                }
+            }
             if (m->scans == 3 && !m->reported) {
                 m->reported = true;
                 char b[240];
@@ -689,11 +786,13 @@ struct ThurayaReceiver::Impl {
                 int k0, k1; gridRange(k0, k1);
                 std::vector<double> pw;
                 // a carrier's power sits in its middle (RRC, 0.35 roll-off: 15.8 kHz each side), the gaps between carriers are low: the centre
-                // against both edges, symmetric so that no shift is favoured
+                // against the higher of its two edges (symmetric, so no shift is favoured). A channel on the edge of a wide flat signal (an
+                // NB-NTN carrier) has one edge low and one high: against the higher one it counts for nothing, where against their mean it
+                // pulled the grid half a channel off
                 for (int k = k0; k <= k1; k++) {
                     const double cc = chanCentre(k);
                     const double w = std::max(0.0, binPower(cc, 12e3) / floorBin - 1);
-                    pw.push_back(w * (binPower(cc, 8e3) - 0.5 * (binPower(cc + 15625, 2.5e3) + binPower(cc - 15625, 2.5e3))));
+                    pw.push_back(w * (binPower(cc, 8e3) - std::max(binPower(cc + 15625, 2.5e3), binPower(cc - 15625, 2.5e3))));
                 }
                 double sh = 0;
                 for (double v : pw) sh += v;   // not clipped: a linear high-pass of the spectrum, zero on noise and on slow ripple
@@ -798,6 +897,7 @@ struct ThurayaReceiver::Impl {
     // ---- input ----
     void feed(const cf32* x, size_t n) {
         if (!isReady) return;
+        if (nb.active) nbFeed(x, n);
         while (n > 0) {
             const size_t need = (size_t)NF - inFill;
             const size_t take = std::min(need, n);

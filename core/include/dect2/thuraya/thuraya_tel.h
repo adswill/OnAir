@@ -55,7 +55,8 @@ struct ThurayaBeam {             // one spot beam (one BCCH carrier)
 struct ThurayaOtherSignal {
     double freqMhz = 0, offsetHz = 0, widthKhz = 0;
     float snrDb = 0;             // peak over the floor
-    std::string fit;             // what its width fits
+    std::string fit;             // what its width fits (or what a sync signal found in it proved)
+    std::string confirmed;       // a sync signal found in it (3GPP NB-NTN NPSS), empty: not looked for or not found
     double firstSec = 0, lastSec = 0;
     int scans = 0;
     bool reported = false;
