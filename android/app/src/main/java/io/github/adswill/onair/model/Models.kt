@@ -35,11 +35,17 @@ enum class SourceKind(val code: Int) {
 /** Sample formats of a raw IQ file; [code] as the JNI bridge numbers them. */
 enum class FileFormat(val code: Int, val extensions: List<String>) {
     CS8(0, listOf(".cs8", ".s8")), CU8(1, listOf(".cu8", ".u8", ".iq")), CF32(2, listOf(".cf32", ".fc32", ".cfile")),
-    CI16(3, listOf(".ci16", ".s16")), CU16(4, listOf(".cu16"));
+    CI16(3, listOf(".ci16", ".cs16", ".s16")), CU16(4, listOf(".cu16"));
 
     companion object {
         fun of(code: Int): FileFormat = entries.firstOrNull { it.code == code } ?: CU8
         fun guess(fileName: String): FileFormat? = fileName.lowercase().let { n -> entries.firstOrNull { f -> f.extensions.any { n.endsWith(it) } } }
+        /** The sample rate a recording's name states ("..._10Msps_...", "2.4Msps", "250ksps"), in Hz; null when it states none. */
+        fun rateFromName(fileName: String): Double? =
+            Regex("""(\d+(?:[.,]\d+)?)\s*([mk])sps""", RegexOption.IGNORE_CASE).find(fileName)?.let { m ->
+                val v = m.groupValues[1].replace(',', '.').toDouble()
+                if (m.groupValues[2].equals("m", true)) v * 1e6 else v * 1e3
+            }
     }
 }
 
