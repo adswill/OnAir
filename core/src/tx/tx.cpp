@@ -1187,7 +1187,9 @@ std::string mhzText(double hz) { char b[48]; snprintf(b, sizeof b, "%.6f MHz", h
 }
 double txMinRateHz(const TxModeSpec& m, const TxRequest& r, bool baseband) {
     double minimum = m.minRateHz;
-    if (baseband && m.stdMode != 0 && m.stdMode != 6) {   // the radio's minimum is an SDR rule: the signal needs only its own bandwidth
+    // Generators that refuse a rate below their own (checked at 48 kHz, tests/source/test_tx_rate.cpp): the narrow rule does not apply to them
+    const bool ownMinimum = m.stdMode == 11 || m.stdMode == 17 || m.stdMode == 26 || m.stdMode == 63 || m.stdMode == 81;   // DMR 1 Msps, marine, APRS / packet / Winlink packet, CubeSat, TETRAPOL
+    if (baseband && !ownMinimum && m.stdMode != 0 && m.stdMode != 6) {   // the radio's minimum is an SDR rule: the signal needs only its own bandwidth
         if (const ModeTuning* mt = modeTuning(m.stdMode); mt && mt->bandwidthMhz > 0) minimum = std::min(minimum, mt->bandwidthMhz * 1e6 * 1.1);
     }
     if (m.stdMode == 0) minimum = std::max(minimum, (r.bandwidthMhz > 0 ? r.bandwidthMhz : 8) * 1e6);

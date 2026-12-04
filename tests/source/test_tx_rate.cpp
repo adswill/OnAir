@@ -151,13 +151,31 @@ template <class Rx> static void feedSeconds(TxGenerator& g, Rx& rx, double secs)
     std::vector<cf32> buf(4800);
     for (uint64_t n = 0, need = (uint64_t)(secs * kAudioRate); n < need;) { const size_t k = std::min(buf.size(), (size_t)(need - n)); g.generate(buf.data(), k); rx.feed(buf.data(), k); n += k; }
 }
-// the HF digital receiver at 48 kHz fed with what the generator made at 48 kHz
+
+// The HF digital receiver runs from 250 ksps up (its front end), so what the generator made at 48 kHz reaches it as a sound card's samples
+// would after the driver brings them to the receiver's rate: x6 to 288 kHz through a low-pass at 23.5 kHz.
+template <class Rx> static void feedUpsampled(TxGenerator& g, Rx& rx, double secs) {
+    constexpr int up = 6, taps = 193;
+    std::vector<float> h(taps); const double fc = 23500.0 / (kAudioRate * up);
+    for (int i = 0; i < taps; i++) { const double x = i - (taps - 1) / 2.0; const double sinc = x == 0 ? 2 * fc : std::sin(2 * M_PI * fc * x) / (M_PI * x);
+        h[(size_t)i] = (float)(sinc * (0.54 - 0.46 * std::cos(2 * M_PI * i / (taps - 1))) * up); }
+    std::vector<cf32> hist(taps, cf32(0.f, 0.f)), in(4800), out(4800 * up);
+    for (uint64_t n = 0, need = (uint64_t)(secs * kAudioRate); n < need;) {
+        const size_t k = std::min(in.size(), (size_t)(need - n)); g.generate(in.data(), k);
+        for (size_t i = 0; i < k; i++) for (int p = 0; p < up; p++) {
+            hist.erase(hist.begin()); hist.push_back(p == 0 ? in[i] : cf32(0.f, 0.f));
+            cf32 acc(0.f, 0.f); for (int t = 0; t < taps; t++) acc += hist[(size_t)t] * h[(size_t)(taps - 1 - t)];
+            out[i * up + (size_t)p] = acc; }
+        rx.feed(out.data(), k * up); n += k;
+    }
+}
+// the HF digital receiver fed with what the generator made at 48 kHz
 static void hfdigRoundTrip(const char* id, TxRequest r, double secs, int decoders, const std::function<void(HfdigReceiver&)>& check) {
     std::string err; auto g = narrowGen(id, r, err);
     CHECK(g != nullptr, id << " generator at 48 kHz: " << err); if (!g) return;
-    HfdigReceiver rx; rx.configure(kAudioRate); rx.setSignalOffset(-hfdigTuning().tuneOffsetHz); rx.setSilent(true); rx.setDecoders(decoders);
+    HfdigReceiver rx; rx.configure(kAudioRate * 6); rx.setSignalOffset(-hfdigTuning().tuneOffsetHz); rx.setSilent(true); rx.setDecoders(decoders);
     if (std::string(id) == "ft8") { rx.ftx().setEnabled(0, true); for (int k = 1; k < kFtxModes; k++) rx.ftx().setEnabled(k, false); rx.ftx().setStartTime(0); }
-    rx.reset(); feedSeconds(*g, rx, secs);
+    rx.reset(); feedUpsampled(*g, rx, secs);
     if (std::string(id) == "ft8") rx.ftx().waitIdle();
     check(rx);
 }
@@ -242,6 +260,7 @@ int main() {
     baseband("cquam", 48000, true);
     baseband("atsc", 48000, false);
     baseband("dvbs", 48000, false);
+    for (const char* id : {"dmr", "marine", "packet", "winlinkpkt", "cubesat", "tetrapol"}) baseband(id, 48000, false);   // their generators refuse 48 kHz
     {   // the same narrow mode into a radio sink keeps the radio's rule
         auto s = std::make_shared<State>(); TxSession tx; std::string err;
         TxRequest r = request(48000); r.modeId = "sstv";
