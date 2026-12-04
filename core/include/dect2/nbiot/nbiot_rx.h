@@ -37,6 +37,8 @@ public:
     void setCenterHz(double hz);       // the radio's centre frequency (0: unknown, for files)
     bool ready() const;                // false when the input rate is too low for this mode
     void reset();                      // after a retune: drop the block being captured (the cell table is kept, for band scans)
+    // IoT NTN TDD cells (band 249, one 90 ms cycle): 0 automatic (the radio's centre is inside band 249), 1 always, 2 never (terrestrial search)
+    void setNtnMode(int mode);
     void clearCells();                 // the user's Clear button
     void feed(const cf32* x, size_t n);
     bool telemetry(NbiotTelemetry& out, uint64_t lastSeq);

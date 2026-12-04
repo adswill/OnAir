@@ -72,6 +72,7 @@
 #include "dect2/mscatter/mscatter_live.h"
 #include "dect2/mt63/mt63_rx.h"
 #include "dect2/muse/muse_rx.h"
+#include "dect2/nbiot/nbiot_rx.h"
 #include "dect2/ndb/ndb_rx.h"
 #include "dect2/nfc/nfc_engine.h"
 #include "dect2/orbcomm/orbcomm_rx.h"
@@ -549,6 +550,12 @@ static const char kOpt_67[] = R"JSON([{"n":"setExpiry","k":"num","l":"Expiry","h
 static bool set_67(Engine& e, const std::string& n, double v) {
     auto& r = e.flarm();
     if (n == "setExpiry") { call(r, &Rx<decltype(r)>::setExpiry, v); return true; }
+    return false;
+}
+static const char kOpt_70[] = R"JSON([{"n":"setNtnMode","k":"int","l":"Ntn Mode","t":"s"}])JSON";
+static bool set_70(Engine& e, const std::string& n, double v) {
+    auto& r = e.nbiot();
+    if (n == "setNtnMode") { call(r, &Rx<decltype(r)>::setNtnMode, v); return true; }
     return false;
 }
 static const char kOpt_71[] = R"JSON([{"n":"setWidthMask","k":"int","l":"Width Mask","h":"bit w (0 = 1 MHz ... 4 = 16 MHz): the widths tried; 31 = all (auto-detect), one bit = a manual width","u":"MHz","t":"s"}])JSON";
@@ -1530,6 +1537,7 @@ const OptEntry kOpt[] = {
     {65, kOpt_65, set_65},
     {66, kOpt_66, set_66},
     {67, kOpt_67, set_67},
+    {70, kOpt_70, set_70},
     {71, kOpt_71, set_71},
     {75, kOpt_75, set_75},
     {77, kOpt_77, set_77},
