@@ -317,6 +317,13 @@ std::string investigateText(const dect2::ThurayaTelemetry& t) {
         }
         for (const auto& c : si.concurrent) { snprintf(b, sizeof b, "    concurrent broadcast carrier %d: satellite %d, network %03d-%02d\n", c.arfcn, c.satId, c.mcc, c.mnc); s += b; }
     }
+    for (const auto& tk : t.satTracks) {
+        float lo = 1e9f, hi = -1e9f;
+        for (const auto& [ts, hz] : tk.cfo) { lo = std::min(lo, hz); hi = std::max(hi, hz); }
+        snprintf(b, sizeof b, "  satellite %d over %.1f h: %.2f..%.2f N, %.2f..%.2f E, radius %.0f..%.0f km, frequency swing %.0f Hz (%zu points)\n", tk.satId,
+                 (tk.lastSec - tk.firstSec) / 3600, tk.latMin, tk.latMax, tk.lonMin, tk.lonMax, tk.radMin, tk.radMax, tk.cfo.empty() ? 0.0 : hi - lo, tk.cfo.size());
+        s += b;
+    }
     s += "\nAccess refusals by cause:\n";
     for (const auto& [k, v] : t.rejectCauses) { snprintf(b, sizeof b, "  %s: %llu\n", k.c_str(), (unsigned long long)v); s += b; }
     snprintf(b, sizeof b, "  positions accepted %llu, country/region names sent %llu (not shown), redirects %llu\n", (unsigned long long)t.positionAccepted,
@@ -350,6 +357,28 @@ void investigateView(const App& a, const dect2::ThurayaTelemetry& t) {
               latText(si.beamLat).c_str(), lonText(si.beamLonEast).c_str(), si.lac, si.lac >> 10, si.lac & 0x3FF);
         if (si.has1A) kvRow(a, "access", "%s", accessText(si.accessClasses, si.cellBarred, si.priorityAccess).c_str());
         for (const auto& c : si.concurrent) kvRow(a, "also here", "broadcast carrier %d of satellite %d, network %03d-%02d", c.arfcn, c.satId, c.mcc, c.mnc);
+    }
+    // each satellite over the session: does it move?
+    for (const auto& tk : t.satTracks) {
+        const double hours = (tk.lastSec - tk.firstSec) / 3600;
+        kvRow(a, "satellite moves", "%d: broadcast position %.2f to %.2f N, %.2f to %.2f E, radius %.0f to %.0f km over %.1f h", tk.satId, tk.latMin, tk.latMax,
+              tk.lonMin, tk.lonMax, tk.radMin, tk.radMax, hours);
+        if (tk.cfo.size() >= 2) {
+            std::vector<float> v;
+            float lo = 1e9f, hi = -1e9f;
+            for (const auto& [ts, hz] : tk.cfo) { v.push_back(hz); lo = std::min(lo, hz); hi = std::max(hi, hz); }
+            kvRow(a, "frequency", "%.0f Hz swing over %.1f h (the receiver's own drift included)", hi - lo, (tk.cfo.back().first - tk.cfo.front().first) / 3600);
+            char id[32]; snprintf(id, sizeof id, "##thcfo%d", tk.satId);
+            ImGui::PlotLines(id, v.data(), (int)v.size(), 0, nullptr, lo - 1, hi + 1, ImVec2(-1, 60));
+        }
+    }
+    if (!t.satTracks.empty()) {
+        ImGui::PushTextWrapPos(0);
+        ImGui::TextDisabled("%s", tr("A satellite in an inclined orbit moves north and south once a day: its broadcast latitude changes, and its frequency swings "
+                                     "with it (Thuraya-2, also at 44 E, is inclined about 8 to 9 degrees: about 170 Hz each way from the UAE, 300 Hz from northern Europe), unless the network "
+                                     "takes the Doppler out. Thuraya-4 is new and should hardly move. Record for a few hours; with two satellites in the capture "
+                                     "the receiver's own drift cancels between them."));
+        ImGui::PopTextWrapPos();
     }
     ImGui::SeparatorText(tr("Position policy"));
     for (const auto& bm : t.beams) {

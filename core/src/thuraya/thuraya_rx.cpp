@@ -1512,6 +1512,31 @@ struct ThurayaReceiver::Impl {
                 }
             }
         }
+        // each satellite's broadcast position and frequency over time
+        for (auto& b : beams) {
+            if (!b.si.has3A) continue;
+            ThurayaSatTrack* tr = nullptr;
+            for (auto& e : t.satTracks) if (e.satId == b.si.satId) tr = &e;
+            if (!tr) { t.satTracks.emplace_back(); tr = &t.satTracks.back(); tr->satId = b.si.satId; tr->firstSec = now; }
+            tr->lastSec = now;
+            tr->latMin = std::min(tr->latMin, b.si.satLat); tr->latMax = std::max(tr->latMax, b.si.satLat);
+            tr->lonMin = std::min(tr->lonMin, b.si.satLonEast); tr->lonMax = std::max(tr->lonMax, b.si.satLonEast);
+            tr->radMin = std::min(tr->radMin, b.si.satRadiusKm); tr->radMax = std::max(tr->radMax, b.si.satRadiusKm);
+            if (tr->latMax - tr->latMin > 0.15 && !tr->movedNoted) {
+                tr->movedNoted = true;
+                char w[200];
+                snprintf(w, sizeof w, "satellite %d's broadcast position moves: %.1f to %.1f N so far (an inclined orbit; Thuraya-4 stays at 0)", tr->satId,
+                         tr->latMin, tr->latMax);
+                addEvent(b.arfcn, 0, w);
+            }
+            if (!tr->cfo.empty() && now - tr->cfo.back().first < 30) continue;
+            for (auto& c : chans)
+                if (c->arfcn == b.arfcn && c->locked && c->role == 1 && !c->provisional) {
+                    tr->cfo.push_back({now, (float)(c->cfoHz + gridShift + chanShift * kChanSpacing)});
+                    if (tr->cfo.size() > 2880) tr->cfo.erase(tr->cfo.begin());
+                    break;
+                }
+        }
         t.state = st;
         t.activeCalls = calls;
         double lvl = 0; int nl = 0;

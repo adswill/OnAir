@@ -84,7 +84,7 @@ void gbchMessage(int64_t fn, uint8_t o[14]) {
 void neighbour(Bw& w, int arfcn, int stn, int rel) { w.u((unsigned)arfcn, 11); w.u((unsigned)stn, 5); w.u((unsigned)rel, 3); }
 
 // one of the eight system information blocks of the rotation
-void siBlock(int idx, int64_t fn, uint8_t out[24], int lac = kThurayaGenLac) {
+void siBlock(int idx, int64_t fn, uint8_t out[24], int lac = kThurayaGenLac, int satLatTenths = 0) {
     std::memset(out, 0, 24);
     Bw w(out);
     switch (idx % 8) {
@@ -97,7 +97,7 @@ void siBlock(int idx, int64_t fn, uint8_t out[24], int lac = kThurayaGenLac) {
         w.u((unsigned)((mnc % 10) << 4 | (mnc / 10)), 8);
         w.u((unsigned)lac >> 8, 8); w.u((unsigned)lac & 255, 8);
         w.u(1, 2); w.u(0, 4);
-        w.s(0, 8); w.u(westTenths(kThurayaGenSatLonEast), 12); w.s(0, 16);
+        w.s(satLatTenths, 8); w.u(westTenths(kThurayaGenSatLonEast), 12); w.s(0, 16);
         w.s((int)std::lround(kThurayaGenBeamLat * 10), 11); w.u(westTenths(kThurayaGenBeamLonEast), 12);
         w.u(5, 6);
         break;
@@ -307,6 +307,7 @@ class ThurayaSynth : public ModeSynth {
 public:
     ThurayaSynth(const SynthConfig& cfg, double rate) : rate_(rate), cfg_(cfg), noise_(7), rng_(12345) {
         scenario_ = std::clamp(cfg.modeOpt[0], 0, 3);
+        inclined_ = cfg.modeOpt[2] != 0;
         const int bOff = cfg.modeOpt[1] ? cfg.modeOpt[1] : -2;
         const int base = 480;
         struct Plan { int off; int role; };
@@ -406,7 +407,7 @@ private:
             put(c, 8, modulateBurst(BurstType::Dc2, encodeDc2(g)[(size_t)(fn & 1)]));
         }
         if (m8 == 0) { put(c, 0, fcchBurst()); return; }
-        if (m8 == 2) { siBlock((int)(cycle % 8), fn, o, lac); put(c, 0, modulateBurst(BurstType::Bcch, encodeBcch(o))); return; }
+        if (m8 == 2) { siBlock((int)(cycle % 8), fn, o, lac, inclined_ ? (int)std::min<int64_t>(F / 250, 120) : 0); put(c, 0, modulateBurst(BurstType::Bcch, encodeBcch(o))); return; }
         bool have = false;
         if (m8 == 4) { if (cycle % 2) ccchPaging3(o, rng_, almIdx_); else ccchPaging(o, rng_); have = true; }
         else if (m8 == 6 && cycle % 4 == 1) { ccchAssignment(o, 485, 6, 1); have = true; }
@@ -492,6 +493,7 @@ private:
     std::mt19937 rng_;
     int almIdx_ = 0;
     int scenario_ = 0;
+    bool inclined_ = false;
     std::vector<Carrier> carriers_;
     std::vector<int> roles_;
     float amp_ = 0.12f, sigma_ = 0.f;

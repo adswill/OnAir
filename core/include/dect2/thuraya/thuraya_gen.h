@@ -14,7 +14,8 @@
 // SynthConfig: snrDb = Es/N0 per carrier (symbol energy over the noise density); cfoHz = frequency error of the whole capture (the receiver's
 // clock error); sroPpm = sample clock error of the receiver; modeOpt[0] = scenario: 0 the full beam, 1 broadcast carrier only, 2 silence (noise only),
 // 3 two spot beams (the broadcast carrier and a second beam's on carrier 500, its frames 13.7 ms later, location area 4322); modeOpt[1] = the
-// BCCH carrier offset from carrier 480 in channels (0 = -2).
+// BCCH carrier offset from carrier 480 in channels (0 = -2); modeOpt[2] = 1: the satellite's broadcast latitude (segment 3A) climbs 0.1 degree
+// every 10 s, as an inclined satellite's would (much faster, for tests).
 #pragma once
 #include "dect2/engine/mode_synth.h"
 #include <memory>

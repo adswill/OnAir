@@ -48,6 +48,28 @@ static bool siOk(const ThurayaTelemetry& t) {
 }
 
 int main() {
+    {   // an inclined satellite: its broadcast latitude moves, the Investigate track follows it and one event says so
+        SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[2] = 1;
+        const double rate = 1e6;
+        auto syn = makeThurayaSynth(c, rate);
+        ThurayaReceiver rx; rx.configure(rate); rx.setDialFreqHz(kThurayaGenDialHz);
+        std::vector<cf32> b(32768);
+        for (size_t n = 0; n < (size_t)(40 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+        ThurayaTelemetry t; rx.telemetry(t, 0);
+        CHECK(t.satTracks.size() == 1, "inclined satellite: t.satTracks.size() == 1");
+        if (!t.satTracks.empty()) {
+            CHECK(t.satTracks[0].latMax - t.satTracks[0].latMin >= 0.15, "inclined satellite: t.satTracks[0].latMax - t.satTracks[0].latMin >= 0.15");
+            CHECK(t.satTracks[0].latMin >= 0 && t.satTracks[0].latMax <= 0.45, "inclined satellite: t.satTracks[0].latMin >= 0 && t.satTracks[0].latMax <= 0.45");
+            CHECK(!t.satTracks[0].cfo.empty(), "inclined satellite: !t.satTracks[0].cfo.empty()");
+        }
+        int moved = 0;
+        for (const auto& e : t.events) if (e.text.find("broadcast position moves") != std::string::npos) moved++;
+        CHECK(moved == 1, "inclined satellite: moved == 1");
+        ThurayaTelemetry still = run(1e6, 0, 12, 40, 1);
+        CHECK(still.satTracks.size() == 1 && still.satTracks[0].latMax == still.satTracks[0].latMin, "inclined satellite: still.satTracks.size() == 1 && still.satTracks[0].latMax == still.satTracks[0].latMin");
+        for (const auto& e : still.events) CHECK(e.text.find("broadcast position moves") == std::string::npos, "inclined satellite: e.text.find('broadcast position moves') == std::string::npos");
+    }
+
     {   // the whole beam at 1 Msps, 11 s: every layer
         const ThurayaTelemetry t = run(1000000.0, -1500, 15, 11);
         CHECK(t.state == 3 && std::fabs(t.cfoHz + 1500) < 60, "lock: state %d, frequency error %.0f Hz (-1500)", t.state, t.cfoHz);

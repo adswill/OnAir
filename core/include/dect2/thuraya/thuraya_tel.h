@@ -76,6 +76,17 @@ struct ThurayaGpsCheck {
     double diffKm = 0, fitTowSec = 0;
 };
 
+// one satellite over the session (Investigate): the position its beams broadcast (segment 3A) and its broadcast carrier's frequency error.
+// A satellite in an inclined orbit moves north and south once a day and its frequency swings with it; the receiver's own drift is in
+// the frequency too (it cancels between two satellites heard at once).
+struct ThurayaSatTrack {
+    int satId = -1;
+    double firstSec = 0, lastSec = 0;
+    double latMin = 1e9, latMax = -1e9, lonMin = 1e9, lonMax = -1e9, radMin = 1e9, radMax = -1e9;
+    std::vector<std::pair<double, float>> cfo;   // (session time s, Hz) every 30 s, the last 24 h
+    bool movedNoted = false;                     // an event said its latitude moves
+};
+
 struct ThurayaTelemetry {
     uint64_t seq = 0;
     int state = 0;               // 0 nothing, 1 carriers seen, 2 an FCCH found (frame lock), 3 system information decoded
@@ -103,6 +114,7 @@ struct ThurayaTelemetry {
     std::vector<ThurayaOtherSignal> otherSignals;
     std::vector<ThurayaUnknown> unknowns;
     std::vector<ThurayaGpsCheck> gpsChecks;
+    std::vector<ThurayaSatTrack> satTracks;
     gmr1::GpsAlmanac almanac;    // the GPS almanac sent in unused paging slots (the same in every beam)
     std::vector<ThurayaCarrier> carriers;
     std::vector<ThurayaBeam> beams;
