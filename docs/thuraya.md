@@ -9,6 +9,9 @@ every carrier of the spot beam you are in, and the receiver works on all of them
 - **Beams**: every broadcast carrier found, with its system information. That includes the network (MCC, MNC), location area, and the
   satellite position and beam centre that segment 3A sends. You also get the neighbour beams, the cell broadcast carrier, the radio link
   timeout and the power control tables. The frame number comes from segment 2A.
+- **GPS broadcast channel** (GBCH, when the beam sends one): GPS time of week and the GPS satellites in view of the spot beam. For each
+  satellite you get its number (PRN), Doppler and C/A code phase at the beam centre, and its orbit polynomials. From those the app works out
+  where it is: latitude, longitude, height and speed. Thuraya sends this to help the phones' GPS receivers get a fix quickly.
 - **Carriers**: every active carrier in the capture with its role (broadcast, traffic, signalling), signal to noise, frequency error and the
   busy timeslots. Busy voice timeslots are counted as calls.
 - **Events**:
@@ -41,6 +44,8 @@ break the A5-GMR ciphers.
   block that passes its CRC and parses into a known message is shown.
 - CRC-aided list decoding: when the best Viterbi path fails its CRC, the next 15 are tried (about 0.6 dB). Only where a burst is clearly
   there (BCCH frames, DC6 bursts with a clear unique word, busy traffic slots), because every extra path is another chance for a false pass.
+- The GPS broadcast channel repeats the same satellite data every 64 frames (only the time changes), so failed blocks are summed with
+  earlier ones the same way.
 - Timing: a second-order loop on the FCCH, BCCH and good paging blocks follows the radio's sample clock error (tested to 100 ppm).
 
 On the test signal (Es/N0 per carrier):
@@ -52,6 +57,8 @@ On the test signal (Es/N0 per carrier):
 | Clear call setup and release | about 0 to 2 dB |
 | Assignments | about 0 dB |
 | Paging | about 2 dB (every page is different, so nothing to combine) |
+| GPS satellites in view, Dopplers, orbits (repeats combined) | about -1 to -2 dB |
+| GPS time | about 0 dB (the time changes, so nothing to combine) |
 
 ## In the app
 
@@ -78,11 +85,13 @@ quick look at the waterfall shows them: about 30 kHz wide, in groups, with the b
 ## Test signal
 
 The synthetic source plays one made-up spot beam:
-- a broadcast carrier: FCCH, eight system information segments, paging, assignments, a reject and a two-page cell broadcast
+- a broadcast carrier: FCCH, eight system information segments, paging, assignments, a reject, a two-page cell broadcast and a GPS
+  broadcast channel (eight made-up GPS satellites)
 - two voice carriers: calls with setup and release in the clear, then ciphered
 - a signalling carrier: SDCCH and data bursts
 
-Scenarios: the whole beam, broadcast carrier only, noise only. Simulated signals only: no real Thuraya recording has been tested yet.
+Scenarios: the whole beam, broadcast carrier only, noise only. Simulated signals only: no real Thuraya recording has been tested yet. The
+GPS broadcast channel's bit order inside its last half octet is my reading of the specification: a real recording will confirm it.
 
 ## Sources
 
