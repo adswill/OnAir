@@ -85,7 +85,8 @@ file in OnAir with the file source and set the dial frequency to 1540.015625 MHz
 A frequency error over about 15 kHz (10 ppm at 1.5 GHz, common on a HackRF without a TCXO) cannot be told apart from a whole channel
 step by the spectrum alone: the carriers are still found and decoded, but at first their numbers are one or more off. The first channel
 assignments fix this: an assignment names a carrier and a timeslot, and the carrier near that number with that timeslot busy shows how far
-off the numbers are. After three that agree, every carrier number and the frequency error are corrected (an event says so, with the error to
+off the numbers are (the timeslot must carry the kind of channel assigned: voice or data; anywhere in the capture, so a dial frequency
+entered wrongly is caught too). After three that agree, every carrier number and the frequency error are corrected (an event says so, with the error to
 set as the radio's LO correction). With no calls in the beam the numbers stay as measured. If the carriers are elsewhere in the band, a
 quick look at the waterfall shows them: about 30 kHz wide, in groups, with the broadcast carrier always on.
 

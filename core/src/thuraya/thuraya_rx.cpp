@@ -187,6 +187,7 @@ struct SlotState {               // per carrier and timeslot: blocks waiting for
     int family = 0;              // slotFamily of the strong bursts
     bool lastStrong = false;     // the burst being handled passed the strict test
     bool busy = false;           // the slot is tracked (a steady stream of strong bursts)
+    double busySince = -100;     // when it last became busy (a call starting just after its assignment names its carrier)
     bool grpStrong[4] = {};
     Soft grp[4];    // FACCH3 blocks by B = FN mod 4 (when the frame number is known)
     int64_t grpFrame[4] = {-10, -10, -10, -10};
@@ -267,7 +268,7 @@ struct ThurayaReceiver::Impl {
     float addDb = 0.6f;          // a carrier is this far over the floor: from the spread of the empty channels
     // carrier numbers against the network's own: a receiver error over half a channel (15.6 kHz, 10 ppm) puts every carrier one or more
     // numbers off. An assignment names a carrier and a timeslot; the carrier near that number whose timeslot is busy says how far off we are.
-    struct PendingAssign { int arfcn, tn; double t; };
+    struct PendingAssign { int arfcn, tn; double t; int family; };   // family: the burst family the channel type sends (0: not tracked, SDCCH)
     std::deque<PendingAssign> pendingAssign;
     std::map<int, int> shiftVotes;
     int chanShift = 0;           // our grid index minus the network's carrier number
@@ -895,7 +896,8 @@ struct ThurayaReceiver::Impl {
         }
         if (m.pagedTerminals > 0 || !m.almanacWords.empty()) { tel.pages++; tel.pagedTerminals += (uint64_t)m.pagedTerminals; addEvent(c.arfcn, 1, m.name + ": " + m.text); return; }
         if ((m.type == 0x3F || m.type == 0x3E) && m.assignArfcn > 0 && m.assignRxTn >= 0 && m.assignRxTn < 24 && dialHz > 0) {
-            pendingAssign.push_back({m.assignArfcn, m.assignRxTn, now});
+            const int ct = m.assignChanType;
+            pendingAssign.push_back({m.assignArfcn, m.assignRxTn, now, ct == 1 || ct == 3 ? 1 : ct >= 4 && ct <= 7 ? 2 : 0});
             while (pendingAssign.size() > 32) pendingAssign.pop_front();
         }
         if (m.type == 0x3F || m.type == 0x3E) { tel.assignments++; addEvent(c.arfcn, 2, m.name + ": " + m.text); return; }
@@ -934,7 +936,9 @@ struct ThurayaReceiver::Impl {
             }
             st.lastStrong = strict;
             // counted as traffic only on a busy slot: noise passes the strict test now and then, alone (a decode with a good CRC counts anywhere)
+            const bool wasBusy = st.busy;
             st.busy = st.family > 0 && st.strong * std::exp2(-(now - st.strongAt) / 0.5) > 2.5;
+            if (st.busy && !wasBusy) st.busySince = now;
             if (st.busy) c.lastBusySec = now;
             skipUntil = tn + burstFormat(bestT).slots - 1;
             handleTraffic(c, f, tn, bestT, r);
@@ -1134,13 +1138,21 @@ struct ThurayaReceiver::Impl {
             if (now - a.t < 1.5) break;             // give the call a moment to start
             pendingAssign.pop_front();
             if (now - a.t > 8) continue;
+            // first near the number (a frequency error of up to three channels), then anywhere in the capture (a dial frequency entered wrongly):
+            // the one carrier with that timeslot busy with the assigned kind of channel, or if several are, the one whose timeslot started just after the assignment
             int found = 0, shift = 0;
-            for (auto& c : chans) {
-                if (!c->locked || c->role == 1 || c->arfcn <= 0) continue;
-                const int s = c->arfcn - a.arfcn;
-                if (std::abs(s) > 3) continue;
-                const SlotState& st = c->slots[a.tn];
-                if (st.busy && st.strongAt > a.t - 3) { found++; shift = s; }
+            for (int wide = 0; wide < 2 && found == 0; wide++) {
+                int nStart = 0, sStart = 0;
+                for (auto& c : chans) {
+                    if (!c->locked || c->role == 1 || c->arfcn <= 0) continue;
+                    const int s = c->arfcn - a.arfcn;
+                    if ((std::abs(s) > 3) != (wide == 1)) continue;
+                    const SlotState& st = c->slots[a.tn];
+                    if (!st.busy || st.strongAt <= a.t - 3 || (a.family && st.family != a.family)) continue;   // a voice channel on a voice slot
+                    found++; shift = s;
+                    if (st.busySince > a.t - 0.3 && st.busySince < a.t + 5) { nStart++; sStart = s; }
+                }
+                if (found > 1 && nStart == 1) { found = 1; shift = sStart; }
             }
             if (found != 1) continue;               // nothing there, or more than one carrier could be it
             const int v = ++shiftVotes[shift];

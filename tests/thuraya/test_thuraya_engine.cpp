@@ -103,7 +103,9 @@ int main() {
         CHECK(t.state == 3 && std::fabs(t.cfoHz - cfo) < 80 && siOk(t), "cfo %.0f: state %d, measured %.0f", cfo, t.state, t.cfoHz);
     }
     { const ThurayaTelemetry t = run(250000.0, 1500, 15, 6, 0); CHECK(t.state == 3 && siOk(t), "250 ksps: state %d", t.state); }
-    for (double cfo : {25000.0, -40000.0}) {   // a receiver error over half a channel: the carrier numbers come right from the assignments
+    // a receiver error over half a channel, or a dial frequency entered 438 kHz wrong (14 channels): the carrier numbers come right from the
+    // assignments
+    for (double cfo : {25000.0, -40000.0, 438000.0}) {
         const ThurayaTelemetry t = run(2000000.0, cfo, 15, 12, 0);
         bool voice485 = false;
         for (const auto& c : t.carriers) if (c.arfcn == 485 && c.voiceBursts > 100) voice485 = true;
