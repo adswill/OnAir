@@ -627,16 +627,19 @@ struct ThurayaReceiver::Impl {
         c.lockedSec = now;
         c.tel.role = 1;
         tel.fcchBursts++;
-        // the grid now follows the measured offset: every other carrier is placed again (unlocked ones start their buffers afresh); this one
-        // keeps the same total mix (its bin moves, its fine offset goes back by as much)
+        // the grid now follows the measured offset: every other carrier is placed again (unlocked ones start their buffers afresh); locked ones
+        // keep the same total mix (their bin moves, their fine offset goes back by as much). Only the first beam moves the grid: a second
+        // beam's FCCH measures the same receiver error again, with its own noise, and moving the grid for it would pull the first beam off.
+        bool otherBeam = false;
+        for (auto& o : chans) if (o.get() != &c && o->locked && o->role == 1 && !o->provisional) otherBeam = true;
         const double delta = c.cfoHz;
-        if (std::fabs(delta) > 1) {
+        if (std::fabs(delta) > 1 && !otherBeam) {
             gridShift += delta;
             gridKnown = true;
             for (auto& o : chans) {
-                if (o.get() == &c) { retune(*o); o->cfoHz -= delta; continue; }
                 retune(*o);
-                if (!o->locked) { o->base += (int64_t)o->buf.size(); o->buf.clear(); }
+                if (o->locked) o->cfoHz -= delta;
+                else { o->base += (int64_t)o->buf.size(); o->buf.clear(); }
             }
         }
         // the receiver's offset seen on this carrier: the grid shift plus what the FCCH measured

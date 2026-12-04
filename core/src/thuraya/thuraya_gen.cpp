@@ -84,7 +84,7 @@ void gbchMessage(int64_t fn, uint8_t o[14]) {
 void neighbour(Bw& w, int arfcn, int stn, int rel) { w.u((unsigned)arfcn, 11); w.u((unsigned)stn, 5); w.u((unsigned)rel, 3); }
 
 // one of the eight system information blocks of the rotation
-void siBlock(int idx, int64_t fn, uint8_t out[24]) {
+void siBlock(int idx, int64_t fn, uint8_t out[24], int lac = kThurayaGenLac) {
     std::memset(out, 0, 24);
     Bw w(out);
     switch (idx % 8) {
@@ -95,7 +95,7 @@ void siBlock(int idx, int64_t fn, uint8_t out[24]) {
         w.u((unsigned)(((mcc / 10) % 10) << 4 | (mcc / 100)), 8);
         w.u((unsigned)(15 << 4 | (mcc % 10)), 8);
         w.u((unsigned)((mnc % 10) << 4 | (mnc / 10)), 8);
-        w.u((unsigned)kThurayaGenLac >> 8, 8); w.u((unsigned)kThurayaGenLac & 255, 8);
+        w.u((unsigned)lac >> 8, 8); w.u((unsigned)lac & 255, 8);
         w.u(1, 2); w.u(0, 4);
         w.s(0, 8); w.u(westTenths(kThurayaGenSatLonEast), 12); w.s(0, 16);
         w.s((int)std::lround(kThurayaGenBeamLat * 10), 11); w.u(westTenths(kThurayaGenBeamLonEast), 12);
@@ -283,12 +283,13 @@ struct Carrier {
 class ThurayaSynth : public ModeSynth {
 public:
     ThurayaSynth(const SynthConfig& cfg, double rate) : rate_(rate), cfg_(cfg), noise_(7), rng_(12345) {
-        scenario_ = std::clamp(cfg.modeOpt[0], 0, 2);
+        scenario_ = std::clamp(cfg.modeOpt[0], 0, 3);
         const int bOff = cfg.modeOpt[1] ? cfg.modeOpt[1] : -2;
         const int base = 480;
         struct Plan { int off; int role; };
         std::vector<Plan> plan = {{bOff, 0}};
         if (scenario_ == 0) { plan.push_back({5, 1}); plan.push_back({12, 2}); plan.push_back({-9, 3}); }
+        if (scenario_ == 3) plan.push_back({kThurayaGenBcchArfcn2 - base, 4});   // a second spot beam
         const double lim = rate / 2 - 45e3;
         for (auto& p : plan) {
             const double off = p.off * kChanSpacing;
@@ -302,6 +303,7 @@ public:
             while (r * 4 < rate) { ExactResampler s; s.configure(r, r * 4, 8); c.stages.push_back(s); r *= 4; }
             // sroPpm: the receiver's sample clock runs that much fast (its samples come closer together in time: more of them per symbol)
             ExactResampler s; s.configure(r, rate * (1 + cfg.sroPpm * 1e-6), 8); c.stages.push_back(s);
+            if (p.role == 4) c.outBuf.assign((size_t)std::lround(0.0137 * rate), cf32());   // its frames start 13.7 ms later
             roles_.push_back(p.role);
             carriers_.push_back(std::move(c));
         }
@@ -360,6 +362,7 @@ private:
             c.frame.assign((size_t)kFrameSamples, cf());
             switch (roles_[ci]) {
             case 0: broadcast(c, F, fn); break;
+            case 4: broadcast(c, F, fn, kThurayaGenLac2); break;
             case 1: voice(c, F, 6, 0); voice(c, F, 15, 152); break;
             case 2: signalling(c, F); break;
             case 3: voice(c, F, 9, 76); break;
@@ -370,7 +373,7 @@ private:
         }
     }
 
-    void broadcast(Carrier& c, int64_t F, int64_t fn) {
+    void broadcast(Carrier& c, int64_t F, int64_t fn, int lac = kThurayaGenLac) {
         const int m8 = (int)(F % 8);
         const int64_t cycle = F / 8;
         uint8_t o[24];
@@ -380,7 +383,7 @@ private:
             put(c, 8, modulateBurst(BurstType::Dc2, encodeDc2(g)[(size_t)(fn & 1)]));
         }
         if (m8 == 0) { put(c, 0, fcchBurst()); return; }
-        if (m8 == 2) { siBlock((int)(cycle % 8), fn, o); put(c, 0, modulateBurst(BurstType::Bcch, encodeBcch(o))); return; }
+        if (m8 == 2) { siBlock((int)(cycle % 8), fn, o, lac); put(c, 0, modulateBurst(BurstType::Bcch, encodeBcch(o))); return; }
         bool have = false;
         if (m8 == 4) { if (cycle % 2) ccchPaging3(o, rng_, almIdx_); else ccchPaging(o, rng_); have = true; }
         else if (m8 == 6 && cycle % 4 == 1) { ccchAssignment(o, 485, 6, 1); have = true; }

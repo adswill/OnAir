@@ -3,7 +3,7 @@
 
 // Thuraya (GMR-1) receiver on the engine's test signal (a made-up spot beam: broadcast carrier, paging, assignments, a reject, a two-page cell
 // broadcast, the GPS broadcast channel, calls with clear call setup, SDCCH and data): system information fields, GPS time and satellites,
-// events, cell broadcast texts, clear signalling, frequency errors, sample rates, weak signals (repeats combined), noise only (nothing found), results save / load, clear, too low a rate.
+// events, cell broadcast texts, clear signalling, two beams in one capture, frequency errors, sample rates, weak signals (repeats combined), noise only (nothing found), results save / load, clear, too low a rate.
 #include "dect2/thuraya/thuraya_gen.h"
 #include "dect2/thuraya/thuraya_rx.h"
 #include "dect2/thuraya/thuraya_tel.h"
@@ -124,6 +124,16 @@ int main() {
         const ThurayaTelemetry t = run(2000000.0, 1000, 6, 15, 0, nullptr, 50);
         CHECK(t.state == 3 && siOk(t) && t.clearSignalling >= 15 && t.pages >= 35, "50 ppm sample clock: %llu clear blocks, %llu pages",
               (unsigned long long)t.clearSignalling, (unsigned long long)t.pages);
+    }
+    {   // two spot beams in one capture at Es/N0 0 dB, their frames 13.7 ms apart: each keeps its own lock and system information (the second
+        // beam's FCCH must not move the frequency grid the first one is locked on)
+        const ThurayaTelemetry t = run(2000000.0, 700, 0, 20, 3);
+        bool b1 = false, b2 = false;
+        for (const auto& b : t.beams) {
+            if (b.arfcn == kThurayaGenBcchArfcn && b.si.has3A && b.si.lac == kThurayaGenLac) b1 = true;
+            if (b.arfcn == kThurayaGenBcchArfcn2 && b.si.has3A && b.si.lac == kThurayaGenLac2) b2 = true;
+        }
+        CHECK(b1 && b2 && t.bcchBlocks >= 60, "two beams at 0 dB: %zu beams, %llu BCCH blocks", t.beams.size(), (unsigned long long)t.bcchBlocks);
     }
     {   // noise only: nothing
         const ThurayaTelemetry t = run(1000000.0, 0, 10, 8, 2);

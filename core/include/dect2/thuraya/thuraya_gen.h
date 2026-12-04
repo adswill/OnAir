@@ -12,8 +12,9 @@
 // The carriers sit on the 31.25 kHz grid around the dial frequency 1540 MHz (carrier 480), the broadcast carrier on carrier 478.
 //
 // SynthConfig: snrDb = Es/N0 per carrier (symbol energy over the noise density); cfoHz = frequency error of the whole capture (the receiver's
-// clock error); sroPpm = sample clock error of the receiver; modeOpt[0] = scenario: 0 the full beam, 1 broadcast carrier only, 2 silence (noise only); modeOpt[1] = the BCCH carrier
-// offset from carrier 480 in channels (0 = -2).
+// clock error); sroPpm = sample clock error of the receiver; modeOpt[0] = scenario: 0 the full beam, 1 broadcast carrier only, 2 silence (noise only),
+// 3 two spot beams (the broadcast carrier and a second beam's on carrier 500, its frames 13.7 ms later, location area 4322); modeOpt[1] = the
+// BCCH carrier offset from carrier 480 in channels (0 = -2).
 #pragma once
 #include "dect2/engine/mode_synth.h"
 #include <memory>
@@ -24,6 +25,7 @@ constexpr double kThurayaGenDialHz = 1540.0e6;   // carrier 480
 constexpr int kThurayaGenBcchArfcn = 478;
 // the system information the generator broadcasts (the tests compare with these)
 constexpr int kThurayaGenMcc = 901, kThurayaGenMnc = 5, kThurayaGenLac = 4321;
+constexpr int kThurayaGenBcchArfcn2 = 500, kThurayaGenLac2 = 4322;   // scenario 3: the second beam
 constexpr double kThurayaGenSatLonEast = 44.0, kThurayaGenBeamLat = 25.1, kThurayaGenBeamLonEast = 55.3;
 // the GPS broadcast channel: eight GPS satellites in view, GPS time of week at frame 0, satellite i at latitude -50 + 14 i and longitude
 // 20 + 40 i (degrees east, geocentric) at the curve fit time, Doppler (7 i - 20) x 40 Hz
