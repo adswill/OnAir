@@ -217,7 +217,7 @@ int main() {
             return x;
         };
         auto go = [&](bool squelch, const std::vector<cf32>& x) {
-            actl::AudioControlSettings s; s.on = squelch; s.sqKind = actl::SquelchKind::Level; s.sqOpenDb = -30.f; s.sqHystDb = 4.f; s.sqHangMs = 250.f;
+            actl::AudioControlSettings s; s.on = squelch; s.sqKind = actl::SquelchKind::Snr; s.sqOpenDb = 12.f; s.sqHystDb = 4.f; s.sqHangMs = 250.f;
             g.set(s);
             AudioMonitor m; std::vector<float> out;
             m.setSink([&](const float* p, int n) { out.insert(out.end(), p, p + 2 * n); });
