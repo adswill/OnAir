@@ -203,15 +203,15 @@ int main() {
         AudioControlConfig& g = AudioControlConfig::global();
         const actl::AudioControlSettings saved = g.get();
         auto rms = [](const std::vector<float>& v, size_t a, size_t b) { double e = 0; size_t n = 0; for (size_t i = a; i < b && i < v.size(); i++, n++) e += (double)v[i] * v[i]; return std::sqrt(e / std::max<size_t>(1, n)); };
-        auto build = [&](double toneFrom, double toneTo) {   // 3 s of noise, a 1 kHz USB tone between toneFrom and toneTo seconds
+        auto build = [&](double toneFrom, double toneTo) {   // 3 s of noise, a narrow-FM carrier with a 1 kHz tone between toneFrom and toneTo seconds
             std::vector<cf32> x((size_t)(kRate * 3));
-            unsigned r = 7;
+            unsigned r = 7; double fph = 0;
             for (size_t i = 0; i < x.size(); i++) {
                 r = r * 1103515245u + 12345u; const double a = ((r >> 9) & 0xffff) / 65536.0 - 0.5;
                 r = r * 1103515245u + 12345u; const double b = ((r >> 9) & 0xffff) / 65536.0 - 0.5;
                 std::complex<double> v(0.01 * a, 0.01 * b);
                 const double t = i / kRate;
-                if (t >= toneFrom && t < toneTo) v += std::polar(0.5, 2 * M_PI * 1000 * t);
+                if (t >= toneFrom && t < toneTo) { fph += 2 * M_PI * 3000 * std::sin(2 * M_PI * 1000 * t) / kRate; v += std::polar(0.5, fph); }
                 x[i] = cf32((float)v.real(), (float)v.imag());
             }
             return x;
@@ -221,7 +221,7 @@ int main() {
             g.set(s);
             AudioMonitor m; std::vector<float> out;
             m.setSink([&](const float* p, int n) { out.insert(out.end(), p, p + 2 * n); });
-            MonitorConfig c; c.on = true; c.demod = 0; c.yield = false; m.configure(c);
+            MonitorConfig c; c.on = true; c.demod = 2; c.yield = false; m.configure(c);
             for (size_t i = 0; i < x.size(); i += 24000) m.processBlock(x.data() + i, std::min<size_t>(24000, x.size() - i), kRate, 0);
             return out;
         };
