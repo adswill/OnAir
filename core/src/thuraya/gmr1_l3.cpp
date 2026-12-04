@@ -4,6 +4,7 @@
 // GMR-1 layer 3: system information, CCCH messages, cell broadcast, dedicated signalling names. See gmr1_l3.h for the sources.
 #include "dect2/thuraya/gmr1_l3.h"
 #include <algorithm>
+#include <cmath>
 #include <cstdio>
 #include <cstring>
 
@@ -501,6 +502,82 @@ std::string describeDcch(const std::vector<uint8_t>& o, int nBits) {
         s += b;
     }
     return s;
+}
+
+// ---- GBCH (04.008 clause 10.1.46): header escape 1, sequence 2, message number 5, then 100 bits of one of nine types (table 4.4) ----
+namespace {
+void gbchPosition(GpsSat& s) {
+    if (!s.hasT8 || !s.hasT9) return;
+    const double r = std::sqrt(s.x0 * s.x0 + s.y0 * s.y0 + s.z0 * s.z0);
+    if (r < 1e6) return;
+    s.posKnown = true;
+    s.latDeg = std::asin(s.z0 / r) * 180 / 3.14159265358979;   // geocentric
+    s.lonEastDeg = std::atan2(s.y0, s.x0) * 180 / 3.14159265358979;
+    s.altKm = (r - 6371000.0) / 1000;
+    s.speedKms = std::sqrt(s.vx0 * s.vx0 + s.vy0 * s.vy0 + s.vz0 * s.vz0) / 1000;
+}
+}
+
+bool parseGbch(const uint8_t* o, GpsBroadcast& g) {
+    uint8_t b[14];   // fields read most significant bit first, as in the other blocks; the half octet at the end is octet 14's low half
+    std::memcpy(b, o, 14);
+    b[13] = (uint8_t)(b[13] << 4);
+    Br r(b, 108);
+    if (r.u(1)) return false;   // escape: another (later) format
+    const int seq = (int)r.u(2), msg = (int)r.u(5);
+    if (g.sequence >= 0 && seq != g.sequence) {   // a new data set: the old satellite list no longer holds
+        for (auto& s : g.sats) s = GpsSat{};
+        g.messagesSeen = 0;
+    }
+    g.sequence = seq;
+    g.blocks++;
+    g.messagesSeen |= 1u << msg;
+    auto vis = [&](int first, int n) { for (int i = 0; i < n; i++) g.sats[(first + i - 1) % 12].prn = (int)r.u(6); };
+    auto dop = [&](int first, int n) {
+        for (int i = 0; i < n; i++) { GpsSat& s = g.sats[(first + i - 1) % 12]; s.dopplerHz = r.s(8) * 40.0; s.hasDoppler = true; }
+    };
+    auto cph = [&](int first, int n) {
+        for (int i = 0; i < n; i++) { GpsSat& s = g.sats[(first + i - 1) % 12]; s.codePhaseUs = r.s(22) * std::ldexp(1.0, -28) * 1e6; s.hasCodePhase = true; }
+    };
+    auto time40 = [&]() { const double i = r.u(20); return i + r.u(20) * std::ldexp(1.0, -20); };
+    if (msg >= 4 && msg != 16 && msg != 17 && msg != 18 && msg != 19) {   // T8 / T9: ephemeris polynomials of one satellite
+        const int k = msg < 16 ? msg - 4 : msg - 20 + 12;
+        GpsSat& s = g.sats[k / 2];
+        if (k % 2 == 0) {
+            s.x0 = r.s(24) * 4.0; s.vx0 = r.s(18) * std::ldexp(1.0, -5); s.vx2 = r.s(8) * std::ldexp(1.0, -19);
+            s.y0 = r.s(24) * 4.0; s.vy0 = r.s(18) * std::ldexp(1.0, -5); s.vy2 = r.s(8) * std::ldexp(1.0, -19);
+            s.hasT8 = true;
+        } else {
+            s.vx1 = r.s(13) * std::ldexp(1.0, -12); s.vy1 = r.s(13) * std::ldexp(1.0, -12);
+            s.z0 = r.s(24) * 4.0; s.vz0 = r.s(18) * std::ldexp(1.0, -5); s.vz1 = r.s(13) * std::ldexp(1.0, -12); s.vz2 = r.s(8) * std::ldexp(1.0, -19);
+            s.af1 = r.s(11) * std::ldexp(1.0, -38);
+            s.hasT9 = true;
+        }
+        gbchPosition(s);
+        return true;
+    }
+    switch (msg) {
+    case 0: case 16:   // T1: time
+        g.towSec = time40(); g.fitTowSec = time40(); r.u(1); g.frameNumber = (int)r.u(19); g.hasTime = true; break;
+    case 1: vis(1, 10); dop(1, 5); break;                 // T2
+    case 17: vis(7, 6); vis(1, 4); dop(7, 5); break;      // T3: repeats
+    case 2: dop(6, 7); cph(1, 2); break;                  // T4
+    case 3: vis(11, 2); cph(3, 4); break;                 // T5
+    case 18: dop(12, 1); dop(1, 6); cph(7, 2); break;     // T6
+    case 19: vis(5, 2); cph(9, 4); break;                 // T7
+    default: break;
+    }
+    return true;
+}
+
+std::string gpsWeekTime(double tow) {
+    static const char* d[7] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+    if (tow < 0 || tow >= 604800) return "-";
+    const int day = (int)(tow / 86400);
+    const double sec = tow - day * 86400.0;
+    char b[40];
+    snprintf(b, sizeof b, "%s %02d:%02d:%06.3f", d[day], (int)(sec / 3600), (int)std::fmod(sec / 60, 60), std::fmod(sec, 60));
+    return b;
 }
 
 } // namespace dect2::gmr1

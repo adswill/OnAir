@@ -114,6 +114,38 @@ private:
     int have_ = 0;
 };
 
+// ---- GBCH (GPS broadcast channel, 04.008 clause 10.1.46): GPS time, the GPS satellites in view of the spot beam with their Doppler and
+// code phase, and short orbit polynomials (an assistance service for the terminals' GPS receivers). 108 bits in a DC2 block pair. ----
+struct GpsSat {
+    int prn = 0;                       // 0: no satellite in this place of the list
+    bool hasDoppler = false, hasCodePhase = false, hasT8 = false, hasT9 = false;
+    double dopplerHz = 0;              // at the beam centre (40 Hz steps)
+    double codePhaseUs = 0;            // C/A code phase at the beam centre (2^-28 s steps)
+    // orbit polynomials at the curve fit time, ECEF: x(t) = X0 + VX0 t + VX1 t^2 / 2 + VX2 t^3 / 3
+    double x0 = 0, y0 = 0, z0 = 0;     // m
+    double vx0 = 0, vy0 = 0, vz0 = 0;  // m/s
+    double vx1 = 0, vy1 = 0, vz1 = 0;  // m/s^2
+    double vx2 = 0, vy2 = 0, vz2 = 0;  // m/s^3
+    double af1 = 0;                    // clock drift, s/s
+    // derived from the polynomial: where the satellite is at the curve fit time
+    bool posKnown = false;
+    double latDeg = 0, lonEastDeg = 0, altKm = 0, speedKms = 0;
+};
+struct GpsBroadcast {
+    uint64_t blocks = 0;
+    uint32_t messagesSeen = 0;         // bit per message number (0 - 31)
+    int sequence = -1;                 // the data set's sequence number (a new one starts the satellite list again)
+    bool hasTime = false;
+    double towSec = 0;                 // GPS time of week, s
+    double fitTowSec = 0;              // the orbit polynomials' reference time, s of the week
+    int frameNumber = -1;              // the TDMA frame the time belongs to
+    GpsSat sats[12];
+    int visible() const { int n = 0; for (const auto& s : sats) n += s.prn > 0; return n; }
+};
+// one decoded GBCH block (108 bits as layer 1 gives them: 13 octets and the low half of the 14th); false when it is not a GBCH message
+bool parseGbch(const uint8_t* o14, GpsBroadcast& g);
+std::string gpsWeekTime(double towSec);   // "Wed 13:45:07.250"
+
 // ---- dedicated signalling seen in the clear (FACCH3 / SDCCH / FACCH9 / FACCH6 blocks that passed their CRC) ----
 // GMR-1 encrypts these channels once ciphering starts; a block whose CRC passes was sent in the clear (call setup before ciphering,
 // or a network that does not cipher). Only the message names and non-identifying fields are shown.

@@ -46,6 +46,7 @@ struct ThurayaBeam {             // one spot beam (one BCCH carrier)
     int arfcn = 0;
     gmr1::SystemInfo si;
     int fn = -1;                 // TDMA frame number of the last BCCH block with segment 2A
+    gmr1::GpsBroadcast gps;      // the GPS broadcast channel (GBCH), when the beam sends one
     double lastSec = 0;
 };
 
@@ -65,6 +66,8 @@ struct ThurayaTelemetry {
     uint64_t voiceBursts = 0, keepAliveBursts = 0, dataBursts = 0, fcchBursts = 0;
     uint64_t dc6Combined = 0;    // paging / access grant / cell broadcast blocks recovered the same way
     uint64_t bcchCombined = 0;   // BCCH blocks recovered by adding repeats (below the single-block threshold)
+    uint64_t gbchBlocks = 0;     // GPS broadcast channel blocks
+    uint64_t gbchCombined = 0;   // of those, recovered by adding repeats
     int activeCalls = 0;         // traffic channels busy now (voice / data timeslot groups)
     std::vector<ThurayaCarrier> carriers;
     std::vector<ThurayaBeam> beams;

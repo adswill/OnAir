@@ -2,8 +2,8 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // Thuraya (GMR-1) receiver on the engine's test signal (a made-up spot beam: broadcast carrier, paging, assignments, a reject, a two-page cell
-// broadcast, calls with clear call setup, SDCCH and data): system information fields, events, cell broadcast texts, clear signalling,
-// frequency errors, sample rates, weak signals (repeats combined), noise only (nothing found), results save / load, clear, too low a rate.
+// broadcast, the GPS broadcast channel, calls with clear call setup, SDCCH and data): system information fields, GPS time and satellites,
+// events, cell broadcast texts, clear signalling, frequency errors, sample rates, weak signals (repeats combined), noise only (nothing found), results save / load, clear, too low a rate.
 #include "dect2/thuraya/thuraya_gen.h"
 #include "dect2/thuraya/thuraya_rx.h"
 #include "dect2/thuraya/thuraya_tel.h"
@@ -59,6 +59,21 @@ int main() {
         bool roles = false;
         for (const auto& c : t.carriers) if (c.arfcn == kThurayaGenBcchArfcn && c.role == 1 && c.locked) roles = true;
         CHECK(roles && t.carriers.size() == 4, "%zu carriers, broadcast carrier found", t.carriers.size());
+        {   // GPS broadcast channel: time, the eight satellites in view, Dopplers, code phases, orbit polynomials (the cycle is 64 frames, 2.6 s; the time is sent
+            // every 1.3 s, so the last one is at most 2 s old after 11 s)
+            const gmr1::GpsBroadcast& g = t.beams.front().gps;
+            bool sats = g.visible() == 8, eph = true;
+            for (int i = 0; i < 8 && sats; i++) {
+                const auto& s = g.sats[i];
+                double lon = 20 + 40 * i; if (lon > 180) lon -= 360;
+                sats = s.prn == kThurayaGenGpsPrn[i] && s.hasDoppler && s.dopplerHz == (7 * i - 20) * 40.0 && s.hasCodePhase &&
+                       std::fabs(s.codePhaseUs - ((i + 1) * 100000 - 400000) * std::ldexp(1.0, -28) * 1e6) < 1e-6;
+                eph = eph && s.posKnown && std::fabs(s.latDeg - (-50 + 14 * i)) < 0.01 && std::fabs(s.lonEastDeg - lon) < 0.01 && std::fabs(s.altKm - 20189) < 1;
+            }
+            CHECK(t.beams.front().si.gbchPresent && g.hasTime && g.towSec > kThurayaGenGpsTow0 + 9 && g.towSec <= kThurayaGenGpsTow0 + 11 && g.fitTowSec == kThurayaGenGpsTow0 && t.gbchBlocks >= 50,
+                  "GBCH: GPS time %s, %llu blocks", gmr1::gpsWeekTime(g.towSec).c_str(), (unsigned long long)t.gbchBlocks);
+            CHECK(sats && eph && g.sats[8].prn == 0, "GBCH: %d satellites in view, Dopplers, code phases and orbits", g.visible());
+        }
         // privacy: no paging identity is ever printed
         bool idFree = true;
         for (const auto& e : t.events) if (e.kind == 1 && e.text.find("identities not shown") == std::string::npos) idFree = false;
@@ -75,6 +90,12 @@ int main() {
         CHECK(t.state == 3 && std::fabs(t.cfoHz - 4000) < 80 && t.bcchBlocks >= 25 && t.bcchCombined >= 20 && siOk(t),
               "Es/N0 -1 dB: state %d, %.0f Hz, %llu BCCH blocks (%llu combined)", t.state, t.cfoHz, (unsigned long long)t.bcchBlocks, (unsigned long long)t.bcchCombined);
         CHECK(t.voiceBursts == 0 && t.cipheredBlocks == 0, "Es/N0 -1 dB: no traffic made up on the broadcast carrier (%llu voice)", (unsigned long long)t.voiceBursts);
+        // the GBCH's repeats are combined too: the satellites in view with their orbits
+        const gmr1::GpsBroadcast& g = t.beams.empty() ? gmr1::GpsBroadcast{} : t.beams.front().gps;
+        bool sats = g.visible() == 8;
+        for (int i = 0; i < 8 && sats; i++) sats = g.sats[i].prn == kThurayaGenGpsPrn[i] && g.sats[i].posKnown && std::fabs(g.sats[i].latDeg - (-50 + 14 * i)) < 0.01;
+        CHECK(sats && t.gbchCombined >= 20, "Es/N0 -1 dB: GBCH %llu blocks (%llu combined), %d satellites", (unsigned long long)t.gbchBlocks,
+              (unsigned long long)t.gbchCombined, g.visible());
     }
     {   // Es/N0 1 dB: once the lock has settled, the broadcast carrier's blocks are demodulated where the timing loop puts them (one weak burst's
         // own timing estimate is noisier): more paging and assignment blocks come through

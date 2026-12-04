@@ -151,6 +151,33 @@ void beamView(const App& a, const dect2::ThurayaTelemetry& t) {
         for (auto& kv : s.powerControl) { if (!p.empty()) p += ", "; p += kv.first + " " + std::to_string(kv.second); }
         kvRow(a, "power control", "%s", p.c_str());
     }
+    // the GPS broadcast channel (GBCH): GPS time, the GPS satellites in view of the beam, their Doppler, code phase and where they are
+    const auto& g = b.gps;
+    if (g.blocks > 0) {
+        if (g.hasTime) kvRow(a, "GPS time", "%s  (%.3f s of the week, frame %d), orbits fitted at %s", dect2::gmr1::gpsWeekTime(g.towSec).c_str(), g.towSec,
+                             g.frameNumber, dect2::gmr1::gpsWeekTime(g.fitTowSec).c_str());
+        int msgs = 0;
+        for (int i = 0; i < 32; i++) msgs += (g.messagesSeen >> i) & 1;
+        kvRow(a, "GPS broadcast", "%d satellites in view, data set %d, %d of 32 messages (%llu blocks)", g.visible(), g.sequence, msgs, (unsigned long long)g.blocks);
+        if (g.visible() > 0 && ImGui::BeginTable("##thgps", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerH)) {
+            ImGui::TableSetupColumn("PRN"); ImGui::TableSetupColumn(tr("Doppler")); ImGui::TableSetupColumn(tr("Code phase"));
+            ImGui::TableSetupColumn(tr("Over")); ImGui::TableSetupColumn(tr("Height")); ImGui::TableSetupColumn(tr("Speed"), ImGuiTableColumnFlags_WidthStretch);
+            ImGui::TableHeadersRow();
+            for (const auto& sv : g.sats) {
+                if (sv.prn <= 0) continue;
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn(); ImGui::Text("%d", sv.prn);
+                ImGui::TableNextColumn(); if (sv.hasDoppler) ImGui::Text("%+.0f Hz", sv.dopplerHz); else ImGui::TextDisabled("-");
+                ImGui::TableNextColumn(); if (sv.hasCodePhase) ImGui::Text("%+.3f us", sv.codePhaseUs); else ImGui::TextDisabled("-");
+                if (sv.posKnown) {
+                    ImGui::TableNextColumn(); ImGui::Text("%s %s", latText(sv.latDeg).c_str(), lonText(sv.lonEastDeg).c_str());
+                    ImGui::TableNextColumn(); ImGui::Text("%.0f km", sv.altKm);
+                    ImGui::TableNextColumn(); ImGui::Text("%.2f km/s", sv.speedKms);
+                } else { for (int k = 0; k < 3; k++) { ImGui::TableNextColumn(); ImGui::TextDisabled("-"); } }
+            }
+            ImGui::EndTable();
+        }
+    }
     std::string segs;
     for (int i = 0; i < 19; i++) if (s.segmentsSeen & (1u << i)) { if (!segs.empty()) segs += " "; segs += dect2::gmr1::segmentName(i); }
     kvRow(a, "segments", "%s  (%llu blocks)", segs.c_str(), (unsigned long long)s.blocks);
@@ -272,6 +299,7 @@ void receiver(App& a) {
     if (t.state >= 2) kvRow(a, "frequency error", "%.0f Hz (%.2f ppm)", t.cfoHz, t.ppm);
     kvRow(a, "broadcast blocks", "%llu system information (%llu by combining repeats), FCCH %llu", (unsigned long long)t.bcchBlocks,
           (unsigned long long)t.bcchCombined, (unsigned long long)t.fcchBursts);
+    if (t.gbchBlocks > 0) kvRow(a, "GPS broadcast", "%llu blocks (%llu by combining repeats)", (unsigned long long)t.gbchBlocks, (unsigned long long)t.gbchCombined);
     kvRow(a, "paging / access", "%llu pages (%llu terminals), %llu assignments, %llu rejects (%llu by combining)", (unsigned long long)t.pages,
           (unsigned long long)t.pagedTerminals, (unsigned long long)t.assignments, (unsigned long long)t.rejects, (unsigned long long)t.dc6Combined);
     kvRow(a, "traffic", "%d busy channels; %llu voice and %llu data bursts", t.activeCalls, (unsigned long long)t.voiceBursts, (unsigned long long)t.dataBursts);

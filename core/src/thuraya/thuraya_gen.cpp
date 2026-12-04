@@ -40,7 +40,45 @@ void seg1A(Bw& w) {
     w.u(1, 3); w.u(2, 4);           // class 2 / 3 versions
     w.u(0, 5); w.s(0, 6); w.s(0, 8);
     w.u(3, 2); w.u(0xFFFF, 16); w.u(0, 1);
-    w.u(4, 4); w.u(0, 1); w.u(0, 1); w.u(0, 1); w.u(0, 1); w.u(0, 11);
+    w.u(4, 4); w.u(0, 1); w.u(0, 1); w.u(1, 1); w.u(0, 1); w.u(0, 11);   // GBCH present
+}
+
+// the GBCH message sent in the frame pair starting at even frame number fn (04.008 clause 10.1.46, table 4.4): 32 messages, 64 frames
+void gbchMessage(int64_t fn, uint8_t o[14]) {
+    std::memset(o, 0, 14);
+    Bw w(o);
+    const int msg = (int)((fn / 2) % 32);
+    w.u(0, 1); w.u(1, 2); w.u((unsigned)msg, 5);
+    const double tow = kThurayaGenGpsTow0 + (double)(fn - kFn0) * 0.04;
+    auto t40 = [&](double t) { w.u((unsigned)t, 20); w.u((unsigned)std::lround((t - std::floor(t)) * 1048576) & 0xFFFFF, 20); };
+    auto prn = [&](int slot) { w.u(slot < 8 ? (unsigned)kThurayaGenGpsPrn[slot] : 0u, 6); };   // slot 0 - 11
+    auto vis = [&](int first, int n) { for (int i = 0; i < n; i++) prn((first + i - 1) % 12); };
+    auto dop = [&](int first, int n) { for (int i = 0; i < n; i++) { const int k = (first + i - 1) % 12; w.s(k < 8 ? 7 * k - 20 : 0, 8); } };
+    auto cph = [&](int first, int n) { for (int i = 0; i < n; i++) { const int k = (first + i - 1) % 12; w.s(k < 8 ? (k + 1) * 100000 - 400000 : 0, 22); } };
+    if (msg >= 4 && (msg < 16 || msg >= 20)) {
+        const int k = msg < 16 ? msg - 4 : msg - 20 + 12, sat = k / 2;
+        const double r = 26560e3, la = (-50 + 14 * sat) * 3.14159265358979 / 180, lo = (20 + 40 * sat) * 3.14159265358979 / 180;
+        const double x = sat < 8 ? r * std::cos(la) * std::cos(lo) : 0, y = sat < 8 ? r * std::cos(la) * std::sin(lo) : 0, z = sat < 8 ? r * std::sin(la) : 0;
+        if (k % 2 == 0) {
+            w.s((int)std::lround(x / 4), 24); w.s((1000 + 100 * sat) * 32, 18); w.s(3, 8);
+            w.s((int)std::lround(y / 4), 24); w.s(-2000 * 32, 18); w.s(-2, 8);
+        } else {
+            w.s(40, 13); w.s(-25, 13); w.s((int)std::lround(z / 4), 24); w.s(2500 * 32, 18); w.s(12, 13); w.s(1, 8); w.s(5, 11);
+        }
+        o[13] >>= 4;
+        return;
+    }
+    switch (msg) {
+    case 0: case 16: t40(tow); t40(kThurayaGenGpsTow0); w.u(0, 1); w.u((unsigned)(fn & 0x7FFFF), 19); break;
+    case 1: vis(1, 10); dop(1, 5); break;
+    case 17: vis(7, 6); vis(1, 4); dop(7, 5); break;
+    case 2: dop(6, 7); cph(1, 2); break;
+    case 3: vis(11, 2); cph(3, 4); break;
+    case 18: dop(12, 1); dop(1, 6); cph(7, 2); break;
+    case 19: vis(5, 2); cph(9, 4); break;
+    default: break;
+    }
+    o[13] >>= 4;   // 108 bits: the last four go in octet 14's low half, where layer 1 takes them
 }
 
 void neighbour(Bw& w, int arfcn, int stn, int rel) { w.u((unsigned)arfcn, 11); w.u((unsigned)stn, 5); w.u((unsigned)rel, 3); }
@@ -301,6 +339,11 @@ private:
         const int m8 = (int)(F % 8);
         const int64_t cycle = F / 8;
         uint8_t o[24];
+        {   // the GBCH: a DC2 pair 8 timeslots after the BCCH, block 0 in an even frame
+            uint8_t g[14];
+            gbchMessage(fn & ~int64_t(1), g);
+            put(c, 8, modulateBurst(BurstType::Dc2, encodeDc2(g)[(size_t)(fn & 1)]));
+        }
         if (m8 == 0) { put(c, 0, fcchBurst()); return; }
         if (m8 == 2) { siBlock((int)(cycle % 8), fn, o); put(c, 0, modulateBurst(BurstType::Bcch, encodeBcch(o))); return; }
         bool have = false;

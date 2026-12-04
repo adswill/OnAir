@@ -154,6 +154,7 @@ bool namedDcch(const std::string& d) {
 }
 
 constexpr int kListSize = 16;   // CRC-aided list decoding where a burst is clearly there (about 0.6 dB, gmr1_l1.h)
+constexpr int kGbchTn = 8;      // the GBCH's first timeslot, counted from the BCCH's
 
 // bursts whose blocks are decoded (the rest are only counted: speech, data)
 bool decodedType(BurstType t) { return t != BurstType::Nt3Speech && t != BurstType::Nt6Data && t != BurstType::Nt9Data; }
@@ -175,7 +176,7 @@ struct SlotState {               // per carrier and timeslot: blocks waiting for
     int facchType = -1;
     int64_t lastFrame = -10;
     Soft sd[4]; int64_t sdFrame[4] = {-10, -10, -10, -10};   // SDCCH first halves per subchannel
-    Soft dc2; int64_t dc2Frame = -10;
+    Soft dc2; int64_t dc2Frame = -10; float dc2Uw = 0;
     double lastTraffic = -100;
     double hits = 0;             // bursts seen lately (decays by half a second): a slot is busy only with a steady stream of them
     double hitsAt = 0;
@@ -219,6 +220,7 @@ struct Chan {
     int provHits = 0, provTries = 0;
     double cfoPre = 0;
     std::deque<Soft> bcchHist;   // recent BCCH bursts (soft bits) for combining repeats of the same block
+    std::deque<Soft> gbchHist;   // recent GBCH block pairs (both bursts' soft bits, newest first) for combining repeats
     std::deque<Soft> dc6Hist;    // recent DC6 bursts that failed (cell broadcast and repeated messages come back)
     double nextAcqSec = 0;
     double cfoFixAt = 0;         // samples before this index were mixed with the old offset
@@ -615,7 +617,7 @@ struct ThurayaReceiver::Impl {
         (void)endIdx;
         c.fcchMiss = 0;
         c.lastGoodSec = now;
-        c.bcchHist.clear();
+        c.bcchHist.clear(); c.gbchHist.clear();
     }
 
     // a provisional lock is real: the beam, its events, and the carriers waiting for frame timing
@@ -795,6 +797,29 @@ struct ThurayaReceiver::Impl {
         return Decoded{};
     }
 
+    // The GBCH sends the same visibility list, Dopplers, code phases and orbits in every cycle (at most 64 frames, 32 pairs; only the time
+    // changes): a pair that failed is added to earlier ones at every lag up to a cycle, and to two at a lag and its double.
+    Decoded combineGbch(const Chan& c, const Soft& cur) {
+        auto dec = [](const Soft& p) { return decodeDc2(Soft(p.begin(), p.begin() + 132), Soft(p.begin() + 132, p.end())); };
+        auto enc = [](const Decoded& d) { const auto e = encodeDc2(d.octets.data()); Bits b = e[0]; b.insert(b.end(), e[1].begin(), e[1].end()); return b; };
+        auto ok = [](const Decoded& d) { return d.ok && d.octets.size() == 14 && (d.octets[0] >> 7) == 0; };
+        const size_t n = c.gbchHist.size();
+        Soft sum(cur.size());
+        for (size_t L = 1; L <= std::min<size_t>(n, 32); L++) {
+            const Soft& a = c.gbchHist[L - 1];
+            for (size_t i = 0; i < sum.size(); i++) sum[i] = cur[i] + a[i];
+            Decoded d = dec(sum);
+            if (ok(d) && agrees(enc(d), {&cur, &a})) { tel.gbchCombined++; return d; }
+            if (2 * L <= n) {
+                const Soft& b = c.gbchHist[2 * L - 1];
+                for (size_t i = 0; i < sum.size(); i++) sum[i] += b[i];
+                d = dec(sum);
+                if (ok(d) && agrees(enc(d), {&cur, &a, &b})) { tel.gbchCombined++; return d; }
+            }
+        }
+        return Decoded{};
+    }
+
     // The same for the paging / access grant / cell broadcast blocks: a sum must pass the CRC and be a known message or a cell broadcast block.
     Decoded combineDc6(const Chan& c, const Soft& cur) {
         Soft sum(cur.size());
@@ -846,6 +871,7 @@ struct ThurayaReceiver::Impl {
             if (tn <= skipUntil) continue;
             if (c.role == 1 && tn < 6) continue;
             const double s = fStart + tn * kSlotSamples - (double)c.base + c.timOff;
+            if (c.role == 1 && tn == kGbchTn && gbchSlot(c, f, s, fStart)) { skipUntil = tn + 1; continue; }
             SlotState& st = c.slots[tn];
             const bool tracked = st.family > 0 && st.strong * std::exp2(-(now - st.strongAt) / 0.5) > 2.5;
             BurstType bestT = BurstType::Count; float best = 0, bestTh = 0;
@@ -877,6 +903,50 @@ struct ThurayaReceiver::Impl {
         int act = 0;
         for (auto& st : c.slots) if (now - st.lastTraffic < 2 && st.hits * std::exp2(-(now - st.hitsAt) / 0.5) > 8) act++;
         c.tel.activeSlots = act;
+    }
+
+    // The GPS broadcast channel (04.008 clause 10.1.46, 05.002 clause 9.3): a DC2 pair 8 timeslots after the BCCH, block 0 in a frame with an
+    // even number. Its place is known, so a beam that announces it (segment 1A) is demodulated on a low unique word bar; a block counts only
+    // when its CRC passes. False when the slot holds no GBCH burst (then it is scanned as traffic).
+    bool gbchSlot(Chan& c, int64_t f, double s, double fStart) {
+        const int64_t fn = fnOf(c, f);
+        if (fn < 0 || c.beam < 0 || c.provisional) return false;
+        ThurayaBeam& bm = beams[(size_t)c.beam];
+        const bool known = bm.si.gbchPresent || bm.gps.blocks > 0;
+        const float th = known ? 0.4f : scanThreshold(BurstType::Dc2);
+        if (uwScore(c.buf, s, BurstType::Dc2, 3) < th) return false;
+        const BurstResult r = demodBurst(c.buf, s, BurstType::Dc2, 3, th, hintFor(c, fStart + kGbchTn * kSlotSamples), atLoop(c));
+        if (!r.found) return false;
+        SlotState& st = c.slots[kGbchTn];
+        if (fn % 2 == 0) { st.dc2 = r.soft; st.dc2Frame = f; st.dc2Uw = r.uwCorr; return true; }
+        if (st.dc2Frame != f - 1) return true;
+        st.dc2Frame = -10;
+        Soft pair = st.dc2;
+        pair.resize(132);
+        pair.insert(pair.end(), r.soft.begin(), r.soft.end());
+        pair.resize(264);
+        Decoded d;
+        {
+            ListDecoding ld(std::min(st.dc2Uw, r.uwCorr) >= 0.6f ? kListSize : 1);
+            d = decodeDc2(st.dc2, r.soft);
+        }
+        if (!d.ok) d = combineGbch(c, pair);
+        c.gbchHist.push_front(pair);
+        if (c.gbchHist.size() > 64) c.gbchHist.pop_back();
+        c.tel.bursts++;
+        if (!d.ok) { c.tel.crcBad++; return true; }
+        const bool hadTime = bm.gps.hasTime;
+        const int seq = bm.gps.sequence;
+        if (!gmr1::parseGbch(d.octets.data(), bm.gps)) return true;
+        c.tel.crcOk++; tel.blocksOk++; tel.gbchBlocks++;
+        bm.lastSec = now;
+        if ((!hadTime && bm.gps.hasTime) || (seq >= 0 && seq != bm.gps.sequence)) {
+            char b[160];
+            if (bm.gps.hasTime) snprintf(b, sizeof b, "GPS broadcast: GPS time %s, data set %d", gmr1::gpsWeekTime(bm.gps.towSec).c_str(), bm.gps.sequence);
+            else snprintf(b, sizeof b, "GPS broadcast: new data set %d", bm.gps.sequence);
+            addEvent(c.arfcn, 0, b);
+        }
+        return true;
     }
 
     // A FACCH3 block that did not pass as traffic (a call's first frames, before its timeslot is tracked): kept by B = FN mod 4 and decoded

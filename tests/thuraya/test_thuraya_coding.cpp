@@ -3,7 +3,8 @@
 
 // GMR-1 layer 1 (gmr1_l1, gmr1_phy) and layer 3 (gmr1_l3): every channel coding through noise and back, CRCs refusing random bits,
 // every burst type through the modulator, a channel with noise and a frequency error and the demodulator, and the layer 3 parsers on
-// hand-made blocks (paging without identities, an immediate assignment, LAPSat call control with a cause, a short message never shown).
+// hand-made blocks (paging without identities, an immediate assignment, LAPSat call control with a cause, a short message never shown, the GPS
+// broadcast channel).
 #include "dect2/thuraya/gmr1_l1.h"
 #include "dect2/thuraya/gmr1_l3.h"
 #include "dect2/thuraya/gmr1_phy.h"
@@ -134,6 +135,29 @@ int main() {
         std::vector<uint8_t> sms = {0x8C, 0x00, 0x00, 0x05, 0x09, 0x01, 0x48, 0x45, 0x4C, 0x4C};
         const std::string s = describeDcch(sms, 76);
         CHECK(s.find("short message (content not shown)") != std::string::npos && s.find("HELL") == std::string::npos, "SMS hidden: %s", s.c_str());
+    }
+    {   // GPS broadcast channel: time (type 1), the visibility list with Dopplers (type 2), one satellite's orbit polynomials (types 8 and 9)
+        struct W { uint8_t o[14] = {}; int pos = 0; void u(long v, int w) { for (int i = w - 1; i >= 0; i--, pos++) if ((v >> i) & 1) o[pos >> 3] |= (uint8_t)(0x80 >> (pos & 7)); } };
+        GpsBroadcast g;
+        auto P = [&](W& w) { w.o[13] >>= 4; return parseGbch(w.o, g); };   // layer 1 carries the last 4 of the 108 bits in octet 14's low half
+        W t1; t1.u(0, 1); t1.u(2, 2); t1.u(0, 5); t1.u(345600, 20); t1.u(1 << 19, 20); t1.u(345000, 20); t1.u(0, 20); t1.u(0, 1); t1.u(4242, 19);
+        CHECK(P(t1) && g.hasTime && std::fabs(g.towSec - 345600.5) < 1e-6 && g.fitTowSec == 345000 && g.frameNumber == 4242 &&
+              gpsWeekTime(g.towSec) == "Thu 00:00:00.500", "GBCH time: %.3f (%s), frame %d", g.towSec, gpsWeekTime(g.towSec).c_str(), g.frameNumber);
+        W t2; t2.u(0, 1); t2.u(2, 2); t2.u(1, 5);
+        for (int i = 0; i < 10; i++) t2.u(i < 6 ? 5 + i : 0, 6);
+        for (int i = 0; i < 5; i++) t2.u((i - 2) & 0xFF, 8);
+        CHECK(P(t2) && g.visible() == 6 && g.sats[0].prn == 5 && g.sats[5].prn == 10 && g.sats[0].dopplerHz == -80 && g.sats[4].dopplerHz == 80,
+              "GBCH visibility: %d satellites, Doppler %.0f Hz", g.visible(), g.sats[0].dopplerHz);
+        // satellite 2 (messages 6 and 7) over 0 N 90 E at 26560 km: X = 0, Y = 26560 km, Z = 0
+        W t8; t8.u(0, 1); t8.u(2, 2); t8.u(6, 5); t8.u(0, 24); t8.u(3000 * 32, 18); t8.u(0, 8); t8.u(26560000 / 4, 24); t8.u(0, 18); t8.u(0, 8);
+        W t9; t9.u(0, 1); t9.u(2, 2); t9.u(7, 5); t9.u(0, 13); t9.u(0, 13); t9.u(0, 24); t9.u(2000 * 32, 18); t9.u(0, 13); t9.u(0, 8); t9.u(0, 11);
+        CHECK(P(t8) && !g.sats[1].posKnown && P(t9) && g.sats[1].posKnown && std::fabs(g.sats[1].lonEastDeg - 90) < 0.01 &&
+              std::fabs(g.sats[1].latDeg) < 0.01 && std::fabs(g.sats[1].altKm - 20189) < 1 && std::fabs(g.sats[1].speedKms - 3.606) < 0.01,
+              "GBCH orbit: %.2f N %.2f E, %.0f km, %.3f km/s", g.sats[1].latDeg, g.sats[1].lonEastDeg, g.sats[1].altKm, g.sats[1].speedKms);
+        W t3; t3.u(0, 1); t3.u(3, 2); t3.u(1, 5);
+        CHECK(P(t3) && g.visible() == 0 && !g.sats[1].posKnown, "a new data set starts the satellite list again");
+        W esc; esc.u(1, 1);
+        CHECK(!P(esc), "escape bit set: not taken");
     }
     {   // cell broadcast: four blocks make a page
         CbchAssembler a;

@@ -25,6 +25,10 @@ constexpr int kThurayaGenBcchArfcn = 478;
 // the system information the generator broadcasts (the tests compare with these)
 constexpr int kThurayaGenMcc = 901, kThurayaGenMnc = 5, kThurayaGenLac = 4321;
 constexpr double kThurayaGenSatLonEast = 44.0, kThurayaGenBeamLat = 25.1, kThurayaGenBeamLonEast = 55.3;
+// the GPS broadcast channel: eight GPS satellites in view, GPS time of week at frame 0, satellite i at latitude -50 + 14 i and longitude
+// 20 + 40 i (degrees east, geocentric) at the curve fit time, Doppler (7 i - 20) x 40 Hz
+constexpr int kThurayaGenGpsPrn[8] = {3, 7, 11, 14, 19, 22, 28, 31};
+constexpr double kThurayaGenGpsTow0 = 302400.0;   // Wednesday 12:00
 
 std::unique_ptr<ModeSynth> makeThurayaSynth(const SynthConfig& cfg, double sampleRate);
 
