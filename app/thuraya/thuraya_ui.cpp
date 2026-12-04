@@ -607,6 +607,16 @@ void synth(App& a, bool& changed) {
     int v = std::clamp(sc.modeOpt[0], 0, 2);
     ImGui::SetNextItemWidth(200 * gUi);
     if (ImGui::Combo("##thsyn", &v, items, 3)) { sc.modeOpt[0] = v; changed = true; }
+    // the other systems the Investigate page looks for, each beside the beam
+    bool nb = sc.modeOpt[4] != 0, nr = sc.modeOpt[5] != 0, unk = sc.modeOpt[6] != 0;
+    if (ImGui::Checkbox(tr("an NB-NTN cell"), &nb)) { sc.modeOpt[4] = nb ? 1 : 0; changed = true; }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A 3GPP narrowband cell (as Skylo uses on Thuraya-4) 625 kHz above 1540 MHz; needs 2 Msps or more."));
+    flowNext();
+    if (ImGui::Checkbox(tr("a 5G NR cell"), &nr)) { sc.modeOpt[5] = nr ? 1 : 0; changed = true; }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A 5G cell 3.84 MHz wide at 1542.25 MHz (as NR-NTN would be); needs 10 Msps."));
+    flowNext();
+    if (ImGui::Checkbox(tr("an unknown carrier"), &unk)) { sc.modeOpt[6] = unk ? 1 : 0; changed = true; }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A QPSK carrier at 36 ksymbol/s off the channel grid, for the blind measurement."));
 }
 
 void status(App& a) {
