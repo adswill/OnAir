@@ -353,9 +353,9 @@ void Renderer::render(const Layout& l, int W, int H, std::vector<uint8_t>& rgb, 
     for (const Layer& ly : l.layers) {
         if (ly.kind == Layer::Image) {
             auto pic = p_->pic(ly.path, warn);
-            if (!pic) continue;
+            if (!pic && !ly.path.empty()) continue;   // an empty path is a border-only box (MMSSTV import): draw the border, no placeholder
             const int w = std::max(1, ly.w), h = std::max(1, ly.h);
-            blit(*pic, ly.x, ly.y, w, h);
+            if (pic) blit(*pic, ly.x, ly.y, w, h);
             for (int by = 0; by < h && ly.borderW > 0; by++)
                 for (int bx = 0; bx < w; bx++) {
                     if (bx >= ly.borderW && bx < w - ly.borderW && by >= ly.borderW && by < h - ly.borderW) { bx = w - ly.borderW - 1; continue; }

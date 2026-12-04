@@ -70,5 +70,15 @@ int main() {
     std::vector<uint8_t> e; r.render(back, W, H, e);
     CK(e == b);
     CK(!fromJson("{\"format\":\"x\"}", back, err));
+    // border-only image layer (empty path): the border is drawn, the inside stays untouched
+    {
+        Layout lb = l; lb.layers.clear();
+        Layer bl; bl.kind = Layer::Image; bl.x = 100; bl.y = 100; bl.w = 40; bl.h = 30; bl.borderW = 3; bl.borderColor = 0xFF8000;
+        lb.layers = {bl};
+        std::vector<uint8_t> o; r.render(lb, W, H, o);
+        const uint8_t* e0 = &o[((size_t)101 * W + 120) * 3];                      // inside the top border
+        CK(e0[0] == 0xFF && e0[1] == 0x80 && e0[2] == 0x00);
+        CK(!memcmp(&o[((size_t)115 * W + 120) * 3], &base[((size_t)115 * W + 120) * 3], 3));   // inside: no placeholder
+    }
     return testSummary("ham_sstveditor");
 }
