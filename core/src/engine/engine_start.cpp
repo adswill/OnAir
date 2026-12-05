@@ -803,6 +803,7 @@ void Engine::configureDataReceivers(const DeviceInfo& dev, const TuneSettings& t
     rxTones_.configure(rate_);
     rxTones_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxSar_.configure(rate_);
+    rxSar_.setAsyncSearch(true);   // #771: the burst search must not stall the thread that feeds the waterfall and the audio (COSPAS-SARSAT only)
     rxSar_.setLogCallback([this](const std::string& s) { rxLog(s); });
     rxMt63_.configure(rate_);
     rxMt63_.setLogCallback([this](const std::string& s) { rxLog(s); });

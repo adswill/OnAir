@@ -78,6 +78,8 @@ public:
     // burst (line visible only in the preamble) keeps its whole message; false is the 3.9 end of burst (6 blocks of 32 ms without a line).
     // coherentBits: the message bits are detected against the burst's own residual carrier (see sarsat_rx.cpp); false is the 3.9 differential slicer.
     void setWeakBurstPath(bool fullWindow, bool coherentBits);
+    // The burst search (60-200 ms) runs on a worker thread and its result is taken in the next feed(), so feed() never stalls the waterfall and audio (#771). Off by default (the result is there when feed() returns).
+    void setAsyncSearch(bool on);
     // the repair-cost limit of the coherent path (kRepairCostPerBit; a large value turns the check off: measurement only)
     void setRepairCostLimit(double perBit);
     // Baseband export (issue #214): every burst that looks like a beacon (decoded or not) is saved to dir as a WAV file: the burst at 32 kHz, the
