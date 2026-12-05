@@ -72,6 +72,17 @@ inline std::vector<Spec> buildTable() {
     // table "Formats of slow-scan TV transmission"; the sync-plus-scan sums fit the line periods (checked against QSSTV's and slowrx's Robot tables).
     t.push_back({{2, "Robot 8 B&W", 160, 120, 60000.0 / 900, 10.0}, Kind::RobotBW, 0, 120, {{60000.0 / 900 - 56.0, 56, 160, kY}}, {}});
     t.push_back({{6, "Robot 12 B&W", 160, 120, 100.0, 7.0}, Kind::RobotBW, 0, 120, {{7, 93, 160, kY}}, {}});
+    // Robot Color 12 (VIS 0) and Robot Color 24 (VIS 4), 160 x 120: SSTV Handbook ch. 5, "Formats of slow-scan TV transmission" (YCrCb, 12 s / 24 s,
+    // 600 / 300 lpm). Line period = 60000 / lpm: 100 ms and 200 ms (12 s / 120 lines, 24 s / 120 lines). They are Robot 36 and Robot 72 at half size
+    // with the Robot colour tones: separator 4.5 ms (1500 Hz; Robot 12: 1500 even / 2300 odd), porch 1.5 ms (1900 Hz), chroma at half the Y length.
+    // Robot 12 (4:2:0, as Robot 36): sync 7 (as Robot 12 B&W), porch 3, Y 56 ms, separator 4.5, porch 1.5, chroma 28 ms: 7 + 3 + 56 + 6 + 28 = 100.
+    // Robot 24 (4:2:2, as Robot 72): sync 9, porch 3, Y 88 ms, separator 4.5, porch 1.5, V 44 ms, separator 4.5 (2300), porch 1.5, U 44 ms:
+    // 9 + 3 + 88 + 6 + 44 + 6 + 44 = 200. The Y scan is 160 px, each chroma scan 80 px (shared by two pixels).
+    t.push_back({{0, "Robot 12", 160, 120, 100.0, 7.0}, Kind::Robot36, 0, 120,
+                 {{10, 56, 160, kY}, {72, 28, 80, kRY}}, {{66, 4.5, -1}, {70.5, 1.5, 1900}}});
+    t.push_back({{4, "Robot 24", 160, 120, 200.0, 9.0}, Kind::Robot72, 0, 120,
+                 {{12, 88, 160, kY}, {106, 44, 80, kRY}, {156, 44, 80, kBY}},
+                 {{100, 4.5, 1500}, {104.5, 1.5, 1900}, {150, 4.5, 2300}, {154.5, 1.5, 1900}}});
     return t;
 }
 
