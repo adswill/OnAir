@@ -434,7 +434,7 @@ void customRow(App& a, const Info& i) {
         const a11y::Shortcut* sc = a11y::shortcuts(n);
         for (int j = 0; j < n; j++) { ImGui::TextDisabled("%s", sc[j].keys); ImGui::SameLine(190 * gUi); ImGui::TextUnformatted(tr(sc[j].what)); }
     }
-    else if (k == "a11yHelp") { if (ImGui::Button(tr("Open the accessibility guide"))) plat::openUrlInBrowser("https://on-air.dev/docs/ACCESSIBILITY"); }
+    else if (k == "a11yHelp") { if (ImGui::Button(tr("Open the accessibility guide"))) dect2::openUrl("https://on-air.dev/docs/ACCESSIBILITY"); }
     else if (k == "themeMode") ui2::themeChoice(a, false);
     else if (k == "accent") ui2::accentMenu();
     else if (k == "restoreView") { if (ImGui::Button(tr("Restore the default view"))) ui2::restoreDefaultView(a); }
