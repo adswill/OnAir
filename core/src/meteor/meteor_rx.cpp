@@ -31,11 +31,14 @@ constexpr int kHist = 4096;             // decimated samples kept (power of two)
 constexpr int kAcqLog2 = 10, kAcqN = 1 << kAcqLog2, kAcqBlocks = 48;
 constexpr double kLineHold = 300, kLineHoldSec = 1;   // Hz, s: until frames decode (at most 1 s), the carrier stays this close to the line estimate
 constexpr int kAsmErr = 10;          // hard errors allowed in each of the two sync words of the ambiguity search (of 52)
+constexpr double kCoarseBn = 0.008;   // carrier loop Bn T after the shape fit: it is good to a few hundred Hz, a loop of 0.02 walked off it
+                                      // (hand-overs of +-1 kHz) at 2.5 dB and took 6 to 10 s to settle at offsets near +-4 kHz
 constexpr double kLineBn = 0.002, kLineKp = 0.25;   // loops after the line acquisition: carrier Bn T, timing gains as after 0.5 s
 constexpr double kNarrowBn = 0.002, kNarrowKp = 0.25; // and once frames decode (other acquisitions)
 constexpr int kNotchLog2 = 12, kNotchN = 1 << kNotchLog2, kNotchBlocks = 8, kNotchMax = 4;   // narrowband interference excision
 constexpr double kNotchRatio = 100.0;     // a spectral line this far over the local median of the averaged spectrum (15 dB) is cancelled
 constexpr double kNotchBw = 0.002;       // one-pole bandwidth of the line estimate, cycles/sample: ~0.2 % of the signal band lost per line
+constexpr int kLineTries = 4;   // blocks whose line power is averaged before the shape fit takes over
 constexpr int kLineLog2 = 15, kLineN = 1 << kLineLog2;   // OQPSK line acquisition: about 0.1 s
 
 double rrcTap(double t, double a) {     // t in symbols, unit energy-ish
@@ -306,7 +309,7 @@ struct MeteorReceiver::Impl {
         coarseHz += est;
         step = std::polar(1.0, -2 * kPi * (offset + coarseHz) / rate);
         coarseDone = true;
-        theta = 0; omega = 0; nSym = 0; loopGains(0.02);
+        theta = 0; omega = 0; nSym = 0; loopGains(kCoarseBn);
     }
 
     // --- symbols ---
@@ -325,9 +328,10 @@ struct MeteorReceiver::Impl {
     // the phase of one against the other the symbol timing t0 (modulo T/2: the I / Q pairing, which the ambiguity search settles). The
     // feedback loops then start narrow, on frequency and on time; the timing detector is not phase independent, so it is held for 50 ms
     // while the carrier loop pulls in (it used to walk to its +-0.5 % limit first, and the lock took 1 to 6 s at 4 dB). The shape fit
-    // (coarseSample) stays for QPSK and as the fallback when no lines stand out (two blocks).
+    // (coarseSample) stays for QPSK and as the fallback when no lines stand out (four blocks, averaged).
     std::vector<float> lnRe, lnIm;
     std::vector<cf32> lnZ;
+    std::vector<double> lnAcc;
     int lnFill = 0, lnTries = 0;
     int64_t lnStart = 0, holdSym = 0;
     double lineHz = 0;      // the carrier the lines gave; for a while the loop stays within kLineHold of it (no false lock)
@@ -346,9 +350,14 @@ struct MeteorReceiver::Impl {
         }
         fftSplit(lnRe.data(), lnIm.data(), kLineLog2, false);
         const double bin = fd / kLineN;
-        auto P = [&](int k) { const size_t j = (size_t)((k % kLineN + kLineN) % kLineN); return (double)lnRe[j] * lnRe[j] + (double)lnIm[j] * lnIm[j]; };
+        // The line power of successive blocks is added (the phases differ from block to block, the powers do not): at 2.5 to 3 dB a single
+        // block of 0.1 s often shows the lines at only 8 to 12 times the noise floor, which is under the threshold for a single block.
+        if (lnAcc.size() != (size_t)kLineN || lnTries == 0) lnAcc.assign((size_t)kLineN, 0.0);
+        for (int j = 0; j < kLineN; j++) lnAcc[(size_t)j] += (double)lnRe[(size_t)j] * lnRe[(size_t)j] + (double)lnIm[(size_t)j] * lnIm[(size_t)j];
+        const double nAvg = lnTries + 1;
+        auto P = [&](int k) { return lnAcc[(size_t)((k % kLineN + kLineN) % kLineN)] / nAvg; };
         const int s0 = (int)std::lround(rs / bin), J = std::max(1, (int)std::ceil(2e-3 * rs / bin));   // the clock within +-0.2 %
-        const int maxC = (int)std::min(2 * 15000.0 / bin, (fd / 2 - rs - 2 * J * bin) / bin - s0);
+        const int maxC = (int)std::min(2 * 15000.0 / bin, (fd / 2 - rs) / bin - J - 1);   // the line at 2 df + rs must stay under fd / 2
         double best = -1, mean = 0; int bp = 0, bm = 0;
         for (int k = -maxC - s0 - J; k <= maxC + s0 + J; k++) mean += P(k);
         mean /= (double)(2 * (maxC + s0 + J) + 1);
@@ -361,8 +370,11 @@ struct MeteorReceiver::Impl {
             }
             if (pp + pm > best) { best = pp + pm; bp = kp_; bm = km_; }
         }
-        const bool found = mean > 0 && P(bp) > 12 * mean && P(bm) > 12 * mean;
-        if (!found) { if (++lnTries >= 2) { acqFill = 0; acqBlocks = 0; std::fill(psd.begin(), psd.end(), 0.f); } return; }
+        // threshold on the mean of n blocks: the same false-alarm rate as 12x for one (a chi-square tail with 2 n degrees of freedom)
+        static const double kLineThr[kLineTries] = {12.0, 8.0, 6.5, 5.7};
+        const double thr = kLineThr[std::min(lnTries, kLineTries - 1)];
+        const bool found = mean > 0 && P(bp) > thr * mean && P(bm) > thr * mean;
+        if (!found) { if (++lnTries >= kLineTries) { acqFill = 0; acqBlocks = 0; std::fill(psd.begin(), psd.end(), 0.f); } return; }
         auto refine = [&](int k) {
             const double a = std::sqrt(P(k - 1)), b = std::sqrt(P(k)), d = std::sqrt(P(k + 1)), den = a - 2 * b + d;
             return (double)k + (den < 0 ? 0.5 * (a - d) / den : 0.0);
@@ -472,7 +484,7 @@ struct MeteorReceiver::Impl {
     void decimated(cf32 y) {
         y = notch(y);
         if (!nReady) return;   // the first look at the spectrum (0.1 s) comes before any acquisition
-        if (!coarseDone && (!oqpsk || lnTries >= 2)) { coarseSample(y); return; }
+        if (!coarseDone && (!oqpsk || lnTries >= kLineTries)) { coarseSample(y); return; }
         cf32 z;
         rrc.push(y, z);
         hist[(size_t)(hN & (kHist - 1))] = z;

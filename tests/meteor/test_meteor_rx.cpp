@@ -182,6 +182,11 @@ int main(int argc, char** argv) {
         const Result r2 = run("OQPSK 72k at 4 dB", o, 12, 1);
         CHECK(r2.t.blocksOk > 80 && r2.rowsWrong == 0, "OQPSK 72k at 4 dB: %llu frames", (unsigned long long)r2.t.blocksOk);
     }
+    if (want()) {   // 80k interleaved at 3 dB and 250 ksps (3.1 samples per symbol): the line search range was empty below ~300 ksps, so nothing locked
+        MeteorGenConfig g; g.modulation = 3; g.snrDb = 3; g.rate = 250e3; g.cfoHz = -3200;
+        const Result r = run("OQPSK 80k at 3 dB, 250 ksps", g, 36, 3);
+        CHECK(r.t.blocksOk > 100 && r.rowsWrong == 0, "OQPSK 80k at 3 dB, 250 ksps: %llu frames", (unsigned long long)r.t.blocksOk);
+    }
     if (want()) {   // a carrier inside the passband (a spur, a pager) as strong as the signal: it used to stop the lock; now it is cancelled
         for (double a : {1.0}) {
             cwAmp = a; cwHz = 40e3;
@@ -194,15 +199,16 @@ int main(int argc, char** argv) {
             CHECK(r2.t.blocksOk > 70 && r2.rowsWrong == 0, "OQPSK 72k with a carrier at %.1fx: %llu frames", a, (unsigned long long)r2.t.blocksOk);
         }
     }
-    if (want()) {
-        MeteorGenConfig g; g.amp = 0.0; g.snrDb = 99; g.modulation = 1;
-        MeteorGenerator gen(g);
-        MeteorReceiver rx; rx.configure(1e6);
-        std::vector<cf32> buf(65536);
-        std::mt19937 rng(3); dect2::normal_distribution<float> nd(0, 0.05f);
-        MeteorTelemetry t; uint64_t seq = 0;
-        for (int i = 0; i < 60; i++) { for (auto& v : buf) v = cf32{nd(rng), nd(rng)}; rx.feed(buf.data(), buf.size()); if (rx.telemetry(t, seq)) seq = t.seq; }
-        CHECK(t.blocksOk == 0 && (!t.image || t.image->rows == 0), "noise: %llu frames", (unsigned long long)t.blocksOk);
+    if (want()) {   // noise alone: no frames and no lock, in every modulation and at the low rate too
+        const struct { int mod; double rate; int blocks; } cs[] = {{1, 1e6, 60}, {2, 250e3, 60}, {3, 250e3, 400}, {3, 1e6, 400}};
+        for (const auto& c : cs) {
+            MeteorReceiver rx; rx.setModulation(c.mod); rx.configure(c.rate);
+            std::vector<cf32> buf(65536);
+            std::mt19937 rng(3); dect2::normal_distribution<float> nd(0, 0.05f);
+            MeteorTelemetry t; uint64_t seq = 0;
+            for (int i = 0; i < c.blocks; i++) { for (auto& v : buf) v = cf32{nd(rng), nd(rng)}; rx.feed(buf.data(), buf.size()); if (rx.telemetry(t, seq)) seq = t.seq; }
+            CHECK(t.blocksOk == 0 && !t.frameLock && (!t.image || t.image->rows == 0), "noise, mod %d at %.0f: %llu frames, lock %d", c.mod, c.rate, (unsigned long long)t.blocksOk, (int)t.frameLock);
+        }
     }
     printf(fails ? "FAILED (%d)\n" : "all passed\n", fails);
     return fails ? 1 : 0;
