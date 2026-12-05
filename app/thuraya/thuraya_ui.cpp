@@ -268,7 +268,7 @@ void eventView(const App& a, const dect2::ThurayaTelemetry& t) {
             if (!((S.kinds >> e.kind) & 1)) continue;
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
-            if (e.utc > 0) { const time_t tt = (time_t)e.utc; struct tm tmv; gmtime_r(&tt, &tmv); ImGui::Text("%02d:%02d:%02d", tmv.tm_hour, tmv.tm_min, tmv.tm_sec); }
+            if (e.utc > 0) { const long long d = (long long)e.utc % 86400; ImGui::Text("%02lld:%02lld:%02lld", d / 3600, d / 60 % 60, d % 60); }   // UTC time of day (no gmtime_r on Windows)
             else ImGui::Text("%.1f s", e.timeSec);
             ImGui::TableNextColumn(); ImGui::Text("%d", e.arfcn);
             ImGui::TableNextColumn(); ImGui::TextColored(kindCol(e.kind), "%s", tr(kindName(e.kind)));
