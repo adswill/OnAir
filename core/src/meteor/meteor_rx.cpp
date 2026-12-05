@@ -31,8 +31,14 @@ constexpr int kHist = 4096;             // decimated samples kept (power of two)
 constexpr int kAcqLog2 = 10, kAcqN = 1 << kAcqLog2, kAcqBlocks = 48;
 constexpr double kLineHold = 300, kLineHoldSec = 1;   // Hz, s: until frames decode (at most 1 s), the carrier stays this close to the line estimate
 constexpr int kAsmErr = 10;          // hard errors allowed in each of the two sync words of the ambiguity search (of 52)
+constexpr double kCoarseBn = 0.008;   // carrier loop Bn T after the shape fit: it is good to a few hundred Hz, a loop of 0.02 walked off it
+                                      // (hand-overs of +-1 kHz) at 2.5 dB and took 6 to 10 s to settle at offsets near +-4 kHz
 constexpr double kLineBn = 0.002, kLineKp = 0.25;   // loops after the line acquisition: carrier Bn T, timing gains as after 0.5 s
 constexpr double kNarrowBn = 0.002, kNarrowKp = 0.25; // and once frames decode (other acquisitions)
+constexpr int kNotchLog2 = 12, kNotchN = 1 << kNotchLog2, kNotchBlocks = 8, kNotchMax = 4;   // narrowband interference excision
+constexpr double kNotchRatio = 100.0;     // a spectral line this far over the local median of the averaged spectrum (15 dB) is cancelled
+constexpr double kNotchBw = 0.002;       // one-pole bandwidth of the line estimate, cycles/sample: ~0.2 % of the signal band lost per line
+constexpr int kLineTries = 4;   // blocks whose line power is averaged before the shape fit takes over
 constexpr int kLineLog2 = 15, kLineN = 1 << kLineLog2;   // OQPSK line acquisition: about 0.1 s
 
 double rrcTap(double t, double a) {     // t in symbols, unit energy-ish
@@ -226,6 +232,7 @@ struct MeteorReceiver::Impl {
         amp = 0; prevI = prevQ = 0; nSym = 0; lockAvg = 0; varAvg = 1; m2Avg = 1; m4Avg = 2;
         loopGains(0.02);
         kp = 0.02 * sps; ki = 2e-5 * sps;
+        tones.clear(); nFill = nBlocks = nSince = 0; nReady = false; std::fill(nPsd.begin(), nPsd.end(), 0.0);
         coarseDone = false; acqFill = 0; acqBlocks = 0; lnFill = 0; lnTries = 0; holdSym = 0; lineHold = false; narrowed = false;
         acqRe.assign(kAcqN, 0); acqIm.assign(kAcqN, 0); psd.assign(kAcqN, 0);
         step = std::polar(1.0, -2 * kPi * (offset + coarseHz) / rate);
@@ -302,7 +309,7 @@ struct MeteorReceiver::Impl {
         coarseHz += est;
         step = std::polar(1.0, -2 * kPi * (offset + coarseHz) / rate);
         coarseDone = true;
-        theta = 0; omega = 0; nSym = 0; loopGains(0.02);
+        theta = 0; omega = 0; nSym = 0; loopGains(kCoarseBn);
     }
 
     // --- symbols ---
@@ -321,9 +328,10 @@ struct MeteorReceiver::Impl {
     // the phase of one against the other the symbol timing t0 (modulo T/2: the I / Q pairing, which the ambiguity search settles). The
     // feedback loops then start narrow, on frequency and on time; the timing detector is not phase independent, so it is held for 50 ms
     // while the carrier loop pulls in (it used to walk to its +-0.5 % limit first, and the lock took 1 to 6 s at 4 dB). The shape fit
-    // (coarseSample) stays for QPSK and as the fallback when no lines stand out (two blocks).
+    // (coarseSample) stays for QPSK and as the fallback when no lines stand out (four blocks, averaged).
     std::vector<float> lnRe, lnIm;
     std::vector<cf32> lnZ;
+    std::vector<double> lnAcc;
     int lnFill = 0, lnTries = 0;
     int64_t lnStart = 0, holdSym = 0;
     double lineHz = 0;      // the carrier the lines gave; for a while the loop stays within kLineHold of it (no false lock)
@@ -342,9 +350,14 @@ struct MeteorReceiver::Impl {
         }
         fftSplit(lnRe.data(), lnIm.data(), kLineLog2, false);
         const double bin = fd / kLineN;
-        auto P = [&](int k) { const size_t j = (size_t)((k % kLineN + kLineN) % kLineN); return (double)lnRe[j] * lnRe[j] + (double)lnIm[j] * lnIm[j]; };
+        // The line power of successive blocks is added (the phases differ from block to block, the powers do not): at 2.5 to 3 dB a single
+        // block of 0.1 s often shows the lines at only 8 to 12 times the noise floor, which is under the threshold for a single block.
+        if (lnAcc.size() != (size_t)kLineN || lnTries == 0) lnAcc.assign((size_t)kLineN, 0.0);
+        for (int j = 0; j < kLineN; j++) lnAcc[(size_t)j] += (double)lnRe[(size_t)j] * lnRe[(size_t)j] + (double)lnIm[(size_t)j] * lnIm[(size_t)j];
+        const double nAvg = lnTries + 1;
+        auto P = [&](int k) { return lnAcc[(size_t)((k % kLineN + kLineN) % kLineN)] / nAvg; };
         const int s0 = (int)std::lround(rs / bin), J = std::max(1, (int)std::ceil(2e-3 * rs / bin));   // the clock within +-0.2 %
-        const int maxC = (int)std::min(2 * 15000.0 / bin, (fd / 2 - rs - 2 * J * bin) / bin - s0);
+        const int maxC = (int)std::min(2 * 15000.0 / bin, (fd / 2 - rs) / bin - J - 1);   // the line at 2 df + rs must stay under fd / 2
         double best = -1, mean = 0; int bp = 0, bm = 0;
         for (int k = -maxC - s0 - J; k <= maxC + s0 + J; k++) mean += P(k);
         mean /= (double)(2 * (maxC + s0 + J) + 1);
@@ -357,8 +370,11 @@ struct MeteorReceiver::Impl {
             }
             if (pp + pm > best) { best = pp + pm; bp = kp_; bm = km_; }
         }
-        const bool found = mean > 0 && P(bp) > 12 * mean && P(bm) > 12 * mean;
-        if (!found) { if (++lnTries >= 2) { acqFill = 0; acqBlocks = 0; std::fill(psd.begin(), psd.end(), 0.f); } return; }
+        // threshold on the mean of n blocks: the same false-alarm rate as 12x for one (a chi-square tail with 2 n degrees of freedom)
+        static const double kLineThr[kLineTries] = {12.0, 8.0, 6.5, 5.7};
+        const double thr = kLineThr[std::min(lnTries, kLineTries - 1)];
+        const bool found = mean > 0 && P(bp) > thr * mean && P(bm) > thr * mean;
+        if (!found) { if (++lnTries >= kLineTries) { acqFill = 0; acqBlocks = 0; std::fill(psd.begin(), psd.end(), 0.f); } return; }
         auto refine = [&](int k) {
             const double a = std::sqrt(P(k - 1)), b = std::sqrt(P(k)), d = std::sqrt(P(k + 1)), den = a - 2 * b + d;
             return (double)k + (den < 0 ? 0.5 * (a - d) / den : 0.0);
@@ -399,8 +415,76 @@ struct MeteorReceiver::Impl {
         lineHz = coarseHz; lineHold = true;
     }
 
+    // --- narrowband interference (a CW carrier, a spur or a pager inside the passband) ---
+    // The averaged spectrum of the decimated input is searched for lines standing well over its local median (the signal's own
+    // spectrum is smooth, with no lines). Each line is estimated coherently (mix down, one-pole low pass, mix up) and subtracted; the
+    // estimate follows the line's amplitude and phase, the detector follows its frequency. The spectrum is taken before the
+    // cancellers so a cancelled line keeps being seen.
+    struct Tone { double w = 0; cd osc{1, 0}, step{1, 0}, c{0, 0}; int miss = 0; void set(double ww) { w = ww; step = std::polar(1.0, ww); } };
+    std::vector<Tone> tones;
+    std::vector<float> nRe, nIm;
+    std::vector<double> nPsd;
+    int nFill = 0, nBlocks = 0, nSince = 0;
+    bool nReady = false;
+
+    void notchAnalyse() {
+        const double bin = 2 * kPi / kNotchN;
+        const int N = kNotchN, W = 32;
+        std::vector<double> flo((size_t)N), win((size_t)(2 * W + 1));
+        for (int k = 0; k < N; k++) {
+            for (int j = -W; j <= W; j++) win[(size_t)(j + W)] = nPsd[(size_t)((k + j + N) % N)];
+            std::nth_element(win.begin(), win.begin() + W, win.end());
+            flo[(size_t)k] = win[(size_t)W];
+        }
+        std::vector<bool> seen(tones.size(), false);
+        for (int k = 0; k < N; k++) {
+            const int f = k < N / 2 ? k : k - N;
+            if (std::abs(f) > (int)(0.45 * N)) continue;
+            const double pk = nPsd[(size_t)k];
+            const double pl = nPsd[(size_t)((k + N - 1) % N)], pr = nPsd[(size_t)((k + 1) % N)];
+            if (flo[(size_t)k] <= 0 || pk < kNotchRatio * flo[(size_t)k] || pk < pl || pk < pr) continue;
+            const double a = std::log(pl + 1e-30), b = std::log(pk), d = std::log(pr + 1e-30), den = a - 2 * b + d;
+            const double w = (f + (den < 0 ? std::clamp(0.5 * (a - d) / den, -0.5, 0.5) : 0.0)) * bin;
+            int hit = -1;
+            for (size_t i = 0; i < tones.size(); i++) if (std::fabs(tones[i].w - w) < 3 * bin) hit = (int)i;
+            if (hit >= 0) { tones[(size_t)hit].set(w); tones[(size_t)hit].miss = 0; seen[(size_t)hit] = true; }
+            else if ((int)tones.size() < kNotchMax) { Tone t; t.set(w); tones.push_back(t); seen.push_back(true); }
+        }
+        for (size_t i = tones.size(); i-- > 0;) if (!seen[i] && ++tones[i].miss > 4) tones.erase(tones.begin() + (std::ptrdiff_t)i);
+    }
+
+    cf32 notch(cf32 y) {
+        if (nRe.empty()) { nRe.resize(kNotchN); nIm.resize(kNotchN); nPsd.assign(kNotchN, 0.0); }
+        const float wn = (float)(0.5 - 0.5 * std::cos(2 * kPi * nFill / kNotchN));
+        nRe[(size_t)nFill] = y.real() * wn;
+        nIm[(size_t)nFill] = y.imag() * wn;
+        if (++nFill == kNotchN) {
+            nFill = 0;
+            fftSplit(nRe.data(), nIm.data(), kNotchLog2, false);
+            for (int i = 0; i < kNotchN; i++) nPsd[(size_t)i] += (double)nRe[(size_t)i] * nRe[(size_t)i] + (double)nIm[(size_t)i] * nIm[(size_t)i];
+            if (++nBlocks == kNotchBlocks) {
+                nBlocks = 0;
+                notchAnalyse();
+                std::fill(nPsd.begin(), nPsd.end(), 0.0);
+                nReady = true;
+            }
+        }
+        if (tones.empty()) return y;
+        cd v(y.real(), y.imag());
+        const bool renorm = (++nSince & 1023) == 0;
+        for (auto& t : tones) {
+            t.c += kNotchBw * (v * std::conj(t.osc) - t.c);
+            v -= t.c * t.osc;
+            t.osc *= t.step;
+            if (renorm) t.osc /= std::abs(t.osc);
+        }
+        return cf32((float)v.real(), (float)v.imag());
+    }
+
     void decimated(cf32 y) {
-        if (!coarseDone && (!oqpsk || lnTries >= 2)) { coarseSample(y); return; }
+        y = notch(y);
+        if (!nReady) return;   // the first look at the spectrum (0.1 s) comes before any acquisition
+        if (!coarseDone && (!oqpsk || lnTries >= kLineTries)) { coarseSample(y); return; }
         cf32 z;
         rrc.push(y, z);
         hist[(size_t)(hN & (kHist - 1))] = z;
