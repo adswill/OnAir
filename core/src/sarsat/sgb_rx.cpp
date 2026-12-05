@@ -220,14 +220,22 @@ struct SgbDetector::Impl {
             }
             std::lock_guard<std::mutex> lk(hm);
             if (g == gen) for (auto& h : found) hits.push_back(std::move(h));
+            if (pendX.empty()) pendX.swap(x);   // hand the buffer back: the next look copies into it without allocating
         }
     }
 
     void check() {
         const uint64_t base = total - N;
-        std::vector<cf32> x(N);
-        for (size_t i = 0; i < N; i++) x[i] = ring[(size_t)((base + i) & (N - 1))];
+        // the ring from `base` on: N is a power of two, so it is two straight pieces (a plain copy, not a loop with an index mask)
+        const auto snap = [&](std::vector<cf32>& x) {
+            x.resize(N);
+            const size_t a = (size_t)(base & (N - 1));
+            std::copy(ring.begin() + a, ring.end(), x.begin());
+            std::copy(ring.begin(), ring.begin() + a, x.begin() + (N - a));
+        };
         if (!async) {
+            std::vector<cf32> x;
+            snap(x);
             std::vector<SgbHit> found;
             { std::lock_guard<std::mutex> lk(pm); search(x, base, found); }
             std::lock_guard<std::mutex> lk(hm);
@@ -236,7 +244,7 @@ struct SgbDetector::Impl {
         }
         {
             std::lock_guard<std::mutex> lk(hm);
-            pendX.swap(x); pendBase = base; pendGen = gen; havePend = true;
+            snap(pendX); pendBase = base; pendGen = gen; havePend = true;
             if (!worker.joinable()) worker = std::thread([this] { loop(); });
         }
         cv.notify_one();
