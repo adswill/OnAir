@@ -63,6 +63,9 @@ object CodecImport {
         return md.digest().joinToString("") { "%02x".format(it) }
     }
 
+    /** The order FFmpeg's libraries must be stored and loaded in: libavutil, libswresample, then libavcodec and anything else (#743: a library whose dependency is not there yet is refused). */
+    fun loadRank(file: String): Int = file.lowercase().let { if ("avutil" in it) 0 else if ("swresample" in it) 1 else 2 }
+
     /** The plain file name of a zip entry or a picked document: no folder part, so nothing can be written outside the codecs folder. */
     fun baseName(n: String): String = n.substringAfterLast('/').substringAfterLast('\\')
 
@@ -130,7 +133,7 @@ object CodecImport {
         val dest = codecDir(ctx).apply { mkdirs() }
         val done = ArrayList<String>()
         val failed = ArrayList<Pair<String, String>>()
-        for (p in pending) {
+        for (p in pending.sortedBy { loadRank(it.file) }) {
             val src = File(p.temp)
             val to = File(dest, p.file)
             if (to.canonicalFile.parentFile != dest.canonicalFile) continue   // a name that is not a plain file name never gets here; belt and braces

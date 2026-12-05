@@ -58,6 +58,9 @@ struct AvsPicture {
     bool key = false;
 };
 
+// A picture the app can take: sizes up to 8192 and 16 M pixels, with a luma plane.
+bool avsPictureSane(const AvsPicture& p);
+
 class AvsPlusDecoder {
 public:
     AvsPlusDecoder();

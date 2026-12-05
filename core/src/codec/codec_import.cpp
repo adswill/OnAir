@@ -159,13 +159,11 @@ FileCheck checkCodecFile(const std::string& fileName, const std::string& path, b
     if (tryLoad) { r.problem = "codec plug-ins are not available in the browser yet"; return r; }
 #elif !defined(_WIN32)
     if (tryLoad) {
-        if (codecLoadRank(fileName) == 2) {   // libavcodec: its sibling libraries first, so the check does not fail on a dependency that is next to it
-            const size_t sl = path.find_last_of('/');
-            const std::string dir = sl == std::string::npos ? std::string() : path.substr(0, sl + 1);
-            for (const char* sib : {"libavutil.so", "libswresample.so"}) {
-                const std::string sp = dir + sib;
-                if (std::ifstream(sp).good()) dlopen(sp.c_str(), RTLD_NOW | RTLD_LOCAL);
-            }
+        const size_t sl = path.find_last_of('/');
+        const std::string dir = sl == std::string::npos ? std::string() : path.substr(0, sl + 1);
+        for (const std::string& sib : codecSiblingLibs(fileName)) {   // the FFmpeg libraries it needs, from the same folder first: Android's loader does not look there (#743)
+            const std::string sp = dir + sib;
+            if (std::ifstream(sp).good()) dlopen(sp.c_str(), RTLD_NOW | RTLD_LOCAL);
         }
         dlerror();
         void* h = dlopen(path.c_str(), RTLD_NOW | RTLD_LOCAL);
@@ -189,6 +187,13 @@ int codecLoadRank(const std::string& fileName) {
     if (n.find("avutil") != std::string::npos) return 0;      // everything else depends on it
     if (n.find("swresample") != std::string::npos) return 1;  // depends on libavutil only
     return 2;                                                 // libavcodec and the rest
+}
+
+std::vector<std::string> codecSiblingLibs(const std::string& fileName) {
+    const std::string n = lowerOf(fileName);
+    if (n.find("swresample") != std::string::npos) return {"libavutil.so"};
+    if (n.find("avcodec") != std::string::npos) return {"libavutil.so", "libswresample.so"};
+    return {};
 }
 
 ImportCheck checkCodecName(const std::string& fileName) {

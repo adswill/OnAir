@@ -55,6 +55,9 @@ struct ImportCheck {
 // The name part alone (ok, id, name, usedFor, file set when the name is acceptable).
 // The order a set of FFmpeg libraries must be loaded in: 0 libavutil, 1 libswresample, 2 libavcodec and anything else (sort ascending)
 int codecLoadRank(const std::string& fileName);
+// The FFmpeg libraries (file names, in load order) that must be loaded from the same folder before a library is opened: swresample needs libavutil,
+// libavcodec both. Others: none.
+std::vector<std::string> codecSiblingLibs(const std::string& fileName);
 ImportCheck checkCodecName(const std::string& fileName);
 // `head` is the start of the file (a few hundred bytes are plenty).
 ImportCheck checkCodecImport(const std::string& fileName, const unsigned char* head, size_t size);
