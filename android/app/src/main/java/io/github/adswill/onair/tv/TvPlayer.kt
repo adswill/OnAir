@@ -170,6 +170,8 @@ class TvPlayer(private val catalog: DecoderCatalog, private val onStats: (TvPlay
     private var lastLogVolume = -1f
 
     private fun runLoop() {
+        // the sound is fed from this thread: at normal priority a busy DSP or UI thread starves it and the sound breaks up
+        try { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_AUDIO) } catch (_: Throwable) {}
         surface = surfaceForStart
         val buf = ByteArray(TS_PACKET * 700)
         try {
@@ -568,7 +570,7 @@ class TvPlayer(private val catalog: DecoderCatalog, private val onStats: (TvPlay
         val t = AudioTrack.Builder()
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MOVIE).build())
             .setAudioFormat(PcmFormat.Builder().setSampleRate(rate).setChannelMask(mask).setEncoding(enc).build())
-            .setBufferSizeInBytes(maxOf(min * 2, rate * ch * bytesPerSample / 4))   // about 250 ms
+            .setBufferSizeInBytes(trackBufferBytes(min, rate, ch, bytesPerSample))
             .setTransferMode(AudioTrack.MODE_STREAM)
             .build()
         t.setVolume(if (muted) 0f else volume)
@@ -655,6 +657,10 @@ class TvPlayer(private val catalog: DecoderCatalog, private val onStats: (TvPlay
 
     companion object {
         private const val WAIT_FOR_SOUND = Long.MAX_VALUE
+
+        /** The AudioTrack buffer: at least two minimum buffers and about half a second (a phone that falls behind for a moment keeps playing). */
+        fun trackBufferBytes(minBytes: Int, rate: Int, channels: Int, bytesPerSample: Int): Int =
+            maxOf(minBytes * 2, rate.toLong().times(channels).times(bytesPerSample).div(2).toInt())
 
         fun labelOfMime(m: String): String = when (m) {
             "audio/mp4a-latm" -> "AAC"

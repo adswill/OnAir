@@ -60,4 +60,10 @@ class AvSyncTest {
         assertEquals(0, lateShown)
         assertEquals(0, s.dropped)
     }
+
+    @Test fun soundBufferHoldsHalfASecondOrTwoMinimumBuffers() {
+        assertEquals(96000, TvPlayer.trackBufferBytes(4096, 48000, 1, 2))      // mono 16 bit: half a second
+        assertEquals(384000, TvPlayer.trackBufferBytes(4096, 48000, 2, 4))     // stereo float: half a second
+        assertEquals(200000, TvPlayer.trackBufferBytes(100000, 48000, 1, 2))   // a large minimum wins: twice it
+    }
 }

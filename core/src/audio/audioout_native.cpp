@@ -222,6 +222,9 @@ int audioDeviceChannels(const std::string& name) {
 
 bool audioBackendStart(AudioOut::Impl* I, int rate) {
     const char* want = getenv("DECT2_AUDIO");
+#ifdef __ANDROID__
+    want = "miniaudio";   // no libasound on Android: the AAudio backend of miniaudio
+#endif
     if (!(want && !strcmp(want, "miniaudio")) && I->device.empty()) {   // a named device goes through miniaudio
         auto* b = new NativeBackend;
         b->th = dect2::namedThread("onair-aud", threadMain, b, I, rate);
