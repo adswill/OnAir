@@ -1000,6 +1000,7 @@ void SarsatReceiver::setWeakBurstPath(bool fullWindow, bool coherentBits) {
 void SarsatReceiver::setAsyncSearch(bool on) {
     std::lock_guard<std::mutex> lk(p_->mu);
     p_->async = on;
+    p_->sgb.setAsync(on);
     for (auto& k : p_->kids) k->setAsyncSearch(on);
 }
 void SarsatReceiver::setRepairCostLimit(double perBit) {

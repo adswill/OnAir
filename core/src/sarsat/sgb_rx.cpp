@@ -5,7 +5,11 @@
 #include <algorithm>
 #include <cmath>
 #include <complex>
+#include <atomic>
+#include <condition_variable>
 #include <memory>
+#include <mutex>
+#include <thread>
 
 namespace dect2::sarsat {
 
@@ -180,15 +184,65 @@ bool sgbDemodBurst(const std::vector<cf32>& x, long start, double cfoHz, SgbHit&
 struct SgbDetector::Impl {
     static constexpr size_t N = 262144, kStep = 76800, kMinFill = 184320;
     std::vector<cf32> ring = std::vector<cf32>(N);
-    uint64_t total = 0, lastCheck = 0, cand = 0;
+    uint64_t total = 0, lastCheck = 0;
+    std::atomic<uint64_t> cand{0};
     Fft fft{(int)N};
-    std::vector<SgbHit> hits;
-    std::vector<double> done;   // absolute start samples of decoded bursts
+    std::vector<SgbHit> hits;   // guarded by hm
+    std::vector<double> done;   // absolute start samples of decoded bursts (guarded by pm)
+
+    // the search on a worker thread (setAsync): push() copies the ring and returns, the worker searches, take() collects. One look waits at most.
+    bool async = false;
+    std::mutex hm, pm;          // hm: hits and the pending look; pm: one search at a time, also against reset()
+    std::condition_variable cv;
+    std::thread worker;
+    bool stop = false, havePend = false;
+    std::vector<cf32> pendX;
+    uint64_t pendBase = 0, gen = 0, pendGen = 0;
+    ~Impl() {
+        { std::lock_guard<std::mutex> lk(hm); stop = true; }
+        cv.notify_all();
+        if (worker.joinable()) worker.join();
+    }
+    void loop() {
+        for (;;) {
+            std::vector<cf32> x;
+            uint64_t base, g;
+            {
+                std::unique_lock<std::mutex> lk(hm);
+                cv.wait(lk, [&] { return stop || havePend; });
+                if (stop) return;
+                x.swap(pendX); base = pendBase; g = pendGen; havePend = false;
+            }
+            std::vector<SgbHit> found;
+            {
+                std::lock_guard<std::mutex> lk(pm);
+                if (g == gen) search(x, base, found);
+            }
+            std::lock_guard<std::mutex> lk(hm);
+            if (g == gen) for (auto& h : found) hits.push_back(std::move(h));
+        }
+    }
 
     void check() {
-        std::vector<cf32> x(N);
         const uint64_t base = total - N;
+        std::vector<cf32> x(N);
         for (size_t i = 0; i < N; i++) x[i] = ring[(size_t)((base + i) & (N - 1))];
+        if (!async) {
+            std::vector<SgbHit> found;
+            { std::lock_guard<std::mutex> lk(pm); search(x, base, found); }
+            std::lock_guard<std::mutex> lk(hm);
+            for (auto& h : found) hits.push_back(std::move(h));
+            return;
+        }
+        {
+            std::lock_guard<std::mutex> lk(hm);
+            pendX.swap(x); pendBase = base; pendGen = gen; havePend = true;
+            if (!worker.joinable()) worker = std::thread([this] { loop(); });
+        }
+        cv.notify_one();
+    }
+
+    void search(const std::vector<cf32>& x, uint64_t base, std::vector<SgbHit>& out) {
         std::vector<cf32> dr(N, cf32(0, 0));
         for (size_t n = 2; n < N; n++) dr[n] = x[n] * std::conj(x[n - 2]);
         fft.forward(dr.data());
@@ -227,7 +281,7 @@ struct SgbDetector::Impl {
                 SgbHit h;
                 if (sgbDemodBurst(x, (long)pk, cfo, h)) {
                     h.endSample = startAbs + kBurstSamples;
-                    hits.push_back(h);
+                    out.push_back(h);
                     done.push_back(startAbs);
                     if (done.size() > 16) done.erase(done.begin());
                 }
@@ -238,9 +292,15 @@ struct SgbDetector::Impl {
 
 SgbDetector::SgbDetector() : p_(std::make_unique<Impl>()) {}
 SgbDetector::~SgbDetector() = default;
-void SgbDetector::reset() { p_->total = p_->lastCheck = p_->cand = 0; p_->hits.clear(); p_->done.clear(); }
+void SgbDetector::reset() {
+    Impl& m = *p_;
+    { std::lock_guard<std::mutex> lk(m.hm); m.gen++; m.havePend = false; m.hits.clear(); }
+    std::lock_guard<std::mutex> lk(m.pm);   // waits for a search in flight (its result is dropped by the generation)
+    m.total = m.lastCheck = 0; m.cand = 0; m.done.clear();
+}
+void SgbDetector::setAsync(bool on) { p_->async = on; }
 uint64_t SgbDetector::candidates() const { return p_->cand; }
-std::vector<SgbHit> SgbDetector::take() { std::vector<SgbHit> v; v.swap(p_->hits); return v; }
+std::vector<SgbHit> SgbDetector::take() { std::lock_guard<std::mutex> lk(p_->hm); std::vector<SgbHit> v; v.swap(p_->hits); return v; }
 void SgbDetector::push(const cf32* x, size_t n) {
     Impl& m = *p_;
     for (size_t i = 0; i < n; i++) {
