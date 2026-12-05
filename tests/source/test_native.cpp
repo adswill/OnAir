@@ -1171,6 +1171,35 @@ static void biasTeeChecks(const char* dir, const char* ext) {
         CHECK(st(r.key) == 0, "%s: antenna power %.0f after a start with it off", r.board, st(r.key));
         if (again) again->stop();
     }
+    {   // #794: GPIO0 of a generic dongle can be wired to something else (input switch): at open it is left alone unless the bias-tee is on
+        void* h = dlopen((std::string(dir) + "/librtlsdr" + ext).c_str(), RTLD_NOW | RTLD_NOLOAD);
+        fakeState = h ? (double (*)(const char*))dlsym(h, "fake_state") : nullptr;
+        auto fset = h ? (void (*)(const char*, double))dlsym(h, "fake_set") : nullptr;
+        CHECK(fakeState && fset, "rtlsdr: the fake library is not loaded for the bias-tee open policy");
+        if (fakeState && fset) {
+            struct Case { const char* name; const char* flag; bool on; int calls; };
+            const Case cases[] = {{"generic, off", nullptr, false, 0}, {"generic, on", nullptr, true, 1}, {"Blog V4, off", "rtl.v4", false, 1}, {"Blog V4, on", "rtl.v4", true, 1},
+                                  {"Blog V3, off", "rtl.v3", false, 1}};
+            for (const auto& c : cases) {
+                if (c.flag) fset(c.flag, 1);
+                const DeviceInfo d = find("rtlsdr");
+                fset("rtl.biasCalls", 0);
+                fset("rtl.bias", -1);
+                auto src = makeSource(d);
+                IqRing ring(1 << 22);
+                TuneSettings t;
+                t.centerHz = 522e6; t.sampleRate = 2.5e6; t.gainDb = 30; t.bandwidthMhz = 0.2;
+                t.biasTee = c.on;
+                std::string e;
+                const bool ok = src && src->start(t, ring, e);
+                CHECK(ok, "rtlsdr %s: start failed: %s", c.name, e.c_str());
+                CHECK((int)st("rtl.biasCalls") == c.calls, "rtlsdr %s: %d bias-tee calls at open, expected %d", c.name, (int)st("rtl.biasCalls"), c.calls);
+                if (ok && c.on) CHECK(st("rtl.bias") == 1, "rtlsdr %s: antenna power %.0f", c.name, st("rtl.bias"));
+                if (src) src->stop();
+                if (c.flag) fset(c.flag, 0);
+            }
+        }
+    }
     for (const char* b : {"lime", "pluto", "usrp", "airspyhf", "fobos"}) CHECK(!find(b).hasBiasTee, "%s: hasBiasTee is true (no antenna power on this radio)", b);
 }
 // libraries without the functions: no radio claims the option and a start with it asked for still works
