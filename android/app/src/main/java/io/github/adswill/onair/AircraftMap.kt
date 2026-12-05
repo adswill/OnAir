@@ -3,6 +3,9 @@
 
 package io.github.adswill.onair
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.Role
 import io.github.adswill.onair.model.ResultTable
 
 import android.Manifest
@@ -11,6 +14,8 @@ import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
 import android.location.LocationManager
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -235,14 +240,14 @@ fun PositionMap(
             Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("Show the map with OpenStreetMap tiles? Tiles are downloaded from tile.openstreetmap.org for the area you look at.",
                     Modifier.weight(1f), color = p.text, fontSize = TextUnit(11f, TextUnitType.Sp))
-                Text("Yes", Modifier.clickable { onConsent(1) }.padding(8.dp), color = p.accent, fontFamily = Mono)
-                Text("No", Modifier.clickable { onConsent(2) }.padding(8.dp), color = p.muted, fontFamily = Mono)
+                Text("Yes", Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { onConsent(1) }.padding(8.dp), color = p.accent, fontFamily = Mono)
+                Text("No", Modifier.heightIn(min = 48.dp).clickable(role = Role.Button) { onConsent(2) }.padding(8.dp), color = p.muted, fontFamily = Mono)
             }
         }
         if (layers.size > 1) Row(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
             for (l in layers) {
                 val on = l !in hidden
-                Text((if (on) "\u25CF " else "\u25CB ") + l, Modifier.clickable { hidden = if (on) hidden + l else hidden - l }.padding(end = 12.dp, top = 2.dp, bottom = 2.dp),
+                Text((if (on) "\u25CF " else "\u25CB ") + l, Modifier.clickable(role = Role.Button) { hidden = if (on) hidden + l else hidden - l }.padding(end = 12.dp, top = 2.dp, bottom = 2.dp),
                     color = if (on) p.text else p.muted, fontFamily = Mono, fontSize = TextUnit(11f, TextUnitType.Sp))
             }
         }
@@ -284,7 +289,9 @@ private fun SlippyMap(list: List<Ac>, trails: Map<String, List<Pair<Double, Doub
     LaunchedEffect(size, list.isEmpty()) {
         if (size.width > 0 && (list.isNotEmpty() || home != null) && (!inited || (!fitted && !touched && list.isNotEmpty()))) { recentre(); inited = true; fitted = list.isNotEmpty() }
     }
-    Box(modifier.background(p.plate).border(1.dp, p.border)) {
+    val recentreDesc = androidx.compose.ui.res.stringResource(R.string.a11y_recentre)
+    val mapDesc = if (list.isEmpty()) androidx.compose.ui.res.stringResource(R.string.a11y_map_empty) else androidx.compose.ui.res.stringResource(R.string.a11y_map_aircraft, list.size)
+    Box(modifier.background(p.plate).border(1.dp, p.border).semantics { contentDescription = mapDesc }) {
         Canvas(Modifier.fillMaxSize()
             .pointerInput(Unit) {
                 detectTransformGestures { cen, d, zf, _ ->
@@ -330,7 +337,7 @@ private fun SlippyMap(list: List<Ac>, trails: Map<String, List<Pair<Double, Doub
         }
         Text("© OpenStreetMap contributors", Modifier.align(Alignment.BottomEnd).background(Color.White.copy(alpha = 0.8f)).padding(horizontal = 4.dp, vertical = 1.dp),
             color = Color(0xFF222222), fontSize = TextUnit(9f, TextUnitType.Sp))
-        Text("⌖", Modifier.align(Alignment.TopEnd).padding(6.dp).background(Color.White.copy(alpha = 0.85f)).clickable { recentre() }.padding(horizontal = 10.dp, vertical = 4.dp),
+        Text("⌖", Modifier.align(Alignment.TopEnd).padding(6.dp).background(Color.White.copy(alpha = 0.85f)).clickable(role = Role.Button) { recentre() }.semantics { contentDescription = recentreDesc }.heightIn(min = 48.dp).widthIn(min = 48.dp).padding(horizontal = 10.dp, vertical = 4.dp),
             color = Color(0xFF111418), fontSize = TextUnit(18f, TextUnitType.Sp))
     }
 }
@@ -388,7 +395,8 @@ private fun OfflinePlot(list: List<Ac>, trails: Map<String, List<Pair<Double, Do
         val y = -(lat - c.first) * 111.0 * k
         return Offset(size.width / 2f + pan.x + x.toFloat(), size.height / 2f + pan.y + y.toFloat())
     }
-    Box(modifier.background(p.plate).border(1.dp, p.border)) {
+    val mapDesc = if (list.isEmpty()) androidx.compose.ui.res.stringResource(R.string.a11y_map_empty) else androidx.compose.ui.res.stringResource(R.string.a11y_map_aircraft, list.size)
+    Box(modifier.background(p.plate).border(1.dp, p.border).semantics { contentDescription = mapDesc }) {
         Canvas(Modifier.fillMaxSize()
             .pointerInput(Unit) { detectTransformGestures { _, d, z, _ -> zoom = (zoom * z).coerceIn(0.3f, 40f); pan += d } }
             .pointerInput(list, centre, zoom, pan) {

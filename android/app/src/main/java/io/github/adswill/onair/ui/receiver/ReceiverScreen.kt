@@ -66,6 +66,7 @@ import io.github.adswill.onair.data.Phase
 import io.github.adswill.onair.data.ReceiverState
 import io.github.adswill.onair.groupAccent
 import io.github.adswill.onair.model.LockState
+import io.github.adswill.onair.ui.politeLiveRegion
 import io.github.adswill.onair.model.Telemetry
 import io.github.adswill.onair.ui.AppLayout
 import io.github.adswill.onair.ui.LocalAppLayout
@@ -175,7 +176,7 @@ fun RecordIqBar(vm: ReceiverViewModel) {
         Text(
             if (rec.active && rec.nearCap) msg + "  -  " + stringResource(R.string.iq_near_cap) else msg,
             color = if (rec.active) (if (rec.nearCap) p.warn else p.bad) else p.muted, fontFamily = Mono, fontSize = TypeScale.SMALL.sp,
-            modifier = Modifier.weight(1f).semantics { if (rec.active) stateDescription = msg },
+            modifier = Modifier.weight(1f).semantics { if (rec.active) stateDescription = msg }.then(if (rec.active) Modifier else Modifier.politeLiveRegion()),
         )
         Box {
             OnAirIconButton(if (rec.active) OnAirIcons.Record else OnAirIcons.More, stringResource(if (rec.active) R.string.iq_stop else R.string.iq_menu), framed = false,
@@ -249,7 +250,7 @@ fun HeaderContent(
             modifier = Modifier.padding(horizontal = 8.dp),
         ) {
             Chip(modeName, color = accent, selected = true, onClick = onModeClick)
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.semantics(mergeDescendants = true) {}) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.semantics(mergeDescendants = true) {}.politeLiveRegion()) {
                 Lamp(lamp, 10)
                 Text(" " + stringResource(stateText), color = p.muted, fontFamily = LocalTextFamily.current, fontSize = TypeScale.SMALL.sp)
             }

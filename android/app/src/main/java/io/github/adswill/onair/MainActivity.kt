@@ -67,7 +67,7 @@ class MainActivity : ComponentActivity() {
                 val bar = if (dark) SystemBarStyle.dark(AColor.TRANSPARENT) else SystemBarStyle.light(AColor.TRANSPARENT, AColor.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
             }
-            OnAirTheme(dark = dark, look = ui.typeLook, reducedMotion = ui.reduceMotion || systemAnimationsOff()) {
+            OnAirTheme(dark = dark, look = ui.typeLook, reducedMotion = ui.reduceMotion || systemAnimationsOff(), highContrast = ui.highContrast) {
                 OnAirApp(vm, pickFile = { picker.launch(arrayOf("*/*")) }, pendingLink = link, onLinkHandled = { pendingLink.value = null })
             }
         }

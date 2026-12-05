@@ -399,4 +399,18 @@
     <string name="watch_mute_hour">Mute 1 h</string>
     <string name="watch_digest_title">%d more on your watch list</string>
     <string name="watch_digest_text">Open OnAir to see them.</string>
+    <string name="speak_decodes">Announce new decodes</string>
+    <string name="speak_decodes_help">TalkBack speaks each new message or decode, at most one every few seconds.</string>
+    <string name="high_contrast">High contrast</string>
+    <string name="high_contrast_help">Pure black and white with brighter signal colours and stronger outlines.</string>
+    <string name="font_scale_note">Text size follows the system font size (Settings > Display > Font size).</string>
+    <string name="a11y_new_decode">New: %1$s</string>
+    <string name="a11y_map_aircraft">Map with %1$d targets. Pinch to zoom, drag to pan, tap a marker to select it.</string>
+    <string name="a11y_map_empty">Map with no targets yet.</string>
+    <string name="a11y_selected">Selected</string>
+    <string name="a11y_fox_map">Walk map with %1$d signal samples.</string>
+    <string name="a11y_fox_arrow">Direction arrow to the transmitter: %1$s</string>
+    <string name="a11y_fox_arrow_none">Direction arrow, no direction yet</string>
+    <string name="a11y_fox_arrow_deg">%1$d degrees from straight ahead</string>
+    <string name="a11y_recentre">Recentre the map</string>
 </resources>

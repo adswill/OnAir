@@ -240,6 +240,8 @@ class ReceiverViewModel(app: Application) : AndroidViewModel(app) {
     fun setDiscovery(on: Boolean) = uiStore.update { it.copy(discoveryOptIn = on) }
     fun setTypeLook(l: TypeLook) = uiStore.update { it.copy(typeLook = l) }
     fun setReduceMotion(on: Boolean) = uiStore.update { it.copy(reduceMotion = on) }
+    fun setSpeakDecodes(on: Boolean) = uiStore.update { it.copy(speakDecodes = on) }
+    fun setHighContrast(on: Boolean) = uiStore.update { it.copy(highContrast = on) }
     fun setFollowSystemTheme(on: Boolean) = uiStore.update { it.copy(followSystemTheme = on) }
     fun finishOnboarding() = uiStore.update { it.copy(onboardingDone = true) }
     fun restartOnboarding() = uiStore.update { it.copy(onboardingDone = false) }

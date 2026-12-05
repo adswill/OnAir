@@ -3,6 +3,8 @@
 
 package io.github.adswill.onair.ui.panels.walkdf
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
@@ -148,7 +150,8 @@ fun FoxHuntScreen(vm: ReceiverViewModel, modifier: Modifier = Modifier) {
             PositionMap(emptyList(), null, { }, consent, vm::setMapConsent, mod,
                 overlay = { toScreen -> drawTrail(pal, snap, marks, la, lo, toScreen) }, homeOverride = here.lat to here.lon, startZoom = 17f)
         } else {
-            Canvas(mod.background(p.plate)) {
+            val foxDesc = androidx.compose.ui.res.stringResource(R.string.a11y_fox_map, snap.size)
+            Canvas(mod.background(p.plate).semantics { contentDescription = foxDesc }) {
                 if (snap.isEmpty()) return@Canvas
                 val lat0 = snap.sumOf { it.lat } / snap.size; val lon0 = snap.sumOf { it.lon } / snap.size
                 val q = snap.map { toLocal(it.lat, it.lon, lat0, lon0) }

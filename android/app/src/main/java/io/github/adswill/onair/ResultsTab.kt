@@ -3,6 +3,7 @@
 
 package io.github.adswill.onair
 
+import androidx.compose.ui.semantics.Role
 import android.content.res.Configuration
 import androidx.compose.foundation.clickable
 import androidx.compose.runtime.getValue
@@ -72,7 +73,7 @@ private fun ResultsBody(vm: ReceiverViewModel, settings: Settings, t: Telemetry)
         val mapTabs = t.tables.filter { hasPositions(it) }
         var bigMap by remember { mutableStateOf(false) }
         if (mapTabs.isNotEmpty() && !land) {
-            Text(stringResource(if (bigMap) R.string.map_smaller else R.string.map_larger), Modifier.clickable { bigMap = !bigMap }.heightIn(min = LocalSpacing.current.touch).padding(vertical = 12.dp), color = p.accent, fontFamily = Mono, fontSize = 14.sp)
+            Text(stringResource(if (bigMap) R.string.map_smaller else R.string.map_larger), Modifier.clickable(role = Role.Button) { bigMap = !bigMap }.heightIn(min = LocalSpacing.current.touch).padding(vertical = 12.dp), color = p.accent, fontFamily = Mono, fontSize = 14.sp)
             PositionMap(mapTabs, sel, { sel = it }, settings.mapConsent, vm::setMapConsent, Modifier.fillMaxWidth().height(if (bigMap) 520.dp else 300.dp)); Spacer(Modifier.height(8.dp))
         }
         if (t.summary.isNotEmpty()) {
@@ -91,7 +92,7 @@ private fun ResultsBody(vm: ReceiverViewModel, settings: Settings, t: Telemetry)
             }
         }
         // Discord request: the decoded lists (e.g. ISM / IoT devices) can be emptied, as on the desktop
-        if (t.tables.isNotEmpty()) Text(stringResource(R.string.results_clear), Modifier.clickable { vm.clearResults() }.padding(vertical = 6.dp, horizontal = 4.dp), fontWeight = FontWeight.Bold)
+        if (t.tables.isNotEmpty()) Text(stringResource(R.string.results_clear), Modifier.clickable(role = Role.Button) { vm.clearResults() }.padding(vertical = 6.dp, horizontal = 4.dp), fontWeight = FontWeight.Bold)
         if (mapTabs.isNotEmpty() && land) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PositionMap(mapTabs, sel, { sel = it }, settings.mapConsent, vm::setMapConsent, Modifier.weight(1f).height(300.dp))
             Column(Modifier.weight(1f)) { for (tab in t.tables) ResultTableView(tab, sel) { sel = it } }
@@ -127,7 +128,7 @@ fun ResultTableView(tab: ResultTable, selected: String? = null, onSelect: ((Stri
             tab.rows.forEachIndexed { i, row ->
                 val hit = selected != null && hasPositions(tab) && row.firstOrNull() == selected
                 Row(Modifier.background(if (hit) p.accent.copy(alpha = 0.3f) else if (i % 2 == 1) p.grid.copy(alpha = 0.05f) else p.field)
-                    .then(if (onSelect != null && hasPositions(tab)) Modifier.clickable { onSelect(if (hit) null else row.firstOrNull()) } else Modifier)
+                    .then(if (onSelect != null && hasPositions(tab)) Modifier.clickable(role = Role.Button) { onSelect(if (hit) null else row.firstOrNull()) } else Modifier)
                     .padding(vertical = 5.dp)) {
                     row.forEachIndexed { c, cell ->
                         Text(cell, cellMod(tab.cols.getOrElse(c) { "" }), color = p.text, fontFamily = Mono, fontSize = 13.sp, maxLines = if (oneCol) 8 else 2)

@@ -311,4 +311,18 @@
     <string name="drm_no_journaline">尚未收到 Journaline 页面，可能需要一两分钟。</string>
     <string name="drm_back">返回</string>
     <string name="drm_services">服务</string>
+    <string name="speak_decodes">朗读新的解码</string>
+    <string name="speak_decodes_help">TalkBack 会朗读每条新消息或解码，每隔几秒最多一次。</string>
+    <string name="high_contrast">高对比度</string>
+    <string name="high_contrast_help">纯黑白、更亮的信号颜色和更明显的轮廓。</string>
+    <string name="font_scale_note">文字大小跟随系统字体大小（设置 > 显示 > 字体大小）。</string>
+    <string name="a11y_new_decode">新：%1$s</string>
+    <string name="a11y_map_aircraft">地图，共 %1$d 个目标。双指缩放，拖动平移，点按标记选择。</string>
+    <string name="a11y_map_empty">地图，暂无目标。</string>
+    <string name="a11y_selected">已选择</string>
+    <string name="a11y_fox_map">步行地图，共 %1$d 个信号采样。</string>
+    <string name="a11y_fox_arrow">指向发射机的方向箭头：%1$s</string>
+    <string name="a11y_fox_arrow_none">方向箭头，暂无方向</string>
+    <string name="a11y_fox_arrow_deg">偏离正前方 %1$d 度</string>
+    <string name="a11y_recentre">地图回到中心</string>
 </resources>
