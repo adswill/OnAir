@@ -28,6 +28,14 @@ void tab(App& a) {
         resexp::saveButton(x, "umts", note, "svumts");
         if (!note.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", note.c_str()); }
     }
+    for (const auto& c : t.cells) {   // what the broadcast channel says about each cell, in plain words, with its neighbour list
+        if (c.details.empty() && c.neighbours.empty()) continue;
+        char h[96]; snprintf(h, sizeof h, "%s %d##umtsdet%d", tr("Cell with code"), c.psc, c.psc);
+        if (!ImGui::TreeNode(h)) continue;
+        if (!c.details.empty()) ImGui::TextUnformatted(c.details.c_str());
+        if (!c.neighbours.empty()) { ImGui::TextDisabled("%s", tr("Neighbours it announces")); ImGui::TextUnformatted(c.neighbours.c_str()); }
+        ImGui::TreePop();
+    }
     if (ImGui::BeginTable("##umtscells", 9, ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY)) {
         ImGui::TableSetupColumn(tr("Code")); ImGui::TableSetupColumn(tr("Group")); ImGui::TableSetupColumn("Ec/Io"); ImGui::TableSetupColumn(tr("Level")); ImGui::TableSetupColumn(tr("Carrier offset")); ImGui::TableSetupColumn(tr("Blocks")); ImGui::TableSetupColumn("MCC-MNC"); ImGui::TableSetupColumn(tr("Cell identity")); ImGui::TableSetupColumn(tr("Core network"));
         ImGui::TableHeadersRow();

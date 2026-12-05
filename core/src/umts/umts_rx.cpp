@@ -55,6 +55,7 @@ struct UmtsReceiver::Impl {
                 if (c.mcc >= 0) { r->mcc = c.mcc; r->mnc = c.mnc; r->mncDigits = c.mncDigits; }
                 if (c.cellIdentity >= 0) r->cellIdentity = c.cellIdentity;
                 if (!c.cnDomains.empty()) r->coreNetwork = umts::cnDomainsText(c.cnDomains);
+                { const std::string d = umts::bchDetailsText(c.bch), n = umts::bchNeighboursText(c.bch); if (!d.empty()) r->details = d; if (!n.empty()) r->neighbours = n; }
                 r->bchBlocks += (uint64_t)c.bchBlocks;
             }
             std::sort(tel.cells.begin(), tel.cells.end(), [](const UmtsCellRow& a, const UmtsCellRow& b2) { return a.ecIoDb > b2.ecIoDb; });

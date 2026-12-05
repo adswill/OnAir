@@ -28,6 +28,7 @@ struct UmtsCell {
     int mcc = -1, mnc = -1, mncDigits = 0;   // from the master information block, -1 not in this block
     int64_t cellIdentity = -1;     // from SIB 3
     std::vector<umts::CnDomain> cnDomains;   // from SIB 1, empty when not read
+    umts::BchInfo bch;             // everything the broadcast channel gave in this block
     int bchBlocks = 0;            // transport blocks decoded (CRC right) in this block of samples
 };
 
