@@ -616,10 +616,11 @@ static bool set_90(Engine& e, const std::string& n, double v) {
     if (n == "setDemod") { call(r, &Rx<decltype(r)>::setDemod, v); return true; }
     return false;
 }
-static const char kOpt_93[] = R"JSON([{"n":"setFalseBurstBudget","k":"num","l":"False Burst Budget","t":"s"},{"n":"setRepairCostLimit","k":"num","l":"Repair Cost Limit","t":"s"}])JSON";
+static const char kOpt_93[] = R"JSON([{"n":"setFalseBurstBudget","k":"num","l":"False Burst Budget","t":"s"},{"n":"setAsyncSearch","k":"bool","l":"Async Search","t":"s"},{"n":"setRepairCostLimit","k":"num","l":"Repair Cost Limit","t":"s"}])JSON";
 static bool set_93(Engine& e, const std::string& n, double v) {
     auto& r = e.sarsat();
     if (n == "setFalseBurstBudget") { call(r, &Rx<decltype(r)>::setFalseBurstBudget, v); return true; }
+    if (n == "setAsyncSearch") { call(r, &Rx<decltype(r)>::setAsyncSearch, v); return true; }
     if (n == "setRepairCostLimit") { call(r, &Rx<decltype(r)>::setRepairCostLimit, v); return true; }
     return false;
 }
