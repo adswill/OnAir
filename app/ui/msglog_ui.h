@@ -9,6 +9,7 @@
 #include "../app.h"
 #include "dect2/common/msg_log.h"
 #include "a11y_speech.h"
+#include "a11y_tree.h"
 #include <algorithm>
 #include <functional>
 #include <map>
@@ -58,9 +59,9 @@ inline void bar(const char* id, const char* title, const std::vector<dect2::msgl
         }
         if (s.seen.size() > 20000) s.seen.clear();   // a very long session: forget (rows still in the list would be written again once)
     }
-    // screen reader (#667): each new message is offered to the speech, the newest one of the frame wins (a11y_speech.h rate-limits it)
+    // screen reader (#667): each new message is offered to the speech and the tree's live region, the newest one of the frame wins (a11y_speech.h rate-limits it)
     {
-        const bool speakOn = plat::prefs().getB("screenReader", false);
+        const bool speakOn = plat::prefs().getB("screenReader", false) || a11y::treeActive();   // spoken, or the live region of the screen reader tree
         if (!s.heardSeeded) { for (const auto& r : rows) s.heard.insert(rowKey(r)); s.heardSeeded = true; }
         for (const auto& r : rows) {
             if (!s.heard.insert(rowKey(r)).second) continue;

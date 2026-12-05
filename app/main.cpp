@@ -39,6 +39,7 @@
 #include "platform/power.h"
 #include "dect2/power/power.h"
 #include "ui/input_map.h"
+#include "ui/a11y_tree.h"
 #include "web/ui_web.h"
 #include "web/store_web.h"
 #ifdef __EMSCRIPTEN__
@@ -313,6 +314,7 @@ static void shutdownApp(App& app, gfx::Backend* gfxBackend, GLFWwindow* window) 
 #endif
     ownWindowShutdown();
     popOutShutdown();   // its window and surface go before the back end
+    a11y::treeShutdown();   // the screen reader adapter lets go of the window first
     gfxBackend->shutdown();
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();
@@ -404,6 +406,7 @@ static void frame(void* p) {
         ownWindowFrame(app);   // the Memory window on another screen: its own context, switched in and out
         keepWindowsReachable();
         ImGui::Render();
+        a11y::treeFrame(window);   // #667: the screen reader tree of this frame (ui/a11y_tree.h)
         if (app.highContrast) lightenDrawData(ImGui::GetDrawData(), false, true);   // High contrast wins over Light
         else if (app.lightUi || (app.newUi && app.uiTheme == 7)) lightenDrawData(ImGui::GetDrawData());
         perfLog(tUi0);

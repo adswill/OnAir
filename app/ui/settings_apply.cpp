@@ -13,6 +13,7 @@
 #include "dect2/source/iq_record.h"
 #include "scale.h"
 #include "a11y_speech.h"
+#include "a11y_tree.h"
 #include "dect2/a11y/screen_reader.h"
 #include "kit/kit.h"
 #include <algorithm>
@@ -122,10 +123,11 @@ static void screenReaderFrame(App& a) {
     if (!userSet && sysOn) plat::prefs().setB("screenReader", true);
     const bool on = dect2::screen_reader::screenReaderOn(userSet, plat::prefs().getB("screenReader", false), sysOn);
     ImGuiA11yHook = on ? a11yHook : nullptr;
-    // keyboard navigation (Tab, arrows, Space, Enter) and a visible focus ring only while the screen reader support is on
+    // keyboard navigation (Tab, arrows, Space, Enter) and a visible focus ring only while the screen reader support is on, or a screen reader reads the tree (a11y_tree.h)
     ImGuiIO& io = ImGui::GetIO();
-    if (on) io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard; else io.ConfigFlags &= ~ImGuiConfigFlags_NavEnableKeyboard;
-    io.ConfigNavCursorVisibleAlways = on;
+    const bool nav = on || a11y::treeActive();
+    if (nav) io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard; else io.ConfigFlags &= ~ImGuiConfigFlags_NavEnableKeyboard;
+    io.ConfigNavCursorVisibleAlways = nav;
     if (!on) { gFocus = A11yFocus(); gSpokenFocus = A11yFocus(); gA11yFamily = -1; a11y::messageQueue().pending.clear(); return; }
     const double now = ImGui::GetTime();
     // the focus: the hook of the last frame saw the focused item (gFocus.id != 0)
