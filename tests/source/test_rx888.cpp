@@ -243,6 +243,30 @@ static std::vector<cf32> settled(IqRing& ring, double rate, size_t n = 30000) {
 
 // ------------------------------------------------------------------------------------------------------------------ the tests
 
+// The classic RX888 (ExtIO_sddc RX888Radio = BBRF103 front end): the model byte, the GPIO word and the attenuator steps per model.
+static void modelChecks() {
+    printf("models:\n");
+    Rx888Model m = Rx888Model::Mk2;
+    CHECK(rx888ModelFromInfo(3, m) && m == Rx888Model::Classic && rx888ModelFromInfo(4, m) && m == Rx888Model::Mk2, "model bytes 3 and 4");
+    CHECK(!rx888ModelFromInfo(0, m) && !rx888ModelFromInfo(1, m) && !rx888ModelFromInfo(2, m) && !rx888ModelFromInfo(5, m) && !rx888ModelFromInfo(7, m), "other SDDC boards are not RX888s");
+    CHECK(rx888R82xxRefHz(Rx888Model::Classic) == 32e6 && rx888R82xxRefHz(Rx888Model::Mk2) == 16e6, "tuner reference clocks");
+    const uint32_t S0 = kGpioAttSel0, S1 = kGpioAttSel1;
+    CHECK(S0 == 1u << 13 && S1 == 1u << 14, "ATT_SEL bit positions");
+    CHECK(rx888GpioWord(Rx888Model::Classic, false, false, false, false, false, 0) == S0, "classic HF step 0 (20 dB): SEL0");
+    CHECK(rx888GpioWord(Rx888Model::Classic, false, false, false, false, false, 1) == (S0 | S1), "classic HF step 1 (10 dB): SEL0+SEL1");
+    CHECK(rx888GpioWord(Rx888Model::Classic, false, false, false, false, false, 2) == S1, "classic HF step 2 (0 dB): SEL1");
+    CHECK(rx888GpioWord(Rx888Model::Classic, true, false, false, false, false, 2) == 0, "classic VHF: no SEL bits, no VHF_EN");
+    CHECK(rx888GpioWord(Rx888Model::Classic, true, true, true, true, true, 0) == (kGpioDither | kGpioRand | kGpioBiasVhf), "classic VHF: dither, rand, VHF bias; PGA ignored");
+    CHECK(rx888GpioWord(Rx888Model::Classic, false, false, false, false, true, 2) == (S1 | kGpioBiasHf), "classic HF bias tee");
+    CHECK(rx888GpioWord(Rx888Model::Mk2, true, false, false, false, false, 0) == kGpioVhfEn, "MkII VHF: VHF_EN only");
+    CHECK(rx888GpioWord(Rx888Model::Mk2, false, true, true, true, true, 1) == (kGpioDither | kGpioRand | kGpioPgaEn | kGpioBiasHf), "MkII HF: no ATT_SEL bits");
+    CHECK(rx888ClassicAttStep(0) == 2 && rx888ClassicAttStep(10) == 1 && rx888ClassicAttStep(20) == 0 && rx888ClassicAttStep(31.5) == 0 && rx888ClassicAttStep(6) == 1 && rx888ClassicAttStep(3) == 2, "classic attenuation to step");
+    CHECK(rx888ClassicAttStepDb(0) == 20 && rx888ClassicAttStepDb(1) == 10 && rx888ClassicAttStepDb(2) == 0, "classic step to dB");
+    const Rx888Gains c0 = rx888Gains(30, 0, Rx888Model::Classic), c1 = rx888Gains(-10, 0, Rx888Model::Classic), c2 = rx888Gains(-25, 0, Rx888Model::Classic), c3 = rx888Gains(50, 12, Rx888Model::Classic);
+    CHECK(c0.attStep == 2 && c1.attStep == 1 && c2.attStep == 0 && c3.attStep == 1, "classic gains attStep %d %d %d %d", c0.attStep, c1.attStep, c2.attStep, c3.attStep);
+    CHECK(c0.dat31 == 0 && c0.ad8340 == 0 && c0.lna > 0, "classic: no DAT-31 or AD8340 values, VHF LNA still set");
+}
+
 static void gainChecks() {
     printf("gains:\n");
     const Rx888Gains lo = rx888Gains(0, 0), hi = rx888Gains(90, 0), mid = rx888Gains(30, 12);
@@ -283,7 +307,7 @@ static void discoveryChecks() {
     printf("discovery:\n");
     unsetenv("ONAIR_RX888_FIRMWARE");
     fake.reset();
-    CHECK(rx888ProductIsMk2("RX888mk2") && !rx888ProductIsMk2("LimeSDR-USB") && !rx888ProductIsMk2("RX888") && !rx888ProductIsMk2("HF103") && !rx888ProductIsMk2(""), "which product strings are an RX888 MkII");
+    CHECK(rx888ProductIsMk2("RX888mk2") && !rx888ProductIsMk2("LimeSDR-USB") && !rx888ProductIsMk2("RX888") && rx888ProductIsClassic("RX888") && !rx888ProductIsClassic("RX888mk2") && !rx888ProductIsClassic("HF103") && rx888ProductIsSupported("RX888") && !rx888ProductIsSupported("BBRF103") && !rx888ProductIsMk2("HF103") && !rx888ProductIsMk2(""), "which product strings are an RX888 MkII");
     rx888UseUsb(&fake);
     std::string all;
     CHECK(findRx888(&all).board.empty(), "a radio is listed with no FX3 attached");
@@ -471,13 +495,13 @@ static void refusalChecks() {
         src->stop();
         drainRing(ring);
     }
-    {   // another SDDC board (model 3 = RX888 first edition)
+    {   // another SDDC board (model 2 = HF103)
         fake.reset();
         addApp();
-        fake.devs[0].model = 3;
+        fake.devs[0].model = 2;
         auto src = makeNativeSource(findRx888());
         std::string err;
-        CHECK(!src->start(s, ring, err) && err.find("RX888 MkII only") != std::string::npos, "model 3: %s", err.c_str());
+        CHECK(!src->start(s, ring, err) && err.find("OnAir drives those two only") != std::string::npos, "model 2: %s", err.c_str());
     }
     {   // unplugged between the list and the start
         fake.reset();
@@ -881,6 +905,7 @@ static void benchmark() {
 }
 
 int main() {
+    modelChecks();
     gainChecks();
     firmwareChecks();
     discoveryChecks();

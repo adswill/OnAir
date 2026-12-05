@@ -29,11 +29,56 @@ enum Rx888Cmd : uint8_t {
 enum Rx888Arg : uint16_t { kArgR82xxLna = 1, kArgR82xxVga = 2, kArgDat31 = 10, kArgAd8340 = 11 };
 // the GPIO word (Interface.h: GPIOPin)
 constexpr uint32_t kGpioDither = 1u << 6, kGpioRand = 1u << 7, kGpioBiasHf = 1u << 8, kGpioBiasVhf = 1u << 9, kGpioVhfEn = 1u << 15, kGpioPgaEn = 1u << 16;
-constexpr uint8_t kModelRx888Mk2 = 4;   // what TESTFX3 answers in byte 0 (RadioModel: RX888r2)
+constexpr uint32_t kGpioAttSel0 = 1u << 13, kGpioAttSel1 = 1u << 14;   // the classic RX888: the HF attenuator / antenna select (no VHF_EN, no PGA)
+constexpr uint8_t kModelRx888Classic = 3;   // what TESTFX3 answers in byte 0 (RadioModel: RX888, the first edition)
+constexpr uint8_t kModelRx888Mk2 = 4;       // (RadioModel: RX888r2)
 
-// The product string of the application firmware: "RX888mk2" (SDDC's USBdescriptor.c). 04b4:00f1 is also what a LimeSDR-USB shows, so this is
-// what says it is an RX888 MkII; the other boards of the SDDC family (HF103, BBRF103, RX888, RX999) have their own strings and are not driven.
+// The two boards share the FX3, the firmware image and the LTC2208 path; they differ in the front end (ExtIO_sddc, Core/radio: RX888Radio is
+// the BBRF103 front end, RX888R2Radio the MkII one):
+//   classic: HF antenna and a 3-step attenuator (-20 / -10 / 0 dB) on two GPIO bits (ATT_SEL0, ATT_SEL1; both clear = the VHF antenna),
+//            no HF IF amplifier, no PGA, R82xx reference clock 32 MHz
+//   MkII:    VHF_EN selects the antenna, DAT-31 attenuator (0 to 31.5 dB, 0.5 dB steps) + AD8340 VGA on the HF path, PGA_EN, reference clock 16 MHz
+enum class Rx888Model { Mk2, Classic };
+// The model from byte 0 of the TESTFX3 answer; false for another SDDC board (HF103, BBRF103, RX999, ...)
+inline bool rx888ModelFromInfo(uint8_t byte0, Rx888Model& m) {
+    if (byte0 == kModelRx888Mk2) { m = Rx888Model::Mk2; return true; }
+    if (byte0 == kModelRx888Classic) { m = Rx888Model::Classic; return true; }
+    return false;
+}
+inline const char* rx888ModelName(Rx888Model m) { return m == Rx888Model::Classic ? "RX888" : "RX888 MkII"; }
+inline double rx888R82xxRefHz(Rx888Model m) { return m == Rx888Model::Classic ? 32e6 : 16e6; }
+
+// The GPIO word for a model (the whole word goes to the radio in one request). attStep: the classic's HF attenuator step (rx888ClassicAttStep),
+// ignored by the MkII (its attenuator is a SETARG).
+inline uint32_t rx888GpioWord(Rx888Model m, bool vhf, bool dither, bool rand, bool pga, bool biasTee, int attStep) {
+    uint32_t w = 0;
+    if (dither) w |= kGpioDither;
+    if (rand) w |= kGpioRand;
+    if (biasTee) w |= vhf ? kGpioBiasVhf : kGpioBiasHf;
+    if (m == Rx888Model::Classic) {
+        if (!vhf) {   // ExtIO_sddc BBRF103Radio::UpdateattRF: step 0 = 01, 1 = 11, 2 = 10 on (SEL0, SEL1); the HF path always has one of them set
+            if (attStep <= 0) w |= kGpioAttSel0;
+            else if (attStep == 1) w |= kGpioAttSel0 | kGpioAttSel1;
+            else w |= kGpioAttSel1;
+        }
+    } else {
+        if (pga) w |= kGpioPgaEn;
+        if (vhf) w |= kGpioVhfEn;
+    }
+    return w;
+}
+// The classic's HF attenuator step for a wanted attenuation in dB: 0 = 20 dB, 1 = 10 dB, 2 = 0 dB (the nearest of the three)
+inline int rx888ClassicAttStep(double attDb) { return attDb >= 15 ? 0 : attDb >= 5 ? 1 : 2; }
+inline double rx888ClassicAttStepDb(int step) { return step <= 0 ? 20.0 : step == 1 ? 10.0 : 0.0; }
+
+// The product string of the application firmware: "RX888mk2" or "RX888" (SDDC's USBdescriptor.c). 04b4:00f1 is also what a LimeSDR-USB shows, so
+// this is what says it is an RX888; the other boards of the SDDC family (HF103, BBRF103, RX999) have their own strings and are not driven.
 inline bool rx888ProductIsMk2(const std::string& product) { return product.find("RX888mk2") != std::string::npos; }
+inline bool rx888ProductIsClassic(const std::string& product) {
+    size_t a = product.find_first_not_of(" \t\r\n"), b = product.find_last_not_of(" \t\r\n");
+    return a != std::string::npos && product.substr(a, b - a + 1) == "RX888";
+}
+inline bool rx888ProductIsSupported(const std::string& product) { return rx888ProductIsMk2(product) || rx888ProductIsClassic(product); }
 
 struct Rx888UsbDevice {
     uint16_t vid = 0, pid = 0;
@@ -93,6 +138,7 @@ bool rx888LoadFirmware(Rx888Link& link, const std::vector<uint8_t>& image, std::
 
 // the plain conversions (unit test): the gain slider in dB -> the settings of the radio
 struct Rx888Gains {
+    int attStep = 2;    // classic RX888: HF attenuator step 0 (20 dB), 1 (10 dB), 2 (0 dB); the classic has no HF IF amplifier
     int dat31 = 0;      // HF attenuator: 0..63 half dB (kArgDat31)
     int ad8340 = 0;     // HF IF gain as sent in kArgAd8340: 0x00 | 1..19 (low range) or 0x80 | 3..111 (high range)
     int ifIndex = 0;    // the position in the HF IF gain table (0..126) that ad8340 stands for
@@ -122,7 +168,7 @@ struct Rx888TransferPlan {
     size_t maxBlocks = 256;
 };
 Rx888TransferPlan rx888TransferPlan(double adcHz);
-Rx888Gains rx888Gains(double sliderDb, double hfAttenuatorDb);
+Rx888Gains rx888Gains(double sliderDb, double hfAttenuatorDb, Rx888Model model = Rx888Model::Mk2);
 double rx888HfIfGainDb(int index);
 
 } // namespace native
