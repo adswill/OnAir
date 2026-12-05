@@ -8377,3 +8377,15 @@ Stop the recording after this many minutes (0 = no limit)	Ferma la registrazione
 Stop the recording at this clock time (the next time it shows it)	Ferma la registrazione a quest'ora (la prossima volta che la mostra)
 Previous page	Pagina precedente
 Next page	Pagina successiva
+Application key	Application key
+Brings in the frequencies of a US county (with your own RadioReference account) or a UK list from a CSV file. You see them in a list first and pick what to keep.	Brings in the frequencies of a US county (with your own RadioReference account) or a UK list from a CSV file. You see them in a list first and pick what to keep.
+Fetching...	Fetching...
+Get the county's frequencies	Get the county's frequencies
+Load CSV...	Load CSV...
+Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.	Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.
+No frequencies found in that file.	No frequencies found in that file.
+Nothing found for that ZIP code.	Nothing found for that ZIP code.
+RadioReference...	RadioReference...
+Save the list from radioreferenceuk.co.uk as a CSV file, then load it here.	Save the list from radioreferenceuk.co.uk as a CSV file, then load it here.
+User name	User name
+ZIP code	ZIP code
