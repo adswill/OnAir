@@ -113,10 +113,10 @@ bool isPicture(const HdrLotInfo& l) {
     std::string n = l.name;
     for (auto& c : n) c = (char)tolower((unsigned char)c);
     auto ends = [&](const char* e) { const size_t k = strlen(e); return n.size() >= k && n.compare(n.size() - k, k, e) == 0; };
-    return ends(".png") || ends(".jpg") || ends(".jpeg");
+    return ends(".png") || ends(".jpg") || ends(".jpeg") || ends(".gif");
 }
 
-// The texture of a complete LOT picture: PNG with OnAir's own decoder, anything else (JPEG) through the system's picture decoder
+// The texture of a complete LOT picture: PNG, JPEG and GIF with OnAir's own decoders (format from the first bytes), anything else through the system's picture decoder
 const Pic* picture(App& a, const HdrLotInfo& l) {
     if (!l.complete || !gGfx || !isPicture(l)) return nullptr;
     const auto key = std::make_pair(l.port, l.lot);
@@ -129,7 +129,7 @@ const Pic* picture(App& a, const HdrLotInfo& l) {
     int w = 0, h = 0;
     std::vector<uint32_t> px;
     std::vector<uint8_t> rgba;
-    if (bytes.size() > 8 && bytes[0] == 0x89 && bytes[1] == 'P' && dect2::decodePng(bytes.data(), bytes.size(), w, h, rgba) && w > 0 && h > 0 && w <= 2048 && h <= 2048) {
+    if (dect2::hdr::decodePicture(bytes.data(), bytes.size(), w, h, rgba) && w <= 2048 && h <= 2048) {   // PNG, JPEG and GIF by their first bytes
         px.resize((size_t)w * h);
         memcpy(px.data(), rgba.data(), px.size() * 4);
     } else {

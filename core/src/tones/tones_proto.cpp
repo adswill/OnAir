@@ -114,12 +114,28 @@ const std::vector<double>& seqPool() {
 }
 
 double selcalHz(int idx) {
-    static const double f[kSelcalN] = {312.6, 346.7, 384.6, 426.6, 473.2, 524.8, 582.1, 645.7, 716.1, 794.3, 881.0, 977.2, 1083.9, 1202.3, 1333.5, 1479.1};
-    return f[std::max(0, std::min(kSelcalN - 1, idx))];
+    static const double f[kSelcal32N] = {312.6, 346.7, 384.6, 426.6, 473.2, 524.8, 582.1, 645.7, 716.1, 794.3, 881.0, 977.2, 1083.9, 1202.3, 1333.5, 1479.1,
+                                         329.2, 365.2, 405.0, 449.3, 498.3, 552.7, 613.1, 680.0, 754.2, 836.6, 927.9, 1029.2, 1141.6, 1266.2, 1404.4, 1557.8};
+    return f[std::max(0, std::min(kSelcal32N - 1, idx))];
 }
 char selcalLetter(int idx) {
-    static const char l[kSelcalN + 1] = "ABCDEFGHJKLMPQRS";
-    return l[std::max(0, std::min(kSelcalN - 1, idx))];
+    static const char l[kSelcal32N + 1] = "ABCDEFGHJKLMPQRSTUVWXYZ123456789";
+    return l[std::max(0, std::min(kSelcal32N - 1, idx))];
+}
+int selcalIndex(char c) {
+    for (int i = 0; i < kSelcal32N; i++) if (selcalLetter(i) == c) return i;
+    return -1;
+}
+int selcalToneSet(const std::string& code) {
+    int n = 0, set = 16;
+    for (char ch : code) {
+        if (ch == '-' || ch == ' ') continue;
+        const int k = selcalIndex(ch);
+        if (k < 0) return 0;
+        if (k >= kSelcalN) set = 32;
+        n++;
+    }
+    return n == 4 ? set : 0;
 }
 
 } // namespace tones

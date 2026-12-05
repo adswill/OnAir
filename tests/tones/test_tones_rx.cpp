@@ -190,6 +190,33 @@ int main() {
         addNoise(s, 0.03);
         CHECK(find(runAudio(s), TkSelcal, "GH-KL"), "SELCAL after speech");
     }
+    // ---- SELCAL 32 (added tones T .. 9), mixed codes, and detuned tones; the 16-tone set stays "16-tone"
+    {
+        const char* codes[] = {"TUVW", "XYZ1", "2345", "6789", "ATK1", "EV39", "HJ48", "BUS5"};
+        for (const char* c : codes) {
+            ToneScene s(48000, 31);
+            s.selcal(c, 0.4, 0.5);
+            addNoise(s, 0.03);
+            const TonesTelemetry t = runAudio(s);
+            const std::string want = std::string(c, 2) + "-" + std::string(c + 2, 2);
+            const ToneEvent* e = find(t, TkSelcal, want);
+            CHECK(e, "SELCAL 32 %s: %s", want.c_str(), t.events.empty() ? "nothing" : t.events[0].text.c_str());
+            if (e) CHECK(e->detail.find("SELCAL 32") != std::string::npos, "%s is marked as 32-tone: %s", want.c_str(), e->detail.c_str());
+        }
+        ToneScene s16(48000, 32);
+        s16.selcal("AMCP", 0.4, 0.5); addNoise(s16, 0.03);
+        const TonesTelemetry t16 = runAudio(s16);   // the event is a pointer into this
+        const ToneEvent* e16 = find(t16, TkSelcal, "AM-CP");
+        CHECK(e16 && e16->detail.find("16-tone") == 0, "16-tone code keeps its set: %s", e16 ? e16->detail.c_str() : "nothing");
+        // off-tone tolerance: every tone 3 Hz off the plan, both sets
+        for (const char* c : {"TUVW", "AMCP", "EV39", "HKMS"}) {
+            ToneScene s(48000, 33);
+            s.selcal(c, 0.4, 0.5, 1.0, 0.2, 3.0);
+            addNoise(s, 0.03);
+            const std::string want = std::string(c, 2) + "-" + std::string(c + 2, 2);
+            CHECK(find(runAudio(s), TkSelcal, want), "SELCAL %s 3 Hz off", want.c_str());
+        }
+    }
     // ---- two-tone page
     {
         ToneScene s(48000, 15);

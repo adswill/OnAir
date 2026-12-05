@@ -75,7 +75,7 @@ void callsView(App& a) {
         ImGui::TableNextRow();
         ImGui::TableNextColumn(); ImGui::TextDisabled("%s", dect2::timefmt::clock(c.utc).c_str());
         ImGui::TableNextColumn(); ImGui::Text("%s", c.code.c_str());
-        ImGui::TableNextColumn(); ImGui::TextDisabled("%.1f %.1f / %.1f %.1f", c.hz[0], c.hz[1], c.hz[2], c.hz[3]);
+        ImGui::TableNextColumn(); ImGui::TextDisabled("%.1f %.1f / %.1f %.1f  [%d]", c.hz[0], c.hz[1], c.hz[2], c.hz[3], dect2::selcalCodeSet(c.code));
         ImGui::TableNextColumn(); ImGui::Text("%s", khz(c.dialHz).c_str());
         ImGui::TableNextColumn(); ImGui::Text("%.0f", c.levelDb);
         ImGui::TableNextColumn(); ImGui::Text("%s", c.aircraft.c_str());

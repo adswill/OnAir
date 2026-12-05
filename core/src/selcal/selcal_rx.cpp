@@ -120,13 +120,14 @@ bool selcalCodeTones(const std::string& code, double hz[4]) {
     for (char ch : code) if (ch != '-' && ch != ' ') c += ch;
     if (c.size() != 4) return false;
     for (int i = 0; i < 4; i++) {
-        int k = -1;
-        for (int j = 0; j < tones::kSelcalN; j++) if (tones::selcalLetter(j) == c[(size_t)i]) k = j;
+        const int k = tones::selcalIndex(c[(size_t)i]);   // the 16-tone plan and the SELCAL 32 additions
         if (k < 0) return false;
         hz[i] = tones::selcalHz(k);
     }
     return true;
 }
+
+int selcalCodeSet(const std::string& code) { return tones::selcalToneSet(code); }
 
 ModeTuning selcalTuning() {
     ModeTuning t = tonesTuning();

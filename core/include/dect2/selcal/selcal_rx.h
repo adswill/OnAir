@@ -44,8 +44,10 @@ private:
     std::unique_ptr<Impl> p_;
 };
 
-// "AM-CP" -> the four tone frequencies; false for a code that is not two letter pairs of the plan
+// "AM-CP" or "T1-9K" -> the four tone frequencies; false for a code that is not two pairs of the 16-tone plan or SELCAL 32
 bool selcalCodeTones(const std::string& code, double hz[4]);
+// 16 or 32: the tone set a code belongs to (32 when it uses one of the added tones T .. 9); 0 when it is not a code
+int selcalCodeSet(const std::string& code);
 ModeTuning selcalTuning();
 
 } // namespace dect2

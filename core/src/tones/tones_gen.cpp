@@ -80,12 +80,12 @@ void ToneScene::sequential(const char* setId, const std::string& digits, double 
         prev = c;
     }
 }
-void ToneScene::selcal(const std::string& code, double t0, double amp, double pairSec, double gapSec) {
-    auto idx = [](char c) { for (int i = 0; i < tones::kSelcalN; i++) if (tones::selcalLetter(i) == c) return i; return 0; };
+void ToneScene::selcal(const std::string& code, double t0, double amp, double pairSec, double gapSec, double offsetHz) {
+    auto idx = [](char c) { return std::max(0, tones::selcalIndex(c)); };   // 16-tone letters A .. S and the SELCAL 32 designators T .. 9
     for (size_t p = 0; p + 1 < code.size(); p += 2) {
         const double t = t0 + (double)(p / 2) * (pairSec + gapSec);
-        tone(tones::selcalHz(idx(code[p])), t, pairSec, amp * 0.5);
-        tone(tones::selcalHz(idx(code[p + 1])), t, pairSec, amp * 0.5);
+        tone(tones::selcalHz(idx(code[p])) + offsetHz, t, pairSec, amp * 0.5);
+        tone(tones::selcalHz(idx(code[p + 1])) + offsetHz, t, pairSec, amp * 0.5);
     }
 }
 void ToneScene::twoTone(double hzA, double hzB, double t0, double secA, double secB, double amp) {
