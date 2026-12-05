@@ -72,7 +72,7 @@ void sondeLiveKmlControls(const dect2::SondeInfo* s) {
     if (ImGui::SmallButton(tr("Live Google Earth..."))) {
         std::error_code ec;
         std::filesystem::create_directories(P(folder()), ec);
-        const bool a = writeFile(linkFile(), dect2::sondeNetworkLinkKml(dect2::fileUrlOfPath(liveFile()), kRefreshS, "OnAir sonde (live)"));
+        const bool a = writeFile(linkFile(), dect2::sondeNetworkLinkKml(dect2::fileUrlOfPath(liveFile()), kRefreshS, "OnAir SDR sonde (live)"));
         const bool b = !l.haveLast || !l.last.hasPos || writeLive(l.last);
         l.on = a && b; l.lastWriteT = steady();
         plat::prefs().setB("sondeLiveKmlOn", l.on);

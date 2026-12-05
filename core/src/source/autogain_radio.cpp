@@ -207,7 +207,7 @@ std::vector<RadioProfile> buildProfiles() {
         RadioProfile r;
         r.id = "sdrplay"; r.name = "SDRplay RSP (1A / 1B / 2 / dx / duo)"; r.adcBits = 14; r.hasBias = true; r.driverSplits = true; r.settleSec = 0.3; r.splitKey = "gainsplit";
         r.stages.push_back(stage("overall", "Gain", StageKind::Overall, range(0, 100, 1), 4, 10, -10, true,
-                                 "One gain for OnAir: the driver turns it into an LNA state (RFGR) and an IF gain reduction (IFGR 20-59 dB). Reductions: more reduction = less gain."));
+                                 "One gain for OnAir SDR: the driver turns it into an LNA state (RFGR) and an IF gain reduction (IFGR 20-59 dB). Reductions: more reduction = less gain."));
         GainStage rf = stage("rfgr", "RF gain reduction (LNA state)", StageKind::Lna, range(0, 9, 1), 4, 12, -10, true,
                              "The LNA state: 0 = the most gain. Raise the state (less gain) first on strong signals.");
         rf.reduction = true; rf.settable = false;
@@ -215,7 +215,7 @@ std::vector<RadioProfile> buildProfiles() {
         GainStage ifg = stage("ifgr", "IF gain reduction", StageKind::If, range(20, 59, 1), 15, 0, 10, false, "IFGR 20-59 dB after the IF filter.");
         ifg.reduction = true; ifg.settable = false;
         r.stages.push_back(ifg);
-        r.notes = "14-bit ADC (12 bits above 6 Msps). The SDRplay API counts gains as reductions; OnAir shows them as gains.";
+        r.notes = "14-bit ADC (12 bits above 6 Msps). The SDRplay API counts gains as reductions; OnAir SDR shows them as gains.";
         v.push_back(r);
     }
     auto overallRadio = [&](const char* id, const char* name, int bits, double lo, double hi, double step, double settle, bool bias, const char* stageNote,
@@ -241,11 +241,11 @@ std::vector<RadioProfile> buildProfiles() {
                  "The reference level (main/reflevel, dBm): 0 dB = +10 dBm, each dB more is 1 dB lower; the level that fills the converter. It works only with the device's Gain control on Manual (the default).",
                  {stage("sprea", "RF amplifier (calibration/preamp)", StageKind::Amp, {0, 1}, 4, 0, -5, true,
                         "Chosen in the radio settings (V6: None / Amp / Preamp / Both; V6 ECO: Off / Amp 1 / Amp 2), not by Auto gain. The reference level and the amplifier together set the real gain.")},
-                 "The V6 has no plain gain: the RTSA API takes a reference level plus the RF amplifier setting. OnAir rescales the samples so that the reference level is full scale.");
+                 "The V6 has no plain gain: the RTSA API takes a reference level plus the RF amplifier setting. OnAir SDR rescales the samples so that the reference level is full scale.");
     for (auto& st : v.back().stages) if (st.kind == StageKind::Amp) st.userOnly = true;
     overallRadio("signalhound", "Signal Hound BB60 / SP145 / SM200", 14, 0, 60, 1, 0.35, false,
                  "The reference level (dBm): 0 dB = +20 dBm, each dB more is 1 dB lower. The device follows in steps of 5 dB (its attenuator and amplifier, chosen by Signal Hound's API); the rest is exact scaling of the calibrated samples.",
-                 {}, "Samples calibrated in mW by the API; OnAir rescales them so that the reference level is full scale. The API's \"ADC overflow\" counts as clipping.");
+                 {}, "Samples calibrated in mW by the API; OnAir SDR rescales them so that the reference level is full scale. The API's \"ADC overflow\" counts as clipping.");
     overallRadio("bladerf", "bladeRF 2.0 micro", 12, -15, 60, 1, 0.3, true, "AD9361 gain -15..60 dB (bladeRF 1: LNA + VGA1 + VGA2 as one).",
                  {stage("blna", "LNA", StageKind::Lna, {0, 3, 6}, 3, 4, -10, true, "bladeRF 1 LNA 0 / 3 / 6 dB.")}, "12-bit ADC.");
     overallRadio("fobos", "RigExpert Fobos SDR", 14, 0, 95, 1, 0.3, false, "LNA (0 / 16 / 33 dB) + VGA (0-62 dB, 2 dB steps) as one gain; the driver fills the LNA first.",

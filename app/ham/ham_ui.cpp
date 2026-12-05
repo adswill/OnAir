@@ -507,7 +507,7 @@ void hamPanel(App& a) {
         ImGui::PushStyleColor(ImGuiCol_Button, h.armed ? ImVec4(0.75f, 0.1f, 0.1f, 1) : ImVec4(0.3f, 0.3f, 0.3f, 1));
         if (ImGui::Button(h.armed ? tr("ARMED: click to disarm") : tr("Arm TX"))) { h.armed = !h.armed; h.eng.userAction(now); }
         ImGui::PopStyleColor();
-        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires."));
+        if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir SDR warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires."));
         ImGui::SameLine();
         if (h.txState == 1) ImGui::TextColored(ImVec4(1, 0.35f, 0.3f, 1), "TX  %s", h.txMsg.c_str());
         else if (!h.status.empty()) ImGui::TextColored(ImVec4(1, 0.8f, 0.4f, 1), "%s", h.status.c_str());

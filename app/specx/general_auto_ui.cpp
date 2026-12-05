@@ -288,7 +288,7 @@ void listBody(App& a) {
     if (ImGui::Checkbox(tr("Spot signals automatically"), &a.genAutoOn)) save = true;
     ImGui::SameLine();
     ImGui::TextDisabled("(?)");
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("OnAir looks at the spectrum in the background every few seconds, spots signals it knows and labels them. Nothing is decoded until you press Decode."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("OnAir SDR looks at the spectrum in the background every few seconds, spots signals it knows and labels them. Nothing is decoded until you press Decode."));
     ImGui::BeginDisabled(!a.genAutoOn);
     if (ImGui::Checkbox(tr("Auto-decode when I tune onto a sure signal"), &a.genAutoDecode)) save = true;
     ImGui::Separator();
@@ -329,7 +329,7 @@ void listBody(App& a) {
         int k = a.genAutoReleaseKhz;
         ImGui::SetNextItemWidth(110 * gUi);
         if (ImGui::InputInt(tr("Keep decoding within (kHz)"), &k, 0, 0)) { a.genAutoReleaseKhz = std::max(0, k); save = true; }
-        ImGui::TextDisabled("%s", tr("0: automatic, a quarter of the signal's width (at least 25 kHz). Tune further away and OnAir goes back to General."));
+        ImGui::TextDisabled("%s", tr("0: automatic, a quarter of the signal's width (at least 25 kHz). Tune further away and OnAir SDR goes back to General."));
         if (S.g.ignoredCount() > 0) { char b[64]; snprintf(b, sizeof b, "%s (%zu)", tr("Show ignored signals again"), S.g.ignoredCount()); if (ImGui::SmallButton(b)) S.g.clearIgnored(); }
         ImGui::TreePop();
     }
@@ -348,5 +348,5 @@ float generalAutoButton(App& a, ImVec2 plotMin, ImVec2 plotSize, float rightUsed
     else if (!a.genAutoOn) snprintf(lb, sizeof lb, "%s###gabtn", tr("Detect: off"));
     else snprintf(lb, sizeof lb, "%s (%zu)###gabtn", tr("Signals"), S.g.visible().size());
     return specCornerPopup(a, lb, "##gapop", plotMin, plotSize, rightUsed, 60 * gUi, 0, a.genAutoOn && !S.g.visible().empty(),
-                           tr("Signals OnAir has spotted: Decode one, ignore one, switch Auto-decode on"), listBody);
+                           tr("Signals OnAir SDR has spotted: Decode one, ignore one, switch Auto-decode on"), listBody);
 }

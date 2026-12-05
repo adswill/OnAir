@@ -5,7 +5,7 @@ own on the picture: a logo, the encoding parameters, free text and a band of rol
 sent over the network as UDP or RTP. Every encoder setting can be chosen, and the window estimates the bitrate the settings need, so the
 stream can be fitted to a DVB link before anything is encoded.
 
-The tool stands alone: it does not change the receiver, the transmitter or anything else in OnAir. To transmit what it makes, write a
+The tool stands alone: it does not change the receiver, the transmitter or anything else in OnAir SDR. To transmit what it makes, write a
 `.ts` file and choose it in the transmitter as the "MPEG-TS / video file" (DVB-T, T2, S, S2, C, ATSC, ISDB-T, DTMB send a `.ts` as it is).
 
 - Engine: `core/include/dect2/tv/videogen.h`, `core/src/tv/videogen.cpp` (sources, encoders, muxer, output)

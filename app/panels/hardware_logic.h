@@ -269,7 +269,7 @@ inline const char* overallText(Verdict v) {
     switch (v) {
     case Verdict::Pass: return "This computer meets the recommended requirements.";
     case Verdict::Warn: return "This computer meets the minimum requirements; some parts are below the recommended ones.";
-    case Verdict::Fail: return "This computer is below the minimum requirements: OnAir may not start or may be too slow.";
+    case Verdict::Fail: return "This computer is below the minimum requirements: OnAir SDR may not start or may be too slow.";
     case Verdict::Unknown: return "";
     }
     return "";
@@ -370,14 +370,14 @@ inline std::string usbReportText(const std::vector<UsbLine>& usb) {
             t += "\n";
         }
     }
-    if (!anyRadio) t += "    none of the radios OnAir knows\n";
+    if (!anyRadio) t += "    none of the radios OnAir SDR knows\n";
     return t;
 }
 
 // Plain text, one line per item: [x] works, [ ] missing. English only (it goes into bug reports).
 inline std::string reportText(const std::string& version, const Facts& f, const std::vector<Check>& checks, const std::vector<MediaLine>& media,
                               const std::string& ffmpegVersion, const std::vector<UsbLine>& usb) {
-    std::string t = "OnAir " + version + " - hardware\n\n";
+    std::string t = "OnAir SDR " + version + " - hardware\n\n";
     t += "System\n";
     t += "  OS:        " + f.osText + "\n";
     t += "  Processor: " + f.cpuText + (f.arch.empty() ? "" : ", " + f.arch) + "\n";

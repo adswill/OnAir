@@ -433,7 +433,7 @@ std::vector<RadioSetting> rx888Settings(bool classic) {
                       "R828D (VHF). Raise the attenuation when the converter overloads on strong shortwave stations.",
                       {"0", "6", "12", "18", "24", "31.5"}, {"0 dB", "6 dB", "12 dB", "18 dB", "24 dB", "31.5 dB"}, "0"),
         boolSetting("dither", "Dither", "The converter's dither noise: less distortion from weak signals, a little more noise.", false),
-        boolSetting("rand", "Randomizer", "The converter's output randomiser: keeps its own clock out of the spectrum. OnAir undoes it.", false),
+        boolSetting("rand", "Randomizer", "The converter's output randomiser: keeps its own clock out of the spectrum. OnAir SDR undoes it.", false),
         boolSetting("pga", "PGA", "The converter's programmable gain stage (full-scale range).", false)};
     if (classic) {   // the first-edition RX888: a 3-step attenuator (0 / 10 / 20 dB), no PGA control
         for (auto& st : v) if (st.key == "hfatt") st = choiceSetting("hfatt", "HF attenuator",
@@ -514,13 +514,13 @@ static std::string reenumTimeoutMessage() {
     const std::string svc = windowsUsbService(kRx888Vid, kRx888PidApp);
     const bool cypress = svc.find("cyusb") != std::string::npos || svc.find("cypress") != std::string::npos;
     if (cypress)
-        return "RX888 MkII: the firmware was loaded and the radio left the bus, but OnAir cannot see it come back. Windows has bound USB\\VID_04B4&PID_00F1 to the Cypress driver, which OnAir cannot use. OnAir does not ship a driver. Install the WinUSB driver for 04B4:00F1 with Zadig (zadig.akeo.ie); the Cypress driver stays what HDSDR and ExtIO use.";
+        return "RX888 MkII: the firmware was loaded and the radio left the bus, but OnAir SDR cannot see it come back. Windows has bound USB\\VID_04B4&PID_00F1 to the Cypress driver, which OnAir SDR cannot use. OnAir SDR does not ship a driver. Install the WinUSB driver for 04B4:00F1 with Zadig (zadig.akeo.ie); the Cypress driver stays what HDSDR and ExtIO use.";
     const bool libusbDriver = svc == "winusb" || svc == "libusbk" || svc == "libusb0" || svc == "libusb-win32";
     if (!svc.empty() && svc != "present" && !libusbDriver)
-        return "RX888 MkII: the firmware was loaded and the radio left the bus, but OnAir cannot see it come back. Windows has bound USB\\VID_04B4&PID_00F1 to the driver \"" + svc + "\". OnAir uses libusb, needs the WinUSB driver for that device (Zadig, zadig.akeo.ie), and does not ship a driver.";
+        return "RX888 MkII: the firmware was loaded and the radio left the bus, but OnAir SDR cannot see it come back. Windows has bound USB\\VID_04B4&PID_00F1 to the driver \"" + svc + "\". OnAir SDR uses libusb, needs the WinUSB driver for that device (Zadig, zadig.akeo.ie), and does not ship a driver.";
     std::string e = "RX888 MkII: the firmware was loaded and the radio left the bus, but it did not come back in time. Unplug it, plug it in again and try once more.";
     if (kOnWindows && !libusbDriver)
-        e += " On Windows the USB package from the official RX-888 setup binds USB\\VID_04B4&PID_00F1 and hides the radio from OnAir. OnAir needs the WinUSB driver for that device (Zadig, zadig.akeo.ie) and does not ship a driver.";
+        e += " On Windows the USB package from the official RX-888 setup binds USB\\VID_04B4&PID_00F1 and hides the radio from OnAir SDR. OnAir SDR needs the WinUSB driver for that device (Zadig, zadig.akeo.ie) and does not ship a driver.";
     return e;
 }
 
@@ -542,7 +542,7 @@ protected:
             err = "RX888 MkII: cannot open the radio: " + usbErrorText(code);
             if (code == LIBUSB_ERROR_ACCESS || code == LIBUSB_ERROR_NOT_SUPPORTED) openFailure_ = OpenFailure::Final;
             if (kOnWindows && code == LIBUSB_ERROR_NOT_SUPPORTED)
-                err += " The Cypress driver from the official RX-888 setup is not usable by OnAir, and OnAir does not ship a driver. After the firmware loads, the radio is USB\\VID_04B4&PID_00F1 and needs the WinUSB driver: install it once with Zadig (zadig.akeo.ie), choosing that device and the driver WinUSB.";
+                err += " The Cypress driver from the official RX-888 setup is not usable by OnAir SDR, and OnAir SDR does not ship a driver. After the firmware loads, the radio is USB\\VID_04B4&PID_00F1 and needs the WinUSB driver: install it once with Zadig (zadig.akeo.ie), choosing that device and the driver WinUSB.";
             return false;
         }
         usb2_ = !link_->superSpeed();   // a warning, not a refusal (4.1): USB 2 carries ~40 MB/s, far less than the ADC delivers
@@ -553,7 +553,7 @@ protected:
         const int r = link_->control(true, kTestFx3, 0, 0, info, sizeof info);
         if (r != (int)sizeof info && r != LIBUSB_ERROR_PIPE) { err = "RX888 MkII: the radio did not answer (" + std::string(usbErrorName(r)) + ")"; link_.reset(); return false; }
         if (!rx888ModelFromInfo(info[0], model_)) {
-            err = "RX888: the radio reports SDDC model " + std::to_string(info[0]) + " (not an RX888 MkII, which is 4, or an RX888, which is 3): OnAir drives those two only";
+            err = "RX888: the radio reports SDDC model " + std::to_string(info[0]) + " (not an RX888 MkII, which is 4, or an RX888, which is 3): OnAir SDR drives those two only";
             link_.reset();
             openFailure_ = OpenFailure::Final;
             return false;
@@ -726,7 +726,7 @@ private:
             break;
         }
         if (image.empty()) {
-            err = "RX888 MkII: the FX3 firmware image (SDDC_FX3.img) was not found. The radio needs it each time it is plugged in; put the file in OnAir's codecs folder";
+            err = "RX888 MkII: the FX3 firmware image (SDDC_FX3.img) was not found. The radio needs it each time it is plugged in; put the file in OnAir SDR's codecs folder";
             openFailure_ = OpenFailure::Final;
             return false;
         }
@@ -820,11 +820,11 @@ private:
         const bool pipeIo = lastUsbErr_ == LIBUSB_ERROR_PIPE || lastUsbErr_ == LIBUSB_ERROR_IO;
         if (windowsLibusbDriverBound()) {
             if (pipeIo)
-                e += " WinUSB is already bound to this radio. Close HDSDR, ExtIO or any other program that may have the RX888 open, unplug the USB cable and plug it in again, then retry. If it keeps failing, replace SDDC_FX3.img in OnAir's codecs folder with the image from SDDC_Driver v2.0.0 (see third_party/sddc_fx3 in the source tree).";
+                e += " WinUSB is already bound to this radio. Close HDSDR, ExtIO or any other program that may have the RX888 open, unplug the USB cable and plug it in again, then retry. If it keeps failing, replace SDDC_FX3.img in OnAir SDR's codecs folder with the image from SDDC_Driver v2.0.0 (see third_party/sddc_fx3 in the source tree).";
             else if (lastUsbErr_ == LIBUSB_ERROR_NOT_SUPPORTED)
                 e += " WinUSB is bound but this request was refused: the RAM firmware may be too old — load SDDC_FX3.img from SDDC_Driver v2.0.0 (unplug and replug so the boot loader at 04b4:00f3 appears, or use the official RX-888 tools once).";
         } else if (pipeIo || lastUsbErr_ == LIBUSB_ERROR_NOT_SUPPORTED)
-            e += " If another SDR program has the radio open, close it. Otherwise install WinUSB for USB\\VID_04B4&PID_00F1 with Zadig (zadig.akeo.ie); the Cypress driver from the official RX-888 setup cannot be used by OnAir.";
+            e += " If another SDR program has the radio open, close it. Otherwise install WinUSB for USB\\VID_04B4&PID_00F1 with Zadig (zadig.akeo.ie); the Cypress driver from the official RX-888 setup cannot be used by OnAir SDR.";
         return e;
     }
     // RX888R2Radio::SetRFMode(HFMODE): Control(TUNERSTDBY) then VHF off. WinUSB often stalls the first EP0 write after open.

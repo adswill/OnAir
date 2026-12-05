@@ -102,25 +102,25 @@ std::vector<std::string> hintsUnder(const std::string& root) {
         uint16_t vid = 0, pid = 0;
         if (!readHex(e.path() / "idVendor", vid) || !readHex(e.path() / "idProduct", pid)) continue;
         if (vid == 0x08d0 && pid == 0xa001)   // AOR AR5700D / AR2300 / AR5001D / AR6000 I/Q output after the firmware download (docs/AOR-AR5700D.md)
-            out.push_back("An AOR receiver's I/Q output is plugged in: OnAir cannot stream it live (the vendor protocol is not published). Record it with AOR's ariq_rcv or AR-IQ3 and open the .bin as a file (1.125 Msps float IQ), or feed the receiver's audio/IF into OnAir's Sound card source. See docs/AOR-AR5700D.md");
+            out.push_back("An AOR receiver's I/Q output is plugged in: OnAir SDR cannot stream it live (the vendor protocol is not published). Record it with AOR's ariq_rcv or AR-IQ3 and open the .bin as a file (1.125 Msps float IQ), or feed the receiver's audio/IF into OnAir SDR's Sound card source. See docs/AOR-AR5700D.md");
         const char* radio = radioOf(vid, pid);
         if (!radio) continue;
         if (rtlTvDriver && std::string(radio) == "RTL-SDR" && boundTo(devices, dev, "dvb_usb_rtl28xxu"))
-            out.push_back("The Linux TV driver dvb_usb_rtl28xxu holds the RTL-SDR: run sudo modprobe -r dvb_usb_rtl28xxu, or install OnAir's blacklist file (the .deb does it)");
+            out.push_back("The Linux TV driver dvb_usb_rtl28xxu holds the RTL-SDR: run sudo modprobe -r dvb_usb_rtl28xxu, or install OnAir SDR's blacklist file (the .deb does it)");
         // an RSP is a Mirics MSi2500/MSi001 underneath: the kernel's Mirics driver (or its USB audio driver) takes it at boot and the SDRplay API
         // lists nothing (issue #17: the RSP showed up only after another program had pulled the kernel driver off it)
         if (std::string(radio) == "SDRplay RSP") {
             if (boundTo(devices, dev, "msi2500"))
-                out.push_back("The Linux driver msi2500 holds the SDRplay RSP, so the SDRplay API cannot see it: run sudo modprobe -r msi2500 msi001, or install OnAir's blacklist file (the .deb does it), then unplug and replug it");
+                out.push_back("The Linux driver msi2500 holds the SDRplay RSP, so the SDRplay API cannot see it: run sudo modprobe -r msi2500 msi001, or install OnAir SDR's blacklist file (the .deb does it), then unplug and replug it");
             else if (boundTo(devices, dev, "snd-usb-audio"))
-                out.push_back("The Linux sound driver snd-usb-audio holds the SDRplay RSP, so the SDRplay API cannot see it: unplug and replug it after installing OnAir's blacklist file (the .deb does it), or restart the SDRplay API service (sudo systemctl restart sdrplay)");
+                out.push_back("The Linux sound driver snd-usb-audio holds the SDRplay RSP, so the SDRplay API cannot see it: unplug and replug it after installing OnAir SDR's blacklist file (the .deb does it), or restart the SDRplay API service (sudo systemctl restart sdrplay)");
         }
         int bus = 0, num = 0;
         if (!readInt(e.path() / "busnum", bus) || !readInt(e.path() / "devnum", num)) continue;
         char node[64];
         snprintf(node, sizeof node, "/dev/bus/usb/%03d/%03d", bus, num);
         if (!canOpen(root + node))
-            out.push_back(std::string(radio) + " is plugged in but this user may not open it: install OnAir's udev rules (the .deb does it, or run install-udev-rules.sh from the portable folder), then unplug and replug it");
+            out.push_back(std::string(radio) + " is plugged in but this user may not open it: install OnAir SDR's udev rules (the .deb does it, or run install-udev-rules.sh from the portable folder), then unplug and replug it");
     }
     return out;
 }
@@ -166,26 +166,26 @@ std::vector<std::string> sdrplayApiHints() {
         return why.empty() ? std::vector<std::string>{} : std::vector<std::string>{why};
     }
     if (!usbVendorPresent(0x1df7)) return {};
-    return {"An SDRplay RSP is plugged in but the SDRplay API is not installed: install the free Hardware API from sdrplay.com/hardware-api (separately from SDRconnect), then restart OnAir"};
+    return {"An SDRplay RSP is plugged in but the SDRplay API is not installed: install the free Hardware API from sdrplay.com/hardware-api (separately from SDRconnect), then restart OnAir SDR"};
 }
 
 std::vector<std::string> spectranApiHints() {
     if (native::spectranApiInstalled() || !usbVendorPresent(0x2f72)) return {};
-    return {"An Aaronia SPECTRAN is plugged in but the Aaronia RTSA-Suite PRO is not installed: install it from aaronia.com/downloads (it brings the RTSA API library OnAir uses), then restart OnAir"};
+    return {"An Aaronia SPECTRAN is plugged in but the Aaronia RTSA-Suite PRO is not installed: install it from aaronia.com/downloads (it brings the RTSA API library OnAir SDR uses), then restart OnAir SDR"};
 }
 
 std::vector<std::string> rsaApiHints() {
     // the product ids are the ones of Tektronix's own USB driver (rsa3usb3.inf): a306 "RSA306", a500 "RSA500/600"
     if (native::rsaApiInstalled() || !(usbDevicePresent(0x0699, 0xa306) || usbDevicePresent(0x0699, 0xa500))) return {};
     return {"A Tektronix RSA spectrum analyser is plugged in but the Tektronix RSA API is not installed: download the free \"RSA Application Programming Interface (API)\" "
-            "from tek.com (Support > Software, search for \"RSA API\") and install it, then restart OnAir"};
+            "from tek.com (Support > Software, search for \"RSA API\") and install it, then restart OnAir SDR"};
 }
 
 std::vector<std::string> signalHoundApiHints() {
     // (the vendor id is the one of Signal Hound's udev rule, sh_usb.rules)
     if (native::signalHoundApiInstalled() || !usbVendorPresent(0x2817)) return {};
     return {"A Signal Hound device is plugged in but Signal Hound's API library (bb_api, sp_api or sm_api) was not found: it comes with Spike "
-            "and with Signal Hound's SDK, from signalhound.com. Install Spike, or set ONAIR_SIGNALHOUND_DIR to the folder that holds the library, then restart OnAir"};
+            "and with Signal Hound's SDK, from signalhound.com. Install Spike, or set ONAIR_SIGNALHOUND_DIR to the folder that holds the library, then restart OnAir SDR"};
 }
 
 std::vector<std::string> limeLibraryHints() {
@@ -200,9 +200,9 @@ std::vector<std::string> limeLibraryHints() {
 #elif defined(__APPLE__)
     const char* how = "install LimeSuite with: brew install limesuite";
 #else
-    const char* how = "install LimeSuite (sudo apt install limesuite, or your distribution's package) and OnAir's udev rules";
+    const char* how = "install LimeSuite (sudo apt install limesuite, or your distribution's package) and OnAir SDR's udev rules";
 #endif
-    if (!loaded) return {std::string("A LimeSDR Mini is plugged in but the LimeSuite library is not installed: ") + how + ", then restart OnAir"};
+    if (!loaded) return {std::string("A LimeSDR Mini is plugged in but the LimeSuite library is not installed: ") + how + ", then restart OnAir SDR"};
 #if defined(_WIN32)
     // #169: a Mini V1 was listed with FTDI's FT60x driver 1.3 (2023) and not with 1.4 (2025)
     const char* older = "; if the newest FTDI driver is installed and it still lists nothing, try FTDI's previous driver version (1.3), which a Mini V1 user found to work";

@@ -178,7 +178,7 @@ private fun WalkDfContent(vm: ReceiverViewModel, modifier: Modifier) {
             PanelButton("Clear", modifier = Modifier.weight(1f), enabled = s.samples.isNotEmpty() || s.bearings.isNotEmpty()) { s.clear(); msg = null }
         }
         if (level == null) Label("No level from the receiver: tune a channel and start the radio.", color = p.warn)
-        if (denied) Label("Location is off for OnAir: allow it in the phone settings to use walk-around DF.", color = p.bad)
+        if (denied) Label("Location is off for OnAir SDR: allow it in the phone settings to use walk-around DF.", color = p.bad)
         msg?.let { Label(it, color = p.warn) }
 
         // Readout.

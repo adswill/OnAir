@@ -92,7 +92,7 @@ static OSStatus inputCb(void* ref, AudioUnitRenderActionFlags* flags, const Audi
 bool audioInMicStart(AudioIn::Impl* I, int rate, const std::string& deviceId, std::string& err) {
     {   // microphone permission denied in System Settings gives silence, not an error: say so. A chosen input that is gone is not replaced by the default.
         const AVAuthorizationStatus st = [AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeAudio];
-        if (st == AVAuthorizationStatusDenied || st == AVAuthorizationStatusRestricted) { err = "microphone access is off for OnAir (System Settings > Privacy & Security > Microphone)"; return false; }
+        if (st == AVAuthorizationStatusDenied || st == AVAuthorizationStatusRestricted) { err = "microphone access is off for OnAir SDR (System Settings > Privacy & Security > Microphone)"; return false; }
         // never asked: a HAL input unit alone does not make macOS show the question, it just delivers silence (#358). Ask, and wait a
         // little for the answer so a quick "Allow" starts the input at once
         if (st == AVAuthorizationStatusNotDetermined) {
@@ -102,10 +102,10 @@ bool audioInMicStart(AudioIn::Impl* I, int rate, const std::string& deviceId, st
             const long waited = dispatch_semaphore_wait(done, dispatch_time(DISPATCH_TIME_NOW, (int64_t)15 * NSEC_PER_SEC));
             dispatch_release(done);   // this file is not ARC; the handler's copy of the block keeps its own reference
             if (waited != 0) {
-                err = "macOS is asking whether OnAir may use the microphone: answer the question, then start the source again";
+                err = "macOS is asking whether OnAir SDR may use the microphone: answer the question, then start the source again";
                 return false;
             }
-            if (!granted) { err = "microphone access is off for OnAir (System Settings > Privacy & Security > Microphone)"; return false; }
+            if (!granted) { err = "microphone access is off for OnAir SDR (System Settings > Privacy & Security > Microphone)"; return false; }
         }
         if (!deviceId.empty()) {
             bool found = false;

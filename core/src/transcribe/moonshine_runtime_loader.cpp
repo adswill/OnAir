@@ -91,7 +91,7 @@ bool MoonshineLibraries::open(const std::string& root) {
     }
     std::lock_guard<std::mutex> guard(gMutex);
     if (!gPinnedOnnx.empty() && gPinnedOnnx != o) {
-        error = "ONNX Runtime " + gPinnedOnnx + " is already loaded. Restart OnAir to use " + o;
+        error = "ONNX Runtime " + gPinnedOnnx + " is already loaded. Restart OnAir SDR to use " + o;
         return false;
     }
     dlerror();

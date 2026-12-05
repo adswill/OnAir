@@ -61,7 +61,7 @@ std::string hundredths(double deg, int degWidth) {
 }
 
 std::string loginLine(const std::string& call, const std::string& pass) {
-    return "user " + upperStr(call) + " pass " + (pass.empty() ? std::string("-1") : pass) + " vers OnAir " ONAIR_VERSION "\r\n";
+    return "user " + upperStr(call) + " pass " + (pass.empty() ? std::string("-1") : pass) + " vers OnAir SDR " ONAIR_VERSION "\r\n";
 }
 std::string latText(double lat) { return hundredths(lat, 2) + (lat < 0 ? "S" : "N"); }
 std::string lonText(double lon) { return hundredths(lon, 3) + (lon < 0 ? "W" : "E"); }
@@ -186,7 +186,7 @@ struct SondeUpload::Impl {
         const SondeUploadTarget& tg = live[i];
         Live& l = L[i];
         if (!cSet) return;
-        const std::string b = sondeup::beaconLine(tg.call, cLat, cLon, "OnAir Radiosonde tracker", cAlt);
+        const std::string b = sondeup::beaconLine(tg.call, cLat, cLon, "OnAir SDR Radiosonde tracker", cAlt);
         if (!b.empty()) { l.out.push_back(b); l.nextBeacon = t + (tl.beaconEveryS > 0 ? tl.beaconEveryS : std::max(1, std::min(120, tg.beaconMin)) * 60.0); }
     }
     void service(size_t i, double t) {

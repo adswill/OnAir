@@ -14,11 +14,11 @@ const char* const kChoices[] = {N_("Automatic"), "700D", "700E", "1600"};
 
 const char* installHint() {   // codec2 ships with OnAir: it is missing only from an incomplete copy
 #if defined(__APPLE__)
-    return "codec2 comes inside OnAir.app: download the OnAir disk image again, or install it with Homebrew: brew install codec2";
+    return "codec2 comes inside OnAir.app: download the OnAir SDR disk image again, or install it with Homebrew: brew install codec2";
 #elif defined(_WIN32)
-    return "codec2 comes with OnAir as libcodec2.dll next to OnAir.exe: unpack the whole OnAir zip again (do not copy OnAir.exe alone).";
+    return "codec2 comes with OnAir SDR as libcodec2.dll next to OnAir.exe: unpack the whole OnAir SDR zip again (do not copy OnAir.exe alone).";
 #else
-    return "codec2 comes with the OnAir package: install it again, or install your distribution's codec2 package (libcodec2).";
+    return "codec2 comes with the OnAir SDR package: install it again, or install your distribution's codec2 package (libcodec2).";
 #endif
 }
 
@@ -40,7 +40,7 @@ void hfdigFreedvTab(App& a, const dect2::HfdigTelemetry& t) {
     codecHelpButton(CodecHelp::Codec2);
     if (!found) {
         ImGui::PushTextWrapPos(0);
-        ImGui::TextDisabled("codec2 library not found: FreeDV needs it to decode. It normally comes with OnAir. Press ? to see what to do.");
+        ImGui::TextDisabled("codec2 library not found: FreeDV needs it to decode. It normally comes with OnAir SDR. Press ? to see what to do.");
         ImGui::TextDisabled("%s", installHint());
         ImGui::PopTextWrapPos();
     }

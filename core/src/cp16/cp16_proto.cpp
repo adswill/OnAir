@@ -181,7 +181,7 @@ bool loadFontFile(const std::string& path, std::string& err) {
         s.userTt = TtFont();
         s.hzk = std::move(d);
     } else {
-        err = "Not a font OnAir can read: use an HZK16 dot font (GB2312, 32 bytes a character) or a .ttf / .otf file.";
+        err = "Not a font OnAir SDR can read: use an HZK16 dot font (GB2312, 32 bytes a character) or a .ttf / .otf file.";
         return false;
     }
     s.userPath = path;

@@ -562,7 +562,7 @@ AacFrameStatus AacCoreDecoder::frame(const uint8_t* data, int len, uint8_t crc, 
         for (size_t i = 0; i < s.tnsEnd; i++) b[i] = (uint8_t)((data[i >> 3] >> (7 - (i & 7))) & 1);
         if (crc8(b.data(), b.size()) != crc) { DIAG_DEBUG_EVERY(949144, 5, "A DRM AAC frame failed the CRC-8 of the audio super frame over its side information, so the frame is replaced by a faded gap."); d.damaged++; return lost(AacFrameStatus::kDamaged); }
     }
-    if (r == kUnsupported) { DIAG_DEBUG_EVERY(788338, 5, "A DRM AAC frame uses a coding tool OnAir does not decode, so the frame is replaced by silence."); d.unsupported++; return lost(AacFrameStatus::kUnsupported); }
+    if (r == kUnsupported) { DIAG_DEBUG_EVERY(788338, 5, "A DRM AAC frame uses a coding tool OnAir SDR does not decode, so the frame is replaced by silence."); d.unsupported++; return lost(AacFrameStatus::kUnsupported); }
     d.bits.resize((size_t)s.L);
     for (int i = 0; i < s.L; i++) { const size_t p = s.dataBegin + (size_t)i; d.bits[(size_t)i] = (uint8_t)((data[p >> 3] >> (7 - (p & 7))) & 1); }
     if (!hcrDecode(s, d.rate, d.bits.data())) { DIAG_DEBUG_EVERY(570149, 5, "The Huffman codeword reordering of a DRM AAC frame could not be decoded, so the frame is replaced by a faded gap."); d.damaged++; return lost(AacFrameStatus::kDamaged); }

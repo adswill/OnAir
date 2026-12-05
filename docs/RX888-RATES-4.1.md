@@ -9,7 +9,7 @@ a fake FX3 in `tests/source/test_rx888.cpp`. Whether a given board, firmware and
 ## The facts
 
 - **ADC:** an LTC2208, 16 bits, rated for 130 Msps. The SDDC firmware sets the clock (Si5351) to whatever STARTADC asks for. ExtIO_sddc
-  accepts 50 to 140 MHz (`MIN_ADC_FREQ` / `MAX_ADC_FREQ` in Core/config.cpp) and defaults to 64 MHz. OnAir sets up to 140 MHz. Anything
+  accepts 50 to 140 MHz (`MIN_ADC_FREQ` / `MAX_ADC_FREQ` in Core/config.cpp) and defaults to 64 MHz. OnAir SDR sets up to 140 MHz. Anything
   above 130 MHz is overclocking: OnAir shows a note and does not block it.
 - **Real samples:** the ADC samples the HF input directly and delivers *real* samples. A real signal sampled at fs carries **fs/2** of
   unique spectrum (0 to fs/2). The other half of a complex view is its mirror image.

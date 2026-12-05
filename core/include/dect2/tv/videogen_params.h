@@ -73,7 +73,7 @@ struct Settings {
     int serviceId = 1;
     bool autoPids = true;
     int pmtPid = 0x1000, videoPid = 0x100, audioPid = 0x101;   // audio track n is on audioPid + n
-    std::string serviceName = "OnAir video", provider = "OnAir";
+    std::string serviceName = "OnAir SDR video", provider = "OnAir";
 };
 
 // The encoders, tried once (opening hardware encoders takes a moment: call from a worker thread). MPEG-2 video is always offered first

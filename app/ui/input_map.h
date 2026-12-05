@@ -498,7 +498,7 @@ inline void loadWheel(Settings& s, Area a, const std::string& t) {
 //   wheel.spectrum = 01002
 // importText() starts from the defaults, so a file that lists only some actions leaves the others at their defaults.
 inline std::string exportText(const Settings& s) {
-    std::string o = "# OnAir keyboard and mouse bindings. One action per line: name = key[, second key]. none clears a key.\n";
+    std::string o = "# OnAir SDR keyboard and mouse bindings. One action per line: name = key[, second key]. none clears a key.\n";
     for (int i = 0; i < kActions; i++) {
         o += defs()[i].id_s;
         o += " = " + bindingSpec(s.bind[i]);

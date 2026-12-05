@@ -1,7 +1,7 @@
 # BLE tracker detector
 
 The mode **BLE tracker detector** (IoT & sensors group) is built on the Bluetooth LE advertising receiver. It recognises item trackers from their public
-advertisements, shows how long and how close each one stays with the receiver, and warns about a tracker that follows you. It is receive only: OnAir never
+advertisements, shows how long and how close each one stays with the receiver, and warns about a tracker that follows you. It is receive only: OnAir SDR never
 connects to a tracker, sends to one or reads its owner's data.
 
 ## What is recognised

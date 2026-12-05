@@ -3,7 +3,7 @@
 Compares the live spectrum with an earlier one. Open the spectrum's menu (the Trace section) and tick **Ghost: compare with an earlier spectrum**:
 the earlier spectrum is drawn faintly in violet behind the live line, and signals that are **new** since then are shaded orange.
 
-**Save snapshot now** stores the current averaged spectrum. While the receiver runs, OnAir also keeps a rolling set by itself (every 6 hours,
+**Save snapshot now** stores the current averaged spectrum. While the receiver runs, OnAir SDR also keeps a rolling set by itself (every 6 hours,
 the newest 28). Snapshots are small files (`ghost-<time>.oag`, up to 4096 bins) in `<data folder>/ghost`; they never contain IQ.
 
 **Advanced**: Compare with (Yesterday, Last week, Latest snapshot, or one picked from the list), Highlight new signals, New above (dB, default 6),

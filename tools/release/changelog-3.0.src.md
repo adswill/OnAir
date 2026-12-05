@@ -7,7 +7,7 @@ Rules
 - Placeholders: {{MODE_COUNT}} {{NEW_MODE_COUNT}} {{NEW_MODES}} {{ISSUES}} {{CONTRIBUTORS}} {{GENERATED}}
 - Issue lines: "- #n | status | text [[branches]]"; status = fixed | added | partly | answered | needs sample
 -->
-# OnAir 3.0
+# OnAir SDR 3.0
 
 3.0 comes after 0.2.9. The next versions are 3.1, 3.2 and so on. This text is built from the project notes (docs/PATHWAY.md), the git history and the status tables of the work branches. {{GENERATED}}
 
@@ -178,7 +178,7 @@ The pager repair compared with multimon-ng on the same signal gave 56 against 29
 - **Docking**: View > Docking > Use docking (Ctrl+Alt+D, Cmd+Option+D on macOS) turns the screen into a dock space; drag a title out to float it. It is off by default. Windows on another monitor need Dear ImGui's multi-viewport branch and are not part of 3.0 (issue #242). [[docking-030]]
 - **Layouts per mode** are remembered (View > Reset layout).
 
-## Using OnAir
+## Using OnAir SDR
 
 - **One status strip** with labelled cells: FREQUENCY, MODE, RECEIVER, STATE with a lamp, CPU as a level bar, and a mute at the right edge.
 - **One signal indicator** for every mode (a four-segment bar with No signal / Weak / Locked / Good, safe for colour-blind users) in the strip and at the top of the Receiver tab, a 30 s CPU sparkline in the CPU cell, and a one-click fix. **Clean** and **Compact** fonts are choices in Settings; the current look stays the default. [[ui-clean-meter-030]]

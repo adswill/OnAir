@@ -103,7 +103,7 @@ void view(App& a) {
     const dect2::TetraIdKind k = gKind == 0 ? TetraIdKind::Issi : TetraIdKind::Gssi;
     const dect2::TetraNames snap = dect2::tetraNamesSnapshot();
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("Your own names for terminal numbers (ISSI) and talkgroup numbers (GSSI), shown beside the numbers on the TETRA screens. The list stays on this computer (tetra_names.csv in the data folder); OnAir ships no names. Import reads a CSV (type, id, name, notes, mcc, mnc, colour_code, site) or plain lines such as 1234;Name, 1234,Name or ISSI=Name."));
+    ImGui::TextDisabled("%s", tr("Your own names for terminal numbers (ISSI) and talkgroup numbers (GSSI), shown beside the numbers on the TETRA screens. The list stays on this computer (tetra_names.csv in the data folder); OnAir SDR ships no names. Import reads a CSV (type, id, name, notes, mcc, mnc, colour_code, site) or plain lines such as 1234;Name, 1234,Name or ISSI=Name."));
     ImGui::PopTextWrapPos();
     ImGui::SetNextItemWidth(90 * gUi);
     if (ImGui::BeginCombo("##tnkind", gKind == 0 ? "ISSI" : "GSSI")) {

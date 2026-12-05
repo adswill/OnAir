@@ -1,6 +1,6 @@
 # HF military and utility modes (3.9)
 
-Receive-only decoders for HF military and utility waveforms that OnAir did not read before. They join the HF utility family (`core/src/hfutil`, `app/hfutil`) as kinds 10 to 13 in mode families 603 to 606. SITOR-A extends the existing SITOR mode (family 119), so it adds no mode entry. Each one has a built-in test signal and tests in `tests/hfutil` or `tests/sitor`.
+Receive-only decoders for HF military and utility waveforms that OnAir SDR did not read before. They join the HF utility family (`core/src/hfutil`, `app/hfutil`) as kinds 10 to 13 in mode families 603 to 606. SITOR-A extends the existing SITOR mode (family 119), so it adds no mode entry. Each one has a built-in test signal and tests in `tests/hfutil` or `tests/sitor`.
 
 **All of them are tested on simulated signals only.** No real recording of any of these modes was available.
 

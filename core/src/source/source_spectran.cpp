@@ -113,7 +113,7 @@ std::string installDirOf(const std::string& lib) {
 
 static const char* const kRtsaMissingMsg =
     "Aaronia RTSA-Suite PRO is not installed: the SPECTRAN V6 needs Aaronia's RTSA API library (AaroniaRTSAAPI), which comes with the "
-    "RTSA-Suite PRO. Install it from aaronia.com/downloads (Windows or Linux), then restart OnAir. docs/SPECTRAN-V6.md";
+    "RTSA-Suite PRO. Install it from aaronia.com/downloads (Windows or Linux), then restart OnAir SDR. docs/SPECTRAN-V6.md";
 
 struct RtsaApi {
     aa::InitFn Init = nullptr;
@@ -162,7 +162,7 @@ struct RtsaApi {
         lib.opt(ConfigGetFloat, "AARTSAAPI_ConfigGetFloat");
         lib.opt(SendPacket, "AARTSAAPI_SendPacket");
         lib.opt(GetMasterStreamTime, "AARTSAAPI_GetMasterStreamTime");
-        if (!ok) { why = "the RTSA API library " + lib.path + " lacks functions OnAir needs: install the current RTSA-Suite PRO from aaronia.com/downloads"; return; }
+        if (!ok) { why = "the RTSA API library " + lib.path + " lacks functions OnAir SDR needs: install the current RTSA-Suite PRO from aaronia.com/downloads"; return; }
         // paths.xml (where the SDK finds its firmware and calibration files) is in the install folder; the older libraries without
         // Init_With_Path look for it themselves
         const std::string dir = installDirOf(lib.path);
@@ -280,7 +280,7 @@ std::vector<RadioSetting> spectranSettings(bool eco) {
     v.push_back(choiceSetting("mode", "Mode",
                               "IQ receiver (the default): any sample rate; the RTSA API filters and resamples (the rate is 1.5 x its span).\n"
                               "Raw: the converter's clock divided by 1 to 512, the exact rates of the hardware and the least work for the computer;\n"
-                              "OnAir takes the smallest of those at or above the rate the mode asks for.",
+                              "OnAir SDR takes the smallest of those at or above the rate the mode asks for.",
                               {"iq", "raw"}, {"IQ receiver (any rate)", "Raw (clock / decimation)"}, "iq", true));
     if (eco)
         v.push_back(choiceSetting("preamp", "RF amplifier",
@@ -307,7 +307,7 @@ std::vector<RadioSetting> spectranSettings(bool eco) {
                               "device/sclksource: what the device's time stamps and clock follow. GPS / PPS / 10 MHz need that signal on the device.",
                               {"keep", "Consumer", "Oscillator", "GPS", "PPS", "10MHz"}, {"Keep", "Consumer", "Oscillator", "GPS", "PPS", "10 MHz reference"}, "keep", true));
     v.push_back(numberSetting("txlead", "TX lead time",
-                              "How far ahead of the device's clock OnAir queues transmit packets. More: no gaps on a busy computer; less: a quicker\n"
+                              "How far ahead of the device's clock OnAir SDR queues transmit packets. More: no gaps on a busy computer; less: a quicker\n"
                               "key-up. Aaronia's samples use 50 ms for the V6 and 500 ms for the V6 ECO.",
                               0.02, 2.0, 0.01, "s", eco ? "0.5" : "0.05", false));
     return v;

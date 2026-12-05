@@ -1,6 +1,6 @@
 # DVB-SH (3.9)
 
-DVB-SH is mobile TV to handhelds from satellite and terrestrial repeaters, ETSI EN 302 583 (V1.2.1, 2011). It is used in the S band (2170 - 2200 MHz, 5 MHz channels), and it is also defined for UHF (8, 7, 6 MHz) and the L band (1.7 MHz). OnAir 3.9 adds the OFDM form, SH-A, as a new mode-list entry: **DVB-SH** (family 746, engine standard 748, active receiver 747). The TDM satellite form, SH-B, was added on branch feat39-bcast2 to the same entry (see "SH-B (TDM)" below).
+DVB-SH is mobile TV to handhelds from satellite and terrestrial repeaters, ETSI EN 302 583 (V1.2.1, 2011). It is used in the S band (2170 - 2200 MHz, 5 MHz channels), and it is also defined for UHF (8, 7, 6 MHz) and the L band (1.7 MHz). OnAir SDR 3.9 adds the OFDM form, SH-A, as a new mode-list entry: **DVB-SH** (family 746, engine standard 748, active receiver 747). The TDM satellite form, SH-B, was added on branch feat39-bcast2 to the same entry (see "SH-B (TDM)" below).
 
 **Validation status: simulated signals only.** Every test plays OnAir's own generator into OnAir's receiver. No real DVB-SH recording was available, and no DVB-SH network is known to be on air in Europe today. The block sizes, tables and bit orders follow the standard's text. They have not been compared with another implementation, because none with a usable licence was found.
 

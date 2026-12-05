@@ -148,7 +148,7 @@ bool hamTxAllowed(const HamTxCheck& c, std::string& why) {
 }
 
 // ---- ADIF ----
-std::string adifHeader() { return "OnAir ADIF export\n<ADIF_VER:5>3.1.4 <PROGRAMID:5>OnAir <EOH>\n"; }
+std::string adifHeader() { return "OnAir SDR ADIF export\n<ADIF_VER:5>3.1.4 <PROGRAMID:5>OnAir SDR <EOH>\n"; }
 std::string adifRecord(const QsoRecord& q) {
     std::string o, d1, t1, d2, t2;
     dateTime(q.startUtc, d1, t1);

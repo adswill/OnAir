@@ -1,6 +1,6 @@
 # LAN swarm
 
-Several OnAir programs (desktop, Raspberry Pi server, phone) on one local network see each other and cooperate. Everything is opt-in, off at every start, and stays on the local network.
+Several OnAir SDR programs (desktop, Raspberry Pi server, phone) on one local network see each other and cooperate. Everything is opt-in, off at every start, and stays on the local network.
 
 ## Status
 

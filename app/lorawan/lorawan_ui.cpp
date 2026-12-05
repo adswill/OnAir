@@ -123,7 +123,7 @@ void kvRow(const App& a, const char* k, const char* fmt, ...) {
 void privacyNote() {
     ImGui::PushTextWrapPos(0);
     ImGui::TextDisabled("Receive only: the headers every LoRaWAN gateway in range receives in the clear (message type, DevAddr, frame counter, port, MIC, MAC commands; "
-                        "DevEUI and JoinEUI of join requests). The payloads are encrypted with the devices' own session keys: import your own device keys (Tools > Voice keys, protocol LoRaWAN) to read your own traffic, otherwise they stay bytes. OnAir never "
+                        "DevEUI and JoinEUI of join requests). The payloads are encrypted with the devices' own session keys: import your own device keys (Tools > Voice keys, protocol LoRaWAN) to read your own traffic, otherwise they stay bytes. OnAir SDR never "
                         "transmits. These are other people's devices. Needs a radio with 2 Msps or more; a 4 Msps capture covers all eight EU868 channels "
                         "and the FSK channel (DR7, 868.8 MHz).");
     ImGui::PopTextWrapPos();

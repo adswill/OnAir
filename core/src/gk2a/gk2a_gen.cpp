@@ -86,8 +86,8 @@ std::vector<GoesTestFile> gk2aTestFiles(bool encryptVisible) {
         f.file = goes::makeFile(hd, d, 1);
         v.push_back(std::move(f));
     };
-    text(4, 128, "ADD_ANT_143_20261101_030000_01.lrit", "OnAir GK-2A LRIT test signal\r\nOBSERVATION SCHEDULE (synthetic)\r\nFD every 10 min, nothing is transmitted.\r\n");
-    text(5, 160, "ADD_SEA_007_20261101_030000_01.lrit", "OnAir GK-2A additional data test file\r\nSEA STATE: SYNTHETIC\r\n");
+    text(4, 128, "ADD_ANT_143_20261101_030000_01.lrit", "OnAir SDR GK-2A LRIT test signal\r\nOBSERVATION SCHEDULE (synthetic)\r\nFD every 10 min, nothing is transmitted.\r\n");
+    text(5, 160, "ADD_SEA_007_20261101_030000_01.lrit", "OnAir SDR GK-2A additional data test file\r\nSEA STATE: SYNTHETIC\r\n");
     return v;
 }
 

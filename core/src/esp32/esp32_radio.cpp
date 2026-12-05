@@ -297,7 +297,7 @@ bool Radio::connect(std::unique_ptr<SerialPort> port, std::string& err) {
     bool ok = false;
     for (int i = 0; i < 2 && !ok; i++) ok = I.request(w::kHello, {w::kProtoVersion}, w::kHelloAck, r, err, 1200);
     if (!ok || r.data.size() < 6) { if (ok) err = "unexpected answer"; I.run = false; if (I.th.joinable()) I.th.join(); I.port.reset(); return false; }
-    if (r.data[0] != w::kProtoVersion) { err = "the firmware speaks protocol version " + std::to_string(r.data[0]) + ", this OnAir needs " + std::to_string(w::kProtoVersion); I.run = false; if (I.th.joinable()) I.th.join(); I.port.reset(); return false; }
+    if (r.data[0] != w::kProtoVersion) { err = "the firmware speaks protocol version " + std::to_string(r.data[0]) + ", this OnAir SDR needs " + std::to_string(w::kProtoVersion); I.run = false; if (I.th.joinable()) I.th.join(); I.port.reset(); return false; }
     std::lock_guard<std::mutex> l(I.mu);
     DeviceInfo& d = I.s.info;
     d.connected = true; d.protoVersion = r.data[0]; d.fwMajor = r.data[1]; d.fwMinor = r.data[2]; d.chip = r.data[3]; d.radios = r.data[4];

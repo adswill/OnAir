@@ -311,8 +311,8 @@ private:
                 }
             }
         }
-        DIAG(854454, "No FPGA image for the bladeRF 1 was found next to OnAir, so the radio cannot start.");
-        err = "bladeRF 1 needs its FPGA image (hostedx40.rbf or hostedx115.rbf): download it from nuand.com and put it next to OnAir";
+        DIAG(854454, "No FPGA image for the bladeRF 1 was found next to OnAir SDR, so the radio cannot start.");
+        err = "bladeRF 1 needs its FPGA image (hostedx40.rbf or hostedx115.rbf): download it from nuand.com and put it next to OnAir SDR";
         return false;
     }
     // the frequency the library is asked for: the hop, corrected by the radio's ppm (as configure() does)
@@ -354,10 +354,10 @@ void listBlade(std::vector<DeviceInfo>& out) {
         d.settings = {ppmSetting(0.01)};
         if (two)
             d.settings.push_back(choiceSetting("gainmode", "Gain mode",
-                                               "Manual: the gain slider (and OnAir's AGC) set the gain (the default). Otherwise the AD9361's own AGC does (fast attack\nfor bursts, hybrid as the AD9361 defines it); the gain slider then has no effect.",
+                                               "Manual: the gain slider (and OnAir SDR's AGC) set the gain (the default). Otherwise the AD9361's own AGC does (fast attack\nfor bursts, hybrid as the AD9361 defines it); the gain slider then has no effect.",
                                                {"manual", "slow", "fast", "hybrid"}, {"Manual", "Radio AGC, slow attack", "Radio AGC, fast attack", "Radio AGC, hybrid"}, "manual"));
         else {
-            d.settings.push_back(choiceSetting("gainmode", "Gain mode", "Manual: the gain slider (and OnAir's AGC) set the gain (the default). Radio AGC: the FPGA's AGC (FPGA v0.7 and later); the slider then\nhas no effect.",
+            d.settings.push_back(choiceSetting("gainmode", "Gain mode", "Manual: the gain slider (and OnAir SDR's AGC) set the gain (the default). Radio AGC: the FPGA's AGC (FPGA v0.7 and later); the slider then\nhas no effect.",
                                                {"manual", "agc"}, {"Manual", "Radio AGC"}, "manual"));
             if (blade().expansion_attach)
                 d.settings.push_back(boolSetting("xb200", "XB-200 transverter", "The XB-200 expansion board is fitted: the bladeRF then receives 60 kHz - 300 MHz through it (libbladeRF switches its\nmixer and filters by frequency). Takes effect when the radio is started.", false, true));

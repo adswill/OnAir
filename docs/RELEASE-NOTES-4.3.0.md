@@ -1,4 +1,4 @@
-# OnAir 4.3
+# OnAir SDR 4.3
 
 OnAir 4.3 adds no new receiver. It fixes the Android start crash of the first 4.2.0 APK (that APK was replaced on the release page), the Windows analog TV crash after 215 seconds, the ISM waterfall stall, the arrow keys that changed two digits, the digital video generator that sent a test tone instead of the video's sound, and a list of Android problems (IQ files, recordings, RSP1, FC0013, Chinese guide text, Airspy counters, xHE-AAC). It adds a manual notch filter, a live Google Earth track and a second NMEA output for the sonde, a reorganised Data feeds window, a new tuning marker, ISS SSTV on 437.550 MHz, DWD weather RTTY presets with the 85 Hz shift, a DVB subtitle track list, and an explanation when a voice mode is silent.
 

@@ -130,7 +130,7 @@ std::vector<bk::PrefItem> collectPrefs() {
 }
 
 std::string codecListing() {
-    std::string o = "Plug-in codecs found in the OnAir codecs folder when this backup was made. The codec files themselves are not part of a backup:\n"
+    std::string o = "Plug-in codecs found in the OnAir SDR codecs folder when this backup was made. The codec files themselves are not part of a backup:\n"
                     "install them again from your own source (see docs/CODECS.md).\n";
     std::error_code ec;
     std::vector<std::string> names;
@@ -238,7 +238,7 @@ void loadArchive(State& s, const std::string& path) {
     std::string e = bk::zipUnpack(s.raw, s.entries);
     if (!e.empty()) { s.msg = std::string(tr("Not a usable backup: ")) + e; return; }
     auto mi = std::find_if(s.entries.begin(), s.entries.end(), [](const bk::Entry& x) { return x.name == "manifest.txt"; });
-    if (mi == s.entries.end() || !bk::parseManifest(mi->data, s.man)) { s.msg = tr("Not an OnAir backup (no readable manifest)."); return; }
+    if (mi == s.entries.end() || !bk::parseManifest(mi->data, s.man)) { s.msg = tr("Not an OnAir SDR backup (no readable manifest)."); return; }
     e = bk::checkManifestAgainst(s.man, s.entries);
     if (!e.empty()) { s.msg = std::string(tr("The backup does not match its manifest: ")) + e; return; }
     s.ver = bk::checkVersion(s.man, ONAIR_VERSION, s.verMsg);
@@ -362,7 +362,7 @@ std::string doRestore(State& s, bool dryRun) {
     if (haveChannels && (mode == bk::Mode::Replace || b.getChannels().empty())) b.setChannels(chans);
     b.flush();
     std::string o = std::to_string(r.written) + " " + tr("files restored") + ", " + std::to_string(nPref) + " " + tr("settings set") + ". " + prefNote + " " +
-                    tr("Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.");
+                    tr("Close OnAir SDR and start it again now, without changing anything first: a running OnAir SDR would write its old settings over the restored ones.");
     for (const auto& e : r.errors) o += "\n" + e;
     return o;
 }
@@ -434,7 +434,7 @@ void backupWindow(App& a) {
     if (s.secrets) {
         ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.95f, 0.78f, 0.25f, 1));
         ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextUnformatted(tr("Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer."));
+        ImGui::TextUnformatted(tr("Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir SDR cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer."));
         ImGui::PopTextWrapPos();
         ImGui::PopStyleColor();
         ImGui::InputText(tr("Passphrase"), s.pass, sizeof s.pass, ImGuiInputTextFlags_Password);
@@ -480,7 +480,7 @@ void backupWindow(App& a) {
     if (s.loaded) {
         ImGui::SameLine();
         ImGui::TextDisabled("%s", s.path.c_str());
-        ImGui::Text("%s %s, %s %s", tr("Made by OnAir"), s.man.app.c_str(), tr("on"), s.man.created.c_str());
+        ImGui::Text("%s %s, %s %s", tr("Made by OnAir SDR"), s.man.app.c_str(), tr("on"), s.man.created.c_str());
         if (s.ver == bk::VersionState::Warn) { ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.95f, 0.78f, 0.25f, 1)); ImGui::TextWrapped("%s", s.verMsg.c_str()); ImGui::PopStyleColor(); }
         ImGui::TextUnformatted(tr("Tick what to restore:"));
         for (const auto& it : s.man.items) {

@@ -43,7 +43,7 @@ constexpr double kGainMaxDb = 75;
 constexpr double kZeroDbmAmp = 0.22360679774997896;   // sqrt(0.05): 0 dBm into 50 ohm, as the API counts its volts
 constexpr const char* kMissingMsg =
     "Tektronix RSA API is not installed: the RSA306 / RSA500A / RSA600A need Tektronix's RSA API library (RSA_API), a free download "
-    "from tek.com. Install it, then restart OnAir. docs/TEKTRONIX-RSA.md";
+    "from tek.com. Install it, then restart OnAir SDR. docs/TEKTRONIX-RSA.md";
 
 double ampForDbm(double dbm) { return kZeroDbmAmp * std::pow(10.0, dbm / 20.0); }
 std::string mhz(double hz) { char b[40]; snprintf(b, sizeof b, "%.6g MHz", hz / 1e6); return b; }

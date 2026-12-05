@@ -94,7 +94,7 @@ struct SdrplayApi {
              lib.get(ReleaseDevice, "sdrplay_api_ReleaseDevice") && lib.get(GetErrorString, "sdrplay_api_GetErrorString") &&
              lib.get(GetDeviceParams, "sdrplay_api_GetDeviceParams") && lib.get(Init, "sdrplay_api_Init") && lib.get(Uninit, "sdrplay_api_Uninit") &&
              lib.get(Update, "sdrplay_api_Update");
-        if (!ok) { DIAG(720491, "The SDRplay API library %s lacks functions OnAir needs, so SDRplay radios cannot be used (an API older than 3.x?).", lib.path.c_str()); fprintf(stderr, "SDRplay API library %s lacks functions OnAir needs (an API older than 3.x?)\n", lib.path.c_str()); fflush(stderr); }
+        if (!ok) { DIAG(720491, "The SDRplay API library %s lacks functions OnAir SDR needs, so SDRplay radios cannot be used (an API older than 3.x?).", lib.path.c_str()); fprintf(stderr, "SDRplay API library %s lacks functions OnAir SDR needs (an API older than 3.x?)\n", lib.path.c_str()); fflush(stderr); }
         if (ok) lib.opt(GetLastError, "sdrplay_api_GetLastError");
     }
     // The API wants Open() first and Close() last; it stays open while OnAir runs (a service that was not running yet is tried again on the
@@ -128,12 +128,12 @@ struct SdrplayApi {
         if (v < 3.065f || v >= 4.0f) {
             problem = "SDRplay API version not supported: install the current 3.x from sdrplay.com";
             DIAG(105794, "SDRplay API version %.2f is not supported (3.07 or a newer 3.x is needed), so SDRplay radios cannot be used.", v);
-            fprintf(stderr, "SDRplay API %.2f is not supported: OnAir needs SDRplay API 3.07 or a newer 3.x (install the current one from sdrplay.com)\n", v);
+            fprintf(stderr, "SDRplay API %.2f is not supported: OnAir SDR needs SDRplay API 3.07 or a newer 3.x (install the current one from sdrplay.com)\n", v);
             fflush(stderr);
             Close();
             return false;
         }
-        if (v > sp::kHeaderVersion + 0.005f) fprintf(stderr, "SDRplay API %.2f (newer than the %.2f OnAir was written for; 3.x keeps its layouts, so it should work)\n", v, sp::kHeaderVersion);
+        if (v > sp::kHeaderVersion + 0.005f) fprintf(stderr, "SDRplay API %.2f (newer than the %.2f OnAir SDR was written for; 3.x keeps its layouts, so it should work)\n", v, sp::kHeaderVersion);
         else fprintf(stderr, "SDRplay API %.2f\n", v);
         fflush(stderr);
         version = v;
@@ -275,8 +275,8 @@ static std::vector<RadioSetting> sdrplaySettings(unsigned char hw) {
     {   // the radio's own gain control and the tuner's IF mode
         RadioSetting a;
         a.type = RadioSetting::Choice; a.key = "agc"; a.label = "Radio gain control (AGC)"; a.restart = false;
-        a.values = {"off", "slow", "medium", "fast"}; a.names = {"Off (OnAir's gain slider / Auto gain)", "Slow (5 Hz)", "Medium (50 Hz)", "Fast (100 Hz)"}; a.def = "off";
-        a.help = "The SDRplay API's own AGC: it moves the IF gain reduction to keep the ADC level at the set point. When on, leave OnAir's Auto gain off (two loops would fight); the gain slider then sets the LNA state only.";
+        a.values = {"off", "slow", "medium", "fast"}; a.names = {"Off (OnAir SDR's gain slider / Auto gain)", "Slow (5 Hz)", "Medium (50 Hz)", "Fast (100 Hz)"}; a.def = "off";
+        a.help = "The SDRplay API's own AGC: it moves the IF gain reduction to keep the ADC level at the set point. When on, leave OnAir SDR's Auto gain off (two loops would fight); the gain slider then sets the LNA state only.";
         v.push_back(a);
         RadioSetting sp_;
         sp_.type = RadioSetting::Number; sp_.key = "agc_setpoint"; sp_.label = "AGC set point"; sp_.unit = "dBFS"; sp_.minV = -72; sp_.maxV = -20; sp_.step = 1; sp_.def = "-60";
@@ -357,7 +357,7 @@ protected:
             if (!(dev_.rspDuoMode & sp::RspDuoMode_Single_Tuner)) {
                 api.UnlockDeviceApi();
                  DIAG_ERROR(228663, "The SDRplay RSPduo is in use by another program and only its second tuner is free, so it is not opened.");
-                 err = "SDRplay: the RSPduo is in use by another program (only its second tuner is free, which OnAir does not use)";
+                 err = "SDRplay: the RSPduo is in use by another program (only its second tuner is free, which OnAir SDR does not use)";
                 return false;
             }
             dev_.tuner = port_ == 1 ? sp::Tuner_B : sp::Tuner_A;   // the socket the user picked: "Tuner 1", "Tuner 2" or "Tuner 1 Hi-Z"

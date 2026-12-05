@@ -59,7 +59,7 @@ export function boardValue(boardId, v) {
 export function bragText(p, url) {
   const earned = (p.badges || []).filter((b) => b.tier > 0).length;
   const h = p.stats ? fmtNum(p.stats.hours) : "0";
-  return `${p.login} on the OnAir live map: ${earned} badges, ${h} hours on the air, ${fmtNum(p.stats && p.stats.objects)} objects shared. ${url}`;
+  return `${p.login} on the OnAir SDR live map: ${earned} badges, ${h} hours on the air, ${fmtNum(p.stats && p.stats.objects)} objects shared. ${url}`;
 }
 
 // ---------------------------------------------------------------- DOM
@@ -113,13 +113,13 @@ function settingsCard() {
   };
   const name = el("input", { type: "text", maxlength: "24", placeholder: "empty = not linked", value: me.by || "" });
   host.append(el("h2", { text: "Your settings" }), el("div", { cls: "card" },
-    toggle("badges", "Earn badges", "Count what you share from OnAir for stats and badges. Off: nothing is counted."),
+    toggle("badges", "Earn badges", "Count what you share from OnAir SDR for stats and badges. Off: nothing is counted."),
     toggle("public", "Public profile", "Show this page, your badges and stats to everyone, list you on the leaderboard, and show your top badge next to your map name."),
     el("div", { cls: "row", style: "margin-top:8px" }, el("span", { text: "Map name linked to this account:" }), name,
       el("button", { type: "button", text: "Save", onclick: async () => { const r = await change("/api/me/settings", { by: name.value }); say(r.status === 200 ? "Saved." : r.body.error || "Could not save."); } })),
     el("div", { cls: "dim", text: "A linked name can only be used by stations signed in with this account." }),
     el("div", { cls: "row", style: "margin-top:10px" },
-      el("button", { type: "button", text: `Sign out OnAir apps (${me.apps || 0})`, onclick: async () => { const r = await change("/api/me/apps/revoke"); say(r.status === 200 ? "Every OnAir app was signed out of the map. Sign in again in the app to keep earning." : r.body.error || "Failed."); } }),
+      el("button", { type: "button", text: `Sign out OnAir SDR apps (${me.apps || 0})`, onclick: async () => { const r = await change("/api/me/apps/revoke"); say(r.status === 200 ? "Every OnAir SDR app was signed out of the map. Sign in again in the app to keep earning." : r.body.error || "Failed."); } }),
       el("button", { type: "button", cls: "danger", text: "Delete my badge data", onclick: async () => {
         if (!confirm("Delete every stat, badge and setting the map keeps for your account? This cannot be undone.")) return;
         const r = await change("/api/me/delete"); if (r.status === 200) location.href = "/"; else say(r.body.error || "Failed.");
@@ -157,7 +157,7 @@ export async function bootProfile() {
   await loadMe();
   signInBox(location.pathname);
   if (!login) { $("#profile").textContent = "No profile name in the address."; return; }
-  document.title = login + " - OnAir map badges";
+  document.title = login + " - OnAir SDR map badges";
   if (me && me.signedIn && me.login.toLowerCase() === login.toLowerCase()) settingsCard();
   const r = await getJson("/api/u/" + encodeURIComponent(login));
   if (r.status !== 200) { $("#profile").textContent = r.body.error || "Not found."; return; }

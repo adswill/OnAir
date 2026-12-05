@@ -1,6 +1,6 @@
 # Frequency database
 
-A built-in, searchable list of well-known frequencies for every mode (View > Frequencies, `Ctrl+Shift+F`, or the **Known frequencies** drop-down of the Tuner panel). Click a row twice (or press **Tune**) and OnAir switches to the entry's mode, applies the mode's tuning and tunes to the frequency; **Frequency only** keeps the mode; **Add to Memory** keeps the entry in the Memory panel. Entries can be starred, and you can add, import and export your own.
+A built-in, searchable list of well-known frequencies for every mode (View > Frequencies, `Ctrl+Shift+F`, or the **Known frequencies** drop-down of the Tuner panel). Click a row twice (or press **Tune**) and OnAir SDR switches to the entry's mode, applies the mode's tuning and tunes to the frequency; **Frequency only** keeps the mode; **Add to Memory** keeps the entry in the Memory panel. Entries can be starred, and you can add, import and export your own.
 
 ## What is in it
 

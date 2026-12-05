@@ -143,7 +143,7 @@ void sendTick(App& a) {
     if (!txClaimRadio(dev, err)) { fail(a, err); return; }
     S.claimed = true;
     std::unique_ptr<TxSink> sink = makeTxSink(dev);
-    if (!sink) { const std::string why = txUnavailableReason(dev); fail(a, why.empty() ? std::string("this radio has no transmit driver in OnAir") : why); return; }
+    if (!sink) { const std::string why = txUnavailableReason(dev); fail(a, why.empty() ? std::string("this radio has no transmit driver in OnAir SDR") : why); return; }
     TxRequest r;
     r.modeId = "esubghz";
     r.payload.assign(S.queue.front().octets.begin(), S.queue.front().octets.end());
@@ -182,7 +182,7 @@ void noticePopup() {
         ImGui::Spacing();
         ImGui::TextUnformatted(tr("Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others "
                                   "(including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. "
-                                  "OnAir does not limit the frequency or the power: the radio's own limits are the only ones."));
+                                  "OnAir SDR does not limit the frequency or the power: the radio's own limits are the only ones."));
         ImGui::PopTextWrapPos();
         ImGui::Spacing();
         if (ImGui::Button(tr("I understand"), ImVec2(220 * gUi, 0))) { plat::basePrefs().setB("txNoticeAccepted", true); plat::basePrefs().flush(); S.askNotice = false; ImGui::CloseCurrentPopup(); }

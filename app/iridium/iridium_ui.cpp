@@ -772,7 +772,7 @@ void toolkitSave(App& a) {
     int fmt = 0;
     static const char* fmts[] = {".bits (RAW)"};
     ImGui::Combo("##irbfmt", &fmt, fmts, 1);
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("RAW lines as iridium-extractor writes them. For output.parsed run the toolkit's iridium-parser.py on this file:\nOnAir does not write .parsed itself.");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("RAW lines as iridium-extractor writes them. For output.parsed run the toolkit's iridium-parser.py on this file:\nOnAir SDR does not write .parsed itself.");
     ImGui::BeginDisabled(on);
     ImGui::SetNextItemWidth(std::min(160 * gUi, ImGui::GetContentRegionAvail().x));
     if (ImGui::InputText("##irbname", S.bitsName, sizeof S.bitsName)) plat::prefs().setS("iridiumBitsName", S.bitsName);
@@ -838,7 +838,7 @@ void unknownBursts(App& a) {
     const bool on = r.unknownLogOpen();
     ImGui::Spacing();
     ImGui::TextDisabled("UNKNOWN BURSTS");
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("Bursts OnAir finds but cannot read: one text line each (time, frequency, length, level),\nwith the samples of the burst in a .cs8 file next to it if IQ clips is on.\nFor research on bursts OnAir cannot decode yet.");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("Bursts OnAir SDR finds but cannot read: one text line each (time, frequency, length, level),\nwith the samples of the burst in a .cs8 file next to it if IQ clips is on.\nFor research on bursts OnAir SDR cannot decode yet.");
     ImGui::BeginDisabled(on);
     ImGui::SetNextItemWidth(std::min(160 * gUi, ImGui::GetContentRegionAvail().x));
     if (ImGui::InputText("##irunkname", S.unkName, sizeof S.unkName)) plat::prefs().setS("iridiumUnkName", S.unkName);

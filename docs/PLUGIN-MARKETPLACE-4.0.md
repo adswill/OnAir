@@ -21,7 +21,7 @@ public key is in a build, that build says "the community marketplace is not set 
 - **Install** opens a second confirmation. It explains that the plugin is unreviewed native code that runs with the program's full
   rights, and you must tick "I understand" first. After installing, the plugin stays off until you turn it on in the Installed tab, as
   in 3.9.
-- **Like**: one like per OnAir installation; press it again to unlike. **Report** needs a GitHub sign-in. Pick a reason (harmful, does
+- **Like**: one like per OnAir SDR installation; press it again to unlike. **Report** needs a GitHub sign-in. Pick a reason (harmful, does
   not work, licence, spam, something else) and add a note if you want.
 
 ## For authors

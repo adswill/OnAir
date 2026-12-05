@@ -1,7 +1,7 @@
 # Auracast (Bluetooth LE Audio broadcast)
 
 Auracast is the broadcast part of Bluetooth LE Audio: a transmitter announces a broadcast (a name, a language, program information) and sends its sound as
-isochronous streams that any receiver can join. OnAir receives it; it does not transmit it. It needs a wide capture of the 2.4 GHz band: 8 Msps or more
+isochronous streams that any receiver can join. OnAir SDR receives it; it does not transmit it. It needs a wide capture of the 2.4 GHz band: 8 Msps or more
 (16 Msps by default, centre 2440 MHz), so a radio like a HackRF or an Airspy listens to several of the 2 MHz Bluetooth channels at once.
 
 ## What is covered

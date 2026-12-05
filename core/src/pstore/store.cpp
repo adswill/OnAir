@@ -223,7 +223,7 @@ struct Store::Impl {
     bool parseIndex(const std::string& text, std::vector<Listing>& items_, std::vector<Revocation>& rev, int& serial_, std::string& gen, std::string& err) const {
         aj::Value root; std::string pe;
         if (!aj::parse(text, root, pe) || root.type != aj::Value::Obj) { err = "the plugin list is not valid JSON (" + pe + ")"; return false; }
-        if ((int)root.num("schema") != kSchema) { err = "the plugin list has a schema this OnAir does not know (" + std::to_string((int)root.num("schema")) + ")"; return false; }
+        if ((int)root.num("schema") != kSchema) { err = "the plugin list has a schema this OnAir SDR does not know (" + std::to_string((int)root.num("schema")) + ")"; return false; }
         serial_ = (int)root.num("serial");
         if (serial_ < 1) { err = "the plugin list has no serial number"; return false; }
         gen = root.str("generated").substr(0, 40);
@@ -263,9 +263,9 @@ struct Store::Impl {
     }
     std::string incompat(const Listing& l) const {
         if (!l.platforms.empty() && std::find(l.platforms.begin(), l.platforms.end(), platform()) == l.platforms.end()) return "not available for " + platform();
-        if (l.abi != cfg.hostAbi) return "needs plugin interface version " + std::to_string(l.abi) + " (this OnAir speaks " + std::to_string(cfg.hostAbi) + ")";
-        if (l.permissions & kUnknownPermission) return "asks for a permission this OnAir does not know";
-        if (!l.minOnAir.empty() && !cfg.hostVersion.empty() && plugin::compareVersions(cfg.hostVersion, l.minOnAir) < 0) return "needs OnAir " + l.minOnAir + " or newer";
+        if (l.abi != cfg.hostAbi) return "needs plugin interface version " + std::to_string(l.abi) + " (this OnAir SDR speaks " + std::to_string(cfg.hostAbi) + ")";
+        if (l.permissions & kUnknownPermission) return "asks for a permission this OnAir SDR does not know";
+        if (!l.minOnAir.empty() && !cfg.hostVersion.empty() && plugin::compareVersions(cfg.hostVersion, l.minOnAir) < 0) return "needs OnAir SDR " + l.minOnAir + " or newer";
         for (const auto& r : revoked) if (r.id == l.id && plugin::versionSpecMatches(r.version, l.version)) return "withdrawn by the registry" + (r.reason.empty() ? std::string() : ": " + r.reason);
         return {};
     }

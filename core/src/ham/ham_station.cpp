@@ -295,7 +295,7 @@ std::vector<std::string> setupHints(const StationSetup& s) {
     std::vector<std::string> h;
     if (!hamCallValid(s.call)) h.push_back("Enter your callsign: it goes into every message and every log entry.");
     if (!hamGridValid(s.grid)) h.push_back("Enter your locator (4 or 6 characters), or take it from your position.");
-    if (!s.licence) h.push_back("Licence not confirmed: OnAir still transmits when you arm it; you are responsible.");
+    if (!s.licence) h.push_back("Licence not confirmed: OnAir SDR still transmits when you arm it; you are responsible.");
     if (trim(s.country).empty()) h.push_back("Choose your country, so the band plan warnings fit where you are.");
     if (s.region < 1 || s.region > 3) h.push_back("Choose your IARU region (it sets the band plan hints).");
     if (!s.rig) h.push_back("No rig chosen: VOX keying (the radio keys itself from the audio).");

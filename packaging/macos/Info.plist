@@ -3,7 +3,8 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleIdentifier</key><string>org.onair.dect2</string>
-    <key>CFBundleName</key><string>OnAir</string>
+    <key>CFBundleName</key><string>OnAir SDR</string>
+    <key>CFBundleDisplayName</key><string>OnAir SDR</string>
     <key>CFBundleExecutable</key><string>dect2</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleVersion</key><string>5.0</string>

@@ -1,6 +1,6 @@
 # Additional terms under section 7 of the GNU GPL v3
 
-These terms are added by the copyright holder, Kristijonas Adomaitis, under section 7(b) of the GNU General Public License version 3 to the parts of OnAir he holds the copyright of, and to contributions made under these terms (see CONTRIBUTING.md). They add attribution requirements only (the author and the contributors); everything else is the plain GPL v3 or later in [LICENSE](LICENSE).
+These terms are added by the copyright holder, Kristijonas Adomaitis, under section 7(b) of the GNU General Public License version 3 to the parts of OnAir SDR he holds the copyright of, and to contributions made under these terms (see CONTRIBUTING.md). They add attribution requirements only (the author and the contributors); everything else is the plain GPL v3 or later in [LICENSE](LICENSE).
 
 ## Attribution
 
@@ -13,7 +13,7 @@ If you convey OnAir, or a work based on OnAir or containing any part of its code
 
 3. Credit the OnAir contributors in the same place: list the people named in [CONTRIBUTORS.md](CONTRIBUTORS.md) as it stands in the OnAir version you used, or, where there is no room for the full list, add this line next to the attribution above:
 
-   > OnAir contributors: https://github.com/adswill/OnAir/blob/main/CONTRIBUTORS.md
+   > OnAir contributors: https://github.com/adswill/OnAir-SDR/blob/main/CONTRIBUTORS.md
 
 Items 2 and 3 apply from OnAir 4.1 on; code taken from an earlier release is covered by the terms that came with that release.
 

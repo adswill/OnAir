@@ -111,7 +111,7 @@ void workspaceDialogs(App& a) {
     if (ImGui::BeginPopupModal(trw("Restore last session?"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
         if (!workspaceRestorePending()) { ImGui::CloseCurrentPopup(); ImGui::EndPopup(); return; }
         const Workspace& w = workspaceRecovered();
-        ImGui::TextUnformatted(tr("OnAir did not close cleanly last time."));
+        ImGui::TextUnformatted(tr("OnAir SDR did not close cleanly last time."));
         ImGui::Text(tr("Last session: %s, %.3f MHz"), w.devName.empty() ? tr("no radio") : w.devName.c_str(), w.freqMhz);
         if (!w.panels.empty()) ImGui::Text(tr("Windows open: %s"), w.panels.c_str());
         ImGui::TextUnformatted(tr("Restore last session? The settings come back; press Start to listen again."));

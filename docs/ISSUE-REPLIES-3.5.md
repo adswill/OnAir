@@ -16,7 +16,7 @@ the list stopped at 2.56 Msps on purpose because of dropped samples, but you can
 thanks for the really detailed measurements. went with your proposal 1b: for an rtl-sdr (usb or rtl_tcp) a lora channel up to 500 kHz now runs at 1.024 Msps; other radios keep 2 Msps. it means only the centre channel is watched on an rtl-sdr. proposal 2 (recovering frames with a jump through the hamming parity) is not done, it needs your frames to test properly, maybe later.
 
 ## #383 data folder selection
-added a "Data folder" box in the sidebar settings (browse, use this folder, default). it takes effect after a restart and the old files are not moved, so copy the OnAir folder over yourself first if you want to keep your maps. the choice is stored in a small datadir.txt in the normal folder. DECT2_DATA_DIR still wins if set.
+added a "Data folder" box in the sidebar settings (browse, use this folder, default). it takes effect after a restart and the old files are not moved, so copy the OnAir SDR folder over yourself first if you want to keep your maps. the choice is stored in a small datadir.txt in the normal folder. DECT2_DATA_DIR still wins if set.
 
 ## #376 libmp3lame.dll removed on update
 not intended, and it's the updater replacing the install folder. onair now also looks for libmp3lame in the codecs folder (%LOCALAPPDATA%\OnAir\codecs on windows, the same folder the voice codecs use), which updates don't touch, and tries that before the program folder. put the dll there once and it stays. (the old note about LocalAppData not working was because that folder wasn't searched for mp3 before.)

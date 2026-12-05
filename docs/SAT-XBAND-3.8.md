@@ -50,4 +50,4 @@ LDPC 7/8 (Landsat X-band) and CCSDS turbo (STEREO) from raw IQ; ICER (STEREO ima
 
 ## Credits
 
-Link parameters, frame formats and instrument layouts follow SatDump's pipelines and plugins (https://github.com/SatDump/SatDump, GPL-3.0, Copyright Aang23 and contributors); AVHRR calibration coefficients from its resources/calibration/AVHRR.json; code written for OnAir. Terra/Aqua/Aura spacecraft ids and the Landsat 8.2 GHz default frequency are from memory; check against the spec when a recording exists. THIRD_PARTY.md and in-app credits.
+Link parameters, frame formats and instrument layouts follow SatDump's pipelines and plugins (https://github.com/SatDump/SatDump, GPL-3.0, Copyright Aang23 and contributors); AVHRR calibration coefficients from its resources/calibration/AVHRR.json; code written for OnAir SDR. Terra/Aqua/Aura spacecraft ids and the Landsat 8.2 GHz default frequency are from memory; check against the spec when a recording exists. THIRD_PARTY.md and in-app credits.

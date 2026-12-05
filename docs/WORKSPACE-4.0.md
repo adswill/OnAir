@@ -79,7 +79,7 @@ not paused (above). Nothing else is added per frame: the canvas reads the window
 
 ## Limits
 
-- No panning or zooming of the canvas: blocks live inside the OnAir window (as with docking, no separate operating-system windows).
+- No panning or zooming of the canvas: blocks live inside the OnAir SDR window (as with docking, no separate operating-system windows).
 - Tool windows exist once each (one Map block, one Tracker block ...) and show the receiver selected in the RX strip; their close button
   removes the block. The rotator window sizes itself, so only its position is kept.
 - Two blocks that draw the same panel for two receivers at once share some of that panel's view state (zoom of the plots, the last tab):

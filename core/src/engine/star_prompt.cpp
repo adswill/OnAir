@@ -25,5 +25,5 @@ void starOnChoice(StarState& s, StarChoice c) {
     else if (++s.later > 2) s.choice = 2;
 }
 
-const char* starUrl() { return "https://github.com/adswill/OnAir"; }
+const char* starUrl() { return "https://github.com/adswill/OnAir-SDR"; }
 }

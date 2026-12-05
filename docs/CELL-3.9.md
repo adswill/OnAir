@@ -62,7 +62,7 @@ specs into core/src/tdscdma/tdscdma_tables.inc.
   cyclic shift. Frames alternate between parameters p and p xor 1, which gives the pair and the frame boundaries. The SYNC-DL phase
   against m(1), matched to quadruples S1 / S2, gives the even-SFN frames and so the initial cell parameter.
 - Not done: the P-CCPCH / BCH (operator and system information). It needs the TS 25.222 rate matching and interleaving chain, which
-  was not written in this round. The UMTS RRC parser already in OnAir would read the MIB once that chain exists.
+  was not written in this round. The UMTS RRC parser already in OnAir SDR would read the MIB once that chain exists.
 - Test (tests/tdscdma/test_tdscdma_cell.cpp) checks the tables (the complex rules on the first chips, midamble shifts, SYNC-DL
   cross-correlation) and 6 chain cases: 1 to 3 cells, carrier offsets -6100 to +4000 Hz, clock -10 to +20 ppm, SNR -3 to 15 dB, any
   start in the sub-frame, and S1 only or alternating S1 / S2. It also checks that noise alone finds nothing, and runs the receiver

@@ -199,7 +199,7 @@ bool recordButton(App& a, AudioControlSettings& s) {
             dect2::AudioRecOptions o;
             o.format = dect2::AudioRecFormat::Wav;
             const int m = a.engine.standardMode();
-            char tag[96]; snprintf(tag, sizeof tag, "OnAir %s %.3f MHz", dect2::recordingModeId(m).c_str(), a.freqMhz);
+            char tag[96]; snprintf(tag, sizeof tag, "OnAir SDR %s %.3f MHz", dect2::recordingModeId(m).c_str(), a.freqMhz);
             o.tag = tag;
             const std::string path = recordingsDir() + "/" + dect2::AudioRecorder::fileName(dect2::recordingModeId(m), a.freqMhz * 1e6, o.format);
             std::string err;

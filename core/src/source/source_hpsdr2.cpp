@@ -301,7 +301,7 @@ protected:
         stSock_ = openUdp(sp, true);
         ddcSock_ = openUdp(dp, true);
         if (stSock_ == kBadSock || ddcSock_ == kBadSock) {
-            DIAG_ERROR(481938, "OnAir could not open the UDP ports it needs to receive from the OpenHPSDR radio, so it is not opened.");
+            DIAG_ERROR(481938, "OnAir SDR could not open the UDP ports it needs to receive from the OpenHPSDR radio, so it is not opened.");
             err = "cannot open a UDP port to receive from the radio";
             closeSockets();
             openFailure_ = OpenFailure::Final;

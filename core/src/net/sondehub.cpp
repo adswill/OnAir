@@ -93,7 +93,7 @@ bool identify(const SondeInfo& s, Ident& id, std::string* why) {
         if (startsWith(s.subtype, "MRZ-N1")) id.subtype = "MRZ-N1";
         break;
     case SondeMeisei: id.manufacturer = "Meisei"; id.type = "iMS-100"; id.serial = afterDash(ser); id.slow = true; break;
-    case SondeImet: return no("iMet-1/4 send no serial number: not uploaded (auto_rx makes one up from data OnAir does not have)");
+    case SondeImet: return no("iMet-1/4 send no serial number: not uploaded (auto_rx makes one up from data OnAir SDR does not have)");
     default: return no("sonde type not known to SondeHub");
     }
     if (!serialChars(id.serial)) return no("serial number has unexpected characters");
@@ -104,7 +104,7 @@ bool identify(const SondeInfo& s, Ident& id, std::string* why) {
     return true;
 }
 
-const char* const kOffNote = "SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)";
+const char* const kOffNote = "SondeHub upload is switched off until SondeHub has validated OnAir SDR's decoders (see issue #526)";
 bool allowed() { const char* e = std::getenv("ONAIR_SONDEHUB"); return e && std::string(e) == "1"; }
 std::string logPath() { const char* e = std::getenv("ONAIR_SONDEHUB_LOG"); return allowed() && e ? std::string(e) : std::string(); }
 
@@ -352,7 +352,7 @@ struct SondeHub::Impl {
         double wait;
         { std::lock_guard<std::mutex> lk(mu); base = cfg.server; wait = tm.retryWaitS; }
         while (!base.empty() && base.back() == '/') base.pop_back();
-        if (base.compare(0, 8, "https://") == 0 && !iptv::httpsAvailable()) { err = "this build of OnAir has no HTTPS support (on Linux: OpenSSL 3), so SondeHub cannot be reached"; return 0; }
+        if (base.compare(0, 8, "https://") == 0 && !iptv::httpsAvailable()) { err = "this build of OnAir SDR has no HTTPS support (on Linux: OpenSSL 3), so SondeHub cannot be reached"; return 0; }
         int code = 0;
         for (int tryNo = 0; tryNo < 5; tryNo++) {
             if (tryNo) {

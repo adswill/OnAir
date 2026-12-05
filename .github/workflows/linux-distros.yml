@@ -1,7 +1,7 @@
 name: Linux distro install check
 # Installs a published OnAir release (.deb, AppImage, portable archive) inside the container images of several distributions
 # and starts it headless, to catch missing libraries and install problems (Linux Mint report, docs/LINUX-MINT-4.0.md).
-# Manual only: gh workflow run linux-distros.yml -R adswill/OnAir --ref <branch> [-f version=3.9.0] [-f local_deb=true]
+# Manual only: gh workflow run linux-distros.yml -R adswill/OnAir-SDR --ref <branch> [-f version=3.9.0] [-f local_deb=true]
 on:
   workflow_dispatch:
     inputs:
@@ -42,7 +42,7 @@ jobs:
         run: |
           mkdir -p /dl && cd /dl
           for f in onair_${V}_amd64.deb OnAir-${V}-linux-x86_64.AppImage onair-${V}-linux-x86_64-portable.tar.gz; do
-            curl -fsSL --retry 5 -o "$f" "https://github.com/adswill/OnAir/releases/download/v${V}/$f"
+            curl -fsSL --retry 5 -o "$f" "https://github.com/adswill/OnAir-SDR/releases/download/v${V}/$f"
           done
           ls -l
           dpkg-deb -f onair_${V}_amd64.deb Depends | tr ',' '\n' | sed 's/^ *//' > /dl/depends.txt

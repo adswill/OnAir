@@ -26,7 +26,7 @@ Portugal, Bulgaria) and EBICab 900 (Finland, Spain's Mediterranean corridor) are
 
 ## What is not decoded
 
-The EBICab 700 (32 bit) and EBICab 900 (255 bit) telegram formats and their coding are not published, and OnAir does not reverse engineer closed
+The EBICab 700 (32 bit) and EBICab 900 (255 bit) telegram formats and their coding are not published, and OnAir SDR does not reverse engineer closed
 binaries or equipment, so those telegrams are **not published** to decode: they appear only as bursts. If Trafikverket, Väylävirasto or the manufacturer
 publish them, a decoder can be added on top of this mode.
 

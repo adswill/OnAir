@@ -256,7 +256,7 @@ std::string toText(const Table& t) {
 }
 
 std::string toAdif(const std::vector<Qso>& q, const std::string& programId) {
-    std::string o = "OnAir logbook export\n";
+    std::string o = "OnAir SDR logbook export\n";
     adifField(o, "ADIF_VER", "3.1.4");
     adifField(o, "PROGRAMID", programId);
     o += "<EOH>\n";

@@ -232,7 +232,7 @@ bool openHackrfFromFd(libusb_context* ctx, const std::string& serial, Handle& de
 #ifdef DECT2_HACKRF_FD
     libusb_device_handle* h = nullptr;
     const int rc = usbFdOpen("hackrf", serial, [&](int fd) { return libusb_wrap_sys_device(ctx, (intptr_t)fd, &h); }, nullptr, err);
-    if (rc == LIBUSB_ERROR_NOT_SUPPORTED) { DIAG_ERROR(428151, "This build of OnAir has no USB library for the HackRF, so the radio cannot be opened."); err = "HackRF: this build of OnAir has no USB library for the HackRF (android/docs/USB.md: LIBUSB_SRC)"; return false; }
+    if (rc == LIBUSB_ERROR_NOT_SUPPORTED) { DIAG_ERROR(428151, "This build of OnAir SDR has no USB library for the HackRF, so the radio cannot be opened."); err = "HackRF: this build of OnAir SDR has no USB library for the HackRF (android/docs/USB.md: LIBUSB_SRC)"; return false; }
     if (rc != 0 || !h) { err = "HackRF: " + (err.empty() ? usbFdErrorText(rc) : err); return false; }
     if (!dev.adopt(h, err)) { err = "HackRF: " + err; return false; }
     return true;
@@ -420,7 +420,7 @@ private:
         timeval tv{0, 50000};
         for (int i = 0; i < 100 && inflight_ > 0 && ctx_; i++) libusb_handle_events_timeout_completed(ctx_, &tv, nullptr);
         if (flying) {   // (browser) a transfer still waits for the radio: its memory is left alone rather than freed under it
-            DIAG(530771, "%d HackRF transfers had not come back when the radio was stopped, so their buffers are kept until OnAir is closed.", inflight_.load());
+            DIAG(530771, "%d HackRF transfers had not come back when the radio was stopped, so their buffers are kept until OnAir SDR is closed.", inflight_.load());
             new std::vector<std::vector<uint8_t>>(std::move(bufs_));   // and the device stays open: closing it walks the transfers in flight
             xfers_.clear(); bufs_.clear();
             dev_.h = nullptr;

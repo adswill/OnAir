@@ -493,7 +493,7 @@ void simpleInputs() {
             if (ImGui::Selectable(m.name, cm == &m)) s.decodeMode = m.id;
         ImGui::EndCombo();
     }
-    ImGui::SetItemTooltip("%s", "Answer 'will this OnAir mode decode here?': the SNR the mode needs on a real radio, as OnAir measured it, and its bandwidth.");
+    ImGui::SetItemTooltip("%s", "Answer 'will this OnAir SDR mode decode here?': the SNR the mode needs on a real radio, as OnAir SDR measured it, and its bandwidth.");
     if (cm) { ImGui::SameLine(); ImGui::TextDisabled("needs %.0f dB in %.4g kHz", pr::modeRequiredSnrDb(*cm, s.decodeCondition), cm->bwHz / 1e3); }
     issuesUi(s);
 }

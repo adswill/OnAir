@@ -72,7 +72,7 @@ Success curves from the unit tests (90 % point, same signal, 3.8 path against 3.
 - **UAT (sensitivity):**
   - A 3-tap binomial low-pass before the phase: about 3.5 dB.
   - Reed-Solomon erasures of the least reliable bytes when the plain decode fails: up to 4 for a long frame, 2 for a basic one, 4 to 10 per
-    uplink block. The new functions are in third_party/uat_fec/fec.c, marked as OnAir additions. The gain is about 0.3 dB.
+    uplink block. The new functions are in third_party/uat_fec/fec.c, marked as OnAir SDR additions. The gain is about 0.3 dB.
   - The erasure limits keep a random word passing below about 1e-6 per sync. Noise-only checks give 0 frames with erasures on and off.
 - **FLARM:**
   - Chips are the energy at +50 kHz minus the energy at -50 kHz over one chip: noncoherent detection of the h = 1 GFSK. This replaces the summed

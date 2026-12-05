@@ -108,7 +108,7 @@ void meshFwdSettings() {
     fwLoad();
     ImGui::TextDisabled("%s", tr("LoRaWAN packet forwarder (receive only)"));
     bool ch = ImGui::Checkbox(tr("Forward LoRaWAN uplinks to my network server##lwf"), &F.on);
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Semtech UDP packet forwarder: the uplinks OnAir SDR hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted."));
     ImGui::SetNextItemWidth(220 * gUi); ch |= ImGui::InputTextWithHint("##lwfhost", "eu1.cloud.thethings.network", F.host, sizeof F.host);
     ImGui::SameLine(); ImGui::SetNextItemWidth(80 * gUi); ch |= ImGui::InputInt("##lwfport", &F.port, 0, 0);
     ImGui::SameLine(); ImGui::SetNextItemWidth(170 * gUi); ch |= ImGui::InputTextWithHint("##lwfeui", tr("gateway EUI, 16 hex digits"), F.eui, sizeof F.eui);

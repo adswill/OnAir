@@ -12,7 +12,7 @@ import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "tools", "ci_times.tsv")
-REPO = "adswill/OnAir"
+REPO = "adswill/OnAir-SDR"
 PAT = re.compile(r"^([^\t]*)\t.*?Test\s+#\d+:\s+(\S+)\s+\.+.*?(?:Passed|Failed|\*\*\*\S+)\s+([\d.]+)\s+sec")
 PLATS = ("linux", "macos", "windows")
 

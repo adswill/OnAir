@@ -1,6 +1,6 @@
 # Live transcripts: airband and marine voice as text
 
-> **Off until you turn it on, and no speech model is included.** OnAir downloads one only when you click, or reads a file you put in the models folder.
+> **Off until you turn it on, and no speech model is included.** OnAir SDR downloads one only when you click, or reads a file you put in the models folder.
 
 OnAir can turn what is said on a voice channel into text while you listen, keep it, and tie it to the aircraft on the map. The speech engine
 (whisper.cpp, MIT) runs **on your computer**: the audio never leaves it. Open it from **View > Transcripts**. The airband screen shows the last

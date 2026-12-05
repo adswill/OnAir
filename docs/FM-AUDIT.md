@@ -5,7 +5,7 @@ signal yet.
 
 ## How it is measured
 
-FM: the generator's station (stereo 1 kHz left, 3 kHz right, pilot 9 %, RDS at 2 kHz injection: PS "TESTFM  ", RT "OnAir FM test signal")
+FM: the generator's station (stereo 1 kHz left, 3 kHz right, pilot 9 %, RDS at 2 kHz injection: PS "TESTFM  ", RT "OnAir SDR FM test signal")
 at 1 Msps, 20 s, three noise seeds per point; carrier to noise in 200 kHz. Counted: RDS blocks usable (good or corrected), groups per second
 shown (11.4 are sent), time to the whole PS and RT, every PS / RT ever shown that differs from what was sent, the stereo time, and the left
 channel: SINAD of the 1 kHz tone (both tones fitted out) and the 3 kHz crosstalk from the right channel. The harness is a scratch program around

@@ -41,7 +41,7 @@ std::vector<DemoTsService> programmesOf(const DemoTsIdentity& id) {
     if (!id.programmes.empty()) {
         std::vector<DemoTsService> v = id.programmes;
         if (v.size() > 4) v.resize(4);
-        for (size_t i = 0; i < v.size(); i++) if (v[i].name.empty()) v[i].name = "OnAir " + std::to_string(i + 1);
+        for (size_t i = 0; i < v.size(); i++) if (v[i].name.empty()) v[i].name = "OnAir SDR " + std::to_string(i + 1);
         return v;
     }
     std::vector<DemoTsService> v;
@@ -51,7 +51,7 @@ std::vector<DemoTsService> programmesOf(const DemoTsIdentity& id) {
     }
     for (size_t i = 0; i < id.services.size() && i < 4; i++) {
         DemoTsService s;
-        s.name = id.services[i].empty() ? ("OnAir " + std::to_string(i + 1)) : id.services[i];
+        s.name = id.services[i].empty() ? ("OnAir SDR " + std::to_string(i + 1)) : id.services[i];
         s.picture = (int)i % 3;
         v.push_back(s);
     }

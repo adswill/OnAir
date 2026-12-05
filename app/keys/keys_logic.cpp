@@ -206,9 +206,9 @@ std::string exportFileName(bool encrypted) {
 
 const std::vector<std::string>& legalNotice() {
     static const std::vector<std::string> v = {
-        "OnAir can decrypt digital-voice calls only with keys you import yourself, for example to listen to friends on a private encrypted "
+        "OnAir SDR can decrypt digital-voice calls only with keys you import yourself, for example to listen to friends on a private encrypted "
         "channel you are authorised to monitor. There is no automatic decrypter.",
-        "Use only on channels you are authorised to listen to. OnAir never recovers, guesses, searches for or cracks a key, never attacks a "
+        "Use only on channels you are authorised to listen to. OnAir SDR never recovers, guesses, searches for or cracks a key, never attacks a "
         "weak cipher, and never ships or downloads keys. It decrypts a call only when you have loaded a key that matches it.",
         "Your keys stay on this computer, encrypted with a key held by the operating system's keychain or by a passphrase you type. They are "
         "never uploaded and never appear in logs, bug reports, the remote API or the web server.",

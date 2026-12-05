@@ -208,7 +208,7 @@ void sendTick(App& a) {
     if (!txClaimRadio(dev, err)) { fail(a, err); return; }
     D.claimed = true;
     std::unique_ptr<TxSink> sink = makeTxSink(dev);
-    if (!sink) { const std::string why = txUnavailableReason(dev); fail(a, why.empty() ? std::string("this radio has no transmit driver in OnAir") : why); return; }
+    if (!sink) { const std::string why = txUnavailableReason(dev); fail(a, why.empty() ? std::string("this radio has no transmit driver in OnAir SDR") : why); return; }
     std::vector<std::vector<uint8_t>> frames;
     for (const Outgoing& f : D.batch) frames.push_back(f.bytes);
     TxRequest q;
@@ -260,7 +260,7 @@ void noticePopup() {
         ImGui::Spacing();
         ImGui::TextUnformatted(tr("Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others "
                                   "(including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. "
-                                  "OnAir does not limit the frequency or the power: the radio's own limits are the only ones."));
+                                  "OnAir SDR does not limit the frequency or the power: the radio's own limits are the only ones."));
         ImGui::PopTextWrapPos();
         ImGui::Spacing();
         if (ImGui::Button(tr("I understand"), ImVec2(220 * gUi, 0))) { plat::basePrefs().setB("txNoticeAccepted", true); plat::basePrefs().flush(); D.askNotice = false; ImGui::CloseCurrentPopup(); }
@@ -319,7 +319,7 @@ void topRows(App& a) {
     if (D.armed) ImGui::PushStyleColor(ImGuiCol_Text, pal::badRed());
     if (ImGui::Checkbox(tr("Arm transmit"), &D.armed) && D.armed && !plat::basePrefs().getB("txNoticeAccepted", false)) D.askNotice = true;
     if (D.armed) ImGui::PopStyleColor();
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Nothing goes on the air until this is on. It is off at every start of OnAir."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Nothing goes on the air until this is on. It is off at every start of OnAir SDR."));
     flowNext(10 * gUi);
     ImGui::AlignTextToFramePadding();
     if (!radio) ImGui::TextColored(pal::warnAmber(), "%s", tr("no radio that can transmit"));
@@ -357,13 +357,13 @@ void topRows(App& a) {
         ImGui::PushStyleColor(ImGuiCol_PlotHistogram, used > allowed ? pal::badRed() : used > 0.8 * allowed ? pal::warnAmber() : pal::okGreen());
         ImGui::ProgressBar((float)std::min(1.0, used / allowed), ImVec2(180 * gUi, 0), ov);
         ImGui::PopStyleColor();
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", rule.band.c_str(), tr("Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", rule.band.c_str(), tr("Counted by OnAir SDR since it started; the limit is the band's, not OnAir SDR's. Nothing is blocked."));
         if (used > allowed) { ImGui::SameLine(0, 8 * gUi); ImGui::TextColored(pal::badRed(), "%s", tr("over the duty-cycle limit of this band: stop sending")); }
     } else {
-        ImGui::TextDisabled("%s %.1f s%s", tr("Airtime, last hour:"), used, tr(" (no duty-cycle limit for this frequency in OnAir's table: check your local rules)"));
+        ImGui::TextDisabled("%s %.1f s%s", tr("Airtime, last hour:"), used, tr(" (no duty-cycle limit for this frequency in OnAir SDR's table: check your local rules)"));
     }
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("You are responsible for the rules where you are (licence, power, duty cycle). OnAir never blocks a transmission. "
+    ImGui::TextDisabled("%s", tr("You are responsible for the rules where you are (licence, power, duty cycle). OnAir SDR never blocks a transmission. "
                                  "Not tested on the air against a real MeshCore node yet."));
     ImGui::PopTextWrapPos();
     if (D.sending) ImGui::TextColored(ImVec4(1.f, 0.66f, 0.36f, 1), "%s %s (%zu %s)%s", tr("sending on"), D.radioName.c_str(), D.batch.size(), tr("frames"), D.pausedRx ? tr(", receiver paused") : "");

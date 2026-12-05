@@ -25,7 +25,7 @@ The user's recording from #408 (SDR# 8-bit IQ, 250 kHz at 383.4125 MHz, 71 s) ho
 
 ## Licence audit (sources of every table and layout)
 
-tetrapol-kit is GPL-2.0 and OnAir is GPL-3, so nothing may be derived from it. Every table, constant and layout in core/src/tetrapol was checked against the public PAS documents from the TETRAPOL Forum download page, and the section is cited next to it in the code. The documents are PAS 0001-2 v3.0.0 (radio air interface), 0001-3-2 v2.3.9 (messages), 0001-3-3 v2.0.6 (transport and link) and 0001-3-4 v1.3.0 (circuit mode). tetrapol-kit is now credited as a behaviour reference only (THIRD_PARTY.md, the in-app credits, tools/credits_data.tsv, docs/credits-for-website.md).
+tetrapol-kit is GPL-2.0 and OnAir SDR is GPL-3, so nothing may be derived from it. Every table, constant and layout in core/src/tetrapol was checked against the public PAS documents from the TETRAPOL Forum download page, and the section is cited next to it in the code. The documents are PAS 0001-2 v3.0.0 (radio air interface), 0001-3-2 v2.3.9 (messages), 0001-3-3 v2.0.6 (transport and link) and 0001-3-4 v1.3.0 (circuit mode). tetrapol-kit is now credited as a behaviour reference only (THIRD_PARTY.md, the in-app credits, tools/credits_data.tsv, docs/credits-for-website.md).
 
 - **From PAS 0001-2, and matching:**
   - the frame header, 0 1 1 0 0 0 1 0 (6.1.5.2)

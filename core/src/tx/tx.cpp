@@ -371,7 +371,7 @@ std::string txVocoderNote(const TxModeSpec& m) {
             : "libcodec2 is not loaded: live encode is off. A 1 kHz tone, silence or a WAV/MP3 can still be sent.";
     }
     if (id == "dmr" || id == "p25" || id == "nxdn" || id == "dpmr" || id == "dstar")
-        return "This vocoder cannot encode: OnAir loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.";
+        return "This vocoder cannot encode: OnAir SDR loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.";
     if (id == "tetra")
         return "TETRA ACELP is not encoded here. Colour code and IDs are shown; the downlink test pattern is sent. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.";
     return {};
@@ -1114,7 +1114,7 @@ std::string txUnavailableReason(const DeviceInfo& d) {
     case DeviceInfo::Synthetic: return "the test signal is not a radio";
     case DeviceInfo::File: return "a recording is not a radio";
     case DeviceInfo::Audio: return "a sound card is not a radio";
-    case DeviceInfo::Hamlib: return n + " is controlled through CAT only: OnAir has no transmit path for it";
+    case DeviceInfo::Hamlib: return n + " is controlled through CAT only: OnAir SDR has no transmit path for it";
     default: break;
     }
     const std::string& b = d.board;
@@ -1122,9 +1122,9 @@ std::string txUnavailableReason(const DeviceInfo& d) {
     if (b == "airspy" || b == "airspyhf") return n + " cannot transmit: Airspy radios are receive-only";
     if (b == "sdrplay" || b == "mirics") return n + " cannot transmit: SDRplay radios and Mirics sticks are receive-only";
     if (b == "usrp") return n + " cannot transmit in this build: the installed UHD has no transmit functions (UHD 3.15 or newer is needed)";
-    if (b == "bladerf" || b == "lime") return n + " cannot transmit through its native driver here: it is receive-only in OnAir; install its SoapySDR module to transmit";
+    if (b == "bladerf" || b == "lime") return n + " cannot transmit through its native driver here: it is receive-only in OnAir SDR; install its SoapySDR module to transmit";
     if (d.kind == DeviceInfo::HackRF) return n + " cannot transmit in this build: no transmit path for this driver";
-    return n + " cannot transmit in this build: it is receive-only in OnAir (no transmit channel was found)";
+    return n + " cannot transmit in this build: it is receive-only in OnAir SDR (no transmit channel was found)";
 }
 
 std::vector<int> txRadioChoices(const std::vector<DeviceInfo>& devs) {
@@ -1256,9 +1256,9 @@ void TxSession::closeSink() {
 bool TxSession::start(std::unique_ptr<TxSink> sink, const TxRequest& r, const TxRateLimits& lim, std::string& err) {
     stop();
     std::lock_guard<std::mutex> ctl(ctl_);
-    if (!sink) { err = "this radio has no transmit path in OnAir"; return false; }
+    if (!sink) { err = "this radio has no transmit path in OnAir SDR"; return false; }
     const TxModeSpec* mode = txModeById(r.modeId);
-    if (!mode) { err = "this mode cannot be transmitted by OnAir"; return false; }
+    if (!mode) { err = "this mode cannot be transmitted by OnAir SDR"; return false; }
     dry_ = sink->name() == "test (no RF)";
     sink_ = std::move(sink);
     req_ = r;

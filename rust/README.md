@@ -1,4 +1,4 @@
-# OnAir Rust workspace
+# OnAir SDR Rust workspace
 
 Everything here builds with `cargo build --offline`: **zero external crates**, no rustup targets, no network. Homebrew cargo 1.98 is the
 reference; `rust-version` is 1.70. Parsers of untrusted over-the-air bytes are the first candidates, then servers/clients, the engine

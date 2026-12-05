@@ -1,6 +1,6 @@
 # Cast to a TV or speaker
 
-Outputs tab > Cast to a TV or speaker. Press "Find devices": OnAir sends one UPnP search (SSDP, 239.255.255.250:1900) on your private network and lists the
+Outputs tab > Cast to a TV or speaker. Press "Find devices": OnAir SDR sends one UPnP search (SSDP, 239.255.255.250:1900) on your private network and lists the
 DLNA / UPnP media renderers that answer (many smart TVs and speakers). Nothing is sent on the network before you press it.
 
 Pick a device and press "Cast the playing service". OnAir starts the network tuner for the network (with a key) if it is not already on, then tells the device

@@ -1,6 +1,6 @@
-# Licences of the libraries inside the OnAir packages
+# Licences of the libraries inside the OnAir SDR packages
 
-OnAir is GPL-3.0-or-later (file LICENSE; source: https://github.com/adswill/OnAir). The full list of third-party code, data and credits is THIRD_PARTY.md; the licence texts are in LICENSES/.
+OnAir is GPL-3.0-or-later (file LICENSE; source: https://github.com/adswill/OnAir-SDR). The full list of third-party code, data and credits is THIRD_PARTY.md; the licence texts are in LICENSES/.
 
 OnAir name and logo © 2026 Kristijonas Adomaitis. All rights reserved; the logo is not covered by the GPL licence of the source code.
 

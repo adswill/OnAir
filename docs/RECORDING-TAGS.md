@@ -8,6 +8,6 @@ window: tags separated by commas (`airband, night, ISS`), and a free note. Tags 
 and **Clear filter**.
 
 Where it is kept: one small text file in the recordings folder, `.onair-tags.tsv` (file name, tags, note, tab separated). It goes with the folder
-when you move it and never changes the recordings. Renaming a recording outside OnAir detaches its tags (edit the file name in the .tsv).
+when you move it and never changes the recordings. Renaming a recording outside OnAir SDR detaches its tags (edit the file name in the .tsv).
 
 Code: `app/state/rec_tags.cpp` (pure), `app/panels/recording_library_ui.cpp`. Test: `rec_tags` (`tests/app/test_rec_tags.cpp`).

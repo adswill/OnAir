@@ -1,4 +1,4 @@
-# CCIR paging in OnAir
+# CCIR paging in OnAir SDR
 
 **CCIR Radiopaging Code No. 1 (RPC1) is POCSAG.** The CCIR (now ITU-R) adopted the Post Office Code Standardisation Advisory Group
 code as Radiopaging Code No. 1 in Recommendation 584 (ITU-R M.584). There is no separate CCIR decoder to add:

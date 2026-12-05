@@ -1,4 +1,4 @@
-# OnAir plugin marketplace server
+# OnAir SDR plugin marketplace server
 
 One Cloudflare Worker (`src/`), a D1 database (`schema.sql`) for the listings, likes, download counts and reports, and an R2 bucket for the
 `.onairplugin` files. How it works for users and authors, privacy and the security note: `docs/PLUGIN-MARKETPLACE-4.0.md`.

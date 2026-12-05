@@ -172,7 +172,7 @@ void sondeHubRow(dect2::FeedConfig& c, bool& changed) {
         ImGui::EndDisabled();
         chip(kOff, tr("off by default, see note"));
         ImGui::Indent();
-        ImGui::TextDisabled("%s", tr("SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)"));
+        ImGui::TextDisabled("%s", tr("SondeHub upload is switched off until SondeHub has validated OnAir SDR's decoders (see issue #526)"));
         ImGui::Unindent();
         return;
     }
@@ -183,7 +183,7 @@ void sondeHubRow(dect2::FeedConfig& c, bool& changed) {
         changed = true;
         if (h.enabled && h.call.empty()) { h.call = c.aprsCall; if (h.call.empty() && !c.sondeTargets.empty()) h.call = c.sondeTargets.front().call; }
     }
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in SondeHub's own format, every 15 s."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The SondeHub database and map. Not APRS-IS: OnAir SDR sends the frames over HTTPS in SondeHub's own format, every 15 s."));
     chip(levelOf(h.enabled, s.connected, err), chipText(h.enabled, err, s.connected, s.state));
     if (h.enabled) {
         resultLine(fmtS(tr("%s, %llu frames uploaded, %llu station uploads, %llu dropped, %llu retries"), s.state, s.sent, s.beacons, s.dropped, s.reconnects), s.lastError);
@@ -334,7 +334,7 @@ void tabUpload(App& a, dect2::FeedConfig& c, bool& changed) {
             ImGui::BeginTooltip();
             ImGui::PushTextWrapPos(380 * gUi);
             ImGui::TextUnformatted(tr("Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. "
-                "A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir'. "
+                "A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir SDR'. "
                 "Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. "
                 "Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'."));
             ImGui::PopTextWrapPos();
@@ -438,7 +438,7 @@ void tabShare(App& a) {
                            (int)ss.clients.size(), (double)ss.sentBytes / 1e6, (double)ss.droppedBytes / 1e6);
         for (const std::string& cl : ss.clients) ImGui::BulletText("%s", cl.c_str());
     }
-    ImGui::TextDisabled("%s", tr("A second OnAir (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. "
+    ImGui::TextDisabled("%s", tr("A second OnAir SDR (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. "
                                  "Without 'allow remote control' the clients cannot change the frequency or gain."));
     ImGui::Unindent();
     if (sch) { dect2::ShareServer::get().configure(sc); savePrefs(a); }

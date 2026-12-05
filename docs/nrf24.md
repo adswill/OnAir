@@ -1,6 +1,6 @@
 # nRF24L01 (Enhanced ShockBurst), receive only
 
-OnAir listens to one 2.4 GHz channel and decodes the Enhanced ShockBurst (ESB) frames of nRF24L01 and nRF24L01+ chips: wireless mice and keyboards,
+OnAir SDR listens to one 2.4 GHz channel and decodes the Enhanced ShockBurst (ESB) frames of nRF24L01 and nRF24L01+ chips: wireless mice and keyboards,
 sensors, remote controls, toys, RC links and many hobby projects. Receive only; nothing is transmitted.
 
 ## Radios that work

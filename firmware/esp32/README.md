@@ -1,4 +1,4 @@
-# OnAir ESP32 radio firmware
+# OnAir SDR ESP32 radio firmware
 
 Makes an ESP32 board (optionally with an nRF24L01+ module on SPI) an OnAir receiver and transmitter over USB serial. GPL-3.0-or-later.
 **Never run on real hardware**: the protocol logic (`onair_core.h`) is tested in OnAir's loopback test against a fake hardware layer; `onair_esp32.ino`, the real hardware layer, is untested and may need fixes.

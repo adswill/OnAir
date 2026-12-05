@@ -28,11 +28,11 @@ const char* qsoStateName(QsoState s) {
 
 // ---- Session ------------------------------------------------------------------------------------------------------------------------------
 void Session::setLocal(const std::string& call, const std::string& name, const std::string& info) {
-    call_ = upperCall(call); name_ = name; info_ = info.empty() ? "Running OnAir" : info;
+    call_ = upperCall(call); name_ = name; info_ = info.empty() ? "Running OnAir SDR" : info;
 }
 
 void Session::setInfo(const std::string& info) {
-    info_ = info.empty() ? "Running OnAir" : info;
+    info_ = info.empty() ? "Running OnAir SDR" : info;
     if (state_ == QsoState::Connected && send_) send_(false, peerIp_, peerAudio_, makeInfoPacket(info_));
 }
 

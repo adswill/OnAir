@@ -31,8 +31,8 @@ int segOf(double pos, int n) { return std::max(1, std::min(n, (int)std::floor(po
 
 std::string writeNec(const Model& m, double f0, double f1, int nf) {
     std::string o;
-    o += "CM " + (m.name.empty() ? std::string("OnAir antenna") : m.name) + "\n";
-    o += "CM written by OnAir (Tools > Antenna designer)\n";
+    o += "CM " + (m.name.empty() ? std::string("OnAir SDR antenna") : m.name) + "\n";
+    o += "CM written by OnAir SDR (Tools > Antenna designer)\n";
     for (const auto& t : m.lines) if (t.vf != 1 || t.lossDbPerM != 0) { o += "CM transmission line velocity factor written as a longer line; loss not in NEC TL\n"; break; }
     o += "CE\n";
     const double fmax = std::max(f0, f1);
@@ -246,7 +246,7 @@ bool readNec(const std::string& text, Model& m, double* f0, double* f1, int* nf,
 std::string writePatternCsv(const Model& m, const Solution& s, double azStep, double elStep) {
     azStep = std::max(0.5, azStep); elStep = std::max(0.5, elStep);
     const bool gnd = m.ground.type != GroundType::Free;
-    std::string o = "# OnAir antenna pattern v1\n";
+    std::string o = "# OnAir SDR antenna pattern v1\n";
     o += "# name: " + (m.name.empty() ? std::string("antenna") : m.name) + "\n";
     o += fmt("# freq_mhz: %.6f\n", s.fHz / 1e6);
     if (m.ground.type == GroundType::Free) o += "# ground: free\n";

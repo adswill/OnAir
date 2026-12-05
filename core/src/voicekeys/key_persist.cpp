@@ -164,7 +164,7 @@ bool fileNeedsPassphrase(const std::string& f, bool& needs) {
 
 std::string decryptStore(const std::string& f, const std::vector<uint8_t>& master32,
                          const std::string& passphrase, std::vector<VoiceKey>& out) {
-    if (f.size() < 6 + 1 + 16 + 4 + 16 + 32 || std::memcmp(f.data(), kMagic, 6) != 0) return "not an OnAir key file";
+    if (f.size() < 6 + 1 + 16 + 4 + 16 + 32 || std::memcmp(f.data(), kMagic, 6) != 0) return "not an OnAir SDR key file";
     const uint8_t* p = (const uint8_t*)f.data() + 6;
     const uint8_t source = *p++;
     const uint8_t* salt = p; p += 16;
@@ -239,7 +239,7 @@ std::string loadFromFile(const std::string& path, const std::string& passphrase)
     const std::string f = ss.str();
     if (f.empty()) return std::string();
     bool needsPass = false;
-    if (!fileNeedsPassphrase(f, needsPass)) return "not an OnAir key file";
+    if (!fileNeedsPassphrase(f, needsPass)) return "not an OnAir SDR key file";
     std::vector<uint8_t> master;
     if (!needsPass) { if (!keychainMasterKey(master, false)) return "this key file needs the OS keychain, which is unavailable"; }
     std::vector<VoiceKey> keys;

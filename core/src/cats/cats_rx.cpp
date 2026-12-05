@@ -203,7 +203,7 @@ public:
         b.addId("TEST", 1, 3);
         b.addTime(1767225600ull);
         b.addGps(52.25, -1.5, 30123.0, 5, 90.0, 12.5);
-        b.addComment("OnAir test balloon");
+        b.addComment("OnAir SDR test balloon");
         const std::vector<uint8_t> frame = cats::encodeFrame(b.semi);
         sig_ = cats::modulate(frame, kFs, s.cfoHz);   // baseband at 76.8 kHz
         cycle_ = (size_t)(kFs * 2.0);

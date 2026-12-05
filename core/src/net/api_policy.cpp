@@ -414,8 +414,8 @@ std::string metricsText(const Metrics& m) {
     metric(o, "onair_frequency_hertz", "gauge", "Tuned frequency.", promNum(m.frequencyHz));
     metric(o, "onair_sample_rate_hertz", "gauge", "Sample rate of the radio.", promNum(m.sampleRateHz));
     metric(o, "onair_gain_decibels", "gauge", "Total gain setting.", promNum(m.gainDb));
-    metric(o, "onair_dropped_samples_total", "counter", "Samples dropped on the OnAir side (the receiver could not keep up).", std::to_string((unsigned long long)m.droppedSamples));
-    metric(o, "onair_radio_loss_seconds_total", "counter", "Seconds of signal lost between the radio and OnAir.", promNum(m.radioLossSec));
+    metric(o, "onair_dropped_samples_total", "counter", "Samples dropped on the OnAir SDR side (the receiver could not keep up).", std::to_string((unsigned long long)m.droppedSamples));
+    metric(o, "onair_radio_loss_seconds_total", "counter", "Seconds of signal lost between the radio and OnAir SDR.", promNum(m.radioLossSec));
     metric(o, "onair_cpu_loss_seconds_total", "counter", "Seconds of signal lost because the receiver was too slow.", promNum(m.cpuLossSec));
     metric(o, "onair_load_percent", "gauge", "Receiver share of real time on the sample thread (100 = just keeping up).", promNum(m.loadPct));
     if (m.deliveredPct >= 0) metric(o, "onair_delivered_percent", "gauge", "Samples the radio handed over, percent of its set rate.", promNum(m.deliveredPct));

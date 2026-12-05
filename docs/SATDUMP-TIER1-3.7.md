@@ -35,4 +35,4 @@ Synthetic thresholds seen: NOAA HRPT decodes at 4 dB Es/N0 (chips), AWS at 4 dB 
 - RDAS lines are published per row; the 12 MB visible plane is reduced 4:1 to fit memory.
 - Real signals for GAC, DSB, RDAS, AWS, GGAK: no public recordings found.
 
-Sources: formats and parameters from SatDump (GPL-3.0, Copyright Aang23 and contributors): plugins noaa_metop_support, meteor_support, elektro_arktika_support, aws_support, analog_support (noaa_apt) and resources/pipelines/{NOAA,Meteor-M,Elektro_Arktika,AWS}.json. Code written for OnAir; notice in each file; THIRD_PARTY.md and in-app credits.
+Sources: formats and parameters from SatDump (GPL-3.0, Copyright Aang23 and contributors): plugins noaa_metop_support, meteor_support, elektro_arktika_support, aws_support, analog_support (noaa_apt) and resources/pipelines/{NOAA,Meteor-M,Elektro_Arktika,AWS}.json. Code written for OnAir SDR; notice in each file; THIRD_PARTY.md and in-app credits.

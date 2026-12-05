@@ -246,7 +246,7 @@ void slotPanel(App& a) {
     {   bool pu = a.tetraPlayUnknown != 0;
         ImGui::SameLine(0, 14 * gUi);
         if (ImGui::Checkbox("Play calls of unknown state", &pu)) a.tetraPlayUnknown = pu ? 1 : 0;
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", "When OnAir joins a call after its set-up, nothing says whether it is encrypted. Off (default): such calls are muted. On: they are played when no encrypted signalling is seen in the capture; an encrypted one then sounds like noise. Nothing is decrypted either way.");
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", "When OnAir SDR joins a call after its set-up, nothing says whether it is encrypted. Off (default): such calls are muted. On: they are played when no encrypted signalling is seen in the capture; an encrypted one then sounds like noise. Nothing is decrypted either way.");
     }
     ImGui::SameLine();
     ImGui::TextDisabled("%s", a.tetraSingle ? "only the 25 kHz channel at the dial frequency is filtered out and decoded" : "every carrier in the span is searched for");
@@ -319,7 +319,7 @@ const char* kHelp =
     "This mode reads only what a TETRA base station broadcasts in the clear to every terminal: the network code (MCC, MNC), colour code, "
     "location area, the cell's carriers and duplex spacing, its neighbour cells, the services it offers and whether the network uses air "
     "interface encryption is advertised. The same information is shown by open-source tools such as osmo-tetra.\n\n"
-    "Wide captures: under Advanced in the top bar, tick Custom for the bandwidth and for the sample rate and set any value; there is no upper limit in OnAir, the radio decides what it can do. "
+    "Wide captures: under Advanced in the top bar, tick Custom for the bandwidth and for the sample rate and set any value; there is no upper limit in OnAir SDR, the radio decides what it can do. "
     "A HackRF at 10 to 20 Msps captures 7 to 14 MHz of the middle of the band (the rest is its filter's roll-off): every TETRA carrier inside is listed and its control channel decoded, with the processor load growing "
     "slowly with the number of carriers (one shared FFT cuts them out). \"searching the middle N %\" sets how much of the capture is searched. A capture needs about 8 bytes per sample for 2.3 s (0.4 GB at 20 Msps).\n\n"
     "It does not decrypt anything, does not transmit, does not join or disturb any network, and does not decode or play voice, short "
@@ -637,7 +637,7 @@ std::string gssiName(uint32_t gssi) {
 void talkgroupView(App& a) {
     if (typo::collapsingHeader(trw("Talkgroup activity"), 0)) d40TetraActivity();   // 4.0 (app/d40)
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("Talkgroups (GSSI) heard in calls that are not encrypted. The list is kept when you close OnAir (tetra_talkgroups.csv in the data folder) and stays on this computer. Terminal numbers (ISSI) are not kept."));
+    ImGui::TextDisabled("%s", tr("Talkgroups (GSSI) heard in calls that are not encrypted. The list is kept when you close OnAir SDR (tetra_talkgroups.csv in the data folder) and stays on this computer. Terminal numbers (ISSI) are not kept."));
     ImGui::PopTextWrapPos();
     static std::string note;
     resexp::Table t; t.cols = {"gssi", "name", "first_heard_utc", "last_heard_utc", "calls_seen", "frequency_hz", "slot"};

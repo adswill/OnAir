@@ -123,7 +123,7 @@ std::string rrEnvelope(const std::string& method, const std::vector<RrParam>& pa
 RrError rrFault(const std::string& xml) {
     RrError e;
     const auto root = parseXml(xml);
-    if (!root) { e.kind = RrError::Other; e.text = "RadioReference sent an answer OnAir could not read."; return e; }
+    if (!root) { e.kind = RrError::Other; e.text = "RadioReference sent an answer OnAir SDR could not read."; return e; }
     const auto f = findDeep(root, "Fault");
     if (!f) return e;
     std::string s = lower(childText(f, "faultstring") + " " + childText(f, "faultcode"));

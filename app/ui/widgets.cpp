@@ -538,15 +538,15 @@ void lossTooltip(const SampleLoss& l) {
             : tr("The sample rate actually handed over by the radio, over the last seconds. A warning appears below 97% of the set rate."));
         ImGui::Spacing();
         ImGui::Text(tr("Callback gaps: %.2f s in %llu gaps, last %s"), l.radioSec, (unsigned long long)l.radioEvents, ago(l.sinceRadioSec).c_str());
-        ImGui::TextDisabled("%s", tr("Gaps between the library's callbacks: the radio or its driver delivered less than the set rate, so those samples never entered OnAir."));
+        ImGui::TextDisabled("%s", tr("Gaps between the library's callbacks: the radio or its driver delivered less than the set rate, so those samples never entered OnAir SDR."));
         ImGui::Spacing();
         if (l.sourceLostEvents) {
             ImGui::Text(tr("Link gaps: %.2f s in %llu gaps, last %s"), l.sourceLostSec, (unsigned long long)l.sourceLostEvents, ago(l.sinceSourceLostSec).c_str());
-            ImGui::TextDisabled("%s", tr("The network radio's stream was down (a reconnect): those samples never reached OnAir. This is the link, not the CPU."));
+            ImGui::TextDisabled("%s", tr("The network radio's stream was down (a reconnect): those samples never reached OnAir SDR. This is the link, not the CPU."));
             ImGui::Spacing();
         }
         ImGui::Text(tr("Ring overflow: %.2f s discarded %llu times, last %s"), l.cpuSec, (unsigned long long)l.cpuEvents, ago(l.sinceCpuSec).c_str());
-        const char* why = tr("OnAir did not read the input ring fast enough, so samples the radio had already delivered were thrown away.");
+        const char* why = tr("OnAir SDR did not read the input ring fast enough, so samples the radio had already delivered were thrown away.");
         switch (l.cpuCause) {   // overflow_cause.h: what the sample thread was doing at the last one
         case OverflowCause::Cpu: why = tr("The last one: the receiver needed more than real time on the CPU (its thread fills one core). Pick a lower sample rate or a narrower channel."); break;
         case OverflowCause::Waiting: why = tr("The last one: the receiver was waiting, not computing (for its worker threads, or for the operating system, which gave its core to other programs). The CPU is not the limit."); break;

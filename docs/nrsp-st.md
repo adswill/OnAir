@@ -6,7 +6,7 @@ Source: `core/src/source/source_nrspst.cpp`, WebSocket client `core/src/net/ws_c
 ## How the radio is reached
 
 The nRSP-ST talks to a computer through SDRconnect's own transport (Full IQ / IQ Lite / Compact modes). That transport is not public. What SDRplay
-publishes is the **SDRconnect WebSocket API**, served by SDRconnect (GUI, or the headless build with `--websocket_port=5454`). So OnAir connects to
+publishes is the **SDRconnect WebSocket API**, served by SDRconnect (GUI, or the headless build with `--websocket_port=5454`). So OnAir SDR connects to
 SDRconnect, which has the nRSP-ST selected, not to the nRSP-ST itself. The radio list entry is "SDRplay nRSP-ST via SDRconnect host:port".
 
 ## Verified from public documents (read 2026-10-17)

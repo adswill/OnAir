@@ -1,6 +1,6 @@
 # Real-signal test library
 
-What the tests decode from a recording made on the air (not from OnAir's own generator). Excerpts are small (at most 2 MB), live under `tests/data`, and run in the normal test tier in about a second each. Everything else in `tests/*/test_*_realworld.cpp` / `*_impair.cpp` is the generator put through `tests/common/impair.h`: those are impairment tests, not recordings.
+What the tests decode from a recording made on the air (not from OnAir SDR's own generator). Excerpts are small (at most 2 MB), live under `tests/data`, and run in the normal test tier in about a second each. Everything else in `tests/*/test_*_realworld.cpp` / `*_impair.cpp` is the generator put through `tests/common/impair.h`: those are impairment tests, not recordings.
 
 Rules: owner recordings are used with the owner's consent; public files only with a licence that allows redistribution (credit in `THIRD_PARTY.md`); a file with no licence stated is not copied into the repository, only listed here as a lead. Downloaded files were handled as untrusted data (own scratch directory, read by our own decoders only).
 

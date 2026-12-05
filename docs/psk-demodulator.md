@@ -29,7 +29,7 @@ The PSK tab has three views:
 - **Log**: what each analysis decided, in words.
 
 The analysis row at the bottom shows the constellation, the eye diagram of the I rail and the |x|^2 spectrum. **Save bits** writes the
-decoded bits, packed into bytes (first bit in the top bit), to a new file in the `psk-bits` folder of the OnAir data folder.
+decoded bits, packed into bytes (first bit in the top bit), to a new file in the `psk-bits` folder of the OnAir SDR data folder.
 
 ### Decoder options (all automatic unless set)
 

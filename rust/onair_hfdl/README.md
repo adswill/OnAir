@@ -11,5 +11,5 @@ The C++ of the converted functions is deleted; `tests/hfdl/test_hfdl_proto_rs.cp
 No allocation: the Viterbi survivors and the interleaver scratch are caller buffers; text goes through `onair_common::text::Buf` with the C library `snprintf` for the
 `%.4f` / `%.3f` digits (so they equal the C++). Everything compared is integer, byte or text; the only floats are the Viterbi metrics (plain adds, same order, no FMA).
 
-Licence: written from the ARINC 635 / ICAO Doc 9741 facts and from OnAir's own C++; dumphfdl (szpajder, GPL) was read for reference only, no code copied.
+Licence: written from the ARINC 635 / ICAO Doc 9741 facts and from OnAir SDR's own C++; dumphfdl (szpajder, GPL) was read for reference only, no code copied.
 C ABI: `src/ffi.rs`, header `core/include/dect2/rs/hfdl.h`, symbols prefixed `onair_hfdl_`.

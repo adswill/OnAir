@@ -1,6 +1,6 @@
 # HFDL: follow the best band
 
-HF carries a band only at some times of day, so an HFDL receiver parked on one band is often deaf. In the HFDL tuner (More > Tuner), "Follow the best band" lets OnAir hop for you. It is off by default because it retunes the radio by itself.
+HF carries a band only at some times of day, so an HFDL receiver parked on one band is often deaf. In the HFDL tuner (More > Tuner), "Follow the best band" lets OnAir SDR hop for you. It is off by default because it retunes the radio by itself.
 
 What it does (one look per band, no settings):
 

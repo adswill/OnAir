@@ -8,7 +8,7 @@ as it is, faster inputs are averaged down towards 1 Msps; 250 kHz is enough for 
 
 The decoders are those of [rtl_433](https://github.com/merbanan/rtl_433) (GPL-2.0-or-later, state of f35183aaf), vendored in `third_party/rtl_433` with every
 file header and its COPYING kept (credits: THIRD_PARTY.md, Settings > Credits). That is rtl_433's pulse detector (OOK / ASK by envelope, FSK by FM
-discriminator), its pulse slicers (PWM, PPM, Manchester, DMC, PCM / NRZ / RZ, PIWM, ...) and its 377 decoder entries. OnAir adds the live list,
+discriminator), its pulse slicers (PWM, PPM, Manchester, DMC, PCM / NRZ / RZ, PIWM, ...) and its 377 decoder entries. OnAir SDR adds the live list,
 history, exports, the unknown signal analyser, custom decoders and the mode integration. **It does not decode "every sensor"**: it decodes the
 protocols listed below, and only those; a sensor of another make shows up in "Unknown signals" at best.
 

@@ -1,4 +1,4 @@
-# OnAir Android: radio access (USB, network, sound card)
+# OnAir SDR Android: radio access (USB, network, sound card)
 
 What `android-usb-030` adds: USB radios through Android's `UsbManager` (no root), the network radios of the core, and the sound-card
 input through `AudioRecord`. The UI screens (`android-ui-030`) draw it; this layer holds the state and talks to the core.

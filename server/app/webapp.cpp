@@ -98,7 +98,7 @@ bool WebApp::handle(const AppRequest& r, AppReply& out) {
 static const char* kPlaceholder =
     "<!doctype html><html><head><meta charset=\"utf-8\"><title>OnAir Web</title></head><body style=\"font-family:system-ui;padding:2em\">"
     "<h1>OnAir Web</h1><p>The page's files were not found. Set <code>app_root</code> in the server's settings file to the folder "
-    "<code>web/onair-app</code> of OnAir (it holds index.html).</p><p>The API answers at <a href=\"/app/v1/info\">/app/v1/info</a>.</p></body></html>";
+    "<code>web/onair-app</code> of OnAir SDR (it holds index.html).</p><p>The API answers at <a href=\"/app/v1/info\">/app/v1/info</a>.</p></body></html>";
 
 bool WebApp::serveStatic(const AppRequest& r, AppReply& out) {
     if (r.method != "GET" && r.method != "HEAD") { err(out, 405, "GET only"); return true; }

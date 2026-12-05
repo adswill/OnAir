@@ -1,6 +1,6 @@
 # Integrations: MQTT, Home Assistant, webhook, JSON lines
 
-View > Integrations. Send what OnAir decodes to other programs. Everything is off until you tick a sink and type its address. There are no default servers, nothing is sent while a sink is off or its address is empty, and nothing goes to the OnAir map from here (the map guard that holds uploads while and after you transmit is untouched).
+View > Integrations. Send what OnAir SDR decodes to other programs. Everything is off until you tick a sink and type its address. There are no default servers, nothing is sent while a sink is off or its address is empty, and nothing goes to the OnAir map from here (the map guard that holds uploads while and after you transmit is untouched).
 
 ## Save decoded messages (files)
 

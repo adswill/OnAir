@@ -1,7 +1,7 @@
 # FANS-1/A CPDLC decode
 
 CPDLC (controller-pilot data link) messages ride inside ACARS text on VDL2, HFDL and the Aero (Inmarsat / Iridium) channels.
-OnAir recognises the ARINC 622 applications `AT1` (CPDLC message), `CR1` (connect request), `CC1` (connect confirm) and
+OnAir SDR recognises the ARINC 622 applications `AT1` (CPDLC message), `CR1` (connect request), `CC1` (connect confirm) and
 `DR1` (disconnect request), checks the CRC-16, and decodes the ASN.1 PER body of the FANS-1/A ATC uplink and downlink
 message sets to the plain message text:
 

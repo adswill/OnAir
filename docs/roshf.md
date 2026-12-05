@@ -3,7 +3,7 @@
 Mode list: **AMATEUR - DIGITAL > ROS (HF)**. Receive only.
 
 ROS is a weak-signal HF chat mode by José Alberto Nieto Ros (EA5HVK). The program is proprietary and the framing, coding and FEC of the signal
-are **not published**, so OnAir cannot read the text. What it does is the part that public sources describe (listed in [ROS.md](ROS.md)):
+are **not published**, so OnAir SDR cannot read the text. What it does is the part that public sources describe (listed in [ROS.md](ROS.md)):
 
 - It brings the sideband to audio and keeps a **waterfall** (0 - 3500 Hz above the dial).
 - Every 2 seconds it measures the last 16 s (and, when that does not fit, the last 8 s, for a drifting radio) with the ROS identifier: one tone

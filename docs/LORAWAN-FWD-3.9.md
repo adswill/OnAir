@@ -2,7 +2,7 @@
 
 Round-4 item 36 (scratchpad r4-per-mode list; ChirpStack / TTN community gateways). Branch feat39-r4.
 
-- **Mesh settings > LoRaWAN packet forwarder** (off by default): the network server host and port (ChirpStack's gateway bridge, or The Things Network's `eu1.cloud.thethings.network` 1700) and a gateway EUI you registered there. Every LoRaWAN uplink the mesh mode hears is sent there: join requests and data up, with a good CRC. OnAir becomes a receive-only gateway and a coverage probe for the community network.
+- **Mesh settings > LoRaWAN packet forwarder** (off by default): the network server host and port (ChirpStack's gateway bridge, or The Things Network's `eu1.cloud.thethings.network` 1700) and a gateway EUI you registered there. Every LoRaWAN uplink the mesh mode hears is sent there: join requests and data up, with a good CRC. OnAir SDR becomes a receive-only gateway and a coverage probe for the community network.
 - Protocol: the Semtech UDP packet forwarder protocol, version 2:
   - **PUSH_DATA** with an `rxpk` entry: time (µs, UTC), tmst, freq (MHz, 6 decimals), modu LORA, datr (SF7BW125), codr (4/5), rssi (OnAir's level in dB, not a calibrated dBm), lsnr, size, data (base64 PHYPayload)
   - **PULL_DATA** every 30 s as the keep-alive

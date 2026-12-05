@@ -153,7 +153,7 @@ J::Value toJson(const Preset& p, const ExportOptions& o) {
 bool fromJson(const J::Value& j, Preset& out, std::string& err) {
     err.clear();
     if (j.type != J::Value::Obj) { err = "not a preset"; return false; }
-    if (j.str("format") != "onair-preset") { err = "not an OnAir preset file"; return false; }
+    if (j.str("format") != "onair-preset") { err = "not an OnAir SDR preset file"; return false; }
     Preset p;
     p.version = (int)j.num("version", 1);
     if (p.version < 1) { err = "bad version"; return false; }

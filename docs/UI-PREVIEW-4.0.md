@@ -1,6 +1,6 @@
 # Hover previews of the appearance choices (4.0)
 
-When you hover a choice that changes how OnAir looks, a tooltip shows a small picture of the interface with that choice. Moving the
+When you hover a choice that changes how OnAir SDR looks, a tooltip shows a small picture of the interface with that choice. Moving the
 keyboard focus to the item (arrow keys in a menu or combo list) shows it too. The picture is drawn live with ImGui draw lists, so it
 needs no image files and always matches the current palettes. Nothing changes until you pick the item.
 

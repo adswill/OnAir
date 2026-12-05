@@ -246,7 +246,7 @@ bool permissionPrompt(const dp::Entry& e) {
         bool on = m & b;
         if (ImGui::Checkbox(trw(permLabel(b)), &on)) m = on ? (m | b) : (m & ~b);
     }
-    ImGui::TextDisabled("%s", tr("Permissions are what OnAir hands the plugin. A plugin running inside OnAir can still use the system itself: install plugins you trust, or run them in a helper process."));
+    ImGui::TextDisabled("%s", tr("Permissions are what OnAir SDR hands the plugin. A plugin running inside OnAir SDR can still use the system itself: install plugins you trust, or run them in a helper process."));
     std::string err;
     if (ImGui::Button(trw("Allow"))) P.mgr->setGranted(e.m.id, m, err);
     ImGui::SameLine();
@@ -423,7 +423,7 @@ void managerPanel(App& a) {
     ImGui::SameLine();
     if (ImGui::Button(trw("Refresh"))) { P.mgr->scan(); registerModes(); }
     ImGui::SameLine();
-    if (ImGui::Button(trw("Community plugins"))) openPath("https://github.com/adswill/OnAir/wiki/Plugins");
+    if (ImGui::Button(trw("Community plugins"))) openPath("https://github.com/adswill/OnAir-SDR/wiki/Plugins");
     ImGui::SameLine();
     bool sm = plat::prefs().getB("pluginsSafeMode", false);
     if (ImGui::Checkbox(trw("Safe mode (no plugins)"), &sm)) { plat::prefs().setB("pluginsSafeMode", sm); plat::prefs().flush(); if (sm) P.mgr->forceSafeMode(true); else P.mgr->leaveSafeMode(); }

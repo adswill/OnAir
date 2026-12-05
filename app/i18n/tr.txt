@@ -62,7 +62,7 @@ Text	Metin
 The capture rate of the sound card. The engine runs at this rate; there is no radio to tune.	Ses kartının yakalama hızı. Motor bu hızda çalışır; ayarlanacak bir telsiz yok.
 The microphone starts only when you press START TRANSMITTING.	Mikrofon yalnızca İLETİME BAŞLA'ya bastığınızda başlar.
 this mode has no transmit generator	bu kipin iletim üreticisi yok
-This vocoder cannot encode: OnAir loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.	Bu ses kodlayıcı kodlayamaz: OnAir, mbelib'i yalnızca çözme için yükler (AMBE/IMBE). Hedef kimliği / konuşma grubu / renk kodu yine de yayına gider; ses bitleri test desenidir. Bunun yerine analog NFM olarak 1 kHz ton, sessizlik veya WAV/MP3 gönderilebilir.
+This vocoder cannot encode: OnAir SDR loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.	Bu ses kodlayıcı kodlayamaz: OnAir SDR, mbelib'i yalnızca çözme için yükler (AMBE/IMBE). Hedef kimliği / konuşma grubu / renk kodu yine de yayına gider; ses bitleri test desenidir. Bunun yerine analog NFM olarak 1 kHz ton, sessizlik veya WAV/MP3 gönderilebilir.
 To	Kime
 USB audio	USB ses
 View	Görünüm
@@ -152,7 +152,7 @@ Instrument palette	Enstrüman paleti
 Mono palette	Mono palet
 Show in Discord	Discord'da göster
 Show the frequency	Frekansı göster
-Shows on your Discord profile that you are using OnAir, the mode and the frequency. Needs the Discord desktop app running.	Discord profilinizde OnAir kullandığınızı, kipi ve frekansı gösterir. Discord masaüstü uygulamasının çalışıyor olması gerekir.
+Shows on your Discord profile that you are using OnAir SDR, the mode and the frequency. Needs the Discord desktop app running.	Discord profilinizde OnAir SDR kullandığınızı, kipi ve frekansı gösterir. Discord masaüstü uygulamasının çalışıyor olması gerekir.
 Discord application ID not set in this build	Discord uygulama kimliği bu derlemede ayarlanmamış
 Passes	Geçişler
 Data feeds...	Veri akışları...
@@ -208,7 +208,7 @@ no stations yet: run the scan	henüz istasyon yok: taramayı çalıştırın
 no saved channels yet: run the scan	henüz kayıtlı kanal yok: taramayı çalıştırın
 Hz	Hz
 Frequency in MHz (%.3f to %.3f)	Frekans (MHz) (%.3f - %.3f)
-OnAir crashed	OnAir çöktü
+OnAir SDR crashed	OnAir SDR çöktü
 no picture - press Esc	görüntü yok - Esc'ye basın
 no picture	görüntü yok
 Video	Video
@@ -508,7 +508,7 @@ Import CSV...	CSV içe aktar...
 Export CSV...	CSV dışa aktar...
 Columns: frequency_mhz, mode, name, dwell_s, lockout, priority.\nmode is a mode id: fm, dab, airband, dmr, pocsag, ft8 ...	Sütunlar: frequency_mhz, mode, name, dwell_s, lockout, priority.\nmode bir kip kimliğidir: fm, dab, airband, dmr, pocsag, ft8 ...
 imported %d entries%s	%d giriş içe aktarıldı%s
- (some with a mode OnAir does not know)	 (bazıları OnAir'in bilmediği bir kipte)
+ (some with a mode OnAir SDR does not know)	 (bazıları OnAir SDR'in bilmediği bir kipte)
 exported	dışa aktarıldı
 could not write	yazılamadı
 start MHz	başlangıç MHz
@@ -570,10 +570,10 @@ Skip this version	Bu sürümü atla
 Release page	Sürüm sayfası
 Download page	İndirme sayfası
 Checking and preparing the new version…	Yeni sürüm denetleniyor ve hazırlanıyor…
-Downloaded and checked. It is installed when you close OnAir.	İndirildi ve denetlendi. OnAir'i kapattığınızda kurulur.
+Downloaded and checked. It is installed when you close OnAir SDR.	İndirildi ve denetlendi. OnAir SDR'i kapattığınızda kurulur.
 Restart now and update	Şimdi yeniden başlat ve güncelle
 Windows asks for permission to run the installer.	Windows, yükleyiciyi çalıştırmak için izin ister.
-This copy of OnAir cannot replace itself.	OnAir'in bu kopyası kendini değiştiremez.
+This copy of OnAir SDR cannot replace itself.	OnAir SDR'in bu kopyası kendini değiştiremez.
 The update to v%s did not install (setup exit code %d).	v%s güncellemesi kurulmadı (kurulum çıkış kodu %d).
 Only github.com is contacted. Downloads are checked against the SHA-256 GitHub lists for the file.	Yalnızca github.com ile iletişim kurulur. İndirmeler, dosya için GitHub'ın SHA-256 listelerine göre denetlenir.
 checking…	denetleniyor…
@@ -619,7 +619,7 @@ Another program is using the HackRF	Başka bir program HackRF'i kullanıyor
 Australia and New Zealand	Avustralya ve Yeni Zelanda
 Average	Ortalama
 CPU load now: %.0f%% (100%% = one core)	Şu anki CPU yükü: %.0f%% (100%% = bir çekirdek)
-Calls and data are shown, but the voice is silent until you install the codec yourself. OnAir does not ship it (patents).	Çağrılar ve veriler gösterilir, ancak kodeği kendiniz kurana kadar ses sessizdir. OnAir bunu birlikte göndermez (patentler).
+Calls and data are shown, but the voice is silent until you install the codec yourself. OnAir SDR does not ship it (patents).	Çağrılar ve veriler gösterilir, ancak kodeği kendiniz kurana kadar ses sessizdir. OnAir SDR bunu birlikte göndermez (patentler).
 Cancel	İptal
 Carrier MHz	Taşıyıcı MHz
 Channel MHz	Kanal MHz
@@ -635,7 +635,7 @@ Choose a frequency inside the range shown in the message.	İletide gösterilen a
 Choose the file again.	Dosyayı yeniden seçin.
 Close other programs that use the radio.	Telsizi kullanan diğer programları kapatın.
 Close programs that hold the sound device exclusively.	Ses aygıtını özel olarak tutan programları kapatın.
-Close the other program (a second OnAir, SDR software, hackrf_info).	Diğer programı kapatın (ikinci bir OnAir, SDR yazılımı, hackrf_info).
+Close the other program (a second OnAir SDR, SDR software, hackrf_info).	Diğer programı kapatın (ikinci bir OnAir SDR, SDR yazılımı, hackrf_info).
 Close this receiver: it stops and lets go of its radio	Bu alıcıyı kapat: durur ve telsizini bırakır
 Colour map	Renk haritası
 Converter (up-converter / LNB)	Dönüştürücü (yukarı dönüştürücü / LNB)
@@ -657,7 +657,7 @@ Files: audio and IQ	Dosyalar: ses ve IQ
 Fill under the line	Çizginin altını doldur
 Find "SDRplay API Service" and press Start (or Restart).	"SDRplay API Service"i bulun ve Başlat'a (veya Yeniden başlat'a) basın.
 Fix the address of the network radio (host:port).	Ağ telsizinin adresini düzeltin (host:port).
-Download OnAir again and unpack or install the whole package: the codec2 library belongs next to the program.	OnAir'i yeniden indirin ve tüm paketi açın veya kurun: codec2 kütüphanesi programın yanında olmalıdır.
+Download OnAir SDR again and unpack or install the whole package: the codec2 library belongs next to the program.	OnAir SDR'i yeniden indirin ve tüm paketi açın veya kurun: codec2 kütüphanesi programın yanında olmalıdır.
 Follow the steps in the full instructions to install the codec.	Kodeği kurmak için tam yönergelerdeki adımları izleyin.
 For an RSP, install the SDRplay API first (sdrplay.com).	Bir RSP için önce SDRplay API'yi kurun (sdrplay.com).
 Found %s (%s)	%s bulundu (%s)
@@ -670,13 +670,13 @@ How far the converter's oscillator runs fast (positive) or slow. The LO used is 
 How fast the max-hold line falls; 0: it stays until reset	Tepe tutma çizgisinin ne kadar hızlı düştüğü; 0: sıfırlanana kadar kalır
 How to fix	Nasıl düzeltilir
 Images	Görüntüler
-Install OnAir's blacklist file (the .deb package does it), or run: sudo systemctl restart sdrplay	OnAir'in kara liste dosyasını kurun (.deb paketi bunu yapar) veya şunu çalıştırın: sudo systemctl restart sdrplay
+Install OnAir SDR's blacklist file (the .deb package does it), or run: sudo systemctl restart sdrplay	OnAir SDR'in kara liste dosyasını kurun (.deb paketi bunu yapar) veya şunu çalıştırın: sudo systemctl restart sdrplay
 Install the SDRplay API	SDRplay API'yi kur
 Install the SDRplay API from sdrplay.com if you have not.	Henüz yapmadıysanız SDRplay API'yi sdrplay.com'dan kurun.
 Install the WinUSB driver once with Zadig (zadig.akeo.ie): choose the radio, then the driver WinUSB, then Install.	WinUSB sürücüsünü Zadig (zadig.akeo.ie) ile bir kez kurun: telsizi, ardından WinUSB sürücüsünü seçin, sonra Install.
 Install the udev rules (install-udev-rules.sh), then unplug and replug the radio.	udev kurallarını kurun (install-udev-rules.sh), ardından telsizin fişini çıkarıp yeniden takın.
-Install the udev rules: run install-udev-rules.sh from the OnAir folder (the .deb does it).	udev kurallarını kurun: OnAir klasöründen install-udev-rules.sh çalıştırın (.deb bunu yapar).
-Install the udev rules: run install-udev-rules.sh from the OnAir folder (the .deb package does it for you).	udev kurallarını kurun: OnAir klasöründen install-udev-rules.sh çalıştırın (.deb paketi bunu sizin için yapar).
+Install the udev rules: run install-udev-rules.sh from the OnAir SDR folder (the .deb does it).	udev kurallarını kurun: OnAir SDR klasöründen install-udev-rules.sh çalıştırın (.deb bunu yapar).
+Install the udev rules: run install-udev-rules.sh from the OnAir SDR folder (the .deb package does it for you).	udev kurallarını kurun: OnAir SDR klasöründen install-udev-rules.sh çalıştırın (.deb paketi bunu sizin için yapar).
 Intensity (dB)	Yoğunluk (dB)
 IoT, 2.4 GHz	IoT, 2.4 GHz
 IoT, sub-GHz	IoT, GHz altı
@@ -708,13 +708,13 @@ No sound output	Ses çıkışı yok
 North America	Kuzey Amerika
 Not a locator or coordinates	Konum kodu veya koordinat değil
 On Windows a HackRF needs its WinUSB driver once: install it with Zadig (zadig.akeo.ie).	Windows'ta bir HackRF, WinUSB sürücüsüne bir kez ihtiyaç duyar: Zadig (zadig.akeo.ie) ile kurun.
-OnAir %s	OnAir %s
-OnAir cannot see a HackRF on the USB ports.	OnAir, USB portlarında bir HackRF göremiyor.
-OnAir could not open the speakers, so there will be no sound.	OnAir hoparlörleri açamadı, bu yüzden ses olmayacak.
-OnAir could not use the rtl_tcp server, or the connection dropped.	OnAir rtl_tcp sunucusunu kullanamadı veya bağlantı koptu.
-OnAir found the SDRplay software, but its background service does not answer, so the RSP cannot be opened.	OnAir SDRplay yazılımını buldu, ancak arka plan hizmeti yanıt vermiyor, bu yüzden RSP açılamıyor.
-OnAir lists a radio when the computer sees it. You can still try everything with the synthetic signal or an IQ file.	OnAir, bilgisayar gördüğünde bir telsizi listeler. Yine de her şeyi yapay sinyalle veya bir IQ dosyasıyla deneyebilirsiniz.
-OnAir needs SDRplay API 3.07 or a newer 3.x.	OnAir, SDRplay API 3.07 veya daha yeni bir 3.x gerektirir.
+OnAir SDR %s	OnAir SDR %s
+OnAir SDR cannot see a HackRF on the USB ports.	OnAir SDR, USB portlarında bir HackRF göremiyor.
+OnAir SDR could not open the speakers, so there will be no sound.	OnAir SDR hoparlörleri açamadı, bu yüzden ses olmayacak.
+OnAir SDR could not use the rtl_tcp server, or the connection dropped.	OnAir SDR rtl_tcp sunucusunu kullanamadı veya bağlantı koptu.
+OnAir SDR found the SDRplay software, but its background service does not answer, so the RSP cannot be opened.	OnAir SDR SDRplay yazılımını buldu, ancak arka plan hizmeti yanıt vermiyor, bu yüzden RSP açılamıyor.
+OnAir SDR lists a radio when the computer sees it. You can still try everything with the synthetic signal or an IQ file.	OnAir SDR, bilgisayar gördüğünde bir telsizi listeler. Yine de her şeyi yapay sinyalle veya bir IQ dosyasıyla deneyebilirsiniz.
+OnAir SDR needs SDRplay API 3.07 or a newer 3.x.	OnAir SDR, SDRplay API 3.07 veya daha yeni bir 3.x gerektirir.
 Only one program can use an rtl_tcp server at a time: close any other client.	Bir rtl_tcp sunucusunu aynı anda yalnızca bir program kullanabilir: diğer istemcileri kapatın.
 Only one program can use the radio at a time.	Telsizi aynı anda yalnızca bir program kullanabilir.
 Only one receiver plays its sound at a time: click to hear this one	Aynı anda yalnızca bir alıcı sesini çalar: bunu duymak için tıklayın
@@ -726,7 +726,7 @@ Open firmware page	Yazılım sayfasını aç
 Open the SDRplay API page	SDRplay API sayfasını aç
 Open the device list	Aygıt listesini aç
 Or choose another radio from the list.	Veya listeden başka bir telsiz seçin.
-Or install OnAir's blacklist file (the .deb package does it).	Veya OnAir'in kara liste dosyasını kurun (.deb paketi bunu yapar).
+Or install OnAir SDR's blacklist file (the .deb package does it).	Veya OnAir SDR'in kara liste dosyasını kurun (.deb paketi bunu yapar).
 Or set the UHD_IMAGES_DIR variable to the folder with the images.	Veya UHD_IMAGES_DIR değişkenini görüntülerin bulunduğu klasöre ayarlayın.
 Own accent colour	Kendi vurgu rengi
 PSK Reporter	PSK Reporter
@@ -739,7 +739,7 @@ Plug the radio in, directly or through a powered hub.	Telsizi doğrudan veya gü
 Press "Look again" in the ? help next to the sound.	Sesin yanındaki ? yardımında "Yeniden bak"a basın.
 Press the refresh button next to the radio list.	Telsiz listesinin yanındaki yenile düğmesine basın.
 Press the refresh button next to the source.	Kaynağın yanındaki yenile düğmesine basın.
-Put the library in the OnAir codecs folder (button below).	Kütüphaneyi OnAir kodek klasörüne koyun (aşağıdaki düğme).
+Put the library in the OnAir SDR codecs folder (button below).	Kütüphaneyi OnAir SDR kodek klasörüne koyun (aşağıdaki düğme).
 Put the panels back to their automatic sizes (drag the bars between panels to resize them)	Panelleri otomatik boyutlarına döndür (boyutlandırmak için paneller arasındaki çubukları sürükleyin)
 Radar chirps, HF	Radar cıvıltıları, HF
 Radio settings (%d changed)###radioset	Telsiz ayarları (%d değişti)###radioset
@@ -749,8 +749,8 @@ Reduce CPU when hidden	Gizliyken CPU'yu azalt
 Remote driver	Uzak sürücü
 Reset	Sıfırla
 Reset layout	Düzeni sıfırla
-Restart OnAir (the installer starts SDRplay's background service).	OnAir'i yeniden başlatın (yükleyici SDRplay'in arka plan hizmetini başlatır).
-Restart OnAir.	OnAir'i yeniden başlatın.
+Restart OnAir SDR (the installer starts SDRplay's background service).	OnAir SDR'i yeniden başlatın (yükleyici SDRplay'in arka plan hizmetini başlatır).
+Restart OnAir SDR.	OnAir SDR'i yeniden başlatın.
 Restart the Mac, or run in Terminal: sudo launchctl kickstart -k system/com.sdrplay.service	Mac'i yeniden başlatın veya Terminal'de şunu çalıştırın: sudo launchctl kickstart -k system/com.sdrplay.service
 Right-click the speaker icon, open Sound settings and pick an output device.	Hoparlör simgesine sağ tıklayın, Ses ayarlarını açın ve bir çıkış aygıtı seçin.
 Run in a terminal: sudo systemctl restart sdrplay	Bir terminalde şunu çalıştırın: sudo systemctl restart sdrplay
@@ -794,7 +794,7 @@ The USRP software is installed, but the firmware images it loads are missing.	US
 The address of the network radio must look like host:port, for example 192.168.1.20:1234.	Ağ telsizinin adresi host:port gibi görünmelidir, örneğin 192.168.1.20:1234.
 The file could not be opened	Dosya açılamadı
 The firmware inside the HackRF is older than the software talking to it.	HackRF'in içindeki yazılım, onunla konuşan yazılımdan daha eski.
-OnAir still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	OnAir bunu hâlâ telsizden ister, ancak telsiz veya sürücüsü bu frekansa ulaşamayabilir ya da sinyal zayıf veya yok olabilir.
+OnAir SDR still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	OnAir SDR bunu hâlâ telsizden ister, ancak telsiz veya sürücüsü bu frekansa ulaşamayabilir ya da sinyal zayıf veya yok olabilir.
 The most receivers are open	En çok alıcı açık
 The network radio (rtl_tcp) does not answer	Ağ telsizi (rtl_tcp) yanıt vermiyor
 The picture holds the last %.0f s.	Görüntü son %.0f s'yi tutar.
@@ -808,7 +808,7 @@ The radio's USB connection failed	Telsizin USB bağlantısı başarısız oldu
 The recording file is missing, moved or not readable.	Kayıt dosyası eksik, taşınmış veya okunamıyor.
 The rtl_tcp address is not valid	rtl_tcp adresi geçerli değil
 The server has no radio	Sunucuda telsiz yok
-The text and data are shown, but speech needs the codec2 library. It comes with OnAir, so this copy is probably incomplete.	Metin ve veriler gösterilir, ancak konuşma codec2 kütüphanesine ihtiyaç duyar. OnAir ile birlikte gelir, bu yüzden bu kopya muhtemelen eksiktir.
+The text and data are shown, but speech needs the codec2 library. It comes with OnAir SDR, so this copy is probably incomplete.	Metin ve veriler gösterilir, ancak konuşma codec2 kütüphanesine ihtiyaç duyar. OnAir SDR ile birlikte gelir, bu yüzden bu kopya muhtemelen eksiktir.
 The voice codec (mbelib) is not installed	Ses kodeği (mbelib) kurulu değil
 This frequency is not reachable through the converter.	Bu frekansa dönüştürücü üzerinden ulaşılamıyor.
 This is a Linux problem. On this system, unplug the radio, plug it in again and press the refresh button.	Bu bir Linux sorunu. Bu sistemde telsizin fişini çıkarın, yeniden takın ve yenile düğmesine basın.
@@ -891,16 +891,16 @@ WSJT, 14.100 MHz	WSJT, 14.100 MHz
 %s, %llu spots sent in %llu packets, %llu duplicates skipped	%s, %llu paket içinde %llu spot gönderildi, %llu yinelenen atlandı
 offset %+.3f %+.3f	kayma %+.3f %+.3f
 sigma %.3f per axis (%.0f%% of the half-distance to a neighbour)	eksen başına sigma %.3f (komşuya yarım mesafenin %.0f%% kadarı)
-Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir'. Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'.	Çözdüğünüz FT8, FT4, FT2, WSPR, JS8Call, PSK31 ve CW istasyonlarını pskreporter.info'ya gönderir; böylece bunlar sitenin genel haritasında ve istatistiklerinde görünür. Bir rapor şunları içerir: gönderenin çağrı işareti, frekans, SNR, kip, varsa mesajdaki konum kodu ve ne zaman duyulduğu; ayrıca sizin çağrı işaretiniz, konum kodunuz, anten metniniz ve 'OnAir'. Raporlar toplanır ve her 5 dakikada gönderilir; aynı banttaki aynı istasyon 10 dakikada bir gönderilir. Kutuyu işaretleyene kadar hiçbir şey gönderilmez. Spotlar geneldir: kendi geçerli amatör radyo çağrı işaretinizi kullanın. CW ve PSK31 yalnızca metin 'DE callsign' dediğinde bildirilir.
+Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir SDR'. Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'.	Çözdüğünüz FT8, FT4, FT2, WSPR, JS8Call, PSK31 ve CW istasyonlarını pskreporter.info'ya gönderir; böylece bunlar sitenin genel haritasında ve istatistiklerinde görünür. Bir rapor şunları içerir: gönderenin çağrı işareti, frekans, SNR, kip, varsa mesajdaki konum kodu ve ne zaman duyulduğu; ayrıca sizin çağrı işaretiniz, konum kodunuz, anten metniniz ve 'OnAir SDR'. Raporlar toplanır ve her 5 dakikada gönderilir; aynı banttaki aynı istasyon 10 dakikada bir gönderilir. Kutuyu işaretleyene kadar hiçbir şey gönderilmez. Spotlar geneldir: kendi geçerli amatör radyo çağrı işaretinizi kullanın. CW ve PSK31 yalnızca metin 'DE callsign' dediğinde bildirilir.
 BW	BW
 CH	CH
 Channel scan	Kanal taraması
 FM	FM
 # RX888 MkII
 The RX888 needs its firmware file	RX888 bellenim dosyasına ihtiyaç duyuyor
-The RX888 MkII has no program of its own in its USB chip: OnAir loads SDDC_FX3.img into RAM when the radio is in boot-loader mode (nothing is flashed to the radio). Official OnAir packages include this file; a copy built by hand may not.	RX888 MkII'nin USB yongasında kendine ait bir program yoktur: radyo önyükleme modundayken OnAir, SDDC_FX3.img dosyasını RAM'e yükler (radyoya hiçbir şey yazılmaz). Resmî OnAir paketleri bu dosyayı içerir; elle derlenmiş bir kopyada bulunmayabilir.
+The RX888 MkII has no program of its own in its USB chip: OnAir SDR loads SDDC_FX3.img into RAM when the radio is in boot-loader mode (nothing is flashed to the radio). Official OnAir SDR packages include this file; a copy built by hand may not.	RX888 MkII'nin USB yongasında kendine ait bir program yoktur: radyo önyükleme modundayken OnAir SDR, SDDC_FX3.img dosyasını RAM'e yükler (radyoya hiçbir şey yazılmaz). Resmî OnAir SDR paketleri bu dosyayı içerir; elle derlenmiş bir kopyada bulunmayabilir.
 Download SDDC_FX3.img from the Releases page of the SDDC_Driver project (button below).	SDDC_FX3.img dosyasını SDDC_Driver projesinin Releases sayfasından indirin (aşağıdaki düğme).
-Put the file in OnAir's codecs folder (button below).	Dosyayı OnAir'in codecs klasörüne koyun (aşağıdaki düğme).
+Put the file in OnAir SDR's codecs folder (button below).	Dosyayı OnAir SDR'in codecs klasörüne koyun (aşağıdaki düğme).
 The RX888 is on a USB 2 port	RX888 bir USB 2 portunda
 The RX888 MkII sends up to 256 MB per second. It needs a USB 3 (SuperSpeed) port and a USB 3 cable; on a USB 2 port it cannot stream.	RX888 MkII saniyede 256 MB'a kadar gönderir. Bir USB 3 (SuperSpeed) portuna ve USB 3 kablosuna ihtiyaç duyar; USB 2 portunda akış yapamaz.
 Plug the radio into a USB 3 port directly on the computer, not through a USB 2 hub.	Radyoyu bir USB 2 hub üzerinden değil, doğrudan bilgisayardaki bir USB 3 portuna takın.
@@ -942,9 +942,9 @@ Frequency (MHz)	Frekans (MHz)
 +14 dB amplifier	+14 dB yükselteç
 Repeat until stopped	Durdurulana kadar yinele
 seconds	saniye
-This radio has no transmit driver in OnAir.	Bu radyonun OnAir'de iletim sürücüsü yok.
+This radio has no transmit driver in OnAir SDR.	Bu radyonun OnAir SDR'de iletim sürücüsü yok.
 Before you transmit	İletim yapmadan önce
-Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others (including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. OnAir does not limit the frequency or the power: the radio's own limits are the only ones.	İletim yapmak, bulunduğunuz yerde lisans veya izin gerektirir. Yaydığınız şeyden ve başkalarına (insanların güvenlik için güvendiği hizmetler dahil) girişim yapmamaktan siz sorumlusunuz. Başlamadan önce radyoya bir anten, zayıflatıcı veya yapay yük bağlayın. OnAir frekansı veya gücü sınırlamaz: tek sınır radyonun kendi sınırlarıdır.
+Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others (including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. OnAir SDR does not limit the frequency or the power: the radio's own limits are the only ones.	İletim yapmak, bulunduğunuz yerde lisans veya izin gerektirir. Yaydığınız şeyden ve başkalarına (insanların güvenlik için güvendiği hizmetler dahil) girişim yapmamaktan siz sorumlusunuz. Başlamadan önce radyoya bir anten, zayıflatıcı veya yapay yük bağlayın. OnAir SDR frekansı veya gücü sınırlamaz: tek sınır radyonun kendi sınırlarıdır.
 I understand	Anlıyorum
 TX VGA 0 to 47 dB; the +14 dB amplifier has its own switch	TX VGA 0 ile 47 dB; +14 dB yükseltecin kendi anahtarı vardır
 the AD9361's TX attenuation shown as a gain: -89.75 dB (least power) to 0 dB (most)	AD9361'in TX zayıflatması kazanç olarak gösterilir: -89.75 dB (en az güç) ile 0 dB (en çok)
@@ -962,7 +962,7 @@ Bluetooth LE advertisements, JSON (UDP)	Bluetooth LE reklamları, JSON (UDP)
 LoRa / LoRaWAN / Meshtastic, JSON (UDP)	LoRa / LoRaWAN / Meshtastic, JSON (UDP)
 JSON lines (one object a line) unless GNSS, which is NMEA. Off until you turn a feed on. Only modes that already have structured messages are sent.	JSON satırları (her satırda bir nesne), GNSS hariç, o NMEA'dır. Bir besleme açana kadar kapalıdır. Yalnızca zaten yapılandırılmış mesajları olan kipler gönderilir.
 Support	Destek
-Support OnAir on Ko-fi	Ko-fi'da OnAir'i destekleyin
+Support OnAir SDR on Ko-fi	Ko-fi'da OnAir SDR'i destekleyin
 Documentation	Belgeler
 Troubleshooting	Sorun giderme
 Website	Web sitesi
@@ -994,14 +994,14 @@ Bright numbers: preferred scanning channels (PSC), where FILS discovery is sent.
 start the receiver to see the channels	kanalları görmek için alıcıyı başlatın
 # map server start-up question
 Keep sending positions	Konum göndermeye devam et
-OnAir asks this question at every start. "No, do not ask again" stops it until OnAir is updated.	OnAir bu soruyu her başlatmada sorar. "Hayır, bir daha sorma" OnAir güncellenene kadar bunu durdurur.
-Nothing is sent in this session. OnAir asks again the next time it starts.	Bu oturumda hiçbir şey gönderilmez. OnAir bir sonraki başlatmada yeniden sorar.
-Nothing is sent and this question is not shown again until OnAir is updated. You can still turn it on later in the Server menu.	Hiçbir şey gönderilmez ve OnAir güncellenene kadar bu soru bir daha gösterilmez. Daha sonra Sunucu menüsünden yine açabilirsiniz.
+OnAir SDR asks this question at every start. "No, do not ask again" stops it until OnAir SDR is updated.	OnAir SDR bu soruyu her başlatmada sorar. "Hayır, bir daha sorma" OnAir SDR güncellenene kadar bunu durdurur.
+Nothing is sent in this session. OnAir SDR asks again the next time it starts.	Bu oturumda hiçbir şey gönderilmez. OnAir SDR bir sonraki başlatmada yeniden sorar.
+Nothing is sent and this question is not shown again until OnAir SDR is updated. You can still turn it on later in the Server menu.	Hiçbir şey gönderilmez ve OnAir SDR güncellenene kadar bu soru bir daha gösterilmez. Daha sonra Sunucu menüsünden yine açabilirsiniz.
 #  Wi-Fi HaLow
 (hidden)	(gizli)
 The radio runs at %.1f Msps: %d MHz channels need at least %.0f Msps (%.0f recommended). Pick the RATE in the top bar or another receive width.	Radyo %.1f Msps'de çalışıyor: %d MHz kanallar en az %.0f Msps gerektirir (%.0f önerilir). Üst çubuktan RATE'i veya başka bir alım genişliği seçin.
 At %.1f Msps channels up to %d MHz are read; 16 MHz channels need 16 Msps or more (20 recommended).	%.1f Msps'de %d MHz'e kadar kanallar okunur; 16 MHz kanallar 16 Msps veya daha fazlasını gerektirir (20 önerilir).
-Receive only: OnAir never transmits, probes, joins or answers a network, and nothing is decrypted. The security type is what the beacon announces, shown for information. Sub-GHz Wi-Fi HaLow (802.11ah) is for low power sensors and cameras at long range; 1, 2, 4, 8 and 16 MHz channels. 1 and 2 MHz channels work from 2.4 Msps (an RTL-SDR), 4 MHz from 4 Msps, 8 MHz from 10 Msps, 16 MHz from 20 Msps.	Yalnızca alım: OnAir hiçbir zaman iletim yapmaz, yoklama göndermez, bir ağa katılmaz veya yanıt vermez ve hiçbir şeyin şifresini çözmez. Güvenlik türü, işaretçinin duyurduğu şeydir ve bilgi amaçlı gösterilir. Sub-GHz Wi-Fi HaLow (802.11ah), uzun menzilde düşük güçlü sensörler ve kameralar içindir; 1, 2, 4, 8 ve 16 MHz kanallar. 1 ve 2 MHz kanallar 2.4 Msps'den (bir RTL-SDR), 4 MHz 4 Msps'den, 8 MHz 10 Msps'den, 16 MHz 20 Msps'den itibaren çalışır.
+Receive only: OnAir SDR never transmits, probes, joins or answers a network, and nothing is decrypted. The security type is what the beacon announces, shown for information. Sub-GHz Wi-Fi HaLow (802.11ah) is for low power sensors and cameras at long range; 1, 2, 4, 8 and 16 MHz channels. 1 and 2 MHz channels work from 2.4 Msps (an RTL-SDR), 4 MHz from 4 Msps, 8 MHz from 10 Msps, 16 MHz from 20 Msps.	Yalnızca alım: OnAir SDR hiçbir zaman iletim yapmaz, yoklama göndermez, bir ağa katılmaz veya yanıt vermez ve hiçbir şeyin şifresini çözmez. Güvenlik türü, işaretçinin duyurduğu şeydir ve bilgi amaçlı gösterilir. Sub-GHz Wi-Fi HaLow (802.11ah), uzun menzilde düşük güçlü sensörler ve kameralar içindir; 1, 2, 4, 8 ve 16 MHz kanallar. 1 ve 2 MHz kanallar 2.4 Msps'den (bir RTL-SDR), 4 MHz 4 Msps'den, 8 MHz 10 Msps'den, 16 MHz 20 Msps'den itibaren çalışır.
 channel	kanal
 Filter	Filtre
 SSID, BSSID, vendor, security, country	SSID, BSSID, üretici, güvenlik, ülke
@@ -1027,7 +1027,7 @@ Security	Güvenlik
 Beacon	İşaretçi
 Country	Ülke
 Last seen	Son görülme
-What the beacon announces, for information. OnAir does not decrypt or test anything.	İşaretçinin duyurduğu şey, bilgi amaçlı. OnAir hiçbir şeyin şifresini çözmez veya test etmez.
+What the beacon announces, for information. OnAir SDR does not decrypt or test anything.	İşaretçinin duyurduğu şey, bilgi amaçlı. OnAir SDR hiçbir şeyin şifresini çözmez veya test etmez.
 nothing heard yet	henüz hiçbir şey duyulmadı
 no network passes the filter	filtreyi geçen ağ yok
 start the receiver to see the frames	çerçeveleri görmek için alıcıyı başlatın
@@ -1232,7 +1232,7 @@ Ham It Down: 1500 MHz down-converter for about 1.5 to 3 GHz (2.4 GHz, 2.3/3.4 GH
 Contrast	Kontrast
 Below 1 lifts the weak signals, above 1 darkens the noise (double click: 1)	1'in altı zayıf sinyalleri yükseltir, 1'in üstü gürültüyü koyulaştırır (çift tıklama: 1)
 Credits and licences	Katkıda bulunanlar ve lisanslar
-OnAir is free software under the GNU General Public License v3 or later. It is built on the work of the people and projects below; thank you.	OnAir, GNU Genel Kamu Lisansı v3 veya sonrası altında özgür yazılımdır. Aşağıdaki kişilerin ve projelerin çalışmaları üzerine kurulmuştur; teşekkürler.
+OnAir SDR is free software under the GNU General Public License v3 or later. It is built on the work of the people and projects below; thank you.	OnAir SDR, GNU Genel Kamu Lisansı v3 veya sonrası altında özgür yazılımdır. Aşağıdaki kişilerin ve projelerin çalışmaları üzerine kurulmuştur; teşekkürler.
 Click a link to open it in your browser. The full notices and open licence points are in THIRD_PARTY.md.	Bağlantıya tıklayarak tarayıcınızda açın. Tam bildirimler ve açık lisans noktaları THIRD_PARTY.md dosyasındadır.
 Project	Proje
 Author	Yazar
@@ -1326,13 +1326,13 @@ HDC sound codec not installed (no sound; click ? for the steps)	HDC ses kodeği 
 sound: HD%d (HDC)	ses: HD%d (HDC)
 sound: HD%d, waiting for audio	ses: HD%d, ses bekleniyor
 The HD Radio sound codec (HDC) is not installed	HD Radio ses kodeği (HDC) kurulu değil
-The station, program data and pictures are shown, but HD Radio sound stays silent until you install the codec yourself. OnAir does not ship it (HDC is patented and owned by Xperi).	İstasyon, program verileri ve resimler gösterilir, ancak kodeği kendiniz kurana kadar HD Radio sesi sessiz kalır. OnAir bunu içermez (HDC patentlidir ve Xperi'ye aittir).
+The station, program data and pictures are shown, but HD Radio sound stays silent until you install the codec yourself. OnAir SDR does not ship it (HDC is patented and owned by Xperi).	İstasyon, program verileri ve resimler gösterilir, ancak kodeği kendiniz kurana kadar HD Radio sesi sessiz kalır. OnAir SDR bunu içermez (HDC patentlidir ve Xperi'ye aittir).
 Build the HDC-patched FAAD2 as the full instructions explain (it needs the open-source nrsc5 patch).	Tam talimatların açıkladığı gibi HDC yamalı FAAD2'yi derleyin (açık kaynak nrsc5 yamasına ihtiyaç duyar).
-Put the library (libfaad_hdc) in the OnAir codecs folder (button below).	Kitaplığı (libfaad_hdc) OnAir kodekler klasörüne koyun (aşağıdaki düğme).
+Put the library (libfaad_hdc) in the OnAir SDR codecs folder (button below).	Kitaplığı (libfaad_hdc) OnAir SDR kodekler klasörüne koyun (aşağıdaki düğme).
 The HD Radio sound library cannot be used	HD Radio ses kitaplığı kullanılamıyor
-OnAir found a library for HDC, but it is not a FAAD2 build with the HDC patch that OnAir knows how to call, so it was left alone.	OnAir, HDC için bir kitaplık buldu, ancak OnAir'ın nasıl çağıracağını bildiği HDC yamalı bir FAAD2 derlemesi değil, bu yüzden dokunulmadı.
+OnAir SDR found a library for HDC, but it is not a FAAD2 build with the HDC patch that OnAir SDR knows how to call, so it was left alone.	OnAir SDR, HDC için bir kitaplık buldu, ancak OnAir SDR'ın nasıl çağıracağını bildiği HDC yamalı bir FAAD2 derlemesi değil, bu yüzden dokunulmadı.
 Build the library again from FAAD2 2.10 or 2.11 with the nrsc5 patch, as the full instructions explain.	Tam talimatların açıkladığı gibi kitaplığı nrsc5 yamasıyla FAAD2 2.10 veya 2.11'den yeniden derleyin.
-Replace the file in the OnAir codecs folder (button below).	Dosyayı OnAir kodekler klasöründe değiştirin (aşağıdaki düğme).
+Replace the file in the OnAir SDR codecs folder (button below).	Dosyayı OnAir SDR kodekler klasöründe değiştirin (aşağıdaki düğme).
 # band plans (scan tab, TV channel list)
 Band plan	Bant planı
 None (built-in ranges)	Yok (yerleşik aralıklar)
@@ -1406,9 +1406,9 @@ Saves the sound you hear, in any mode, to a file (before the volume slider, so t
 MP3 needs the LAME library (libmp3lame), which is not installed	MP3, kurulu olmayan LAME kitaplığına (libmp3lame) ihtiyaç duyar
 WAV: 16-bit, large. FLAC: lossless, about half the size. MP3: small (needs libmp3lame). FM stereo is kept as stereo.	WAV: 16 bit, büyük. FLAC: kayıpsız, yaklaşık yarı boyut. MP3: küçük (libmp3lame gerekir). FM stereo stereo olarak korunur.
 One file per transmission: a new file starts after 3 s of silence	İletim başına bir dosya: 3 s sessizlikten sonra yeni bir dosya başlar
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	SoapyRemote modülü OnAir'ın bu kurulumunda eksik, bu yüzden uzak bir radyoya ulaşamıyor. OnAir'ı yeniden kurun ve tekrar olursa lütfen bildirin. Radyonun bilgisayarı SoapySDRServer --bind çalıştırmalıdır.
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	SoapyRemote modülü OnAir'ın bu kurulumunda eksik, bu yüzden uzak bir radyoya ulaşamıyor. OnAir'ı yeniden kurun (veya brew install soapyremote çalıştırın) ve tekrar olursa lütfen bildirin. Radyonun bilgisayarı SoapySDRServer --bind çalıştırmalıdır.
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; other systems: github.com/pothosware/SoapyRemote), then restart OnAir. The radio's computer must run SoapySDRServer --bind.	Buradaki SoapySDR'de SoapyRemote istemci modülü yok, bu yüzden uzak bir radyoya ulaşamıyor. Kurun (Debian/Ubuntu: sudo apt install soapysdr-module-remote; diğer sistemler: github.com/pothosware/SoapyRemote), sonra OnAir'ı yeniden başlatın. Radyonun bilgisayarı SoapySDRServer --bind çalıştırmalıdır.
+The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR, and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	SoapyRemote modülü OnAir SDR'ın bu kurulumunda eksik, bu yüzden uzak bir radyoya ulaşamıyor. OnAir SDR'ı yeniden kurun ve tekrar olursa lütfen bildirin. Radyonun bilgisayarı SoapySDRServer --bind çalıştırmalıdır.
+The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR (or run brew install soapyremote), and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	SoapyRemote modülü OnAir SDR'ın bu kurulumunda eksik, bu yüzden uzak bir radyoya ulaşamıyor. OnAir SDR'ı yeniden kurun (veya brew install soapyremote çalıştırın) ve tekrar olursa lütfen bildirin. Radyonun bilgisayarı SoapySDRServer --bind çalıştırmalıdır.
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; other systems: github.com/pothosware/SoapyRemote), then restart OnAir SDR. The radio's computer must run SoapySDRServer --bind.	Buradaki SoapySDR'de SoapyRemote istemci modülü yok, bu yüzden uzak bir radyoya ulaşamıyor. Kurun (Debian/Ubuntu: sudo apt install soapysdr-module-remote; diğer sistemler: github.com/pothosware/SoapyRemote), sonra OnAir SDR'ı yeniden başlatın. Radyonun bilgisayarı SoapySDRServer --bind çalıştırmalıdır.
 # frequency database
 %zu built in, %zu yours	%zu yerleşik, %zu sizin
 Add entry...	Girdi ekle...
@@ -1492,7 +1492,7 @@ Listeners:	Dinleyiciler:
 video	görüntü
 audio	ses
 profile	profil
-Video: %s (OnAir cannot decode this video) — audio, subtitles and data still work	Görüntü: %s (OnAir bu görüntüyü çözemiyor) — ses, altyazılar ve veriler hâlâ çalışır
+Video: %s (OnAir SDR cannot decode this video) — audio, subtitles and data still work	Görüntü: %s (OnAir SDR bu görüntüyü çözemiyor) — ses, altyazılar ve veriler hâlâ çalışır
 Open in an external player	Harici bir oynatıcıda aç
 Save the transport stream to a file	Aktarım akışını bir dosyaya kaydet
 Stream it as UDP to %s	UDP olarak %s adresine akıt
@@ -1644,7 +1644,7 @@ Hides tone-only pages and pages whose text could not be decoded.	Yalnızca ton i
 hidden	gizli
 # LBJ (Chinese railway train warning)
 What LBJ carries	LBJ neler taşır
-LBJ is the Chinese railway train approach warning on about 821.2375 MHz. Every locomotive sends 1200 bit/s POCSAG numeric pages: a short message every few seconds with the train number, the speed (km/h) and the kilometre post, and longer messages with the locomotive type and number and the route.\n\nOnAir decodes the pages itself (receive only). A value that is blank had damaged digits; a row in grey had errors that were corrected, so check it against the next message of the same train.	LBJ, yaklaşık 821.2375 MHz üzerindeki Çin demiryolu tren yaklaşma uyarısıdır. Her lokomotif 1200 bit/s POCSAG sayısal sayfaları gönderir: birkaç saniyede bir tren numarası, hız (km/s) ve kilometre taşı içeren kısa bir mesaj ve lokomotif tipi ile numarası ve güzergâhı içeren daha uzun mesajlar.\n\nOnAir sayfaları kendisi çözer (yalnızca alım). Boş olan bir değerin rakamları hasarlıydı; gri bir satırda düzeltilmiş hatalar vardı, bu yüzden aynı trenin sonraki mesajıyla karşılaştırın.
+LBJ is the Chinese railway train approach warning on about 821.2375 MHz. Every locomotive sends 1200 bit/s POCSAG numeric pages: a short message every few seconds with the train number, the speed (km/h) and the kilometre post, and longer messages with the locomotive type and number and the route.\n\nOnAir SDR decodes the pages itself (receive only). A value that is blank had damaged digits; a row in grey had errors that were corrected, so check it against the next message of the same train.	LBJ, yaklaşık 821.2375 MHz üzerindeki Çin demiryolu tren yaklaşma uyarısıdır. Her lokomotif 1200 bit/s POCSAG sayısal sayfaları gönderir: birkaç saniyede bir tren numarası, hız (km/s) ve kilometre taşı içeren kısa bir mesaj ve lokomotif tipi ile numarası ve güzergâhı içeren daha uzun mesajlar.\n\nOnAir SDR sayfaları kendisi çözer (yalnızca alım). Boş olan bir değerin rakamları hasarlıydı; gri bir satırda düzeltilmiş hatalar vardı, bu yüzden aynı trenin sonraki mesajıyla karşılaştırın.
 tune to about 821.2375 MHz and start the receiver	yaklaşık 821.2375 MHz'e ayarlayın ve alıcıyı başlatın
 FM, 1200 bit/s FSK, %.2f Msps	FM, 1200 bit/s FSK, %.2f Msps
 %llu messages, %llu sync words, %llu blank, %llu failed checks	%llu mesaj, %llu eşzamanlama sözcüğü, %llu boş, %llu başarısız denetim
@@ -1709,7 +1709,7 @@ Distance	Mesafe
 offline	çevrimdışı
 full	dolu
 Adds this receiver to the Network radios (it does not connect until you pick it as the radio).	Bu alıcıyı Ağ radyolarına ekler (radyo olarak seçene kadar bağlanmaz).
-The downloaded list has no receivers OnAir can read.	İndirilen listede OnAir'in okuyabileceği alıcı yok.
+The downloaded list has no receivers OnAir SDR can read.	İndirilen listede OnAir SDR'in okuyabileceği alıcı yok.
 Could not download the list. Check the internet connection.	Liste indirilemedi. İnternet bağlantısını kontrol edin.
 # live transcripts (docs/TRANSCRIBE.md)
 Voice (radio calls)	Ses (telsiz çağrıları)
@@ -1737,7 +1737,7 @@ checking	denetleniyor
 CPU threads	CPU iş parçacıkları
 Keep transcripts (days)	Transkriptleri sakla (gün)
 Download the speech model %s (%d MB)?	Konuşma modeli %s (%d MB) indirilsin mi?
-OnAir asks the model repository (huggingface.co) for this one file and sends nothing else. The file is checked against a fixed SHA-256 checksum and thrown away if it does not match. The model is MIT licensed.	OnAir model deposundan (huggingface.co) yalnızca bu dosyayı ister ve başka hiçbir şey göndermez. Dosya sabit bir SHA-256 sağlama toplamına karşı denetlenir ve eşleşmezse atılır. Model MIT lisanslıdır.
+OnAir SDR asks the model repository (huggingface.co) for this one file and sends nothing else. The file is checked against a fixed SHA-256 checksum and thrown away if it does not match. The model is MIT licensed.	OnAir SDR model deposundan (huggingface.co) yalnızca bu dosyayı ister ve başka hiçbir şey göndermez. Dosya sabit bir SHA-256 sağlama toplamına karşı denetlenir ve eşleşmezse atılır. Model MIT lisanslıdır.
 Download	İndir
 Delete all saved transcripts? This cannot be undone.	Kaydedilen tüm transkriptler silinsin mi? Bu geri alınamaz.
 Delete all	Tümünü sil
@@ -2011,7 +2011,7 @@ Timeshift	Zaman kaydırma
 Play	Çal
 behind live	canlının gerisinde
 Live	Canlı
-Recordings run only while OnAir is open and the computer is awake; a sleeping computer records nothing. Scrambled services are recorded as they arrive and are not decoded. For personal use only.	Kayıtlar yalnızca OnAir açıkken ve bilgisayar uyanıkken çalışır; uyuyan bir bilgisayar hiçbir şey kaydetmez. Şifreli hizmetler geldiği gibi kaydedilir ve çözülmez. Yalnızca kişisel kullanım içindir.
+Recordings run only while OnAir SDR is open and the computer is awake; a sleeping computer records nothing. Scrambled services are recorded as they arrive and are not decoded. For personal use only.	Kayıtlar yalnızca OnAir SDR açıkken ve bilgisayar uyanıkken çalışır; uyuyan bir bilgisayar hiçbir şey kaydetmez. Şifreli hizmetler geldiği gibi kaydedilir ve çözülmez. Yalnızca kişisel kullanım içindir.
 Scheduled	Zamanlanmış
 recording	kayıt
 conflict	çakışma
@@ -2054,7 +2054,7 @@ Last 24 hours (UTC), 15 minute cells, darker: fewer stations	Son 24 saat (UTC), 
 # plugins (plugin/plugin_app.cpp, the PLUGINS group, View > Plugins)
 %s asks for these permissions:	%s şu izinleri istiyor:
 A crash or a hang of the plugin then only ends its helper process. Takes effect the next time the plugin starts.	Eklentinin çökmesi veya takılması o zaman yalnızca yardımcı sürecini sonlandırır. Eklenti bir sonraki başlatıldığında etkili olur.
-Add decoders and actions without rebuilding OnAir: install, enable and set up plugins	OnAir'i yeniden derlemeden çözücüler ve eylemler ekleyin: eklentileri kurun, etkinleştirin ve ayarlayın
+Add decoders and actions without rebuilding OnAir SDR: install, enable and set up plugins	OnAir SDR'i yeniden derlemeden çözücüler ve eylemler ekleyin: eklentileri kurun, etkinleştirin ve ayarlayın
 Add-ons	Ek bileşenler
 Allow	İzin ver
 Asks for	İstediği
@@ -2073,7 +2073,7 @@ No plugins installed. Use Install from file, or copy a plugin folder into the pl
 Not installed	Kurulmadı
 Open its folder	Klasörünü aç
 PLUGINS	PLUGINS
-Permissions are what OnAir hands the plugin. A plugin running inside OnAir can still use the system itself: install plugins you trust, or run them in a helper process.	İzinler, OnAir'in eklentiye verdikleridir. OnAir içinde çalışan bir eklenti yine de sistemi kullanabilir: güvendiğiniz eklentileri kurun veya onları bir yardımcı süreçte çalıştırın.
+Permissions are what OnAir SDR hands the plugin. A plugin running inside OnAir SDR can still use the system itself: install plugins you trust, or run them in a helper process.	İzinler, OnAir SDR'in eklentiye verdikleridir. OnAir SDR içinde çalışan bir eklenti yine de sistemi kullanabilir: güvendiğiniz eklentileri kurun veya onları bir yardımcı süreçte çalıştırın.
 Plugin idle	Eklenti boşta
 Plugin log	Eklenti günlüğü
 Plugin modes run on receiver 1.	Eklenti kipleri alıcı 1'de çalışır.
@@ -2150,7 +2150,7 @@ sky + spill K	gökyüzü + taşma K
 , %s wide	, %s genişlikte
 , bursts (%.0f %% on)	, patlamalar (%.0f %% açık)
 , useful symbol %.4g us	, kullanışlı sembol %.4g us
-A score is the share of the evidence that holds; the percentages are calibrated on OnAir's own test signals, not on every real signal.	Puan, tutan kanıtların payıdır; yüzdeler OnAir'in kendi test sinyallerine göre kalibre edilmiştir, her gerçek sinyale göre değil.
+A score is the share of the evidence that holds; the percentages are calibrated on OnAir SDR's own test signals, not on every real signal.	Puan, tutan kanıtların payıdır; yüzdeler OnAir SDR'in kendi test sinyallerine göre kalibre edilmiştir, her gerçek sinyale göre değil.
 Add to memory	Hafızaya ekle
 Best guess	En iyi tahmin
 Copy as text	Metin olarak kopyala
@@ -2166,7 +2166,7 @@ Opened %s	%s açıldı
 Perhaps %s (%.0f %%).	Belki %s (%.0f %%).
 Signals in the view	Görünümdeki sinyaller
 The frequency list has here:	Frekans listesinde burada şunlar var:
-What is this? Click a signal, or drag across it, and OnAir says what it is and how sure it is. Key I. Shift+drag does it without the tool.	Bu nedir? Bir sinyale tıklayın veya üzerinde sürükleyin, OnAir ne olduğunu ve ne kadar emin olduğunu söyler. I tuşu. Shift+sürükleme bunu araç olmadan yapar.
+What is this? Click a signal, or drag across it, and OnAir SDR says what it is and how sure it is. Key I. Shift+drag does it without the tool.	Bu nedir? Bir sinyale tıklayın veya üzerinde sürükleyin, OnAir SDR ne olduğunu ve ne kadar emin olduğunu söyler. I tuşu. Shift+sürükleme bunu araç olmadan yapar.
 Why?	Neden?
 Identify selected	Seçileni tanımla
 Tune the radio to the selected signal and say what it is (needs the receiver in a mode whose sample rate covers it)	Radyoyu seçilen sinyale ayarla ve ne olduğunu söyle (alıcının örnekleme hızı sinyali kapsayan bir kipte olması gerekir)
@@ -2323,7 +2323,7 @@ The live rooms server did not answer in time.	Canlı odalar sunucusu zamanında 
 The live rooms server is full right now. Try again later.	Canlı odalar sunucusu şu anda dolu. Daha sonra tekrar deneyin.
 Too many rooms were started from here. Try again in a few minutes.	Buradan çok fazla oda başlatıldı. Birkaç dakika içinde tekrar deneyin.
 The live rooms server refused the request.	Canlı odalar sunucusu isteği reddetti.
-The live rooms server sent an answer OnAir does not understand.	Canlı odalar sunucusu OnAir'in anlamadığı bir yanıt gönderdi.
+The live rooms server sent an answer OnAir SDR does not understand.	Canlı odalar sunucusu OnAir SDR'in anlamadığı bir yanıt gönderdi.
 Checking the live rooms server...	Canlı odalar sunucusu denetleniyor...
 Check the live rooms server again	Canlı odalar sunucusunu yeniden denetle
 Live rooms: while you are live, anyone with the room link can watch this receiver's waterfall, the mode and the frequency you are tuned to, and chat with each other. The room list on the web also shows its title. Nothing is sent before you press Go live, and nothing is stored after the room ends. Your location, your name and the audio are never sent.	Canlı odalar: canlı yayındayken oda bağlantısına sahip herkes bu alıcının şelalesini, ayarlı olduğunuz kipi ve frekansı izleyebilir ve birbirleriyle sohbet edebilir. Web'deki oda listesi başlığını da gösterir. Siz Canlı yayına geç'e basmadan hiçbir şey gönderilmez ve oda bittikten sonra hiçbir şey saklanmaz. Konumunuz, adınız ve ses asla gönderilmez.
@@ -2477,7 +2477,7 @@ One per line: a call sign. Without an SSID (LY1ABC) every SSID matches; with one
 One per line: a frequency in MHz (162.025), with a unit (162025 kHz) or a range (144-146). Anything decoded on it counts.	Her satıra bir tane: MHz cinsinden bir frekans (162.025), birimli (162025 kHz) veya aralık (144-146). Üzerinde çözülen her şey sayılır.
 One per line: a word or a phrase (not case sensitive). A trailing * matches word starts (fire*). Searched in pager, ACARS, APRS and other decoded text.	Her satıra bir tane: bir sözcük veya bir ifade (büyük/küçük harfe duyarlı değil). Sondaki * sözcük başlangıçlarını eşler (fire*). Çağrı cihazı, ACARS, APRS ve diğer çözülen metinlerde aranır.
 New list...	Yeni liste...
-Make a list on the left: aircraft, ships, APRS call signs, frequencies or words. OnAir tells you when something on it is heard.	Solda bir liste oluşturun: uçaklar, gemiler, APRS çağrı işaretleri, frekanslar veya sözcükler. OnAir listede bir şey duyulduğunda size söyler.
+Make a list on the left: aircraft, ships, APRS call signs, frequencies or words. OnAir SDR tells you when something on it is heard.	Solda bir liste oluşturun: uçaklar, gemiler, APRS çağrı işaretleri, frekanslar veya sözcükler. OnAir SDR listede bir şey duyulduğunda size söyler.
 On	Açık
 Tolerance (kHz)	Tolerans (kHz)
 entries	kayıt
@@ -3130,7 +3130,7 @@ start the receiver to see the codes	kodları görmek için alıcıyı başlat
 Squawk and altitude, 1090 MHz	Squawk ve irtifa, 1090 MHz
 Mode A is the squawk, Mode C the altitude in 100 ft steps. A reply does not say which of the two it is: a code shows as A/C until it can only be a squawk or is matched to a Mode S aircraft by its squawk or its altitude.	Mod A squawk'tır, Mod C 100 ft adımlarla irtifadır. Bir yanıt ikisinden hangisi olduğunu söylemez: bir kod, yalnızca squawk olabileceği veya squawk'ı ya da irtifasıyla bir Mod S uçağına eşleştiği anlaşılana kadar A/C olarak gösterilir.
 # BLE tracker detector
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. Identifiers stay in memory for 30 minutes after a tracker was last heard, are shown as the last two address bytes only and are never saved.	Yalnızca alım: eşya takipçileri genel reklamlarından tanınır. OnAir asla birine bağlanmaz, birine göndermez veya sahibinin verilerini okumaz. Tanımlayıcılar, bir takipçi son duyulduktan sonra 30 dakika bellekte kalır, yalnızca son iki adres baytı olarak gösterilir ve asla kaydedilmez.
+Receive only: item trackers are recognised from their public advertisements. OnAir SDR never connects to one, sends to one or reads its owner's data. Identifiers stay in memory for 30 minutes after a tracker was last heard, are shown as the last two address bytes only and are never saved.	Yalnızca alım: eşya takipçileri genel reklamlarından tanınır. OnAir SDR asla birine bağlanmaz, birine göndermez veya sahibinin verilerini okumaz. Tanımlayıcılar, bir takipçi son duyulduktan sonra 30 dakika bellekte kalır, yalnızca son iki adres baytı olarak gösterilir ve asla kaydedilmez.
 your own	kendinizin
 following you	sizi izliyor
 separated from its owner	sahibinden ayrılmış
@@ -3227,7 +3227,7 @@ Unknown frequency? Turn on Whole span (top right of the spectrum): every pager c
 Watch list	İzleme listesi
 Capcodes (RICs) to watch, separated by spaces or commas; a range like 2000-2099. Watched rows are marked; Messages > Watched only shows just them.	İzlenecek capcode'lar (RIC'ler), boşluk veya virgülle ayrılmış; 2000-2099 gibi bir aralık. İzlenen satırlar işaretlenir; Mesajlar > Yalnızca izlenenler yalnızca onları gösterir.
 Off	Kapalı
-Decimate in OnAir	OnAir'de seyrelt
+Decimate in OnAir SDR	OnAir SDR'de seyrelt
 Setting up the server…	Sunucu ayarlanıyor…
 How to run rtl_tcp, SpyServer, SoapySDRServer, SDR++ server, KiwiSDR or TCI on the radio's computer, and what to do when it does not connect (opens the guide in the browser)	rtl_tcp, SpyServer, SoapySDRServer, SDR++ sunucusu, KiwiSDR veya TCI'nin radyonun bilgisayarında nasıl çalıştırılacağı ve bağlanmadığında ne yapılacağı (kılavuzu tarayıcıda açar)
 Use docking	Yerleştirme kullan
@@ -3239,7 +3239,7 @@ Dock as a tab of the spectrum	Spektrumun sekmesi olarak yerleştir
 Undock	Yerleştirmeyi kaldır
 Next tab	Sonraki sekme
 Previous tab	Önceki sekme
-The radio runs this many times faster than the mode asks, and OnAir filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.	Radyo, kipin istediğinden bu kadar kat daha hızlı çalışır ve OnAir örnekleri kendisi kipin hızına indirir.\nDüşük örnekleme hızlarında zayıf olan radyolar için (görüntüler, zayıf bir anti-alias filtresi). CPU ve USB bant genişliği harcar;\nradyonun en yüksek hızı yine de geçerlidir. Kapalı: radyo kipin hızında çalışır.
+The radio runs this many times faster than the mode asks, and OnAir SDR filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.	Radyo, kipin istediğinden bu kadar kat daha hızlı çalışır ve OnAir SDR örnekleri kendisi kipin hızına indirir.\nDüşük örnekleme hızlarında zayıf olan radyolar için (görüntüler, zayıf bir anti-alias filtresi). CPU ve USB bant genişliği harcar;\nradyonun en yüksek hızı yine de geçerlidir. Kapalı: radyo kipin hızında çalışır.
 At a set speed each row is the highest level of the frames in between, so a short burst is never missed.\nAverage: the mean level instead, which calms the noise and shows steady weak signals better.	Sabit bir hızda her satır aradaki çerçevelerin en yüksek seviyesidir, böylece kısa bir patlama asla kaçmaz.\nOrtalama: bunun yerine ortalama seviye, gürültüyü yatıştırır ve kararlı zayıf sinyalleri daha iyi gösterir.
 # added for other languages: keys the German catalog does not have
 Action code: 0x%02X, reserved: 0x%02X	İşlem kodu: 0x%02X, ayrılmış: 0x%02X
@@ -3264,7 +3264,7 @@ Test frame	Test çerçevesi
 Train dispatch, FFSK	Tren sevkıyatı, FFSK
 Unpaired detail	Eşleştirilmemiş ayrıntı
 Weight %u t, length %.1f	Ağırlık %u t, uzunluk %.1f
-A country file (cty.dat, wl_cty.dat) from country-files.com gives every DXCC entity with its CQ and ITU zone. Thanks to Jim Reisert AD1C and the country-files.com team. OnAir does not bundle it: load one you have, or press Download (only on your click).	country-files.com'dan alınan bir ülke dosyası (cty.dat, wl_cty.dat) her DXCC varlığını CQ ve ITU bölgesiyle verir. Jim Reisert AD1C ve country-files.com ekibine teşekkürler. OnAir bunu içermez: elinizdeki bir dosyayı yükleyin veya İndir'e basın (yalnızca sizin tıklamanızla).
+A country file (cty.dat, wl_cty.dat) from country-files.com gives every DXCC entity with its CQ and ITU zone. Thanks to Jim Reisert AD1C and the country-files.com team. OnAir SDR does not bundle it: load one you have, or press Download (only on your click).	country-files.com'dan alınan bir ülke dosyası (cty.dat, wl_cty.dat) her DXCC varlığını CQ ve ITU bölgesiyle verir. Jim Reisert AD1C ve country-files.com ekibine teşekkürler. OnAir SDR bunu içermez: elinizdeki bir dosyayı yükleyin veya İndir'e basın (yalnızca sizin tıklamanızla).
 Show country and zone in decoded messages	Çözülen mesajlarda ülke ve bölgeyi göster
 Load file...	Dosya yükle...
 Download from country-files.com	country-files.com'dan indir
@@ -3342,8 +3342,8 @@ Clean the input: DC spike, IQ imbalance and the radio's own spurs	Girişi temizl
 Clear log	Günlüğü temizle
 Clear pictures	Resimleri temizle
 Codecs	Kodekler
-Connected to the OnAir relay.	OnAir rölesine bağlanıldı.
-Connecting to the OnAir relay ...	OnAir rölesine bağlanılıyor ...
+Connected to the OnAir SDR relay.	OnAir SDR rölesine bağlanıldı.
+Connecting to the OnAir SDR relay ...	OnAir SDR rölesine bağlanılıyor ...
 Connecting to the relay ...	Röleye bağlanılıyor ...
 Copy CSV	CSV'yi kopyala
 Copy as CSV	CSV olarak kopyala
@@ -3395,7 +3395,7 @@ Hang time (s)	Bekleme süresi (sn)
 How much spectrum the radio captures. Default is the mode's own width; click to set any width you like.	Radyonun ne kadar spektrum yakaladığı. Varsayılan modun kendi genişliğidir; istediğiniz genişliği ayarlamak için tıklayın.
 How to connect your AI	Yapay zekanızı nasıl bağlarsınız
 How to install (this computer):	Bu bilgisayara nasıl kurulur:
-I don't know what this is: measure the strongest signal (or the region you dragged on the spectrum) and show the most likely modes with how sure OnAir is.	Bunun ne olduğunu bilmiyorum: en güçlü sinyali (veya spektrumda sürüklediğiniz bölgeyi) ölç ve en olası modları OnAir'in ne kadar emin olduğuyla göster.
+I don't know what this is: measure the strongest signal (or the region you dragged on the spectrum) and show the most likely modes with how sure OnAir SDR is.	Bunun ne olduğunu bilmiyorum: en güçlü sinyali (veya spektrumda sürüklediğiniz bölgeyi) ölç ve en olası modları OnAir SDR'in ne kadar emin olduğuyla göster.
 Identifiers	Tanımlayıcılar
 Identify	Tanımla
 Identify automatically	Otomatik tanımla
@@ -3405,7 +3405,7 @@ Import rules	Kuralları içe aktar
 In	İçeride
 Interests	İlgi alanları
 Invite links only	Yalnızca davet bağlantıları
-Join the OnAir Discord	OnAir Discord'una katıl
+Join the OnAir SDR Discord	OnAir SDR Discord'una katıl
 Keep a record of every call	Her çağrının kaydını tut
 Key file for that certificate	Bu sertifikanın anahtar dosyası
 Keywords	Anahtar sözcükler
@@ -3447,8 +3447,8 @@ Notify	Bildir
 Notify on a keyword match	Anahtar sözcük eşleşmesinde bildir
 Off. Press the button to decode everything in the capture.	Kapalı. Çekimdeki her şeyi çözmek için düğmeye basın.
 On air	Yayında
-OnAir does not include or download these codecs (they are patented). You build or install them on your own computer; whether you may use them is your own responsibility. FreeDV, M17, DAB, DRM and TV need nothing.	OnAir bu kodekleri içermez ve indirmez (patentlidir). Onları kendi bilgisayarınızda derler veya kurarsınız; kullanıp kullanamayacağınız kendi sorumluluğunuzdadır. FreeDV, M17, DAB, DRM ve TV için hiçbir şey gerekmez.
-One capture, every signal in it. OnAir finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand.	Tek çekim, içindeki her sinyal. OnAir sinyalleri bulur, her birinin ne olduğunu söyler ve ona uygun çözücüyü başlatır. Birini kapatın, asla duraklatılmaması gerekenleri sabitleyin veya bilinmeyen bir sinyale modunu elle verin.
+OnAir SDR does not include or download these codecs (they are patented). You build or install them on your own computer; whether you may use them is your own responsibility. FreeDV, M17, DAB, DRM and TV need nothing.	OnAir SDR bu kodekleri içermez ve indirmez (patentlidir). Onları kendi bilgisayarınızda derler veya kurarsınız; kullanıp kullanamayacağınız kendi sorumluluğunuzdadır. FreeDV, M17, DAB, DRM ve TV için hiçbir şey gerekmez.
+One capture, every signal in it. OnAir SDR finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand.	Tek çekim, içindeki her sinyal. OnAir SDR sinyalleri bulur, her birinin ne olduğunu söyler ve ona uygun çözücüyü başlatır. Birini kapatın, asla duraklatılmaması gerekenleri sabitleyin veya bilinmeyen bir sinyale modunu elle verin.
 One click sets the band plan, TV channels, FM band and step, default frequencies and units for a region (Lithuania, EU, ...).	Tek tık, bir bölge için (Litvanya, AB, ...) bant planını, TV kanallarını, FM bandını ve adımını, varsayılan frekansları ve birimleri ayarlar.
 One keyword per line, any case. It is looked for in the message text and in the capcode name. Start a line with re: for a regular expression, for example re:structure fire|MVA. Matching pages are highlighted in Messages and shown in the ticker.	Satır başına bir anahtar sözcük, büyük/küçük harf fark etmez. Mesaj metninde ve capcode adında aranır. Düzenli ifade için satırı re: ile başlatın, örneğin re:structure fire|MVA. Eşleşen sayfalar Mesajlar'da vurgulanır ve şeritte gösterilir.
 One radio listens to the control channel of a trunked system. When it announces a call, another radio is tuned to the voice channel, and the call is logged. With one radio, calls inside its capture are followed and the rest are not.	Bir radyo, trunk sisteminin kontrol kanalını dinler. Bir çağrı duyurulduğunda başka bir radyo ses kanalına ayarlanır ve çağrı kaydedilir. Tek radyoyla yalnızca çekimi içindeki çağrılar izlenir, diğerleri izlenmez.
@@ -3515,11 +3515,11 @@ Table	Tablo
 Talkgroup and radio rules	Konuşma grubu ve radyo kuralları
 That folder cannot be written: the default is used.	Bu klasöre yazılamıyor: varsayılan kullanılır.
 The AI can now start transmissions. You are responsible for the law where you are and for your hardware.	Yapay zeka artık yayın başlatabilir. Bulunduğunuz yerin yasalarından ve donanımınızdan siz sorumlusunuz.
-The OnAir relay refuses or cannot be reached: %s	OnAir rölesi reddediyor veya ulaşılamıyor: %s
+The OnAir SDR relay refuses or cannot be reached: %s	OnAir SDR rölesi reddediyor veya ulaşılamıyor: %s
 The decoders' share of one processor core, against the limit. Above the limit the lowest ranked signals are paused.	Çözücülerin tek bir işlemci çekirdeğinden aldığı pay ve sınır. Sınırın üstünde en düşük sıradaki sinyaller duraklatılır.
 The radio on the control channel stays there; every other open receiver becomes a voice radio. Open more receivers with + at the bottom.	Kontrol kanalındaki radyo orada kalır; açık olan diğer her alıcı ses radyosu olur. Alttaki + ile daha fazla alıcı açın.
 The relay link dropped (%s). Trying again in %d s.	Röle bağlantısı koptu (%s). %d sn sonra yeniden denenecek.
-The setup has six short screens and every one can be skipped. Nothing is forced.\n\nRadio: OnAir looks for radios on USB and on the network and picks one. "?" beside a radio opens its help page. Without a radio, the test signal lets you try OnAir.\n\nLocation: one click on a region preset (Lithuania, the EU, ...) or a city, a locator or coordinates give your country, the band plan, the TV channels, the FM band and step, the default frequencies and the units.\n\nAntenna: hints for what you can hear with the antenna you have.\n\nInterests: decide which modes are starred and listed first, where OnAir starts and a few starter presets. Everything stays available.\n\nCodecs: digital voice needs a codec plug-in that you install yourself; Look again checks the folder.\n\nEasy mode on the last screen opens every mode in its Simple view. Run the setup again any time from Help > Setup and lessons > Run setup again, or from Settings.	Kurulum kısa altı ekrandan oluşur ve her biri atlanabilir. Hiçbir şey zorlanmaz.\n\nRadyo: OnAir USB'deki ve ağdaki radyoları arar ve birini seçer. Bir radyonun yanındaki "?" onun yardım sayfasını açar. Radyo yoksa test sinyaliyle OnAir'i deneyebilirsiniz.\n\nKonum: bir bölge ön ayarına (Litvanya, AB, ...) tek tık veya bir şehir, bir lokatör ya da koordinatlar ülkenizi, bant planını, TV kanallarını, FM bandını ve adımını, varsayılan frekansları ve birimleri belirler.\n\nAnten: sahip olduğunuz antenle neler duyabileceğinize dair ipuçları.\n\nİlgi alanları: hangi modların yıldızlanıp başa listeleneceğine, OnAir'in nerede başlayacağına ve birkaç başlangıç ön ayarına karar verin. Her şey kullanılabilir kalır.\n\nKodekler: dijital ses, kendiniz kuracağınız bir kodek eklentisi gerektirir; Yeniden bak klasörü kontrol eder.\n\nSon ekrandaki Kolay mod her modu Basit görünümüyle açar. Kurulumu istediğiniz zaman Yardım > Kurulum ve dersler > Kurulumu yeniden çalıştır'dan veya Ayarlar'dan yeniden çalıştırabilirsiniz.
+The setup has six short screens and every one can be skipped. Nothing is forced.\n\nRadio: OnAir SDR looks for radios on USB and on the network and picks one. "?" beside a radio opens its help page. Without a radio, the test signal lets you try OnAir SDR.\n\nLocation: one click on a region preset (Lithuania, the EU, ...) or a city, a locator or coordinates give your country, the band plan, the TV channels, the FM band and step, the default frequencies and the units.\n\nAntenna: hints for what you can hear with the antenna you have.\n\nInterests: decide which modes are starred and listed first, where OnAir SDR starts and a few starter presets. Everything stays available.\n\nCodecs: digital voice needs a codec plug-in that you install yourself; Look again checks the folder.\n\nEasy mode on the last screen opens every mode in its Simple view. Run the setup again any time from Help > Setup and lessons > Run setup again, or from Settings.	Kurulum kısa altı ekrandan oluşur ve her biri atlanabilir. Hiçbir şey zorlanmaz.\n\nRadyo: OnAir SDR USB'deki ve ağdaki radyoları arar ve birini seçer. Bir radyonun yanındaki "?" onun yardım sayfasını açar. Radyo yoksa test sinyaliyle OnAir SDR'i deneyebilirsiniz.\n\nKonum: bir bölge ön ayarına (Litvanya, AB, ...) tek tık veya bir şehir, bir lokatör ya da koordinatlar ülkenizi, bant planını, TV kanallarını, FM bandını ve adımını, varsayılan frekansları ve birimleri belirler.\n\nAnten: sahip olduğunuz antenle neler duyabileceğinize dair ipuçları.\n\nİlgi alanları: hangi modların yıldızlanıp başa listeleneceğine, OnAir SDR'in nerede başlayacağına ve birkaç başlangıç ön ayarına karar verin. Her şey kullanılabilir kalır.\n\nKodekler: dijital ses, kendiniz kuracağınız bir kodek eklentisi gerektirir; Yeniden bak klasörü kontrol eder.\n\nSon ekrandaki Kolay mod her modu Basit görünümüyle açar. Kurulumu istediğiniz zaman Yardım > Kurulum ve dersler > Kurulumu yeniden çalıştır'dan veya Ayarlar'dan yeniden çalıştırabilirsiniz.
 This computer cannot keep up: %d signals are paused to save CPU. Pin the ones you need, or raise the limit.	Bu bilgisayar yetişemiyor: işlemciden tasarruf için %d sinyal duraklatıldı. İhtiyacınız olanları sabitleyin veya sınırı yükseltin.
 Tones (Hz)	Tonlar (Hz)
 Tried on	Denenen
@@ -3540,7 +3540,7 @@ What this means for you	Bu sizin için ne anlama geliyor
 What to do:	Yapılacaklar:
 When the decoders take longer than this share of one core, the lowest ranked signal is paused (never a pinned one or the one you listen to) and comes back when there is room. 0: no limit.	Çözücüler bir çekirdeğin bu payından uzun sürerse en düşük sıradaki sinyal duraklatılır (asla sabitlenmiş olan veya dinlediğiniz değil) ve yer açılınca geri gelir. 0: sınır yok.
 Where recordings are saved. Change it in Settings > Files.	Kayıtların kaydedildiği yer. Ayarlar > Dosyalar'dan değiştirin.
-Which antenna will you use? It matters more than the radio. OnAir uses the answer for hints only; nothing is changed in the radio.	Hangi anteni kullanacaksınız? Radyodan daha önemlidir. OnAir yanıtı yalnızca ipuçları için kullanır; radyoda hiçbir şey değiştirilmez.
+Which antenna will you use? It matters more than the radio. OnAir SDR uses the answer for hints only; nothing is changed in the radio.	Hangi anteni kullanacaksınız? Radyodan daha önemlidir. OnAir SDR yanıtı yalnızca ipuçları için kullanır; radyoda hiçbir şey değiştirilmez.
 While sharing	Paylaşım sırasında
 Why	Neden
 Will share: %s, %s MHz, up to %d listeners, %s, %s.	Paylaşılacak: %s, %s MHz, en çok %d dinleyici, %s, %s.
@@ -3605,7 +3605,7 @@ some stations are hidden	bazı istasyonlar gizli
 strongest tone	en güçlü ton
 telemetry	telemetri
 through a Cloudflare tunnel	bir Cloudflare tüneli üzerinden
-through the OnAir relay (no router settings needed)	OnAir rölesi üzerinden (yönlendirici ayarı gerekmez)
+through the OnAir SDR relay (no router settings needed)	OnAir SDR rölesi üzerinden (yönlendirici ayarı gerekmez)
 tuning	ayarlanıyor
 valid	geçerli
 validated by	doğrulayan
@@ -3615,7 +3615,7 @@ working	çalışıyor
 working out the passes ...	geçişler hesaplanıyor ...
 wrong processor	yanlış işlemci
 Join the Discord to get access to built codecs	Hazır derlenmiş codec'lere erişmek için Discord'a katılın
-Opens the OnAir Discord in your browser. OnAir itself never downloads or includes a codec.	OnAir Discord'unu tarayıcınızda açar. OnAir'in kendisi hiçbir codec indirmez veya içermez.
+Opens the OnAir SDR Discord in your browser. OnAir SDR itself never downloads or includes a codec.	OnAir SDR Discord'unu tarayıcınızda açar. OnAir SDR'in kendisi hiçbir codec indirmez veya içermez.
 Unknown language	Unknown language
 Teletext subtitles	Teletext subtitles
 DVB subtitles	DVB subtitles
@@ -3636,12 +3636,12 @@ T2-Lite carries at most 4 Mbit/s for a programme (EN 302 755 annex I.10): lower 
 A code rate of T2-Lite only (EN 302 755 annex I, table I.1): set the profile to T2-Lite or Any.	Yalnızca T2-Lite'a ait bir kod oranı (EN 302 755 ek I, tablo I.1): profili T2-Lite veya Any yapın.
 T2-Lite carries at most	T2-Lite üst sınırı
 The total rate of the transport stream: video, audio, tables and null packets that pad it to a constant rate. Keep it at or below the net bitrate of the DVB link, e.g. DVB-T 8 MHz, 64-QAM, code rate 2/3, guard interval 1/4 carries about 19.9 Mbit/s; QPSK 1/2 about 5 Mbit/s. For DVB-T2-Lite keep it at or below 4 Mbit/s, the most a T2-Lite programme may carry (the transmitter then says the exact rate). Auto uses the estimate on the right plus a small margin.	Taşıma akışının toplam hızı: video, ses, tablolar ve onu sabit bir hıza dolduran boş paketler. Bunu DVB bağlantısının net bit hızında veya altında tutun; örneğin DVB-T 8 MHz, 64-QAM, kod oranı 2/3, koruma aralığı 1/4 yaklaşık 19,9 Mbit/s taşır; QPSK 1/2 yaklaşık 5 Mbit/s. DVB-T2-Lite için bunu 4 Mbit/s'de veya altında tutun; bu, bir T2-Lite programının taşıyabileceği en yüksek hızdır (verici o zaman tam hızı bildirir). Auto, sağdaki tahmini küçük bir pay ekleyerek kullanır.
-Enjoying OnAir? A star on GitHub helps others find it. Thank you!	OnAir hoşunuza gidiyor mu? GitHub'da bir yıldız, başkalarının onu bulmasına yardımcı olur. Teşekkürler!
+Enjoying OnAir SDR? A star on GitHub helps others find it. Thank you!	OnAir SDR hoşunuza gidiyor mu? GitHub'da bir yıldız, başkalarının onu bulmasına yardımcı olur. Teşekkürler!
 Star on GitHub	GitHub'da yıldızla
 Maybe later	Belki sonra
 Don't ask again	Bir daha sorma
 Star reminder	Yıldız hatırlatması
-Now and then a small card asks if you would star OnAir on GitHub. Off: it never shows. Nothing is sent anywhere.	Ara sıra küçük bir kart, OnAir'e GitHub'da yıldız vermek isteyip istemediğinizi sorar. Kapalı: hiç görünmez. Hiçbir şey gönderilmez.
+Now and then a small card asks if you would star OnAir SDR on GitHub. Off: it never shows. Nothing is sent anywhere.	Ara sıra küçük bir kart, OnAir SDR'e GitHub'da yıldız vermek isteyip istemediğinizi sorar. Kapalı: hiç görünmez. Hiçbir şey gönderilmez.
 Export this session	Bu oturumu dışa aktar
 Export this session...	Bu oturumu dışa aktar…
 One zip with the decoded log (CSV, KML, GPX), a list of your recordings, settings, the radio and a text summary. Good for forum posts and bug reports. Credentials and folders are never included.	Çözülmüş kayıt (CSV, KML, GPX), kayıt listeniz, ayarlar, telsiz ve metin özeti içeren tek bir zip. Forum gönderileri ve hata raporları için uygundur. Kimlik bilgileri ve klasörler asla eklenmez.
@@ -3650,7 +3650,7 @@ My location	Konumum
 Snapshot of the spectrum and waterfall	Spektrum ve şelale anlık görüntüsü
 Place (optional, shown in the caption)	Yer (isteğe bağlı, alt yazıda)
 Save snapshot...	Anlık görüntüyü kaydet…
-A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir version in a caption.	Spektrum ve şelalenin şimdiki görüntüsü; alt yazıda frekans, mod, zaman ve OnAir sürümü.
+A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir SDR version in a caption.	Spektrum ve şelalenin şimdiki görüntüsü; alt yazıda frekans, mod, zaman ve OnAir SDR sürümü.
 Copy caption	Alt yazıyı kopyala
 Copied: paste it with the picture	Kopyalandı: resimle birlikte yapıştırın
 Nothing to save: no waterfall yet	Kaydedilecek bir şey yok: henüz şelale yok
@@ -3690,7 +3690,7 @@ Put back	Geri yerleştir
  (lengths vary)	 (uzunluklar değişir)
  (low power)	 (düşük güç)
  (measured)	 (ölçüldü)
- (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	 (OnAir tablosunda bu frekans için görev döngüsü sınırı yok: yerel kurallarınızı kontrol edin)
+ (no duty-cycle limit for this frequency in OnAir SDR's table: check your local rules)	 (OnAir SDR tablosunda bu frekans için görev döngüsü sınırı yok: yerel kurallarınızı kontrol edin)
  (not from the marketplace)	 (pazardan değil)
  (on air)	 (yayında)
  (perhaps: few symbols)	 (belki: az sembol)
@@ -3905,7 +3905,7 @@ Put back	Geri yerleştir
 0 uses the mode's own step.	0 kipin kendi adımını kullanır.
 00 - 23 UTC	00 - 23 UTC
 0: any altitude	0: her irtifa
-0: automatic, a quarter of the signal's width (at least 25 kHz). Tune further away and OnAir goes back to General.	0: otomatik, sinyal genişliğinin dörtte biri (en az 25 kHz). Daha uzağa ayarlarsanız OnAir Genel'e döner.
+0: automatic, a quarter of the signal's width (at least 25 kHz). Tune further away and OnAir SDR goes back to General.	0: otomatik, sinyal genişliğinin dörtte biri (en az 25 kHz). Daha uzağa ayarlarsanız OnAir SDR Genel'e döner.
 0: hits are free frequencies. A channel width snaps hits to that raster (25, 12.5, 8.33 ...).	0: isabetler serbest frekanslardır. Kanal genişliği isabetleri bu ızgaraya oturtur (25, 12.5, 8.33 ...).
 1 Channel	1 Kanal
 1 day	1 gün
@@ -3941,10 +3941,10 @@ Put back	Geri yerleştir
 2 m / 70 cm, FM + CTCSS	2 m / 70 cm, FM + CTCSS
 2 rows/s	2 satır/sn
 2. Choose the plugin file (.onairplugin, up to 25 MiB)	2. Eklenti dosyasını seçin (.onairplugin, en fazla 25 MiB)
-2. In OnAir add a Mercury profile: host 127.0.0.1, command port 8300, data port 8301 (Mercury: -p <base_port>, data = base + 1).	2. OnAir'da bir Mercury profili ekleyin: sunucu 127.0.0.1, komut portu 8300, veri portu 8301 (Mercury: -p <base_port>, veri = base + 1).
-2. In OnAir add a VARA FM profile: host 127.0.0.1, command port 8300, data port 8301 (VARA FM and HF both default to these, so run one at a time or change one program's ports).	2. OnAir'da bir VARA FM profili ekleyin: sunucu 127.0.0.1, komut portu 8300, veri portu 8301 (VARA FM ve HF bunları varsayılan kullanır; birer birer çalıştırın ya da bir programın portlarını değiştirin).
-2. In OnAir add an ARDOP profile: host 127.0.0.1, command port 8515, data port 8516.	2. OnAir'da bir ARDOP profili ekleyin: sunucu 127.0.0.1, komut portu 8515, veri portu 8516.
-2. Linux and macOS: people run it under Wine in its own prefix (see the Pat wiki page on VARA and the DF3FY guide, linked in docs/HFMODEMS-3.9.md). OnAir cannot check that setup.	2. Linux ve macOS: kullanıcılar bunu kendi önekinde Wine altında çalıştırır (VARA ve DF3FY kılavuzu için docs/HFMODEMS-3.9.md içindeki Pat wiki sayfasına bakın). OnAir bu kurulumu denetleyemez.
+2. In OnAir SDR add a Mercury profile: host 127.0.0.1, command port 8300, data port 8301 (Mercury: -p <base_port>, data = base + 1).	2. OnAir SDR'da bir Mercury profili ekleyin: sunucu 127.0.0.1, komut portu 8300, veri portu 8301 (Mercury: -p <base_port>, veri = base + 1).
+2. In OnAir SDR add a VARA FM profile: host 127.0.0.1, command port 8300, data port 8301 (VARA FM and HF both default to these, so run one at a time or change one program's ports).	2. OnAir SDR'da bir VARA FM profili ekleyin: sunucu 127.0.0.1, komut portu 8300, veri portu 8301 (VARA FM ve HF bunları varsayılan kullanır; birer birer çalıştırın ya da bir programın portlarını değiştirin).
+2. In OnAir SDR add an ARDOP profile: host 127.0.0.1, command port 8515, data port 8516.	2. OnAir SDR'da bir ARDOP profili ekleyin: sunucu 127.0.0.1, komut portu 8515, veri portu 8516.
+2. Linux and macOS: people run it under Wine in its own prefix (see the Pat wiki page on VARA and the DF3FY guide, linked in docs/HFMODEMS-3.9.md). OnAir SDR cannot check that setup.	2. Linux ve macOS: kullanıcılar bunu kendi önekinde Wine altında çalıştırır (VARA ve DF3FY kılavuzu için docs/HFMODEMS-3.9.md içindeki Pat wiki sayfasına bakın). OnAir SDR bu kurulumu denetleyemez.
 2.4 GHz, channel 0-125	2.4 GHz, kanal 0-125
 20 MHz	20 MHz
 24 seconds on the listened channel: every carrier on it to about 0.1 Hz (split channels, hets), over-modulation, carrier shift and dead air.	Dinlenen kanalda 24 saniye: üzerindeki her taşıyıcı yaklaşık 0.1 Hz'e kadar (bölünmüş kanallar, hetler), aşırı modülasyon, taşıyıcı kayması ve ölü hava.
@@ -3958,7 +3958,7 @@ Put back	Geri yerleştir
 3. BW: 500, 2300 or 2750 (2750 behaves as 2300 today). Add a gateway with link type External modem and pick the profile.	3. BW: 500, 2300 ya da 2750 (2750 bugün 2300 gibi davranır). Bağlantı türü Harici modem olan bir ağ geçidi ekleyip profili seçin.
 3. Choose the BW (ARQBW), for example 500MAX, or leave it empty for the modem's own setting.	3. BW'yi (ARQBW) seçin, örneğin 500MAX, ya da modemin kendi ayarı için boş bırakın.
 3. Describe it	3. Açıklayın
-3. In OnAir add a VARA HF profile: host 127.0.0.1, command port 8300, data port 8301 (the defaults; check VARA's Settings > TCP ports).	3. OnAir'da bir VARA HF profili ekleyin: sunucu 127.0.0.1, komut portu 8300, veri portu 8301 (varsayılanlar; VARA'nın Ayarlar > TCP portlarını denetleyin).
+3. In OnAir SDR add a VARA HF profile: host 127.0.0.1, command port 8300, data port 8301 (the defaults; check VARA's Settings > TCP ports).	3. OnAir SDR'da bir VARA HF profili ekleyin: sunucu 127.0.0.1, komut portu 8300, veri portu 8301 (varsayılanlar; VARA'nın Ayarlar > TCP portlarını denetleyin).
 3. VARA FM has no BW command. Digipeaters go in the gateway's Via field and are sent as: CONNECT <mycall> <call> via <digi1> <digi2>.	3. VARA FM'in BW komutu yok. Digipeater'lar ağ geçidinin Via alanına yazılır ve şöyle gönderilir: CONNECT <mycall> <call> via <digi1> <digi2>.
 30 days	30 gün
 30 days##bo	30 gün##bo
@@ -3970,7 +3970,7 @@ Put back	Geri yerleştir
 3G / 4G neighbour information: the cell sends SI2quater	3G / 4G komşu bilgisi: hücre SI2quater gönderir
 3G-ALE PDUs	3G-ALE PDU'ları
 4 Line code	4 Hat kodu
-4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 ya da 6 karakter, örn. KO24 ya da KO24pq. OnAir'ın Harita görünümü her yerin konumunu gösterir.
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir SDR shows the locator of any place.	4 ya da 6 karakter, örn. KO24 ya da KO24pq. OnAir SDR'ın Harita görünümü her yerin konumunu gösterir.
 4. Add a gateway with link type External modem and pick the profile.	4. Bağlantı türü Harici modem olan bir ağ geçidi ekleyin ve profili seçin.
 4. Add a gateway with link type External modem, pick the profile, enter the gateway's call sign.	4. Bağlantı türü Harici modem olan bir ağ geçidi ekleyin, profili seçin, ağ geçidinin çağrı işaretini girin.
 4. BW: 500, 2300 (the default) or 2750. Add a gateway with link type External modem and pick the profile.	4. BW: 500, 2300 (varsayılan) ya da 2750. Bağlantı türü Harici modem olan bir ağ geçidi ekleyin ve profili seçin.
@@ -3987,7 +3987,7 @@ Put back	Geri yerleştir
 5 MHz	5 MHz
 5 minutes	5 dakika
 5 rows/s	5 satır/sn
-5. For a peer-to-peer session mark the gateway entry as another station: OnAir then sends P2P SESSION.	5. Eşler arası oturum için ağ geçidi girişini başka istasyon olarak işaretleyin: OnAir o zaman P2P SESSION gönderir.
+5. For a peer-to-peer session mark the gateway entry as another station: OnAir SDR then sends P2P SESSION.	5. Eşler arası oturum için ağ geçidi girişini başka istasyon olarak işaretleyin: OnAir SDR o zaman P2P SESSION gönderir.
 5.1 to the speakers	5.1 hoparlörlere
 50 us (Europe, most of the world) or 75 us (Americas); Off for a flat response.	50 us (Avrupa, dünyanın çoğu) ya da 75 us (Amerika); düz yanıt için Kapalı.
 512k and 1M update a few times a second. With the zoom FFT on (Resolution below) a zoomed-in view gets a bin per pixel anyway, at far less CPU.	512k ve 1M saniyede birkaç kez güncellenir. Yakınlaştırılmış FFT açıkken (aşağıda Çözünürlük) yakın görünüm zaten piksel başına bir kutu alır, çok daha az CPU ile.
@@ -4088,14 +4088,14 @@ A path arrives beyond the guard interval: it interferes. A directional antenna a
 A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	Bir oynatma listesi adresi listelerinize eklenir ve kanalları sağda gösterilir. Tek bir akış (HLS .m3u8, http üzerinden MPEG-TS, udp:// ya da rtp://, çoklu yayın dahil) oynatılmaya başlar.
 A pulsar is thousands of times weaker than the noise in a single sample. It shows only after minutes to hours of folding, and only if the antenna collects enough: roughly one square metre of effective area with a low-noise amplifier at the feed (a dish of 1.5 to 2 m, or an array of several long Yagis) for the brightest northern pulsar B0329+54 at 408 MHz. A whip, a discone or a wideband dipole (0.1 m2) will not show any pulsar. The numbers come from the radiometer equation below and from simulated data; this mode has not been tested on a real pulsar.	Bir pulsar tek örnekte gürültüden binlerce kat zayıftır; yalnızca dakikalar-saatler katlamadan sonra ve anten yeterli alan topladığında görünür (408 MHz'de B0329+54 için yaklaşık 1 m² etkin alan: 1.5-2 m çanak ya da uzun Yagi dizisi). Çubuk, discone ve geniş bant dipol görünmez. Sayılar radyometre denkleminden ve simüle veriden gelir; gerçek pulsar üzerinde test edilmedi.
 A quiet carrier keeps its decoder this long	Sessiz bir taşıyıcı çözücüsünü bu kadar tutar
-A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	CAT üzerinden denetlenen bir alıcı (Icom IC-R8600, IC-7300, ağda rigctld): OnAir ve cihaz birbirinin frekansını ve kipini izler. IQ ya da ses bir ses kartından gelir. OnAir bunun üzerinden hiçbir zaman yayın yapmaz.
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir SDR and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir SDR never transmits through this.	CAT üzerinden denetlenen bir alıcı (Icom IC-R8600, IC-7300, ağda rigctld): OnAir SDR ve cihaz birbirinin frekansını ve kipini izler. IQ ya da ses bir ses kartından gelir. OnAir SDR bunun üzerinden hiçbir zaman yayın yapmaz.
 A radio on another computer or on the network: a PlutoSDR by IP, an rtl_tcp server, a SpyServer, an SDR++ server, SoapyRemote, a Hermes Lite 2 or a Red Pitaya	Başka bir bilgisayarda ya da ağdaki alıcı: IP ile PlutoSDR, rtl_tcp sunucusu, SpyServer, SDR++ sunucusu, SoapyRemote, Hermes Lite 2 ya da Red Pitaya
 A radio on the network is not found by looking: add it under Setup wizard or the source list.	Ağdaki bir alıcı bakarak bulunmaz: Kurulum sihirbazı ya da kaynak listesi altına ekleyin.
 A radio with a GPSDO or a PPS input: pick that time source in the radio's settings; the samples then carry hardware time.	GPSDO ya da PPS girişi olan alıcı: alıcının ayarlarında bu zaman kaynağını seçin; örnekler donanım zamanı taşır.
 A receiver set to the wrong width finds nothing: leave it on Automatic unless the channel plan says otherwise.	Yanlış genişliğe ayarlı alıcı hiçbir şey bulamaz: kanal planı aksini söylemiyorsa Otomatik'te bırakın.
-A recording is running: it ends when OnAir quits.	Bir kayıt sürüyor: OnAir kapanınca biter.
+A recording is running: it ends when OnAir SDR quits.	Bir kayıt sürüyor: OnAir SDR kapanınca biter.
 A recording is the usual way to use this link	Bu bağlantıyı kullanmanın olağan yolu bir kayıttır
-A red cross on an optional line is not a problem: OnAir uses another encoder, or the add-on is only for some countries.	İsteğe bağlı bir satırdaki kırmızı çarpı sorun değildir: OnAir başka bir kodlayıcı kullanır ya da eklenti yalnızca bazı ülkeler içindir.
+A red cross on an optional line is not a problem: OnAir SDR uses another encoder, or the add-on is only for some countries.	İsteğe bağlı bir satırdaki kırmızı çarpı sorun değildir: OnAir SDR başka bir kodlayıcı kullanır ya da eklenti yalnızca bazı ülkeler içindir.
 A regular 100 / 120 Hz impulse train (mains interference) is being ignored.	Düzenli 100 / 120 Hz darbe dizisi (şebeke girişimi) yok sayılıyor.
 A repeat needs an end: turn off Repeat until stopped, or set the timeout timer.	Tekrarın bir sonu olmalı: Durdurana kadar Tekrarı kapatın ya da zaman aşımı zamanlayıcısını ayarlayın.
 A row passes when its measured depth reaches the limit. Empty: no limit. Carrier leak and opposite sideband are under the tone; IMD under PEP.	Ölçülen derinlik sınıra ulaştığında bir satır geçer. Boş: sınır yok. Taşıyıcı sızıntısı ve ters yan bant ton altında; IMD PEP altında.
@@ -4112,8 +4112,8 @@ A site is where sondes are first heard low and climbing (within 5 km is the same
 A slow waterfall shows the average of the frames in between, not the highest level.	Yavaş bir şelale, kareler arasındaki ortalamayı gösterir, en yüksek seviyeyi değil.
 A small DC added to I. With Q, cancels the carrier the radio leaks at its centre: adjust for the smallest spike at the centre frequency.	I'ya eklenen küçük DC. Q ile birlikte, radyonun merkezinde sızdırdığı taşıyıcıyı iptal eder: merkez frekansta en küçük piki bulacak şekilde ayarlayın.
 A small DC added to Q (see Carrier leak I).	Q'ya eklenen küçük DC (Taşıyıcı sızıntısı I'ya bakın).
-A small signed list kept by the OnAir maintainers: listed, reviewed and verified plugins.	OnAir bakımcılarının tuttuğu küçük, imzalı liste: listelenmiş, incelenmiş ve doğrulanmış eklentiler.
-A software-defined radio. OnAir talks to it through its driver.	Yazılım tanımlı bir alıcı. OnAir onunla sürücüsü üzerinden konuşur.
+A small signed list kept by the OnAir SDR maintainers: listed, reviewed and verified plugins.	OnAir SDR bakımcılarının tuttuğu küçük, imzalı liste: listelenmiş, incelenmiş ve doğrulanmış eklentiler.
+A software-defined radio. OnAir SDR talks to it through its driver.	Yazılım tanımlı bir alıcı. OnAir SDR onunla sürücüsü üzerinden konuşur.
 ATSC 8-VSB receiver	ATSC 8-VSB alıcısı
 Hide this radio	Bu radyoyu gizle
 Hidden radios (click to show)	Gizli radyolar (göstermek için tıklayın)
@@ -4181,7 +4181,7 @@ About CAT radios	CAT radyoları hakkında
 Hamlib + audio	Hamlib + ses
 Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	Hamlib, cihazın frekansını ve kipini iki yönde izler; IQ ya da ses ses kartının hızında alınır.
 radio runs at %s	radyo %s hızında çalışıyor
-The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	Radyo %s hızında çalışıyor; %s istendi. Sürücü hızı yuvarladı ya da OnAir radyoyu bilerek daha hızlı çalıştırıp (DC pikinden uzaklaşmak için kaydırmalı ayar, OnAir'da Decimate) istenen hıza kendisi geri getiriyor.
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir SDR runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir SDR) and brings it back to the asked rate itself.	Radyo %s hızında çalışıyor; %s istendi. Sürücü hızı yuvarladı ya da OnAir SDR radyoyu bilerek daha hızlı çalıştırıp (DC pikinden uzaklaşmak için kaydırmalı ayar, OnAir SDR'da Decimate) istenen hıza kendisi geri getiriyor.
 The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	Bu cihaz için bu kipin örnekleme hızı, cihaza özel olarak hatırlanır. Standart hız kipin kendi hızıdır; istediğiniz hızı seçmek için Özel'i işaretleyin: radyonun listelediği hızlar ya da yazdığınız hız, sürücüye olduğu gibi gider. Radyonun listelemediği ya da kodçözücünün ihtiyacının altındaki bir hız yalnızca uyarı verir.
 Custom##srcustom	Özel##srcustom
 content	içerik
@@ -4344,9 +4344,9 @@ Noise, SNR and frequency offsets here are for the receiver's test signal: the tr
 Other programs	Diğer programlar
 Calibration of this radio	Bu radyonun kalibrasyonu
 This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	Bu radyonun frekans düzeltmesi, I/Q dengesi, taşıyıcı sızıntısı ve ölçülen çıkış gücü. Radyo başına kaydedilir ve o radyodaki her iletime uygulanır.
-Quit OnAir?##exitask	OnAir'dan çıkılsın mı?##exitask
+Quit OnAir SDR?##exitask	OnAir SDR'dan çıkılsın mı?##exitask
 The receiver is running.	Alıcı çalışıyor.
-Quit OnAir?	OnAir'dan çıkılsın mı?
+Quit OnAir SDR?	OnAir SDR'dan çıkılsın mı?
 Settings > General > Confirm before quitting	Ayarlar > Genel > Çıkmadan önce onayla
 Quit	Çık
 IQ recording stopped: the disk is almost full	IQ kaydı durdu: disk neredeyse dolu
@@ -4370,19 +4370,19 @@ Profiles	Profiller
 The interface language. Same as the system follows the computer.	Arayüz dili. Sistem bilgisayarı nasıl izliyorsa aynı.
 Choose which modes the mode lists, picker and keys 1-9 show.	Kip listelerinde, seçicide ve 1-9 tuşlarında hangi kiplerin gösterileceğini seçin.
 Start-up mode	Başlangıç kipi
-The mode OnAir opens with: the one you had last (default) or always the same one.	OnAir'ın açıldığı kip: en son kullandığınız (varsayılan) ya da her zaman aynı olan.
+The mode OnAir SDR opens with: the one you had last (default) or always the same one.	OnAir SDR'ın açıldığı kip: en son kullandığınız (varsayılan) ya da her zaman aynı olan.
 Open in	Şurada aç
-The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	OnAir'ın açıldığı ekran: son çalıştırmanın kipi (varsayılan), Dinle (Genel) ya da kodçözücü (son çalıştırmanın kipi, asla Genel değil). Yeni bir profil FM bandında Dinle (Genel) ile açılır.
+The screen OnAir SDR opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	OnAir SDR'ın açıldığı ekran: son çalıştırmanın kipi (varsayılan), Dinle (Genel) ya da kodçözücü (son çalıştırmanın kipi, asla Genel değil). Yeni bir profil FM bandında Dinle (Genel) ile açılır.
 The mode of the last run|Listen (General)|The decoder	Son çalıştırmanın kipi|Dinle (Genel)|Kodçözücü
 Start-up frequency	Başlangıç frekansı
-The frequency OnAir starts on: the last one (default) or a fixed frequency below.	OnAir'ın başladığı frekans: son frekans (varsayılan) ya da aşağıdaki sabit frekans.
+The frequency OnAir SDR starts on: the last one (default) or a fixed frequency below.	OnAir SDR'ın başladığı frekans: son frekans (varsayılan) ya da aşağıdaki sabit frekans.
 The last frequency|A fixed frequency	Son frekans|Sabit bir frekans
 Fixed start-up frequency (MHz)	Sabit başlangıç frekansı (MHz)
 Used when Start-up frequency is A fixed frequency.	Başlangıç frekansı Sabit bir frekans olduğunda kullanılır.
-Start the receiver when OnAir starts	OnAir açıldığında alıcıyı başlat
+Start the receiver when OnAir SDR starts	OnAir SDR açıldığında alıcıyı başlat
 Opens the radio you used last and starts receiving at once. Off (default): press Start.	En son kullandığınız radyoyu açar ve hemen almaya başlar. Kapalı (varsayılan): Başlat'a basın.
 After a crash, restore the last session	Çökmeden sonra son oturumu geri yükle
-When OnAir did not end normally: ask (default), restore it at once, or never offer it.	OnAir normal kapanmadığında: sor (varsayılan), hemen geri yükle ya da hiç sunma.
+When OnAir SDR did not end normally: ask (default), restore it at once, or never offer it.	OnAir SDR normal kapanmadığında: sor (varsayılan), hemen geri yükle ya da hiç sunma.
 Ask|Always restore|Never offer	Sor|Her zaman geri yükle|Hiç sunma
 Keep the frequency when changing mode	Kip değiştirirken frekansı koru
 Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	Kip değiştirmek, yeni kipin varsayılanına atlamak yerine radyonun üzerinde olduğu frekansı korur (Kip Tarayıcısında da aynı onay kutusu vardır; Shift-tıklama bunu bir kez yapar).
@@ -4505,7 +4505,7 @@ How far the range keys (Ctrl+Up and Ctrl+Down by default) move the scale.	Aralı
 Spectrum click	Spektrum tıklaması
 Retune the radio or only move the decode offset (sticky LO).	Radyoyu yeniden ayarla ya da yalnızca kod çözme kaymasını taşı (yapışkan LO).
 Click centres the radio	Tıklama radyoyu merkeze alır
-Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Ayarla: spektrumda ya da şelalede basın, orada ayarlansın ve sürükleyerek ayarlamaya devam edin; ince adımlar için Shift ya da Ctrl. Kaydırmak için frekans ölçeğini sürükleyin, sağ ya da orta tuşla sürükleyin ya da ölçeğin üstünde tekerleği kullanın. Kaydır: sürükleme görünümü taşır, tıklama ayarlar (eski OnAir).
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir SDR).	Ayarla: spektrumda ya da şelalede basın, orada ayarlansın ve sürükleyerek ayarlamaya devam edin; ince adımlar için Shift ya da Ctrl. Kaydırmak için frekans ölçeğini sürükleyin, sağ ya da orta tuşla sürükleyin ya da ölçeğin üstünde tekerleği kullanın. Kaydır: sürükleme görünümü taşır, tıklama ayarlar (eski OnAir SDR).
 Dragging the band moves the tuned frequency	Bandı sürükleyince ayarlanan frekans taşınır
 When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	Görünümü bandın kenarının ötesine sürüklediğinizde, ayarlanan frekans radyoyla birlikte hareket eder. Kapalı: yalnızca radyonun merkezi hareket eder.
 Click snaps to a multiple of (Hz)	Tıklama şunun katına oturur (Hz)
@@ -4534,7 +4534,7 @@ TV sound speakers	TV sesi hoparlörleri
 Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Otomatik, 5.1 ya da 7.1 TV sesini (Dolby Digital, Dolby Digital Plus, Dolby Atmos'un temeli) çıkış aygıtında olan hoparlör sayısınca çalar; yoksa stereoya karıştırır. Ya da her zaman stereo; surround kod çözücü için Dolby Surround (Lt/Rt) matrisli stereo, 5.1 ya da 7.1.
 Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Otomatik (aygıtın hoparlörleri)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1
 Pass Dolby audio through to my receiver (bitstream, experimental)	Dolby sesini alıcıma aktar (bit akışı, deneysel)
-Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Dolby Digital ve Dolby Digital Plus'ı (Dolby Atmos ile birlikte) HDMI ya da optik üzerinden bir AV alıcısına ya da ses çubuğuna değiştirmeden gönderir; onu alıcı çözer: OnAir hiçbir şeyi çözmez. Yalnızca bit akışı kabul eden aygıtlarla çalışır; dizüstü bilgisayarın kendi hoparlörleri bunu alamaz. Henüz gerçek donanımda test edilmedi. Ses seviyesi bunun yerine alıcıda ayarlanır.
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir SDR decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Dolby Digital ve Dolby Digital Plus'ı (Dolby Atmos ile birlikte) HDMI ya da optik üzerinden bir AV alıcısına ya da ses çubuğuna değiştirmeden gönderir; onu alıcı çözer: OnAir SDR hiçbir şeyi çözmez. Yalnızca bit akışı kabul eden aygıtlarla çalışır; dizüstü bilgisayarın kendi hoparlörleri bunu alamaz. Henüz gerçek donanımda test edilmedi. Ses seviyesi bunun yerine alıcıda ayarlanır.
 Output device	Çıkış aygıtı
 The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	Kendi Ses penceresinde kendi aygıtını seçmemiş her kip için ses çıkışı. Varsayılan: sistemin.
 Audio AGC for new modes	Yeni kipler için ses AGC'si
@@ -4566,7 +4566,7 @@ Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; de
 Data folder	Veri klasörü
 Where recordings, layouts and settings live.	Kayıtların, düzenlerin ve ayarların bulunduğu yer.
 IQ file name	IQ dosya adı
-Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Belirteçler: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Boşsa: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. OnAir dosyayı geri okuyabilsin diye {freq}MHz ve {rate}Msps'i koruyun.
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir SDR can read the file back.	Belirteçler: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Boşsa: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. OnAir SDR dosyayı geri okuyabilsin diye {freq}MHz ve {rate}Msps'i koruyun.
 Split IQ recordings every (MB)	IQ kayıtlarını her (MB) bölün
 Starts a new file when one reaches this size. 0: one file.	Bir dosya bu boyuta ulaşınca yeni dosya başlatır. 0: tek dosya.
 Stop recording below free space (MB)	Boş alan şu değerin altına düşünce kaydı durdur (MB)
@@ -4614,8 +4614,8 @@ Mouse wheel changes sliders	Fare tekerleği kaydırıcıları değiştirir
 On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	Açık (varsayılan): kaydırıcının üstündeki tekerlek değerini değiştirir. Kapalı: tekerlek bunun yerine paneli kaydırır, kaydırıcılar yalnızca sürükleme, tıklama ya da klavyeyle değişir.
 System notifications	Sistem bildirimleri
 Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	Uyarılar (izleme listeleri, otomasyonlar, geçiş hatırlatıcıları) sistemin bildirim merkezine de gider.
-Banner in OnAir	OnAir'da afiş
-Alerts show a banner at the top of the OnAir window.	Uyarılar OnAir penceresinin üstünde bir afiş gösterir.
+Banner in OnAir SDR	OnAir SDR'da afiş
+Alerts show a banner at the top of the OnAir SDR window.	Uyarılar OnAir SDR penceresinin üstünde bir afiş gösterir.
 Banner time (seconds)	Afiş süresi (saniye)
 How long the banner stays.	Afişin ne kadar kaldığı.
 Alert sounds	Uyarı sesleri
@@ -4649,7 +4649,7 @@ When the tiles take more room, the ones used longest ago are deleted.	Döşemele
 Map badges	Harita rozetleri
 Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	GitHub ile oturum açın ve canlı haritaya paylaştıklarınızla rozet kazanın (Sunucu > Rozetler). Oturum açıp Rozet kazan'ı açana kadar kapalıdır; profiliniz ve liderlik tablosu map.on-air.dev adresindedir.
 Keep map tiles between runs	Harita döşemelerini çalıştırmalar arasında tut
-Off: the tiles of a session are deleted when OnAir ends.	Kapalı: bir oturumun döşemeleri OnAir kapanınca silinir.
+Off: the tiles of a session are deleted when OnAir SDR ends.	Kapalı: bir oturumun döşemeleri OnAir SDR kapanınca silinir.
 Streamer mode	Yayıncı kipi
 Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	Yayın yaparken ya da paylaşırken özel ayrıntıları ekrandan uzak tutar. Aşağıdaki anahtarlar hangilerinin olduğunu söyler. Ayrıca Dosya > Yayıncı kipi; açıkken durum satırında bir not kalır.
 Hide my location	Konumumu gizle
@@ -4663,7 +4663,7 @@ The data folder path is not shown in Settings.	Veri klasörünün yolu Ayarlar'd
 What leaves this computer	Bu bilgisayardan neler çıkar
 The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	Güncelleme denetimi (açıkken) api.github.com'a ya da aynanıza, User-Agent: OnAir/<sürüm> başlığıyla tek bir HTTPS isteği gönderir. Bu nedenle GitHub IP adresinizi ve uygulama sürümünü görür, başka hiçbir şeyi görmez. Eklenti Mağazası (Görünüm > Eklentiler > Mağaza) yalnızca Yenile'ye bastığınızda, bir eklentinin sayfasını açtığınızda ya da bir eklenti kurduğunuzda kayıt defterine ulaşır: User-Agent: OnAir-Store/<sürüm> başlığıyla kayıt defteri adresine HTTPS istekleri; bu sunucu IP adresinizi ve uygulama sürümünü görür, başka hiçbir şeyi görmez. İstasyonunuzu harita sunucusuna göndermek ve Discord durumu isteğe bağlıdır ve siz açana kadar kapalıdır. HFDL canlı yer istasyonu listesi (aşağıda) siz açana kadar kapalıdır.
 Casting to a TV or speaker	TV ya da hoparlöre yayınlama
-OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir, TV, hoparlör ve Chromecast'leri yalnızca Yayın listesinde Aygıtları bul'a bastığınızda ağınızda arar: yerel ağınıza tek bir arama paketi (SSDP ya da mDNS) gider, internete asla gitmez. Yayın, çalan servisi bu bilgisayardan kendi ağınızdaki o aygıta, gizli anahtarlı bir adresle gönderir; hiçbir şey yüklenmez.
+OnAir SDR looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir SDR, TV, hoparlör ve Chromecast'leri yalnızca Yayın listesinde Aygıtları bul'a bastığınızda ağınızda arar: yerel ağınıza tek bir arama paketi (SSDP ya da mDNS) gider, internete asla gitmez. Yayın, çalan servisi bu bilgisayardan kendi ağınızdaki o aygıta, gizli anahtarlı bir adresle gönderir; hiçbir şey yüklenmez.
 Fetch online map tiles	Çevrimiçi harita döşemelerini getir
 The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.	Harita ekranları OpenStreetMap döşemelerini (ya da kendi döşeme sunucunuzunkini) yükler. Yalnızca döşeme numaraları gönderilir; sunucu IP adresinizi ve alanı görür. Kapalı: yalnızca çevrimdışı haritalar.
 HFDL: live ground-station list (hfdl.observer)	HFDL: canlı yer istasyonu listesi (hfdl.observer)
@@ -4690,15 +4690,15 @@ Save every setting of this window and the keys under a name, switch between them
 Verbose logging	Ayrıntılı günlük
 USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	Günlükte USB aktarım sayıları, veri hızları, tıkanma yeniden başlatmaları ve kare süreleri. Hata raporları için.
 FFmpeg libraries	FFmpeg kitaplıkları
-Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Paketli (varsayılan): OnAir'ın içindeki FFmpeg. Harici klasör: kendi FFmpeg derlemeniz (paylaşılan libavcodec, libavutil; ör. yazılım kodekli resmi bir derleme), çalışma anında FFmpeg yükleyen isteğe bağlı eklentiler tarafından kullanılır (AC-4, AVS+). OnAir ek kodek göndermez ve indirmez; TV, DAB ve DRM kod çözücüleri paketli FFmpeg'i kullanmaya devam eder.
+Bundled (default): the FFmpeg inside OnAir SDR. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir SDR ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Paketli (varsayılan): OnAir SDR'ın içindeki FFmpeg. Harici klasör: kendi FFmpeg derlemeniz (paylaşılan libavcodec, libavutil; ör. yazılım kodekli resmi bir derleme), çalışma anında FFmpeg yükleyen isteğe bağlı eklentiler tarafından kullanılır (AC-4, AVS+). OnAir SDR ek kodek göndermez ve indirmez; TV, DAB ve DRM kod çözücüleri paketli FFmpeg'i kullanmaya devam eder.
 Optional libraries and codecs	İsteğe bağlı kitaplıklar ve kodekler
-Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	OnAir'ın çalışma anında yüklediği ve kendisinin göndermediği her kitaplık (MP3, AAC, ses kodekleri, radyo sürücüleri); bulundu ya da eksik, koyulacağı klasör ve resmi kaynak ile.
+Every library OnAir SDR loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	OnAir SDR'ın çalışma anında yüklediği ve kendisinin göndermediği her kitaplık (MP3, AAC, ses kodekleri, radyo sürücüleri); bulundu ya da eksik, koyulacağı klasör ve resmi kaynak ile.
 Log SDRconnect websocket traffic	SDRconnect websocket trafiğini günlüğe kaydet
-Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	OnAir'ın SDRconnect'e (nRSP-ST) gönderdiği ve ondan aldığı her iletiyi, zaman damgasıyla veri klasöründeki sdrconnect-ws.log dosyasına yazar. Hata raporları için. IQ verisi günlüğe yazılmaz.
+Write every message OnAir SDR sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	OnAir SDR'ın SDRconnect'e (nRSP-ST) gönderdiği ve ondan aldığı her iletiyi, zaman damgasıyla veri klasöründeki sdrconnect-ws.log dosyasına yazar. Hata raporları için. IQ verisi günlüğe yazılmaz.
 Receiver on its own thread	Alıcı kendi iş parçacığında
 At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	Yüksek örnekleme hızlarında alıcı, ön uçun arkasında ikinci bir işlemci çekirdeğinde çalışır; böylece hızlı bir bilgisayar daha fazlasına yetişir. Otomatik: 4 veya daha fazla çekirdeği olan bir bilgisayarda 4 Msps'den itibaren, Düşük güç modunda değil. Sonuçlar aynıdır; bir sonraki Başlat'ta geçerli olur.
 Decoding threads (-1 = automatic)	Kodçözme iş parçacıkları (-1 = otomatik)
-How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	Kod çözücülerin kaç işçi iş parçacığı kullanacağı, 0 ile 64 arası. -1, OnAir'ın işlemci çekirdek sayısına göre seçmesini sağlar. Daha düşük bir sayı diğer programlar için çekirdek bırakır; bir sonraki başlatmada geçerli olur. DECT2_THREADS ortam değişkeni yine öncelikli olur.
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir SDR choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	Kod çözücülerin kaç işçi iş parçacığı kullanacağı, 0 ile 64 arası. -1, OnAir SDR'ın işlemci çekirdek sayısına göre seçmesini sağlar. Daha düşük bir sayı diğer programlar için çekirdek bırakır; bir sonraki başlatmada geçerli olur. DECT2_THREADS ortam değişkeni yine öncelikli olur.
 MIDI controller	MIDI denetleyici
 MIDI port	MIDI bağlantı noktası
 Part of the port's name. Empty uses the first MIDI input.	Bağlantı noktası adının bir parçası. Boşsa ilk MIDI girişi kullanılır.
@@ -4825,7 +4825,7 @@ no elevation files (add them in Propagation, Terrain): worked out over sea level
 Theoretical range (terrain horizon)	Kuramsal menzil (arazi ufku)
 Show on the map##hz	Haritada göster##hz
 Import upintheair.json...##hz	upintheair.json içe aktar...##hz
-The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.	Panoramanız için heywhatsthat.com'un ürettiği dosya (tar1090 menzil çizgisi). Tarayıcınızdan indirin; OnAir yalnızca okur.
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir SDR only reads it.	Panoramanız için heywhatsthat.com'un ürettiği dosya (tar1090 menzil çizgisi). Tarayıcınızdan indirin; OnAir SDR yalnızca okur.
 Work out from elevation files##hz	Yükseklik dosyalarından hesapla##hz
 From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.	Yayılım aracına eklediğiniz SRTM / GeoTIFF dosyalarından, anten konumunda, 10 000, 20 000 ve 40 000 ft için.
 Antenna above ground (m)##hz	Anten zeminin üzerinde (m)##hz
@@ -5216,20 +5216,20 @@ Could not reach the map server	Harita sunucusuna ulaşılamadı
 Sign in with GitHub first.	Önce GitHub ile oturum açın.
 The map server did not save it	Harita sunucusu kaydetmedi
 Saved.	Kaydedildi.
-GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	GitHub oturumu OnAir eklenti pazarı üzerinden yapılır; bu derlemede henüz kurulu değil.
+GitHub sign-in goes through the OnAir SDR plugin marketplace, which is not set up in this build yet.	GitHub oturumu OnAir SDR eklenti pazarı üzerinden yapılır; bu derlemede henüz kurulu değil.
 Sign-in cancelled.	Oturum açma iptal edildi.
 The code expired. Press Sign in with GitHub again.	Kodun süresi doldu. GitHub ile oturum aç'a yeniden basın.
 Signed in as	Şu hesapla oturum açıldı:
 The sign-in was refused on GitHub.	Oturum açma GitHub'da reddedildi.
 Signed in with GitHub as	GitHub ile şu hesapla oturum açıldı:
 Sign out##badges	Oturumu kapat##badges
-Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Harita rozetleri ve eklenti pazarı için OnAir'in GitHub oturumunu kapatır (tek oturum ikisine de hizmet eder).
+Signs OnAir SDR out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Harita rozetleri ve eklenti pazarı için OnAir SDR'in GitHub oturumunu kapatır (tek oturum ikisine de hizmet eder).
 Asking GitHub for a code...	GitHub'dan kod isteniyor...
 Open GitHub, sign in there and enter this code:	GitHub'ı açın, orada oturum açın ve bu kodu girin:
 Open GitHub##badges	GitHub'ı aç##badges
 Copy code##badges	Kodu kopyala##badges
 Cancel##badgesignin	İptal##badgesignin
-Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Canlı haritaya paylaştıklarınız için rozet kazanmak ve isterseniz bunları herkese açık profilde göstermek için GitHub ile oturum açın. OnAir, github.com'a girdiğiniz bir kod gösterir; OnAir parolanızı hiçbir zaman görmez ve bir GitHub belirteci tutmaz. Eklenti pazarı da aynı oturumu kullanır.
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir SDR shows a code that you enter on github.com; OnAir SDR never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Canlı haritaya paylaştıklarınız için rozet kazanmak ve isterseniz bunları herkese açık profilde göstermek için GitHub ile oturum açın. OnAir SDR, github.com'a girdiğiniz bir kod gösterir; OnAir SDR parolanızı hiçbir zaman görmez ve bir GitHub belirteci tutmaz. Eklenti pazarı da aynı oturumu kullanır.
 Sign in with GitHub##badges	GitHub ile oturum aç##badges
 Badge earned	Rozet kazanıldı
 View##badgetoast	Görüntüle##badgetoast
@@ -5237,7 +5237,7 @@ Badges...##mapbadges	Rozetler...##mapbadges
 Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	Canlı haritaya paylaştıklarınız için GitHub ile oturum açıp rozet kazanın; profiliniz ve sıralama tablosu map.on-air.dev üzerindedir.
 Badges	Rozetler
 Earn badges	Rozet kazan
-Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	Harita gönderileriniz OnAir oturumunuzu taşır ve harita paylaştıklarınızı istatistik ve rozetler için sayar. Kapalı: gönderiler önceki gibi anonimdir.
+Your map posts carry your OnAir SDR sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	Harita gönderileriniz OnAir SDR oturumunuzu taşır ve harita paylaştıklarınızı istatistik ve rozetler için sayar. Kapalı: gönderiler önceki gibi anonimdir.
 Public profile and leaderboard	Herkese açık profil ve sıralama tablosu
 Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	Rozetlerinizi ve istatistiklerinizi map.on-air.dev/u/<GitHub giriş adınız> adresinde gösterir, sıralama tablosunda sizi listeler ve en iyi rozetinizi harita adınızın yanına koyar. Kapalı: yalnızca siz görebilirsiniz.
 Use my area for range badges	Menzil rozetleri için bölgemi kullan
@@ -5321,7 +5321,7 @@ Only one receiver plays its sound at a time	Aynı anda yalnızca bir alıcı ses
 Demodulator blocks mixed in	Karıştırılmış demodülatör blokları
 local	yerel
 Local time	Yerel saat
-No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Bu blok için alıcı yok: OnAir en fazla dört çalıştırır. Başka bir Radyo kaynağı bloğunu kaldırın ya da bir alıcıyı kapatın.
+No receiver for this block: OnAir SDR runs four at most. Remove another Radio source block, or close a receiver.	Bu blok için alıcı yok: OnAir SDR en fazla dört çalıştırır. Başka bir Radyo kaynağı bloğunu kaldırın ya da bir alıcıyı kapatın.
 Resume	Devam et
 Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	Duraklatıldı: kaynağın kod çözücüsü durur (aynı frekansta Genel alıcıyı çalıştırır), diğer bloklar çalışmaya devam eder
 Paused.	Duraklatıldı.
@@ -5454,7 +5454,7 @@ Shift (Hz, 0 = automatic)	Kayma (Hz, 0 = otomatik)
 The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	Hazır codec dosyalarının Dropbox bağlantısı Discord'da paylaşıldı: sisteminize uygun dosyaları indirin, codecs klasörüne koyun ve Yeniden bak'a basın.
 Look again##wizcodecs	Yeniden bak##wizcodecs
 Copy build command##wizcodecs	Derleme komutunu kopyala##wizcodecs
-Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Eklediğinizde OnAir'in kullanabileceği kitaplıklar. Dosyayı codecs klasörüne koyun; güncellemelerde kalır. Her birini yalnızca aşağıdaki resmi sayfasından alın: resmi olmayan bir siteden gelen bir DLL kötü amaçlı yazılım olabilir.
+Libraries OnAir SDR can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Eklediğinizde OnAir SDR'in kullanabileceği kitaplıklar. Dosyayı codecs klasörüne koyun; güncellemelerde kalır. Her birini yalnızca aşağıdaki resmi sayfasından alın: resmi olmayan bir siteden gelen bir DLL kötü amaçlı yazılım olabilir.
 File names	Dosya adları
 Put it in	Şuraya koyun
 Official source	Resmi kaynak
@@ -5714,7 +5714,7 @@ no position known yet for the transmitters heard: the reasons are below the map	
 What you can do:	Yapabilecekleriniz:
 qt-dab's transmitter list was found on this computer:	qt-dab'ın verici listesi bu bilgisayarda bulundu:
 use it	kullan
-FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	FMLIST verisi, kişisel kullanım için: OnAir onu olduğu yerde okur, hiçbir zaman kopyalamaz, dışa aktarmaz ya da paylaşmaz.
+FMLIST's data, for personal use: OnAir SDR reads it where it is and never copies, exports or shares it.	FMLIST verisi, kişisel kullanım için: OnAir SDR onu olduğu yerde okur, hiçbir zaman kopyalamaz, dışa aktarmaz ya da paylaşmaz.
 Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	Bir verici listeniz var mı (qt-dab'ın .txdata.tii dosyası ya da bir CSV)? Aşağıdaki "listeyi içe aktar..."
 Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	Bir vericinin nerede olduğunu biliyor musunuz? Kendi listenize ekleyin ("duyulanları dışa aktar", doldurun, "listeyi içe aktar..."), ya da satırındaki "paylaş..." ile herkesle paylaşın (isteğe bağlı).
 from your own file	kendi dosyanızdan
@@ -5848,7 +5848,7 @@ no file yet	henüz dosya yok
 Files	Dosyalar
 Announcement channel	Duyuru kanalı
 no session yet	henüz oturum yok
-Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Bazı oturumlar ROUTE kullanır. OnAir bunları listeler ama henüz almaz.
+Some sessions use ROUTE. OnAir SDR lists them but does not receive them yet.	Bazı oturumlar ROUTE kullanır. OnAir SDR bunları listeler ama henüz almaz.
 DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: DVB-S2 uydu taşıyıcısı üzerinden gönderilen internet verisi. Taşıyıcıyı ayar çubuğunda belirleyin.
 no services yet	henüz hizmet yok
 symbol rate	sembol hızı
@@ -5909,7 +5909,7 @@ Download from Open Repeater	Open Repeater'dan indir
 Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	Konumunuzun 300 km çevresindeki tekrarlayıcıları, kendi API anahtarınızla (ücretsiz hesap, günde 30 istek) openrepeater.org'dan (CC0 verisi) indirir ve bir kopyasını bu bilgisayarda tutar. Konumunuz (Görünüm > Harita) ve aşağıdaki anahtar gerekir.
 Open Repeater API key	Open Repeater API anahtarı
 Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Tekrarlayıcı verisi: Open Repeater (openrepeater.org), CC0. Anahtarınız ve liste bu bilgisayarda kalır; hiçbiri pakete eklenmez.
-OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir bir tekrarlayıcı listesiyle gelmez. Kendi ücretsiz API anahtarınızla Open Repeater'dan indirin ya da kullandığınız bir tekrarlayıcı dizininden CSV dışa aktarıp (çıkış frekansı ve konum sütunları) buraya içe aktarın. Bu bilgisayarda kalır.
+OnAir SDR ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir SDR bir tekrarlayıcı listesiyle gelmez. Kendi ücretsiz API anahtarınızla Open Repeater'dan indirin ya da kullandığınız bir tekrarlayıcı dizininden CSV dışa aktarıp (çıkış frekansı ve konum sütunları) buraya içe aktarın. Bu bilgisayarda kalır.
 Set your position (View > Map) to see the ones near you.	Yakınınızdakileri görmek için konumunuzu ayarlayın (Görünüm > Harita).
 None within 300 km in this list.	Bu listede 300 km içinde yok.
 Call	Çağrı
@@ -6041,7 +6041,7 @@ Retries (0-15)	Yeniden deneme sayısı (0-15)
 Payload length (0 = dynamic, 1-32)	Yük uzunluğu (0 = dinamik, 1-32)
 Power	Güç
 Promiscuous (find unknown addresses)	Karışık mod (bilinmeyen adresleri bul)
-The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	Çip 2 baytlık bir adrese ve CRC olmadan ayarlanır; ham baytlar OnAir tarafından çerçeveler için taranır. SDR modundan çok daha az görür: yalnızca çipin eşleştiricisinin geçirdiği çerçeveler.
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir SDR. Sees much less than the SDR mode: only frames the chip's matcher lets through.	Çip 2 baytlık bir adrese ve CRC olmadan ayarlanır; ham baytlar OnAir SDR tarafından çerçeveler için taranır. SDR modundan çok daha az görür: yalnızca çipin eşleştiricisinin geçirdiği çerçeveler.
 Channel (0 = hop)	Kanal (0 = atla)
 Hop time (ms)	Atlama süresi (ms)
 Channels (bit mask 37/38/39)	Kanallar (bit maskesi 37/38/39)
@@ -6337,7 +6337,7 @@ How long each blank lasts after a click: as short as removes the click	Her sustu
 Drag on spectrum	Spektrumda sürükle
 Tune (like SDR++)	Ayarla (SDR++ gibi)
 Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Orada ayarlamak için basın ve ayarlamayı sürdürmek için sürükleyin (Shift ya da Ctrl: ince adımlar). Frekans ölçeğini sürükleyin, sağ ya da orta tuşla sürükleyin ya da kaydırmak için ölçeğin üzerinde tekerleği çevirin.
-Pan (old OnAir)	Kaydır (eski OnAir)
+Pan (old OnAir SDR)	Kaydır (eski OnAir SDR)
 Spectrum click (a pan past the band retunes the radio)	Spektrum tıklaması (banttan öteye kaydırma radyoyu yeniden ayarlar)
 Retune radio	Radyoyu yeniden ayarla
 Move the radio to the clicked frequency (the usual behaviour)	Radyoyu tıklanan frekansa taşır (olağan davranış)
@@ -6471,7 +6471,7 @@ Focus RX here	Burada RX odağı
 Set RX here	RX'i buraya ayarla
 ARMED: click to disarm	HAZIR: devre dışı bırakmak için tıklayın
 Arm TX	TX'i hazırla
-Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	Bu hazır değilse hiçbir şey gönderilmez. Lisans yoksa ya da amatör bantların dışındaysa OnAir sizi uyarır ve yine de gönderir: sorumluluk sizindir.
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir SDR warns you and still sends: you are responsible.	Bu hazır değilse hiçbir şey gönderilmez. Lisans yoksa ya da amatör bantların dışındaysa OnAir SDR sizi uyarır ve yine de gönderir: sorumluluk sizindir.
 Halt TX	TX'i durdur
 Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber bir resimdir: alıcının Hellschreiber görünümüne bakın.
 Callsigns heard (click to work):	Duyulan çağrı işaretleri (çalışmak için tıklayın):
@@ -6552,15 +6552,15 @@ Your callsign and your grid locator go into every message and every log entry.	�
 From my position: 	Konumumdan: 
 That does not look like a callsign.	Bu bir çağrı işaretine benzemiyor.
 Callsign of	Çağrı işareti sahibi
-OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir, Arm düğmesine bastıktan sonra yayın yapar. Lisans ayarlı değilse veya sinyal bir amatör bantta ya da ülkenizin planının dışındaysa uyarır, ama kararı size bırakır: yayın yapmaya izniniz olmasından siz sorumlusunuz. Kendi lisans sınıfınız ve bant planınıza uymak sizin sorumluluğunuzdadır.
-You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	Donanımınızdan da siz sorumlusunuz: çıkışı aşırı sürmek veya uzun görev döngüsü telsizi bozabilir. Yayın yaparken ve sonrasında 10 dakika boyunca OnAir harita sunucusuna hiçbir şey yüklenmez.
+OnAir SDR transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir SDR, Arm düğmesine bastıktan sonra yayın yapar. Lisans ayarlı değilse veya sinyal bir amatör bantta ya da ülkenizin planının dışındaysa uyarır, ama kararı size bırakır: yayın yapmaya izniniz olmasından siz sorumlusunuz. Kendi lisans sınıfınız ve bant planınıza uymak sizin sorumluluğunuzdadır.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir SDR map server.	Donanımınızdan da siz sorumlusunuz: çıkışı aşırı sürmek veya uzun görev döngüsü telsizi bozabilir. Yayın yaparken ve sonrasında 10 dakika boyunca OnAir SDR harita sunucusuna hiçbir şey yüklenmez.
 Licence class	Lisans sınıfı
 choose or type	seçin veya yazın
 Use the region of my grid	Grid'imin bölgesini kullan
 The band bar warns when the dial is outside your region's band.	Kadran bölgenizin bandının dışındaysa bant çubuğu uyarır.
 I hold an amateur licence for this callsign and will follow its rules	Bu çağrı işareti için amatör lisansım var ve kurallarına uyacağım
-Without it OnAir warns you when you transmit: you are responsible for being allowed to.	Bu olmadan OnAir yayın yaptığınızda sizi uyarır: buna izniniz olduğundan siz sorumlusunuz.
-Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	Günlüğe (TX_PWR) yazılır ve size gösterilir; OnAir telsizin gücünü ayarlamaz.
+Without it OnAir SDR warns you when you transmit: you are responsible for being allowed to.	Bu olmadan OnAir SDR yayın yaptığınızda sizi uyarır: buna izniniz olduğundan siz sorumlusunuz.
+Written into the log (TX_PWR) and shown to you; OnAir SDR does not set the rig's power.	Günlüğe (TX_PWR) yazılır ve size gösterilir; OnAir SDR telsizin gücünü ayarlamaz.
 Callsign lookup (optional)	Çağrı işareti sorgusu (isteğe bağlı)
 PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: Hamlib telsizi verici anahtarını CAT üzerinden çalıştırır; yoksa VOX kullanılır (telsiz sesten açar). Ses çıkışı telsizi besleyen ses kartıdır. Alınan ses, araç çubuğunda seçilen radyo kaynağından gelir (bir SDR veya telsizin ses kartı).
 Start with a low level and raise it until the rig shows a little power and no ALC.	Düşük seviyeyle başlayın ve telsiz az güç ve ALC göstermeyene kadar yükseltin.
@@ -6576,9 +6576,9 @@ dBm = dBFS +	dBm = dBFS +
 Usual	Olağan
 Back to the usual frequency of this mode on this band (forgets the remembered one).	Bu bantta bu modun olağan frekansına döner (hatırlanan frekansı unutur).
 More modes	Diğer modlar
-Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	OnAir'in çözdüğü diğer tüm amatör modlar (JS8Call, SSTV, sayısal ses, paket, SSB / AM / FM) kendi ekranını açar. Günlüğünüz, callbook'unuz ve spotlarınız Ham görünümünde kalır.
+Every other amateur mode OnAir SDR decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	OnAir SDR'in çözdüğü diğer tüm amatör modlar (JS8Call, SSTV, sayısal ses, paket, SSB / AM / FM) kendi ekranını açar. Günlüğünüz, callbook'unuz ve spotlarınız Ham görünümünde kalır.
 Spot sources (off by default)	Spot kaynakları (varsayılan olarak kapalı)
-Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Gizlilik: bir DX kümesi ve Reverse Beacon Network çağrı işaretinizi isteyen telnet sunucularıdır; OnAir yalnızca bunu gönderir. POTA ve SOTA spotları genel sayfalarından okunur; sizinle ilgili hiçbir şey gönderilmez. PSK Reporter'a çağrı işaretinizi duyan istasyonlar sorulur (çağrı işareti istekte yer alır). Kapalıyken hiçbir şey çalışmaz.
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir SDR sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Gizlilik: bir DX kümesi ve Reverse Beacon Network çağrı işaretinizi isteyen telnet sunucularıdır; OnAir SDR yalnızca bunu gönderir. POTA ve SOTA spotları genel sayfalarından okunur; sizinle ilgili hiçbir şey gönderilmez. PSK Reporter'a çağrı işaretinizi duyan istasyonlar sorulur (çağrı işareti istekte yer alır). Kapalıyken hiçbir şey çalışmaz.
 DX cluster	DX kümesi
 cluster host	küme sunucusu
 RBN (CW, RTTY)	RBN (CW, RTTY)
@@ -6611,12 +6611,12 @@ Start the activation	Aktivasyonu başlat
 activated	aktive edildi
 QSOs still needed today	bugün hâlâ gereken QSO'lar
 Export the POTA file for 	POTA dosyasını dışa aktar: 
-Upload the file at pota.app yourself; OnAir does not send it.	Dosyayı pota.app'e kendiniz yükleyin; OnAir göndermez.
+Upload the file at pota.app yourself; OnAir SDR does not send it.	Dosyayı pota.app'e kendiniz yükleyin; OnAir SDR göndermez.
 Export the SOTA CSV	SOTA CSV'yi dışa aktar
 Hunting	Avlanma
 Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	POTA / SOTA spotlarından seçilen istasyonlar; referansları QSO ile birlikte günlüğe yazılır.
 Clear the list	Listeyi temizle
-Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	İsteğe bağlı. QRZ.com (XML aboneliği) veya HamQTH hesabıyla OnAir, çalıştığınız istasyonun adını, QTH'ını ve grid'ini sorgular. Kullanıcı adınız ve parolanız bu bilgisayardaki OnAir ayarlarında kalır ve yalnızca o hizmete, HTTPS üzerinden, istek gövdesinde gönderilir. Kapalıyken yalnızca önbellek ve kendi günlüğünüz kullanılır.
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir SDR looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir SDR's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	İsteğe bağlı. QRZ.com (XML aboneliği) veya HamQTH hesabıyla OnAir SDR, çalıştığınız istasyonun adını, QTH'ını ve grid'ini sorgular. Kullanıcı adınız ve parolanız bu bilgisayardaki OnAir SDR ayarlarında kalır ve yalnızca o hizmete, HTTPS üzerinden, istek gövdesinde gönderilir. Kapalıyken yalnızca önbellek ve kendi günlüğünüz kullanılır.
 Online lookup	Çevrimiçi sorgu
 User	Kullanıcı
 Calls in the cache:	Önbellekteki çağrılar:
@@ -6637,7 +6637,7 @@ Import Cabrillo	Cabrillo içe aktar
 QSL confirmations from a downloaded ADIF file:	İndirilmiş ADIF dosyasından QSL onayları:
 Back up the log now	Günlüğü şimdi yedekle
 backups (one a day, the last 30 kept) in	yedekler (günde bir, son 30 tutulur) konumu:
-OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir LoTW sertifikanızı tutmaz. TQSL kuruluysa, OnAir henüz gönderilmemiş QSO'ları bir dosyaya yazar ve TQSL'den imzalayıp yüklemesini ister; TQSL kendi sertifikanızı ve istasyon konumunuzu kullanır.
+OnAir SDR does not hold your LoTW certificate. With TQSL installed, OnAir SDR writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir SDR LoTW sertifikanızı tutmaz. TQSL kuruluysa, OnAir SDR henüz gönderilmemiş QSO'ları bir dosyaya yazar ve TQSL'den imzalayıp yüklemesini ister; TQSL kendi sertifikanızı ve istasyon konumunuzu kullanır.
 TQSL program	TQSL programı
 Station location	İstasyon konumu
 Sign and upload with TQSL	TQSL ile imzala ve yükle
@@ -6665,7 +6665,7 @@ Audio level into the rig. Set it so the rig shows no ALC action and the power st
 Split (fake it)	Split (taklit)
 Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	CAT telsizli slot modları: her yayında telsizin kadranı 500 Hz adımlarla kayar, böylece sesiniz 1500 ile 2000 Hz arasında kalır (daha temiz, geçiş bandında harmonik yok) ve sonra geri döner. RF frekansı aynı kalır.
 Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	Hemen durdurur: yayın kesilir, PTT bırakılır, QSO ve işaret durdurulur, TX devre dışı kalır (Esc)
-Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Bu arm edilmediği sürece hiçbir şey gönderilmez. Lisans yoksa, amatör bantların dışında veya ülkenizin planının dışında OnAir uyarır ve yine de gönderir: sorumluluk sizindir. Durdurduğunuzda veya bekçi tetiklendiğinde yeniden devre dışı kalır.
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir SDR warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Bu arm edilmediği sürece hiçbir şey gönderilmez. Lisans yoksa, amatör bantların dışında veya ülkenizin planının dışında OnAir SDR uyarır ve yine de gönderir: sorumluluk sizindir. Durdurduğunuzda veya bekçi tetiklendiğinde yeniden devre dışı kalır.
 Hold TX frequency: calling a station does not move your TX frequency to theirs.	TX frekansını tut: bir istasyonu çağırmak TX frekansınızı onunkine taşımaz.
 Auto-seq	Otomatik sıra
 Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	CQ'nuza veya çağrınıza gelen yanıtları kendi başına yanıtlar: rapor, R-rapor, RR73, 73.
@@ -6802,7 +6802,7 @@ no band on this hour	bu saatte bant yok
 now 	şimdi 
 Band hopping##hfhop	Bant atlama##hfhop
 Hop bands every 2 minutes	Bantları 2 dakikada bir atla
-For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	Tek bir dar telsiz için: her 2 dakikalık slotun başında kadran, bu UTC saati için açık olan sonraki banda geçer. Telsiz OnAir'in kontrolündeyken takip eder.
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir SDR's control.	Tek bir dar telsiz için: her 2 dakikalık slotun başında kadran, bu UTC saati için açık olan sonraki banda geçer. Telsiz OnAir SDR'in kontrolündeyken takip eder.
 Coordinated (the same band as other stations)	Koordineli (diğer istasyonlarla aynı bant)
 The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	WSJT-X'in koordineli atlaması gibi, saatten itibaren her 2 dakikalık slota bir bant düşen 20 dakikalık döngü: 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m. Kapattığınız bir bant slotunu bir sonrakine verir. Kendi frekanslarınız bu döngünün parçası değildir: bu açıkken yalnızca standart bantların hiçbiri işaretli olmayan bir saatte kullanılır; sırayla oralara atlamak için kapatın.
 copy down	aşağı kopyala
@@ -6916,7 +6916,7 @@ Satellite passes	Uydu geçişleri
 Time signals	Zaman sinyalleri
 Receiver status	Alıcı durumu
 Publish to an MQTT broker	Bir MQTT sunucusuna yayımla
-OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir yalnızca burada yazdığınız sunucuya bağlanır ve yalnızca bu işaretliyken. Varsayılan sunucu yoktur.
+OnAir SDR connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir SDR yalnızca burada yazdığınız sunucuya bağlanır ve yalnızca bu işaretliyken. Varsayılan sunucu yoktur.
 Broker address	Sunucu adresi
 e.g. 192.168.1.20 or broker.example.org	ör. 192.168.1.20 veya broker.example.org
 Port##mqtt	Port##mqtt
@@ -6941,7 +6941,7 @@ a path in a folder you can write to	yazabildiğiniz bir klasörde bir yol
 Rotate at (MB, 0 = never)	Şu boyutta döndür (MB, 0 = asla)
 Send a test message##web	Test mesajı gönder##web
 Save decoded messages to files	Çözümlenen mesajları dosyalara kaydet
-Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	OnAir'in her modda çözdüğü her mesaj, aşağıdaki klasördeki bir dosyaya eklenir: mod başına günde bir dosya (ör. onair-Inmarsat-C-2026-10-31.jsonl). Her kayıtta UTC saati, mod, gönderen / kimlik, frekans, sinyal kalitesi ve çözülen tüm alanlarla mesaj metni bulunur.
+Every message OnAir SDR decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	OnAir SDR'in her modda çözdüğü her mesaj, aşağıdaki klasördeki bir dosyaya eklenir: mod başına günde bir dosya (ör. onair-Inmarsat-C-2026-10-31.jsonl). Her kayıtta UTC saati, mod, gönderen / kimlik, frekans, sinyal kalitesi ve çözülen tüm alanlarla mesaj metni bulunur.
 a folder you can write to	yazabileceğiniz bir klasör
 Use the default	Varsayılanı kullan
 This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	Bu, mesaj veritabanından ve ağ üzerinden gönderen, dosya yazmayan UDP çıkışından (Ayarlar > Sunucu) ayrıdır.
@@ -6950,25 +6950,25 @@ At most this many events per second (0 = no limit)	Saniyede en fazla bu kadar ol
 Saved messages	Kaydedilen mesajlar
 Dropped (queue full):	Düşürülen (kuyruk dolu):
 over the rate limit:	hız sınırının üzerinde:
-The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	Parola ve belirteçler veri klasörünüzdeki entegrasyonlar klasöründe saklanır (yalnızca sizin okuyabileceğiniz). Asla bir günlüğe, bir mesaja veya bu pencereye konmaz. Bu pencereyle OnAir haritasına hiçbir şey gönderilmez.
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir SDR map by this window.	Parola ve belirteçler veri klasörünüzdeki entegrasyonlar klasöründe saklanır (yalnızca sizin okuyabileceğiniz). Asla bir günlüğe, bir mesaja veya bu pencereye konmaz. Bu pencereyle OnAir SDR haritasına hiçbir şey gönderilmez.
 Integrations	Entegrasyonlar
-Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	OnAir'in çözdüklerini diğer programlara gönderin: MQTT (Home Assistant, Node-RED ...), bir webhook veya bir dosya. Siz işaretleyip adresi yazana kadar her şey kapalıdır.
+Send what OnAir SDR decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	OnAir SDR'in çözdüklerini diğer programlara gönderin: MQTT (Home Assistant, Node-RED ...), bir webhook veya bir dosya. Siz işaretleyip adresi yazana kadar her şey kapalıdır.
 Save messages	Mesajları kaydet
 MQTT	MQTT
 Webhook and file	Webhook ve dosya
 NOW	ŞİMDİ
 NEXT	SONRAKİ
 no programme information for this channel in the guide	rehberde bu kanal için program bilgisi yok
-OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir internet üzerinden yayınlanan televizyonu oynatır. Hiçbir kanalla gelmez: sağlayıcınızdan ya da kullanmanıza izin verilen başka bir kaynaktan bir oynatma listesi (M3U / M3U8) ekleyin veya bir akışın adresini yapıştırın. Açtığınız şeyden siz sorumlusunuz.
+OnAir SDR plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir SDR internet üzerinden yayınlanan televizyonu oynatır. Hiçbir kanalla gelmez: sağlayıcınızdan ya da kullanmanıza izin verilen başka bir kaynaktan bir oynatma listesi (M3U / M3U8) ekleyin veya bir akışın adresini yapıştırın. Açtığınız şeyden siz sorumlusunuz.
 Internet TV	İnternet TV
 Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Açar: oynatma listeleri (M3U / M3U8, bir adres veya dosya); HLS akışları (.m3u8, canlı veya isteğe bağlı, birkaç bit hızı, AES-128); http veya https üzerinden MPEG-TS; udp:// ve rtp:// (çoklu yayın dahil).
-Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Henüz değil: RTSP, DASH, parçalı MP4 (CMAF) HLS. Asla: DRM korumalı akışlar (Widevine, PlayReady, FairPlay); OnAir bunu size söyler ve durur.
-OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir hiçbir kanalla gelmez. Açtığınız şeyden siz sorumlusunuz; izleyebileceğiniz kaynakları kullanın.
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir SDR tells you and stops.	Henüz değil: RTSP, DASH, parçalı MP4 (CMAF) HLS. Asla: DRM korumalı akışlar (Widevine, PlayReady, FairPlay); OnAir SDR bunu size söyler ve durur.
+OnAir SDR comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir SDR hiçbir kanalla gelmez. Açtığınız şeyden siz sorumlusunuz; izleyebileceğiniz kaynakları kullanın.
 Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Ücretsiz genel kanallar: topluluk projesi iptv-org (github.com/iptv-org/iptv) herkese açık akışların oynatma listelerini tutar. Bu bir metin göstergesidir, oradan hiçbir şey indirilmez.
 If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Bir akış 403 derse veya oynatmayı reddederse, Gelişmiş bölümünde User-Agent, Referer ve üstbilgiler vardır. Ayrıntılar: docs/IPTV.md.
 Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	Kanallarla tvg-id'lerine göre eşleştirilir. Oynatma listesi çoğu zaman kendi rehberini adlandırır; sizin için doldurulur.
 One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	Satır başına bir tane, Ad: değer. Örneğin sağlayıcınız verirse Authorization veya Cookie.
-By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Varsayılan olarak OnAir, sertifikası doğrulanamayan bir https sunucusunu reddeder (kendinden imzalı, süresi dolmuş, yanlış ad) ve nedenini gösterir. Yine de açmak için bunu işaretleyin.
+By default OnAir SDR refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Varsayılan olarak OnAir SDR, sertifikası doğrulanamayan bir https sunucusunu reddeder (kendinden imzalı, süresi dolmuş, yanlış ad) ve nedenini gösterir. Yine de açmak için bunu işaretleyin.
 Pick a channel in the list on the right, or add a playlist or a stream address above.	Sağdaki listeden bir kanal seçin veya yukarıya bir oynatma listesi ya da akış adresi ekleyin.
 Press the ? button for what is supported and where to find free public channels.	Desteklenenleri ve ücretsiz genel kanalların nerede bulunduğunu görmek için ? düğmesine basın.
 No channels yet. Add a playlist on the left.	Henüz kanal yok. Soldan bir oynatma listesi ekleyin.
@@ -7027,7 +7027,7 @@ This cannot be undone.	Bu geri alınamaz.
 Delete ALL voice keys?	TÜM ses anahtarları silinsin mi?
 Every key is removed from this computer. Export them first if you want a copy.	Her anahtar bu bilgisayardan kaldırılır. Bir kopya istiyorsanız önce dışa aktarın.
 Delete all keys	Tüm anahtarları sil
-This is an OnAir export locked with a passphrase. Type it to see what is inside.	Bu, bir parola cümlesiyle kilitlenmiş bir OnAir dışa aktarımıdır. İçindekileri görmek için yazın.
+This is an OnAir SDR export locked with a passphrase. Type it to see what is inside.	Bu, bir parola cümlesiyle kilitlenmiş bir OnAir SDR dışa aktarımıdır. İçindekileri görmek için yazın.
 to import	içe aktarılacak
 already there	zaten var
 problems	sorunlar
@@ -7049,9 +7049,9 @@ protected by a passphrase	bir parola cümlesiyle korunuyor
 protected by the 	anahtarlık tarafından korunuyor 
 If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Anahtarlığı sıfırlar veya silerseniz, eski anahtar dosyası artık açılamaz. Onu bir kenara taşıyabilirsiniz (keys.oavk.discarded olarak saklanır) ve yeni bir depo başlatabilirsiniz.
 Move the old key file aside	Eski anahtar dosyasını bir kenara taşı
-OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir bir çağrıyı yalnızca burada eklediğiniz bir anahtarla çözer. Bir anahtar kimliği belirten çağrı yalnızca o kimliğe sahip anahtarları kullanır; belirtmeyen bir çağrı, protokolü için etkin anahtarlarınıza bu sırayla denenir. OnAir asla anahtar aramaz.
+OnAir SDR decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir SDR never searches for a key.	OnAir SDR bir çağrıyı yalnızca burada eklediğiniz bir anahtarla çözer. Bir anahtar kimliği belirten çağrı yalnızca o kimliğe sahip anahtarları kullanır; belirtmeyen bir çağrı, protokolü için etkin anahtarlarınıza bu sırayla denenir. OnAir SDR asla anahtar aramaz.
 Choose a passphrase	Bir parola cümlesi seçin
-This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	Bu sistemde OnAir'in kullanabileceği bir anahtarlık yok, bu yüzden anahtarlarınız OnAir her başladığında yazacağınız bir parola cümlesiyle kilitlenir. Unutursanız anahtarlar kurtarılamaz.
+This system has no keychain OnAir SDR can use, so your keys are locked with a passphrase you type each time OnAir SDR starts. If you forget it the keys cannot be recovered.	Bu sistemde OnAir SDR'in kullanabileceği bir anahtarlık yok, bu yüzden anahtarlarınız OnAir SDR her başladığında yazacağınız bir parola cümlesiyle kilitlenir. Unutursanız anahtarlar kurtarılamaz.
 Set passphrase	Parola cümlesi ayarla
 Add key...	Anahtar ekle...
 Lock now	Şimdi kilitle
@@ -7188,9 +7188,9 @@ Skip the ones I have	Sahip olduklarımı atla
 Replace mine with the file's	Benimkini dosyadakiyle değiştir
 Fill in what mine is missing	Benimkinde eksik olanları doldur
 Could not read 	Okunamadı 
-Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	OnAir bellekleri (JSON veya CSV), SDR++ Frequency Manager, SDR# frekans listeleri, CHIRP CSV, düz frekans CSV dosyaları ya da 'frequency,name' satırlarını okur. Bir şey eklenmeden önce yeni olanı ve zaten sahip olduklarınızı görürsünüz.
+Reads OnAir SDR memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	OnAir SDR bellekleri (JSON veya CSV), SDR++ Frequency Manager, SDR# frekans listeleri, CHIRP CSV, düz frekans CSV dosyaları ya da 'frequency,name' satırlarını okur. Bir şey eklenmeden önce yeni olanı ve zaten sahip olduklarınızı görürsünüz.
 Export as...	Şu biçimde dışa aktar...
-Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	Açık olan listelerin belleklerini yazar. CHIRP ve SDR# dosyaları tekrarlayıcı kaymalarını, tonları ve demodülatörü korur; OnAir dosyaları her şeyi korur.
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir SDR files keep everything.	Açık olan listelerin belleklerini yazar. CHIRP ve SDR# dosyaları tekrarlayıcı kaymalarını, tonları ve demodülatörü korur; OnAir SDR dosyaları her şeyi korur.
 lines had no frequency and are left out	satırların frekansı yoktu ve dışarıda bırakıldı
 Same frequency and mode	Aynı frekans ve mod
 Tick all	Hepsini işaretle
@@ -7223,7 +7223,7 @@ battery below (%, 0 off)##mw	pil şu seviyenin altında (%, 0 kapalı)##mw
 new node within (km, 0 off)##mw	şu mesafede yeni düğüm (km, 0 kapalı)##mw
 LoRaWAN packet forwarder (receive only)	LoRaWAN paket iletici (yalnızca alım)
 Forward LoRaWAN uplinks to my network server##lwf	LoRaWAN yukarı bağlantılarını ağ sunucuma ilet##lwf
-Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech UDP paket iletici: OnAir'in duyduğu yukarı bağlantılar, ChirpStack ya da The Things Network üzerindeki kendi ağ geçidi kaydınıza gider (aşağıdaki EUI ile bir ağ geçidi kaydedin). Aşağı bağlantılar asla gönderilmez.
+Semtech UDP packet forwarder: the uplinks OnAir SDR hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech UDP paket iletici: OnAir SDR'in duyduğu yukarı bağlantılar, ChirpStack ya da The Things Network üzerindeki kendi ağ geçidi kaydınıza gider (aşağıdaki EUI ile bir ağ geçidi kaydedin). Aşağı bağlantılar asla gönderilmez.
 gateway EUI, 16 hex digits	ağ geçidi EUI, 16 onaltılık basamak
 queued	kuyrukta
 sent, waiting for the ACK	gönderildi, ACK bekleniyor
@@ -7235,12 +7235,12 @@ The name in your adverts and in front of your channel messages	Reklamlarınızda
 key	anahtar
 Your public key (the first byte is your path hash):	Açık anahtarınız (ilk bayt yol karmanızdır):
 Arm transmit	Yayını arm et
-Nothing goes on the air until this is on. It is off at every start of OnAir.	Bu açılana kadar hiçbir şey yayına çıkmaz. OnAir her başladığında kapalıdır.
+Nothing goes on the air until this is on. It is off at every start of OnAir SDR.	Bu açılana kadar hiçbir şey yayına çıkmaz. OnAir SDR her başladığında kapalıdır.
 with	ile
 half duplex: the receiver pauses while it sends	yarı dupleks: alıcı gönderirken duraklar
 the receiver keeps listening	alıcı dinlemeye devam eder
 Airtime, last hour	Son bir saatteki yayın süresi
-Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	OnAir başladığından beri sayılır; sınır OnAir'in değil bandın sınırıdır. Hiçbir şey engellenmez.
+Counted by OnAir SDR since it started; the limit is the band's, not OnAir SDR's. Nothing is blocked.	OnAir SDR başladığından beri sayılır; sınır OnAir SDR'in değil bandın sınırıdır. Hiçbir şey engellenmez.
 over the duty-cycle limit of this band: stop sending	bu bandın görev döngüsü sınırının üzerinde: göndermeyi durdurun
 Airtime, last hour:	Son bir saatteki yayın süresi:
 frames waiting: arm transmit to send them	bekleyen çerçeveler: göndermek için yayını arm edin
@@ -7412,7 +7412,7 @@ Really reset	Gerçekten sıfırla
 Back to the bundled data: 	Dahili verilere geri dön: 
 Reset to bundled	Dahili olana sıfırla
 Updates (off by default)	Güncellemeler (varsayılan olarak kapalı)
-OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir veri kümelerini kendiliğinden hiçbir zaman indirmez. Bu açıkken aşağıdaki düğmeler, yalnızca listelediğiniz kaynaklardan küçük bir manifest (manifest.json) indirir. Her dosya kurulmadan önce manifestteki sha256 ve boyutla denetlenir. Kendi içe aktardığınız veriler, siz tıklamadan asla değiştirilmez.
+OnAir SDR never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir SDR veri kümelerini kendiliğinden hiçbir zaman indirmez. Bu açıkken aşağıdaki düğmeler, yalnızca listelediğiniz kaynaklardan küçük bir manifest (manifest.json) indirir. Her dosya kurulmadan önce manifestteki sha256 ve boyutla denetlenir. Kendi içe aktardığınız veriler, siz tıklamadan asla değiştirilmez.
 Allow update checks (my click only)	Güncelleme denetimlerine izin ver (yalnızca benim tıklamamla)
 Offline mode	Çevrimdışı mod
 No network access from this window while on	Açıkken bu pencereden ağ erişimi yok
@@ -7425,7 +7425,7 @@ offline mode is on	çevrimdışı mod açık
 Install	Kur
 Ignored (address outside your sources):	Yok sayıldı (adres kaynaklarınızın dışında):
 Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Manifest biçimi (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
-The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	OnAir'ın kullandığı referans veriler. Bir veri kümesinin üzerine koyduğunuz kendi dosyanız dahili olanın yerine geçer (listeler için anahtara göre) ve Dahili olana sıfırla bunu geri alır. İndirdiğiniz harita karoları, uydu elemanları ve istasyon listeleri Görünüm > Veri paketleri içindedir.
+The reference data OnAir SDR uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	OnAir SDR'ın kullandığı referans veriler. Bir veri kümesinin üzerine koyduğunuz kendi dosyanız dahili olanın yerine geçer (listeler için anahtara göre) ve Dahili olana sıfırla bunu geri alır. İndirdiğiniz harita karoları, uydu elemanları ve istasyon listeleri Görünüm > Veri paketleri içindedir.
 Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Her veri kümesinin katkıları ve lisansları: Yardım > Katkılar (THIRD_PARTY.md). İçe aktardığınız veriler bilgisayarınızda kalır.
 Datasets	Veri kümeleri
 Huffman table loaded	Huffman tablosu yüklendi
@@ -7654,7 +7654,7 @@ Auto gain: %s	Otomatik kazanç: %s
 About rules	Kurallar hakkında
 That file could not be read (or it is too large).	Bu dosya okunamadı (veya çok büyük).
 Not a usable backup: 	Kullanılabilir bir yedek değil: 
-Not an OnAir backup (no readable manifest).	OnAir yedeği değil (okunabilir bir manifest yok).
+Not an OnAir SDR backup (no readable manifest).	OnAir SDR yedeği değil (okunabilir bir manifest yok).
 The backup does not match its manifest: 	Yedek manifestiyle eşleşmiyor: 
 Secrets: 	Gizli bilgiler: 
 The secrets block is damaged.	Gizli bilgiler bölümü bozuk.
@@ -7666,12 +7666,12 @@ settings would be set	ayar uygulanacaktı
 Could not make the safety backup, so nothing was restored: 	Güvenlik yedeği oluşturulamadı, bu yüzden hiçbir şey geri yüklenmedi: 
 files restored	dosya geri yüklendi
 settings set	ayar uygulandı
-Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.	OnAir'ı şimdi kapatıp yeniden başlatın, önce hiçbir şeyi değiştirmeden: çalışan bir OnAir eski ayarlarını geri yüklenenlerin üzerine yazar.
+Close OnAir SDR and start it again now, without changing anything first: a running OnAir SDR would write its old settings over the restored ones.	OnAir SDR'ı şimdi kapatıp yeniden başlatın, önce hiçbir şeyi değiştirmeden: çalışan bir OnAir SDR eski ayarlarını geri yüklenenlerin üzerine yazar.
 Backup and restore	Yedekle ve geri yükle
 Make a backup	Yedek oluştur
 One .onairbackup file (a plain zip) with what you tick below. Recordings, models and the codec files are not included.	Aşağıda işaretlediklerinizle tek bir .onairbackup dosyası (düz bir zip). Kayıtlar, modeller ve kodek dosyaları dahil değildir.
 Include secrets (voice keys, QRZ / Club Log / eQSL and other credentials)	Gizli bilgileri dahil et (ses anahtarları, QRZ / Club Log / eQSL ve diğer kimlik bilgileri)
-Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Uyarı: gizli bilgiler parolanızla şifrelenir (PBKDF2, AES-256, HMAC). Parola olmadan kurtarılamazlar ve OnAir bunu sıfırlayamaz. Dosyayı gizli tutun. Bu bilgisayarın anahtarlığıyla korunan ses anahtarları başka bir bilgisayarda açılmaz.
+Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir SDR cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Uyarı: gizli bilgiler parolanızla şifrelenir (PBKDF2, AES-256, HMAC). Parola olmadan kurtarılamazlar ve OnAir SDR bunu sıfırlayamaz. Dosyayı gizli tutun. Bu bilgisayarın anahtarlığıyla korunan ses anahtarları başka bir bilgisayarda açılmaz.
 Passphrase again	Parolayı yeniden yazın
 The two passphrases differ.	İki parola farklı.
 The passphrase needs at least 8 characters.	Parola en az 8 karakter olmalı.
@@ -7686,7 +7686,7 @@ Back up once a week (without secrets)	Haftada bir yedekle (gizli bilgiler olmada
 Folder:	Klasör:
 Restore from a backup	Yedekten geri yükle
 Open backup ...	Yedeği aç ...
-Made by OnAir	OnAir tarafından oluşturuldu
+Made by OnAir SDR	OnAir SDR tarafından oluşturuldu
 Tick what to restore:	Geri yüklenecekleri işaretleyin:
 files	dosyalar
 This backup holds encrypted secrets (voice keys, credentials). Enter its passphrase to restore them; leave it empty to restore everything else.	Bu yedek şifreli gizli bilgiler (ses anahtarları, kimlik bilgileri) içeriyor. Bunları geri yüklemek için parolasını girin; diğer her şeyi geri yüklemek için boş bırakın.
@@ -7724,17 +7724,17 @@ Personal information	Kişisel bilgiler
 The debug dump and the screenshot contain personal information.	Hata ayıklama dökümü ve ekran görüntüsü kişisel bilgi içeriyor.
 The debug dump contains personal information.	Hata ayıklama dökümü kişisel bilgi içeriyor.
 The screenshot contains personal information.	Ekran görüntüsü kişisel bilgi içeriyor.
-They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	OnAir'a girdiğiniz bilgileri (anahtarlar, parolalar, çağrı işaretleri, konumlar, mesajlar) ve bu bilgisayar hakkındaki bilgileri tutabilirler. Zip dosyasını gönderdiğiniz veya GitHub sorununu görebilen herkes bunu okuyabilir.
+They can hold what you entered in OnAir SDR (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	OnAir SDR'a girdiğiniz bilgileri (anahtarlar, parolalar, çağrı işaretleri, konumlar, mesajlar) ve bu bilgisayar hakkındaki bilgileri tutabilirler. Zip dosyasını gönderdiğiniz veya GitHub sorununu görebilen herkes bunu okuyabilir.
 You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.	Bunları dışarıda bırakabilirsiniz: Vazgeç'e basın ve işaretlerini kaldırın. Rapor, sorunu bulmak için o zaman çok daha az işe yarar.
 By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.	"Kabul ediyorum, devam et"e basarak, bu kişisel bilgilerin zip dosyasına kaydedildiğini ve paylaştığınızda birlikte gönderildiğini bildirildiğinizi onaylarsınız.
 I agree, continue	Kabul ediyorum, devam et
 Abort	Vazgeç
 Report a problem	Sorun bildir
-OnAir saved its current state.	OnAir mevcut durumunu kaydetti.
-OnAir crashed the last time it ran. Its state at the crash was saved.	OnAir son çalışmasında çöktü. Çöktüğü andaki durumu kaydedildi.
-OnAir did not respond for a while. Its state at that moment was saved.	OnAir bir süre yanıt vermedi. O andaki durumu kaydedildi.
-OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.	OnAir son çalışmasında yanıt vermedi ve kapatıldı. O andaki durumu kaydedildi.
-Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.	Üç soruyu yanıtlayın ve Kaydet'e basın. Zip dosyasını GitHub'da yeni bir sorunun (github.com/adswill/OnAir/issues) ekine ekleyin. OnAir hiçbir şey yüklemez.
+OnAir SDR saved its current state.	OnAir SDR mevcut durumunu kaydetti.
+OnAir SDR crashed the last time it ran. Its state at the crash was saved.	OnAir SDR son çalışmasında çöktü. Çöktüğü andaki durumu kaydedildi.
+OnAir SDR did not respond for a while. Its state at that moment was saved.	OnAir SDR bir süre yanıt vermedi. O andaki durumu kaydedildi.
+OnAir SDR did not respond the last time it ran, and was closed. Its state at that moment was saved.	OnAir SDR son çalışmasında yanıt vermedi ve kapatıldı. O andaki durumu kaydedildi.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir-SDR/issues). Nothing is uploaded by OnAir SDR.	Üç soruyu yanıtlayın ve Kaydet'e basın. Zip dosyasını GitHub'da yeni bir sorunun (github.com/adswill/OnAir-SDR/issues) ekine ekleyin. OnAir SDR hiçbir şey yüklemez.
 No stack dump	Yığın dökümü yok
 What were you doing?	Ne yapıyordunuz?
 How can you reproduce it?	Nasıl yeniden oluşturabilirsiniz?
@@ -7742,7 +7742,7 @@ What is the core problem, or what do you want changed?	Temel sorun nedir veya ne
 Troubleshooter (optional)	Sorun giderici (isteğe bağlı)
 In the zip	Zip içinde
 Debug dump: the stacks of all threads	Hata ayıklama dökümü: tüm iş parçacıklarının yığınları
-Screenshot of the OnAir window	OnAir penceresinin ekran görüntüsü
+Screenshot of the OnAir SDR window	OnAir SDR penceresinin ekran görüntüsü
 Information about this computer (processor, SIMD, graphics, memory)	Bu bilgisayar hakkında bilgi (işlemci, SIMD, grafik, bellek)
 Log, newest part	Günlük, en yeni kısım
 The crash report of the last run	Son çalışmanın çökme raporu
@@ -7825,8 +7825,8 @@ Add a target...	Hedef ekle...
 more frames like it	buna benzer daha fazla çerçeve
 SondeHub (tracker.sondehub.org)	SondeHub (tracker.sondehub.org)
 off by default, see note	varsayılan olarak kapalı, nota bakın
-SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)	SondeHub yüklemesi, SondeHub OnAir'ın kod çözücülerini doğrulayana kadar kapalıdır (#526 sorununa bakın)
-The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in SondeHub's own format, every 15 s.	SondeHub veritabanı ve haritası. APRS-IS değildir: OnAir çerçeveleri HTTPS üzerinden SondeHub'ın kendi biçiminde, her 15 sn'de bir gönderir.
+SondeHub upload is switched off until SondeHub has validated OnAir SDR's decoders (see issue #526)	SondeHub yüklemesi, SondeHub OnAir SDR'ın kod çözücülerini doğrulayana kadar kapalıdır (#526 sorununa bakın)
+The SondeHub database and map. Not APRS-IS: OnAir SDR sends the frames over HTTPS in SondeHub's own format, every 15 s.	SondeHub veritabanı ve haritası. APRS-IS değildir: OnAir SDR çerçeveleri HTTPS üzerinden SondeHub'ın kendi biçiminde, her 15 sn'de bir gönderir.
 last upload:	son yükleme:
 Uploader callsign	Yükleyici çağrı işareti
 Antenna (optional)	Anten (isteğe bağlı)
@@ -7882,61 +7882,61 @@ Share my radio	Telsizimi paylaş
 My station	İstasyonum
 Serial / NMEA output	Seri / NMEA çıkışı
 Install the Aaronia RTSA-Suite PRO	Aaronia RTSA-Suite PRO'yu kur
-OnAir drives the SPECTRAN V6 and V6 ECO through Aaronia's RTSA API library, which comes with the RTSA-Suite PRO. OnAir cannot include it.	OnAir, SPECTRAN V6 ve V6 ECO'yu RTSA-Suite PRO ile birlikte gelen Aaronia'nın RTSA API kitaplığı üzerinden sürer. OnAir bunu dahil edemez.
+OnAir SDR drives the SPECTRAN V6 and V6 ECO through Aaronia's RTSA API library, which comes with the RTSA-Suite PRO. OnAir SDR cannot include it.	OnAir SDR, SPECTRAN V6 ve V6 ECO'yu RTSA-Suite PRO ile birlikte gelen Aaronia'nın RTSA API kitaplığı üzerinden sürer. OnAir SDR bunu dahil edemez.
 Aaronia offers the RTSA-Suite PRO for Windows and Linux. On a Mac, use the SPECTRAN from a Windows or Linux computer.	Aaronia, RTSA-Suite PRO'yu Windows ve Linux için sunar. Mac'te SPECTRAN'ı bir Windows veya Linux bilgisayardan kullanın.
 Download the RTSA-Suite PRO for Windows from aaronia.com/downloads and install it (with its SPECTRAN V6 driver).	RTSA-Suite PRO'yu Windows için aaronia.com/downloads adresinden indirin ve kurun (SPECTRAN V6 sürücüsüyle birlikte).
 Download the RTSA-Suite PRO for Linux from aaronia.com/downloads and install it (to /opt/aaronia-rtsa-suite).	RTSA-Suite PRO'yu Linux için aaronia.com/downloads adresinden indirin ve kurun (/opt/aaronia-rtsa-suite konumuna).
 Add Aaronia's udev rule as its installer explains, then unplug and replug the SPECTRAN.	Aaronia'nın udev kuralını kurucusunun açıkladığı gibi ekleyin, sonra SPECTRAN'ın fişini çekip yeniden takın.
-Restart OnAir and press the refresh button next to the radio list.	OnAir'ı yeniden başlatın ve telsiz listesinin yanındaki yenileme düğmesine basın.
+Restart OnAir SDR and press the refresh button next to the radio list.	OnAir SDR'ı yeniden başlatın ve telsiz listesinin yanındaki yenileme düğmesine basın.
 Open Aaronia downloads	Aaronia indirmelerini aç
 SPECTRAN notes	SPECTRAN notları
 Install the Tektronix RSA API	Tektronix RSA API'yi kur
-OnAir drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir cannot include it.	OnAir, Tektronix RSA306, RSA500A ve RSA600A'yı tek.com'dan ücretsiz indirilen Tektronix RSA API kitaplığı üzerinden sürer. OnAir bunu dahil edemez.
+OnAir SDR drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir SDR cannot include it.	OnAir SDR, Tektronix RSA306, RSA500A ve RSA600A'yı tek.com'dan ücretsiz indirilen Tektronix RSA API kitaplığı üzerinden sürer. OnAir SDR bunu dahil edemez.
 Tektronix offers the RSA API for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.	Tektronix, RSA API'yi Windows ve Linux için sunar. Mac'te analizörü bir Windows veya Linux bilgisayardan kullanın.
 Close SignalVu-PC if it is open.	Açıksa SignalVu-PC'yi kapatın.
 Download the RSA API for Linux from tek.com (Support > Software, search for "RSA API") and install it as its notes explain, with its udev rule.	RSA API'yi Linux için tek.com adresinden indirin (Destek > Yazılım, "RSA API" arayın) ve notlarında açıklandığı gibi udev kuralıyla birlikte kurun.
 Open the RSA API download	RSA API indirmesini aç
 Tektronix RSA notes	Tektronix RSA notları
 Set up the RX888 MkII on Windows	RX888 MkII'yi Windows'ta ayarla
-OnAir talks to the RX888 MkII over USB with libusb. On Windows the radio needs the WinUSB driver from Zadig for both USB IDs: 04B4:00F3 (boot loader) and 04B4:00F1 (running, "RX888mk2"). Use a USB 3 port; official packages include SDDC_FX3.img in the codecs folder.	OnAir, RX888 MkII ile libusb üzerinden USB ile konuşur. Windows'ta telsizin her iki USB kimliği için Zadig'den WinUSB sürücüsüne ihtiyacı vardır: 04B4:00F3 (önyükleyici) ve 04B4:00F1 (çalışırken, "RX888mk2"). Bir USB 3 bağlantı noktası kullanın; resmi paketler codecs klasöründe SDDC_FX3.img içerir.
+OnAir SDR talks to the RX888 MkII over USB with libusb. On Windows the radio needs the WinUSB driver from Zadig for both USB IDs: 04B4:00F3 (boot loader) and 04B4:00F1 (running, "RX888mk2"). Use a USB 3 port; official packages include SDDC_FX3.img in the codecs folder.	OnAir SDR, RX888 MkII ile libusb üzerinden USB ile konuşur. Windows'ta telsizin her iki USB kimliği için Zadig'den WinUSB sürücüsüne ihtiyacı vardır: 04B4:00F3 (önyükleyici) ve 04B4:00F1 (çalışırken, "RX888mk2"). Bir USB 3 bağlantı noktası kullanın; resmi paketler codecs klasöründe SDDC_FX3.img içerir.
 On macOS and Linux this Windows driver step does not apply; use udev rules on Linux if the radio is not listed.	macOS ve Linux'ta bu Windows sürücü adımı geçerli değildir; telsiz listelenmiyorsa Linux'ta udev kurallarını kullanın.
 Install WinUSB with Zadig (zadig.akeo.ie): Options → List All Devices.	WinUSB'yi Zadig (zadig.akeo.ie) ile kurun: Seçenekler → Tüm Aygıtları Listele.
 Install WinUSB for 04B4:00F3, then again for 04B4:00F1 (RX888mk2).	WinUSB'yi 04B4:00F3 için kurun, sonra 04B4:00F1 (RX888mk2) için tekrar kurun.
 Unplug the USB cable, plug into a USB 3 port on the computer, then press refresh in the radio list.	USB kablosunu çıkarın, bilgisayardaki bir USB 3 bağlantı noktasına takın, sonra telsiz listesinde yenile'ye basın.
-Install OnAir's udev rules (install-udev-rules.sh), then unplug and replug the radio.	OnAir'ın udev kurallarını (install-udev-rules.sh) kurun, sonra telsizin fişini çekip yeniden takın.
+Install OnAir SDR's udev rules (install-udev-rules.sh), then unplug and replug the radio.	OnAir SDR'ın udev kurallarını (install-udev-rules.sh) kurun, sonra telsizin fişini çekip yeniden takın.
 Open Zadig	Zadig'i aç
 RX888 notes	RX888 notları
 The IC-R8600 needs Icom's firmware file	IC-R8600, Icom'un yazılım dosyasına ihtiyaç duyar
-The I/Q OUT port of the IC-R8600 has no program of its own: OnAir loads Icom's firmware into its RAM each time (nothing is flashed to the radio). The file is Icom's, so OnAir cannot include it.	IC-R8600'ün I/Q OUT bağlantı noktasının kendi programı yoktur: OnAir, Icom'un yazılımını her seferinde belleğine yükler (telsize hiçbir şey yazılmaz). Dosya Icom'a aittir, bu yüzden OnAir bunu dahil edemez.
+The I/Q OUT port of the IC-R8600 has no program of its own: OnAir SDR loads Icom's firmware into its RAM each time (nothing is flashed to the radio). The file is Icom's, so OnAir SDR cannot include it.	IC-R8600'ün I/Q OUT bağlantı noktasının kendi programı yoktur: OnAir SDR, Icom'un yazılımını her seferinde belleğine yükler (telsize hiçbir şey yazılmaz). Dosya Icom'a aittir, bu yüzden OnAir SDR bunu dahil edemez.
 Copy that file to this computer.	Bu dosyayı bu bilgisayara kopyalayın.
 Open Radio settings for the radio and choose Import Icom firmware.	Telsiz için Telsiz ayarlarını açın ve Icom yazılımını içe aktar seçeneğini seçin.
 Set up the IC-R8600 I/Q port on Windows	IC-R8600 I/Q bağlantı noktasını Windows'ta ayarla
-OnAir talks to the IC-R8600 I/Q port over USB with libusb. On Windows it needs the WinUSB driver for both USB IDs: 0C26:0022 (before the firmware) and 0C26:0023 (running). Icom's own driver, HDSDR and OnAir cannot share the port.	OnAir, IC-R8600 I/Q bağlantı noktasıyla libusb üzerinden USB ile konuşur. Windows'ta her iki USB kimliği için WinUSB sürücüsü gerekir: 0C26:0022 (yazılımdan önce) ve 0C26:0023 (çalışırken). Icom'un kendi sürücüsü, HDSDR ve OnAir bağlantı noktasını paylaşamaz.
+OnAir SDR talks to the IC-R8600 I/Q port over USB with libusb. On Windows it needs the WinUSB driver for both USB IDs: 0C26:0022 (before the firmware) and 0C26:0023 (running). Icom's own driver, HDSDR and OnAir SDR cannot share the port.	OnAir SDR, IC-R8600 I/Q bağlantı noktasıyla libusb üzerinden USB ile konuşur. Windows'ta her iki USB kimliği için WinUSB sürücüsü gerekir: 0C26:0022 (yazılımdan önce) ve 0C26:0023 (çalışırken). Icom'un kendi sürücüsü, HDSDR ve OnAir SDR bağlantı noktasını paylaşamaz.
 This is a Windows driver problem. On this system, close any other program that uses the radio, unplug the I/Q USB cable, plug it in again and press the refresh button.	Bu bir Windows sürücü sorunudur. Bu sistemde telsizi kullanan diğer programları kapatın, I/Q USB kablosunu çıkarıp yeniden takın ve yenile düğmesine basın.
 Close HDSDR and any other program that uses the radio.	HDSDR'ı ve telsizi kullanan diğer programları kapatın.
 In Zadig (zadig.akeo.ie), List All Devices and install WinUSB for 0C26:0022, then again for 0C26:0023 once it has appeared.	Zadig'de (zadig.akeo.ie) Tüm Aygıtları Listele'yi seçin ve WinUSB'yi 0C26:0022 için kurun, sonra 0C26:0023 göründüğünde onun için tekrar kurun.
 Unplug and replug the I/Q USB cable, then press the refresh button.	I/Q USB kablosunu çıkarıp yeniden takın, sonra yenile düğmesine basın.
 The RX888 came back on the Cypress driver	RX888, Cypress sürücüsüyle geri döndü
-OnAir loaded the RX888 firmware, and the radio then reconnects as USB ID 04B4:00F1. The Cypress driver from the official RX-888 setup (the one HDSDR and ExtIO use) has that device. OnAir talks to the radio with libusb instead, and it does not ship a driver.	OnAir, RX888 yazılımını yükledi ve telsiz ardından 04B4:00F1 USB kimliğiyle yeniden bağlanır. Resmi RX-888 kurulumundaki Cypress sürücüsü (HDSDR ve ExtIO'nun kullandığı) bu aygıta sahiptir. OnAir telsizle bunun yerine libusb ile konuşur ve bir sürücü içermez.
+OnAir SDR loaded the RX888 firmware, and the radio then reconnects as USB ID 04B4:00F1. The Cypress driver from the official RX-888 setup (the one HDSDR and ExtIO use) has that device. OnAir SDR talks to the radio with libusb instead, and it does not ship a driver.	OnAir SDR, RX888 yazılımını yükledi ve telsiz ardından 04B4:00F1 USB kimliğiyle yeniden bağlanır. Resmi RX-888 kurulumundaki Cypress sürücüsü (HDSDR ve ExtIO'nun kullandığı) bu aygıta sahiptir. OnAir SDR telsizle bunun yerine libusb ile konuşur ve bir sürücü içermez.
 This is a Windows driver. On this system, unplug the radio, plug it into a USB 3 port and try again.	Bu bir Windows sürücüsüdür. Bu sistemde telsizin fişini çekin, bir USB 3 bağlantı noktasına takın ve yeniden deneyin.
 Install the WinUSB driver once with Zadig (zadig.akeo.ie): Options, List All Devices, choose the device whose USB ID is 04B4:00F1, choose the driver WinUSB, then Install.	WinUSB sürücüsünü Zadig (zadig.akeo.ie) ile bir kez kurun: Seçenekler, Tüm Aygıtları Listele, USB kimliği 04B4:00F1 olan aygıtı seçin, sürücü olarak WinUSB'yi seçin, sonra Kur.
-Do the same for 04B4:00F3 if OnAir can no longer see the radio before it starts.	OnAir telsizi başlamadan önce artık göremiyorsa aynısını 04B4:00F3 için yapın.
+Do the same for 04B4:00F3 if OnAir SDR can no longer see the radio before it starts.	OnAir SDR telsizi başlamadan önce artık göremiyorsa aynısını 04B4:00F3 için yapın.
 Unplug the radio, plug it into a USB 3 port and press the refresh button.	Telsizin fişini çekin, bir USB 3 bağlantı noktasına takın ve yenile düğmesine basın.
 The RX888 did not come back after its firmware loaded	RX888 yazılımı yüklendikten sonra geri dönmedi
-Starting the RX888 loads a program into its USB chip. The radio disconnects (that is the USB sound) and connects again as a new device. OnAir looked for that new device and it did not show up in time.	RX888'i başlatmak USB çipine bir program yükler. Telsiz bağlantısını keser (USB sesi budur) ve yeni bir aygıt olarak yeniden bağlanır. OnAir o yeni aygıtı aradı ama zamanında görünmedi.
+Starting the RX888 loads a program into its USB chip. The radio disconnects (that is the USB sound) and connects again as a new device. OnAir SDR looked for that new device and it did not show up in time.	RX888'i başlatmak USB çipine bir program yükler. Telsiz bağlantısını keser (USB sesi budur) ve yeni bir aygıt olarak yeniden bağlanır. OnAir SDR o yeni aygıtı aradı ama zamanında görünmedi.
 Unplug the radio, plug it into a USB 3 port on the computer and press the refresh button.	Telsizin fişini çekin, bilgisayardaki bir USB 3 bağlantı noktasına takın ve yenile düğmesine basın.
 Try once more.	Bir kez daha deneyin.
-In Zadig (zadig.akeo.ie), List All Devices and install the WinUSB driver for USB ID 04B4:00F1. The USB package from the official RX-888 setup hides this device from OnAir, and OnAir does not ship a driver.	Zadig'de (zadig.akeo.ie) Tüm Aygıtları Listele'yi seçin ve USB kimliği 04B4:00F1 için WinUSB sürücüsünü kurun. Resmi RX-888 kurulumundaki USB paketi bu aygıtı OnAir'dan gizler ve OnAir bir sürücü içermez.
+In Zadig (zadig.akeo.ie), List All Devices and install the WinUSB driver for USB ID 04B4:00F1. The USB package from the official RX-888 setup hides this device from OnAir SDR, and OnAir SDR does not ship a driver.	Zadig'de (zadig.akeo.ie) Tüm Aygıtları Listele'yi seçin ve USB kimliği 04B4:00F1 için WinUSB sürücüsünü kurun. Resmi RX-888 kurulumundaki USB paketi bu aygıtı OnAir SDR'dan gizler ve OnAir SDR bir sürücü içermez.
 Press the refresh button.	Yenile düğmesine basın.
 The radio is busy	Telsiz meşgul
-Another program, or another receiver in OnAir, is using this radio. Only one can use it at a time.	Başka bir program veya OnAir'daki başka bir alıcı bu telsizi kullanıyor. Aynı anda yalnızca biri kullanabilir.
-Close the other program (another SDR program, a second OnAir, a command line tool).	Diğer programı kapatın (başka bir SDR programı, ikinci bir OnAir veya bir komut satırı aracı).
+Another program, or another receiver in OnAir SDR, is using this radio. Only one can use it at a time.	Başka bir program veya OnAir SDR'daki başka bir alıcı bu telsizi kullanıyor. Aynı anda yalnızca biri kullanabilir.
+Close the other program (another SDR program, a second OnAir SDR, a command line tool).	Diğer programı kapatın (başka bir SDR programı, ikinci bir OnAir SDR veya bir komut satırı aracı).
 Unplug the radio, plug it in again and press the refresh button next to the radio list.	Telsizin fişini çekin, yeniden takın ve telsiz listesinin yanındaki yenile düğmesine basın.
 This account may not use the radio	Bu hesap telsizi kullanamayabilir
 The radio is plugged in, but the system does not let your account open it.	Telsiz takılı, ama sistem hesabınızın onu açmasına izin vermiyor.
 If it still fails, close other SDR programs.	Hâlâ başarısız olursa diğer SDR programlarını kapatın.
 The radio has the wrong driver	Telsizin sürücüsü yanlış
-The system gave the radio a driver OnAir cannot use.	Sistem telsize OnAir'ın kullanamayacağı bir sürücü verdi.
+The system gave the radio a driver OnAir SDR cannot use.	Sistem telsize OnAir SDR'ın kullanamayacağı bir sürücü verdi.
 Close other SDR programs that may have taken the radio.	Telsizi almış olabilecek diğer SDR programlarını kapatın.
 Plug the radio in on USB 3 for an RX888 MkII.	RX888 MkII için telsizi bir USB 3 bağlantı noktasına takın.
 Install WinUSB with Zadig (zadig.akeo.ie) for 04B4:00F3 and 04B4:00F1, then unplug and replug.	WinUSB'yi 04B4:00F3 ve 04B4:00F1 için Zadig (zadig.akeo.ie) ile kurun, sonra fişi çekip yeniden takın.
@@ -7968,7 +7968,7 @@ Copies the USB radio drivers list as text	USB telsiz sürücüleri listesini met
 Driver or radio	Sürücü veya telsiz
 ready	hazır
 cannot be opened	açılamıyor
-No radio OnAir knows is plugged in.	OnAir'ın bildiği hiçbir telsiz takılı değil.
+No radio OnAir SDR knows is plugged in.	OnAir SDR'ın bildiği hiçbir telsiz takılı değil.
 Hardware	Donanım
 Copy to clipboard	Panoya kopyala
 Copies everything on this page as text, for a bug report or a forum post	Bu sayfadaki her şeyi bir hata raporu veya forum gönderisi için metin olarak kopyalar
@@ -8142,7 +8142,7 @@ Brings in the frequencies of a US county (with your own RadioReference account) 
 Fetching...	Fetching...
 Get the county's frequencies	Get the county's frequencies
 Load CSV...	Load CSV...
-Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.	Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.
+Needs your own RadioReference premium account and your own application key from RadioReference. OnAir SDR does not include a key. They stay in OnAir SDR's settings on this computer and are sent only to RadioReference.	Needs your own RadioReference premium account and your own application key from RadioReference. OnAir SDR does not include a key. They stay in OnAir SDR's settings on this computer and are sent only to RadioReference.
 No frequencies found in that file.	No frequencies found in that file.
 Nothing found for that ZIP code.	Nothing found for that ZIP code.
 RadioReference...	RadioReference...

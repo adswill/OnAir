@@ -4,7 +4,7 @@
 hey Jan, thanks for the report. i found one way the scan can hang: if the radio stops handing out spectrum frames for a hop after a retune, it waited forever. now it skips that hop after 4 s and says so in the log, so it should always finish. it's on the 3.6 branch. also, can you tell me the sample rate and gain you use? with rtl-sdr 2.4 Msps works best for the scan (it looks at 2 MHz per hop). and a screenshot of the log tab after it stops would help a lot.
 
 ## #412 DMR key not decoding
-hi, thanks for testing. short answer: this one is on purpose. OnAir only does the ciphers with public specs, and the Motorola/Hytera Basic/Enhanced Privacy (the RAS/key + IV part) isn't public, so it's not implemented and the key box has no place for it. DSD-FME did reverse it, we don't. what OnAir does take for DMR is AES-128/256 and ARC4 in the ETSI framing. if your radios use that, tell me the setup and ill look; if its Enhanced Privacy it wont decode here, sorry.
+hi, thanks for testing. short answer: this one is on purpose. OnAir SDR only does the ciphers with public specs, and the Motorola/Hytera Basic/Enhanced Privacy (the RAS/key + IV part) isn't public, so it's not implemented and the key box has no place for it. DSD-FME did reverse it, we don't. what OnAir does take for DMR is AES-128/256 and ARC4 in the ETSI framing. if your radios use that, tell me the setup and ill look; if its Enhanced Privacy it wont decode here, sorry.
 
 ## #411 VDES/ASM frequencies
 - A: the first two hits are the airport search. "ASM" is the IATA code of Asmara (HHAS) so its airband channels are listed first. not a bug but ill make it clearer.

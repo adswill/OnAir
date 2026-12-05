@@ -357,7 +357,7 @@ fun toCsv(samples: List<Sample>): String {
 }
 
 /** GPX 1.1: one track with the level as the point's `<extensions>`/`<name>`, the estimate (if any) as a waypoint. */
-fun toGpx(samples: List<Sample>, est: FitResult?, name: String = "OnAir walk"): String {
+fun toGpx(samples: List<Sample>, est: FitResult?, name: String = "OnAir SDR walk"): String {
     val sb = StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<gpx version=\"1.1\" creator=\"OnAir\" xmlns=\"http://www.topografix.com/GPX/1/1\">\n")
     if (est != null) sb.append("  <wpt lat=\"").append(f(est.lat, 7)).append("\" lon=\"").append(f(est.lon, 7))
         .append("\"><name>Estimated transmitter</name><desc>").append(esc("n=${f(est.exponent, 2)} rms=${f(est.rmsDb, 1)} dB, ellipse ${f(est.ellipse.semiMajorM, 0)} x ${f(est.ellipse.semiMinorM, 0)} m"))
@@ -370,7 +370,7 @@ fun toGpx(samples: List<Sample>, est: FitResult?, name: String = "OnAir walk"): 
 }
 
 /** KML: the track as a line, one coloured point per second (heat colour of the level), the estimate as a placemark. */
-fun toKml(samples: List<Sample>, est: FitResult?, name: String = "OnAir walk"): String {
+fun toKml(samples: List<Sample>, est: FitResult?, name: String = "OnAir SDR walk"): String {
     val (lo, hi) = levelSpan(samples.map { it.levelDb })
     val sb = StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<kml xmlns=\"http://www.opengis.net/kml/2.2\"><Document><name>").append(esc(name)).append("</name>\n")
     if (samples.size > 1) {

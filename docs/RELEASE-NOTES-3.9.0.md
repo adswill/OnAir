@@ -1,4 +1,4 @@
-# OnAir 3.9
+# OnAir SDR 3.9
 
 OnAir 3.9 adds 39 modes (333 rows in MODES.md, 294 in 3.8; 331 in the app's mode list, which has no row for Plugins or Mode Builder). It adds OnAir Web, a full receiver in the browser, plus Winlink and EchoLink clients, single-radio trunking, many smart features (insights, boards, alerts, uploads), better sensitivity and lower CPU in many decoders, and fixes from your reports.
 ## Downloads

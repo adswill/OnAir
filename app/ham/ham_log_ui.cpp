@@ -210,7 +210,7 @@ void hamCountryUi() {
     HamOps& o = hamOps();
     ImGui::TextUnformatted(o.ctyPath.empty() ? tr("Built-in country table (about 200 entities)") : o.ctyPath.c_str());
     ImGui::TextDisabled("%zu %s, %zu %s%s%s", o.dxcc.entities().size(), tr("entities"), o.dxcc.prefixCount(), tr("prefixes"), o.ctyInfo.empty() ? "" : ", ", o.ctyPath.empty() ? "" : o.ctyInfo.c_str());
-    ImGui::TextWrapped("%s", tr("A country file (cty.dat, wl_cty.dat) from country-files.com gives every DXCC entity with its CQ and ITU zone. Thanks to Jim Reisert AD1C and the country-files.com team. OnAir does not bundle it: load one you have, or press Download (only on your click)."));
+    ImGui::TextWrapped("%s", tr("A country file (cty.dat, wl_cty.dat) from country-files.com gives every DXCC entity with its CQ and ITU zone. Thanks to Jim Reisert AD1C and the country-files.com team. OnAir SDR does not bundle it: load one you have, or press Download (only on your click)."));
     if (ImGui::Checkbox(tr("Show country and zone in decoded messages"), &o.ctyInMsg)) { plat::basePrefs().setB("ham.ctyInMsg", o.ctyInMsg); plat::basePrefs().flush(); }
     std::string err;
     if (ImGui::Button(tr("Load file..."))) {

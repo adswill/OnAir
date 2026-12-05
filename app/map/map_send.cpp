@@ -924,7 +924,7 @@ void consentPopup(App& a) {
     static bool shareMsgs = true;
     ImGui::Checkbox(tr("Also share interesting ACARS messages (text becomes public on the map)"), &shareMsgs);
     ImGui::Dummy(ImVec2(0, 4 * gUi));
-    ImGui::TextUnformatted(tr("OnAir asks this question at every start. \"No, do not ask again\" stops it until OnAir is updated."));
+    ImGui::TextUnformatted(tr("OnAir SDR asks this question at every start. \"No, do not ask again\" stops it until OnAir SDR is updated."));
     ImGui::PopTextWrapPos();
     ImGui::Dummy(ImVec2(0, 8 * gUi));
     const bool wasOn = s.mapSend && s.mapConsent;   // sending was already on from an earlier answer
@@ -942,7 +942,7 @@ void consentPopup(App& a) {
         stopSend(s);   // no connecting in this session; the question comes again at the next start
         ImGui::CloseCurrentPopup();
     }
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Nothing is sent in this session. OnAir asks again the next time it starts."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Nothing is sent in this session. OnAir SDR asks again the next time it starts."));
     ImGui::SameLine();
     if (ImGui::Button(tr("No, do not ask again"), fitButton(tr("No, do not ask again"), 190 * gUi))) {
         stopSend(s);
@@ -951,7 +951,7 @@ void consentPopup(App& a) {
         savePrefs(s);
         ImGui::CloseCurrentPopup();
     }
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Nothing is sent and this question is not shown again until OnAir is updated. You can still turn it on later in the Server menu."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Nothing is sent and this question is not shown again until OnAir SDR is updated. You can still turn it on later in the Server menu."));
     ImGui::EndPopup();
 }
 

@@ -1,9 +1,9 @@
 # CMMB (China mobile TV broadcast)
 
-CMMB (China Mobile Multimedia Broadcasting, GY/T 220.1-2006) is the Chinese mobile TV standard. OnAir receives the broadcast channel; it does not
+CMMB (China Mobile Multimedia Broadcasting, GY/T 220.1-2006) is the Chinese mobile TV standard. OnAir SDR receives the broadcast channel; it does not
 transmit it. The mode is in the list as "CMMB". Set the frequency in the tuning bar; the service uses the same channel plan as DTMB.
 
-## What OnAir decodes
+## What OnAir SDR decodes
 
 * the 8 MHz channel (STiMi): the beacon, OFDM symbol timing, carrier offset and the channel estimate from the pilots,
 * the transmission indication information, so the modulation (BPSK, QPSK, 16-QAM), LDPC rate (1/2, 3/4) and Reed-Solomon code are read from the signal,

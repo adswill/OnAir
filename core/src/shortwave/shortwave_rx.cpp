@@ -200,7 +200,7 @@ private:
             const auto& f = t.freedv;
             st.state = f.mode >= 0 ? 2 : 0;
             st.valid = f.mode >= 0;
-            if (!f.libFound) st.note = "needs the Codec2 library (libcodec2), which OnAir does not ship";
+            if (!f.libFound) st.note = "needs the Codec2 library (libcodec2), which OnAir SDR does not ship";
             else st.note.clear();
             snprintf(b, sizeof b, "FreeDV: %s", f.mode >= 0 ? "sync" : (f.libFound ? "no sync" : "no library"));
             st.status = b;

@@ -357,7 +357,7 @@ struct AudioDecoder::Impl {
             fdkWhy = eb;
             for (size_t i = 0; i < asc.size() && i < 24; i++) { snprintf(eb, sizeof eb, "%02x", asc[i]); fdkWhy += eb; }
             fdkWhy += ")";
-            DIAG(492185, "The libfdk-aac decoder refused the xHE-AAC stream configuration (%s returned 0x%x), so OnAir tries the FFmpeg AAC decoder instead.", fdk->lastStep(), (unsigned)fdk->lastError());
+            DIAG(492185, "The libfdk-aac decoder refused the xHE-AAC stream configuration (%s returned 0x%x), so OnAir SDR tries the FFmpeg AAC decoder instead.", fdk->lastStep(), (unsigned)fdk->lastError());
             fdk.reset();
         } else {
             const UsacLib::Report rep = UsacLib::lastReport();

@@ -109,7 +109,7 @@ static std::string unesc(const std::string& s) {
 }
 
 std::string serializePrefs(const std::vector<PrefItem>& items) {
-    std::string o = "OnAir settings 1\n";
+    std::string o = "OnAir SDR settings 1\n";
     for (const PrefItem& p : items) { o += p.type; o += '\t'; o += esc(p.key); o += '\t'; o += esc(p.value); o += '\n'; }
     return o;
 }
@@ -118,7 +118,7 @@ bool parsePrefs(const std::string& text, std::vector<PrefItem>& out) {
     out.clear();
     std::istringstream in(text);
     std::string line;
-    if (!std::getline(in, line) || line != "OnAir settings 1") return false;
+    if (!std::getline(in, line) || line != "OnAir SDR settings 1") return false;
     while (std::getline(in, line)) {
         if (line.empty()) continue;
         const size_t a = line.find('\t');
@@ -318,7 +318,7 @@ std::string zipUnpack(const std::string& z, std::vector<Entry>& out, const Limit
         const std::string name(z, p + 46, nl);
         p += 46 + (size_t)nl + xl + cl;
         if (flags & 1) return "encrypted zip entries are not supported";
-        if (method != 0) return "compressed entries are refused (an OnAir backup is stored, not compressed): " + name;
+        if (method != 0) return "compressed entries are refused (an OnAir SDR backup is stored, not compressed): " + name;
         if (csz != usz) return "entry sizes do not match: " + name;
         if (csz == 0xFFFFFFFFu || lho == 0xFFFFFFFFu) return "zip64 archives are not supported";
         if (!name.empty() && name.back() == '/') continue;   // a folder entry: nothing to extract
@@ -345,7 +345,7 @@ std::string zipUnpack(const std::string& z, std::vector<Entry>& out, const Limit
 
 // ---------------------------------------------------------------- manifest
 std::string writeManifest(const Manifest& m) {
-    std::string o = "OnAir backup\nformat=" + std::to_string(m.format) + "\napp=" + m.app + "\ncreated=" + m.created + "\nsecrets=" + (m.secrets ? "1" : "0") + "\n";
+    std::string o = "OnAir SDR backup\nformat=" + std::to_string(m.format) + "\napp=" + m.app + "\ncreated=" + m.created + "\nsecrets=" + (m.secrets ? "1" : "0") + "\n";
     for (const auto& i : m.items) o += "item\t" + i.id + "\t" + std::to_string(i.files) + "\t" + std::to_string(i.bytes) + "\n";
     for (const auto& f : m.files) o += "file\t" + f.name + "\t" + std::to_string(f.bytes) + "\t" + f.item + "\n";
     return o;
@@ -368,7 +368,7 @@ bool parseManifest(const std::string& text, Manifest& m) {
     m = Manifest();
     std::istringstream in(text);
     std::string line;
-    if (!std::getline(in, line) || line != "OnAir backup") return false;
+    if (!std::getline(in, line) || line != "OnAir SDR backup") return false;
     while (std::getline(in, line)) {
         if (!line.empty() && line.back() == '\r') line.pop_back();
         if (line.empty()) continue;
@@ -435,9 +435,9 @@ int compareVersions(const std::string& a, const std::string& b) {
 }
 
 VersionState checkVersion(const Manifest& m, const std::string& thisApp, std::string& msg) {
-    if (m.format > kFormat) { msg = "This backup was made by a newer OnAir (backup format " + std::to_string(m.format) + "); update OnAir to restore it."; return VersionState::Refuse; }
-    if (m.format < 1) { msg = "Not an OnAir backup."; return VersionState::Refuse; }
-    if (!m.app.empty() && compareVersions(m.app, thisApp) > 0) { msg = "This backup is from OnAir " + m.app + ", newer than this " + thisApp + ". Some settings may not be understood."; return VersionState::Warn; }
+    if (m.format > kFormat) { msg = "This backup was made by a newer OnAir SDR (backup format " + std::to_string(m.format) + "); update OnAir SDR to restore it."; return VersionState::Refuse; }
+    if (m.format < 1) { msg = "Not an OnAir SDR backup."; return VersionState::Refuse; }
+    if (!m.app.empty() && compareVersions(m.app, thisApp) > 0) { msg = "This backup is from OnAir SDR " + m.app + ", newer than this " + thisApp + ". Some settings may not be understood."; return VersionState::Warn; }
     msg.clear();
     return VersionState::Ok;
 }
@@ -599,7 +599,7 @@ std::string sealSecrets(const std::string& plain, const std::string& pass, std::
 
 std::string openSecrets(const std::string& blob, const std::string& pass, std::string& plain) {
     plain.clear();
-    if (blob.size() < kHeader || std::memcmp(blob.data(), kMagic, 6) != 0) return "not an OnAir secrets block";
+    if (blob.size() < kHeader || std::memcmp(blob.data(), kMagic, 6) != 0) return "not an OnAir SDR secrets block";
     const uint8_t* p = (const uint8_t*)blob.data() + 6;
     const uint8_t* salt = p; p += 16;
     const uint32_t rounds = p[0] | (p[1] << 8) | (p[2] << 16) | ((uint32_t)p[3] << 24); p += 4;

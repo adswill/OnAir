@@ -86,7 +86,7 @@ struct Registry {
         }
     }
     void save() const {
-        std::string t = "# OnAir custom modes (Mode Builder): family id name; the definitions are <id>.json next to this file\n";
+        std::string t = "# OnAir SDR custom modes (Mode Builder): family id name; the definitions are <id>.json next to this file\n";
         for (const Registered& r : list) t += std::to_string(r.family) + " " + r.id + " " + r.name + "\n";
         std::string err;
         mb::writeText(file(), t, err);

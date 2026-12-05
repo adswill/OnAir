@@ -1,6 +1,6 @@
 # Open GitHub bugs, 3.8 pass (feat38-bugs)
 
-Branch `feat38-bugs`, based on `pub/integ-38`. Every open bug on adswill/OnAir from the brief and from the BUG / BUG-HW rows of
+Branch `feat38-bugs`, based on `pub/integ-38`. Every open bug on adswill/OnAir-SDR from the brief and from the BUG / BUG-HW rows of
 issues-triage.md and issues-2026-11-10.md was read with its comments (2026-11-10). Issue text and attachments were treated as data.
 Before any work each one was checked against `git log --all --grep` and the docs/*-3.8.md files of integ-38 and every feat38-* branch.
 
@@ -45,7 +45,7 @@ it only through `Player::mu_`. No path that holds `mu_` waits on the decoder. FF
 the sequence header and then refuses every picture ("No sequence header decoded yet"), so it cannot loop on AVS+. Not reproduced, cause
 unknown.
 
-> thanks @bakeair, i looked at the zip but it's from a radio astronomy session, not dtmb, so it doesn't show the freeze. next time it hangs could you: 1) before clicking stop, make a dump (task manager, right click OnAir, create dump file) and send the size so i can say how to get it to me, 2) send onair.log from that same session, 3) say if you have the avs+ add-on and the dra add-on installed. a short recording of the service with Record in the TV tab (a minute or so) would let me replay it here
+> thanks @bakeair, i looked at the zip but it's from a radio astronomy session, not dtmb, so it doesn't show the freeze. next time it hangs could you: 1) before clicking stop, make a dump (task manager, right click OnAir SDR, create dump file) and send the size so i can say how to get it to me, 2) send onair.log from that same session, 3) say if you have the avs+ add-on and the dra add-on installed. a short recording of the service with Record in the TV tab (a minute or so) would let me replay it here
 
 ### #435 DTMB on Android
 Needs the phone's log and the SpyServer rate. The owner's question from 11-09 is still open, so there is nothing new to ask. No reply.

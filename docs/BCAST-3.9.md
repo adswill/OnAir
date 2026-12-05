@@ -102,7 +102,7 @@ DVB-H is signalled in the DVB-T TPS and found automatically, so it stays in the 
   - The INT table (IP/MAC notification) is not read.
 - Simulated only: no recording of a DVB-H transmission was available.
 
-## T-DMB: already in OnAir
+## T-DMB: already in OnAir SDR
 
 The DAB mode already decodes DMB video services: the TS 102 427 outer code (RS(204,188) and the Forney interleaver), the TS 102 428
 MPEG-4 Systems remux, and a DMB video service in the DAB test generator (`core/src/dab/dab_dmb.cpp`, `dab_gen_dmb.cpp`,

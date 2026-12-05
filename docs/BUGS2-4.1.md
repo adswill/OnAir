@@ -26,7 +26,7 @@ Cause: tools/package/make_windows_cross.sh turned Hamlib on only when the Window
 so `DECT2_HAVE_HAMLIB` was off and "Add Hamlib rig..." and the DLL search were compiled out.
 
 Changes:
-- core/src/source/hamlib_api.h: the Hamlib calls OnAir uses, from `<hamlib/rig.h>` or (new `DECT2_HAMLIB_DYNAMIC`) loaded at run time from
+- core/src/source/hamlib_api.h: the Hamlib calls OnAir SDR uses, from `<hamlib/rig.h>` or (new `DECT2_HAMLIB_DYNAMIC`) loaded at run time from
   `libhamlib-4.dll` / `libhamlib.so.4` / `libhamlib.4.dylib`, searched like the radio drivers (program folder, OnAir codecs folders, PATH).
   The declarations follow Hamlib 4.7.2's rig.h (types, enum values, the leading fields of `struct rig_caps`).
 - CMake: on Windows without Hamlib at build time the run-time mode is chosen by itself; the cross script always passes Hamlib on.

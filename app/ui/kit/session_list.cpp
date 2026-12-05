@@ -99,7 +99,7 @@ void sessionItems(uint16_t mode, int kind, const char* idc) {
     const StoreStats ss = st.stats();
     if (ss.dropped) { ImGui::SameLine(); ImGui::TextColored(ImVec4(0.9f, 0.6f, 0.2f, 1), "%s: %llu", tr("dropped"), (unsigned long long)ss.dropped); }
     if (st.firstRunNoticeNeeded()) {
-        ImGui::TextWrapped("%s", tr("OnAir keeps a log of what each mode hears (times, ids, quality) in its data folder, only on this computer. Pager ids are stored as short tags, message text is not stored, and audio is not recorded unless you turn it on. You can switch it off per mode or delete it in the Items tab."));
+        ImGui::TextWrapped("%s", tr("OnAir SDR keeps a log of what each mode hears (times, ids, quality) in its data folder, only on this computer. Pager ids are stored as short tags, message text is not stored, and audio is not recorded unless you turn it on. You can switch it off per mode or delete it in the Items tab."));
         if (ImGui::Button(tr("Got it"))) st.acknowledgeFirstRunNotice();
     }
 

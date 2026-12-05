@@ -713,7 +713,7 @@ std::function<void(uint8_t*)> filecastTestTs(int profile) {
                 const std::vector<uint8_t> f = goes::makeFile(h, px, 1);
                 body = bzip2Simple(f.data(), f.size());
                 name = std::string(nm) + ".bz2";
-            } else { const char t[] = "OnAir test notice\n"; body = bzip2Simple(reinterpret_cast<const uint8_t*>(t), sizeof t - 1); name = "NOTICE_202611090230.txt.bz2"; }
+            } else { const char t[] = "OnAir SDR test notice\n"; body = bzip2Simple(reinterpret_cast<const uint8_t*>(t), sizeof t - 1); name = "NOTICE_202611090230.txt.bz2"; }
         } else {
             body.resize(5000 + (size_t)n * 700);
             for (size_t i = 0; i < body.size(); i++) body[i] = (uint8_t)(i * 7 + (size_t)n);

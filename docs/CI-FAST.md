@@ -110,10 +110,10 @@ full scope; what changed is where and how often the work happens.
 
 A worker's check should cost one or a few runners, and the full run happens once per batch, not once per worker:
 
-1. Worker branch, ordinary change: `gh workflow run quick.yml -R adswill/OnAir --ref <branch> -f tests=auto`. One job builds and runs every
+1. Worker branch, ordinary change: `gh workflow run quick.yml -R adswill/OnAir-SDR --ref <branch> -f tests=auto`. One job builds and runs every
    test the change can affect: the changed areas, every test whose sources reach a changed header (the include graph), and the smoke set.
    Nobody picks tests by hand, so a test of another area that the change breaks is in the set when that area's code reaches the change.
-2. Worker branch whose change reaches shared code (quick.yml stops with this command): `gh workflow run ci.yml -R adswill/OnAir --ref
+2. Worker branch whose change reaches shared code (quick.yml stops with this command): `gh workflow run ci.yml -R adswill/OnAir-SDR --ref
    <branch> -f platforms=linux`: the Linux shards of the wide scope (every non-slow test).
 3. Integration branch, after a batch of merges: the push runs `ci.yml` (auto scope; a newer push cancels the older run, so a batch of
    merges costs one run). By hand: `-f scope=wide`, every non-slow test on Linux, macOS and Windows.
@@ -122,7 +122,7 @@ A worker's check should cost one or a few runners, and the full run happens once
    decision 2026-11-27: it no longer blocks each integration batch.
 5. A failed run prints the failed tests and one `quick.yml` command that reruns only them (`tools/ci_failed.py`, the gather jobs'
    summary): fix, rerun those in minutes, then the full scope once.
-6. Wait with one `gh run watch <id> -R adswill/OnAir --exit-status` in the background; never poll.
+6. Wait with one `gh run watch <id> -R adswill/OnAir-SDR --exit-status` in the background; never poll.
 
 ### Measured after
 

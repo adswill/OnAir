@@ -1,6 +1,6 @@
 # Updating when GitHub is blocked or slow
 
-OnAir normally asks `api.github.com` for the newest release and downloads the package from `github.com`. Where those are unreachable (for example in China) you can point OnAir at a **mirror**: a web address that forwards those two requests. This is **off by default** and nothing is sent to any mirror unless you turn it on. OnAir ships **no** built-in mirror: you enter one yourself (a friend, a community member, or your own).
+OnAir SDR normally asks `api.github.com` for the newest release and downloads the package from `github.com`. Where those are unreachable (for example in China) you can point OnAir at a **mirror**: a web address that forwards those two requests. This is **off by default** and nothing is sent to any mirror unless you turn it on. OnAir ships **no** built-in mirror: you enter one yourself (a friend, a community member, or your own).
 
 ## Settings (version button at the top right)
 
@@ -10,7 +10,7 @@ OnAir normally asks `api.github.com` for the newest release and downloads the pa
   - **Mirror only**: only the mirror is contacted (GitHub never, so its checksum cannot be fetched; see below).
 - **Mirror address**: `https://mirror.example/{url}` (`{url}` is replaced by the GitHub address; `{urlenc}` is the same, percent-encoded), or just a base address such as `https://mirror.example/gh` (the GitHub address is appended after a `/`). It must be https.
 
-A mirror sees that you check for updates, your IP address and the version you run. OnAir only ever asks it for the project's own addresses (`api.github.com/repos/adswill/OnAir/releases...` and `github.com/adswill/OnAir/releases/...`), never anything else.
+A mirror sees that you check for updates, your IP address and the version you run. OnAir only ever asks it for the project's own addresses (`api.github.com/repos/adswill/OnAir-SDR/releases...` and `github.com/adswill/OnAir-SDR/releases/...`), never anything else.
 
 ## How a package from a mirror is checked
 
@@ -24,4 +24,4 @@ OnAir's address field is pre-filled with `https://mirror.on-air.dev/{url}`, a Cl
 
 ## Running a mirror (Cloudflare Worker)
 
-[`web/mirror-worker/worker.js`](../web/mirror-worker/worker.js) is a small example. It forwards only `GET` requests for `https://api.github.com/repos/adswill/OnAir/releases...` and `https://github.com/adswill/OnAir/releases/download/...`, with a strict allowlist, no cookies and no logging. Deploy it with Wrangler (`wrangler deploy` in that folder) to your own Cloudflare account, then give OnAir the address `https://<your-worker>.workers.dev/{url}`. Nothing is deployed by this repository, and a mirror run by someone else is only as trustworthy as they are: the checksum rules above limit what a bad mirror can do (it can refuse to answer, or log your requests, but it cannot swap the package when GitHub is reachable).
+[`web/mirror-worker/worker.js`](../web/mirror-worker/worker.js) is a small example. It forwards only `GET` requests for `https://api.github.com/repos/adswill/OnAir-SDR/releases...` and `https://github.com/adswill/OnAir-SDR/releases/download/...`, with a strict allowlist, no cookies and no logging. Deploy it with Wrangler (`wrangler deploy` in that folder) to your own Cloudflare account, then give OnAir the address `https://<your-worker>.workers.dev/{url}`. Nothing is deployed by this repository, and a mirror run by someone else is only as trustworthy as they are: the checksum rules above limit what a bad mirror can do (it can refuse to answer, or log your requests, but it cannot swap the package when GitHub is reachable).

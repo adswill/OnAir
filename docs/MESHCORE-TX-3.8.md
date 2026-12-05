@@ -1,6 +1,6 @@
 # MeshCore transmit and receive (3.8, branch feat38-meshcore-tx)
 
-OnAir can act as a MeshCore companion node with a radio that transmits (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF, the radios the Transmit
+OnAir SDR can act as a MeshCore companion node with a radio that transmits (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF, the radios the Transmit
 window already uses). Receive works as before.
 
 **It has not been tested on the air against a real MeshCore node.** Interoperability was checked against the MeshCore firmware's own code

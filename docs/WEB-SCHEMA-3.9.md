@@ -4,7 +4,7 @@ How every mode reaches the browser without a hand-written page per mode. docs/WE
 
 ## The idea
 
-Every receiver in OnAir reports through one struct per mode inside `dect2::RxTelemetry` (core/include/dect2/t2/t2rx.h: `AdsbTelemetry adsb`,
+Every receiver in OnAir SDR reports through one struct per mode inside `dect2::RxTelemetry` (core/include/dect2/t2/t2rx.h: `AdsbTelemetry adsb`,
 `DmrTelemetry dmr`, ... 170 of them, plus the ones shared by families such as `WxsatTelemetry` for twelve weather satellites). The desktop app
 draws each with its own ImGui panel. The web page cannot carry 290 panels, so the server exports the struct itself as JSON and a **schema**
 tells the page what each field is, and the page renders every mode with the same handful of components.

@@ -1,6 +1,6 @@
 # Airband Auto: a short guide
 
-The Airband mode listens to aircraft radio (118 - 137 MHz, and military UHF 225 - 400 MHz) in AM. With **Auto** on (the default) you do not need a channel list or an airport: OnAir finds the stations by itself.
+The Airband mode listens to aircraft radio (118 - 137 MHz, and military UHF 225 - 400 MHz) in AM. With **Auto** on (the default) you do not need a channel list or an airport: OnAir SDR finds the stations by itself.
 
 ## What Auto does
 

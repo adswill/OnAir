@@ -1,6 +1,6 @@
 # DAB transmitter lists (Map tab)
 
-Every DAB transmitter sends its own identification (TII: MainId / SubId) in the null symbol, never where it stands. OnAir lists every
+Every DAB transmitter sends its own identification (TII: MainId / SubId) in the null symbol, never where it stands. OnAir SDR lists every
 transmitter it hears, on every channel, on the DAB **Map** tab. To put one on the map it needs its position, from (the first that has it wins):
 
 1. **Your own list**: `dab-transmitters.csv` in OnAir's data folder (the **open folder** button).

@@ -37,7 +37,7 @@ Branch feat39-r4. The list is scratchpad/smart37-backup/r4-per-mode.md (owner-ap
 - **40 NMEA / gpsd output**: already exists. The GNSS data feed (Feeds, kFeedGnss) sends NMEA RMC and GGA of the SDR fix over UDP (127.0.0.1:10111 by default). gpsd reads it with `gpsd udp://127.0.0.1:10111`. Nothing was added.
 - Inside items:
   - Windy and AWEKAS uploads (#19): their interfaces were not verified.
-  - QR scanning for Meshtastic links (#9): OnAir has no QR decoder.
+  - QR scanning for Meshtastic links (#9): OnAir SDR has no QR decoder.
   - MP4 loops (#24): no video encoder is shipped.
   - Attaching the picture to the Discord post (#13): the webhook action sends text only.
   - Pass reports for HRPT / FY-3 / AWS (#20): Meteor only.

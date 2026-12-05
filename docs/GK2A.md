@@ -1,7 +1,7 @@
 # GK-2A (GEO-KOMPSAT-2A) LRIT and HRIT
 
 GK-2A is the Korean geostationary weather satellite at 128.2 E (launched 2018, operated by KMA, the Korea Meteorological Administration). It
-sends its pictures to ground stations in two L-band broadcasts. OnAir lists them as **two modes**, because they are different signals:
+sends its pictures to ground stations in two L-band broadcasts. OnAir SDR lists them as **two modes**, because they are different signals:
 
 | Mode | Frequency | Modulation | Symbol rate | Bandwidth (KMA) | Frames (before the convolutional code) |
 |---|---|---|---|---|---|

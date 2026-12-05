@@ -328,12 +328,12 @@ static void crashNotePopup(ImVec2 disp) {
     if (!gCrashNote.empty()) {   // once per start; the same text is in the log panel
         // asked again until OK is pressed: another popup opened at the same level (the data-sharing consent) closes this one unanswered,
         // so it only opens while nothing else is up and the two dialogs take turns
-        if (!ImGui::IsPopupOpen(trw("OnAir crashed")) &&
+        if (!ImGui::IsPopupOpen(trw("OnAir SDR crashed")) &&
             !ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopupId | ImGuiPopupFlags_AnyPopupLevel))
-            ImGui::OpenPopup(trw("OnAir crashed"));
+            ImGui::OpenPopup(trw("OnAir SDR crashed"));
         ImGui::SetNextWindowPos(ImVec2(disp.x * 0.5f, disp.y * 0.5f), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
         ImGui::SetNextWindowSizeConstraints(ImVec2(420 * gUi, 0), ImVec2(560 * gUi, 400 * gUi));
-        if (ImGui::BeginPopupModal(trw("OnAir crashed"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        if (ImGui::BeginPopupModal(trw("OnAir SDR crashed"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
             ImGui::PushTextWrapPos(520 * gUi);
             ImGui::TextUnformatted(gCrashNote.c_str());
             ImGui::PopTextWrapPos();
@@ -387,7 +387,7 @@ void drawUI(App& a, ImVec2 disp, bool draw) {
         ImGui::SetNextWindowPos(ImVec2(disp.x - 12 * gUi, disp.y - 48 * gUi), ImGuiCond_Always, ImVec2(1, 1));
         ImGui::SetNextWindowBgAlpha(0.95f);
         if (ImGui::Begin("##looknotice", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoNav)) {
-            ImGui::TextUnformatted(tr("OnAir now uses the new Dev A look. You can switch back in View > Theme."));
+            ImGui::TextUnformatted(tr("OnAir SDR now uses the new Dev A look. You can switch back in View > Theme."));
             if (ImGui::Button(tr("Switch back to Classic"))) { a.uiTheme = 1; a.lookNotice = false; plat::prefs().setB("lookNoticeDone", true); savePrefs(a); }
             ImGui::SameLine();
             if (ImGui::Button(tr("Dismiss"))) { a.lookNotice = false; plat::prefs().setB("lookNoticeDone", true); }

@@ -267,7 +267,7 @@ void drawStatusHeader(App& a, TxUi& s, const DeviceInfo* radio, int conflict, co
         const char* lab = !needArm ? (s.destKind == 1 ? tr("WRITE THE IQ FILE") : s.destKind == 2 ? tr("SEND TO RX") : s.destKind == 3 ? tr("PLAY ON THE SOUND CARD") : tr("RUN THE TEST (no RF)")) : scheduleConfigured(s) ? tr("TRANSMIT ON SCHEDULE") : tr("TRANSMIT");
         if (flowButton(lab, needArm ? kOnAir : pal::accent(0.85f), needArm ? kWhite : kDark, can, mainW)) s.pendingStart = true;
         if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-            ImGui::SetTooltip("%s", needArm ? tr("Step 2: the signal goes out now (or at the scheduled time).") : (s.destKind == 2 ? tr("Sends the signal over the network to a receiver of OnAir: choose the source OnAir TX there.") : s.destKind == 3 ? tr("Plays the signal on the sound card, for a cable into another radio.") : tr("Makes the signal without a radio: the preview, the meters and the log show what would go out.")));
+            ImGui::SetTooltip("%s", needArm ? tr("Step 2: the signal goes out now (or at the scheduled time).") : (s.destKind == 2 ? tr("Sends the signal over the network to a receiver of OnAir SDR: choose the source OnAir SDR TX there.") : s.destKind == 3 ? tr("Plays the signal on the sound card, for a cable into another radio.") : tr("Makes the signal without a radio: the preview, the meters and the log show what would go out.")));
     }
     ImGui::SameLine(0, gapW);
     // STOP: always there; it stops, cancels a schedule or a pending start, and disarms

@@ -9,8 +9,8 @@ if (!DISCORD_APP_ID || !DISCORD_BOT_TOKEN) {
   process.exit(1);
 }
 const commands = [
-  { name: "map", description: "Screenshot of the OnAir live map with live stats", type: 1 },
-  { name: "stats", description: "OnAir live map stats (no screenshot)", type: 1 },
+  { name: "map", description: "Screenshot of the OnAir SDR live map with live stats", type: 1 },
+  { name: "stats", description: "OnAir SDR live map stats (no screenshot)", type: 1 },
 ];
 const r = await fetch(`https://discord.com/api/v10/applications/${DISCORD_APP_ID}/commands`, {
   method: "PUT",

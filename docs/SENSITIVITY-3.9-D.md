@@ -93,7 +93,7 @@ Reed-Solomon: the code's limit). 20 ppm (2758 Hz) after: 3 dB 6/6, 2 dB 1/6. Loc
 | SSTV Martin M1 | 7 dB | 3 kHz | 0.0004 | |
 | HamDRM mode B (16-QAM) | 11 dB | 3 kHz | 0.0023 | |
 | Weather fax 120 lpm | 3 dB | 0 .. 6 kHz | 0.0026 | line lock holds lower; the row correlation sets it |
-| FreeDV | not measured | | | the modem is libcodec2, a library the user installs; nothing of OnAir's to tune |
+| FreeDV | not measured | | | the modem is libcodec2, a library the user installs; nothing of OnAir SDR's to tune |
 | Yaesu Fusion (C4FM) | 8 / 8 / 8 dB | 12.5 kHz | 0.011 | the sens_modes.h entry had no test signal (std 130 has no mode synth); sens_modes_d.h builds one |
 | TETRA (cell test signal) | 9 / 9 / 9 dB | 25 kHz | - | sens_sweep --full, 6 trials (quick tier, 2 dB steps: 10 / 10) |
 | TETRAPOL | 9 / 10 / 9 dB | 12.5 kHz | 0.0033 | soft decoder and AFC already |

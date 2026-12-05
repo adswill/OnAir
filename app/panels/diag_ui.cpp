@@ -268,7 +268,7 @@ void audioRecordUi(App& a, int part = 0) {
             o.format = (dect2::AudioRecFormat)a.audioRecFmt; o.gated = a.audioRecGate; o.split = a.audioRecGate && a.audioRecSplit;
             const int m = a.engine.standardMode();
             const double hz = a.freqMhz * 1e6;
-            char tag[96]; snprintf(tag, sizeof tag, "OnAir %s %.3f MHz", dect2::recordingModeId(m).c_str(), a.freqMhz);
+            char tag[96]; snprintf(tag, sizeof tag, "OnAir SDR %s %.3f MHz", dect2::recordingModeId(m).c_str(), a.freqMhz);
             o.tag = tag;
             const std::string path = recordingsDir() + "/" + dect2::AudioRecorder::fileName(dect2::recordingModeId(m), hz, o.format);
             std::string err;
@@ -420,10 +420,10 @@ std::string radioRangeWarning(const DeviceInfo& d, double freqMhz, const std::ma
     if (c.active) {   // the radio is tuned to the converter's output
         hz = c.rfToIf(hz);
         if (hz >= d.minFreqHz && hz <= d.maxFreqHz) return "";
-        return fmt("%.3f MHz at the antenna is %.3f MHz at the radio, outside what this radio is specified for (%.6g-%.6g MHz); OnAir still asks for it, but the driver may not reach it or the signal may be weak or absent", freqMhz, hz / 1e6, d.minFreqHz / 1e6, d.maxFreqHz / 1e6);
+        return fmt("%.3f MHz at the antenna is %.3f MHz at the radio, outside what this radio is specified for (%.6g-%.6g MHz); OnAir SDR still asks for it, but the driver may not reach it or the signal may be weak or absent", freqMhz, hz / 1e6, d.minFreqHz / 1e6, d.maxFreqHz / 1e6);
     }
     if (hz >= d.minFreqHz && hz <= d.maxFreqHz) return "";
-    return fmt("%.3f MHz is outside what this radio is specified for (%.6g-%.6g MHz); OnAir still asks for it, but the driver may not reach it or the signal may be weak or absent", freqMhz, d.minFreqHz / 1e6, d.maxFreqHz / 1e6);
+    return fmt("%.3f MHz is outside what this radio is specified for (%.6g-%.6g MHz); OnAir SDR still asks for it, but the driver may not reach it or the signal may be weak or absent", freqMhz, d.minFreqHz / 1e6, d.maxFreqHz / 1e6);
 }
 
 std::vector<RadioMsg> radioMessages(const App& a) {
@@ -489,7 +489,7 @@ std::string slurp(const std::filesystem::path& p, size_t maxBytes = 4u << 20) {
 bool writeZipFile(const std::string& path, const std::vector<std::pair<std::string, std::string>>& files) { return writeZip(path, files); }
 
 std::string buildDiagnostics(const DiagInput& in) {
-    std::string s = "OnAir diagnostics\n";
+    std::string s = "OnAir SDR diagnostics\n";
     s += "Version: " + in.version + "\n";
     s += "OS: " + in.os + "\n";
     s += "CPU: " + in.cpu + "\n";

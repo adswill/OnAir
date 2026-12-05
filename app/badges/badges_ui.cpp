@@ -122,7 +122,7 @@ void postSettings(App& a, const std::string& body) {
 
 void signIn(App& a) {
     ensureMarket();
-    if (!S.market->keyConfigured()) { setMsg(tr("GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet."), true); return; }
+    if (!S.market->keyConfigured()) { setMsg(tr("GitHub sign-in goes through the OnAir SDR plugin marketplace, which is not set up in this build yet."), true); return; }
     { std::lock_guard<std::mutex> lk(S.mu); S.signingIn = true; S.ds = ps::DeviceStart{}; }
     const std::string meUrl = origin(a) + "/api/me", setUrl = origin(a) + "/api/me/settings";
     startTask([meUrl, setUrl] {
@@ -187,7 +187,7 @@ void signInBlock(App& a) {
         ImGui::BeginDisabled(S.busy);
         if (ImGui::SmallButton(tr("Sign out##badges"))) { ensureMarket(); S.market->signOut(); S.sessAt = 0; std::lock_guard<std::mutex> lk(S.mu); S.haveMe = false; }
         ImGui::EndDisabled();
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both)."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Signs OnAir SDR out of GitHub for the map badges and the plugin marketplace (one sign-in serves both)."));
         return;
     }
     if (signingIn) {
@@ -203,7 +203,7 @@ void signInBlock(App& a) {
         if (ImGui::Button(tr("Cancel##badgesignin"))) S.cancel = true;
         return;
     }
-    ImGui::TextWrapped("%s", tr("Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace."));
+    ImGui::TextWrapped("%s", tr("Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir SDR shows a code that you enter on github.com; OnAir SDR never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace."));
     ImGui::BeginDisabled(S.busy);
     if (ImGui::Button(tr("Sign in with GitHub##badges"))) signIn(a);
     ImGui::EndDisabled();
@@ -286,7 +286,7 @@ void window(App& a) {
         ImGui::Spacing();
         bool e = earn();
         if (ImGui::Checkbox(tr("Earn badges"), &e)) { plat::prefs().setB(kPrefEarn, e); postSettings(a, bd::settingsBody(e ? 1 : 0, -1, nullptr)); }
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Your map posts carry your OnAir SDR sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before."));
         bool pub = haveMe && me.isPublic;
         ImGui::BeginDisabled(!haveMe || S.busy);
         if (ImGui::Checkbox(tr("Public profile and leaderboard"), &pub)) postSettings(a, bd::settingsBody(-1, pub ? 1 : 0, nullptr));

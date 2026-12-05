@@ -122,7 +122,7 @@ void detection(App& a) {
     ImGui::Spacing();
     ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.35f, 1), "%s", tr("Text decoding: partial, needs a public spec"));
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("The framing, coding and FEC of ROS are not published, so nothing can be read from it. OnAir identifies the signal and its sub-mode (baud and bandwidth) and marks it on the waterfall; use the ROS program itself to read the text."));
+    ImGui::TextDisabled("%s", tr("The framing, coding and FEC of ROS are not published, so nothing can be read from it. OnAir SDR identifies the signal and its sub-mode (baud and bandwidth) and marks it on the waterfall; use the ROS program itself to read the text."));
     ImGui::PopTextWrapPos();
 }
 

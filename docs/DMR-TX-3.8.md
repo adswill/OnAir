@@ -1,6 +1,6 @@
 # DMR subscriber transmit (3.8)
 
-Real DMR transmit from OnAir's transmit panel, so a radio that transmits (HackRF, PlutoSDR, USRP, LimeSDR …) can talk on a DMR
+Real DMR transmit from OnAir SDR's transmit panel, so a radio that transmits (HackRF, PlutoSDR, USRP, LimeSDR …) can talk on a DMR
 repeater's input or, where the system allows it, send a control-channel service request. The signal is built from the operator's own
 DMR ID and callsign (entered in the transmit panel / settings) and the payload chosen in the panel.
 

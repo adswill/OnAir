@@ -1,6 +1,6 @@
 # PACTOR-I to PACTOR-IV: what is publicly known (research, 15 November 2026)
 
-Purpose: decide what OnAir can honestly decode (issue #216). Pages were read as data only. Nothing here is code taken from another project.
+Purpose: decide what OnAir SDR can honestly decode (issue #216). Pages were read as data only. Nothing here is code taken from another project.
 Short answer: the **signal** of PACTOR-II, -III and -IV is documented well enough to detect and measure; the **channel coding** is not published, so no
 text can be extracted from PACTOR-II / -III / -IV. PACTOR-I is open (1994 QEX / TAPR specification) and OnAir decodes it (experimental).
 

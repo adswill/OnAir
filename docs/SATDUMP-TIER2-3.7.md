@@ -23,7 +23,7 @@ The app was checked with an isolated renamed copy (hidden, muted, test signal, o
 
 ## How it works
 
-DVB-S/S2 receiver, transport stream, packets of the link's PID, the existing MPE extractor, IPv4 and UDP removed, Fazzt packets, whole files on a worker thread. HimawariCast files are bzip2 streams (decoder written for OnAir, no new dependency) holding HRIT segments: ten per channel make one full disc, saved as PNG. Everything else is saved as it comes. Files go under `<data folder>/wxsat/<mode>/` in COMPLETE, INCOMPLETE, HRIT, ADD, BADBZ2 and IMAGES.
+DVB-S/S2 receiver, transport stream, packets of the link's PID, the existing MPE extractor, IPv4 and UDP removed, Fazzt packets, whole files on a worker thread. HimawariCast files are bzip2 streams (decoder written for OnAir SDR, no new dependency) holding HRIT segments: ten per channel make one full disc, saved as PNG. Everything else is saved as it comes. Files go under `<data folder>/wxsat/<mode>/` in COMPLETE, INCOMPLETE, HRIT, ADD, BADBZ2 and IMAGES.
 
 One click: the symbol rate, standard and PID are set by the mode, and the carrier is found by itself. Advanced (Receiver panel): symbol rate and PID. MSG discs save themselves every 15 minutes as they end, one PNG per channel and a colour composite.
 

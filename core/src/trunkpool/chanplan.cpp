@@ -175,7 +175,7 @@ int ChannelPlan::importCsv(const std::string& text, std::string* err, int* skipp
 }
 
 std::string ChannelPlan::exportCsv() const {
-    std::string o = "# OnAir trunk channel plan\n";
+    std::string o = "# OnAir SDR trunk channel plan\n";
     char b[160];
     if (!name.empty() || wacn >= 0 || sysId >= 0) {
         snprintf(b, sizeof b, "system,%s,0x%X,%d,%d\n", name.c_str(), wacn < 0 ? 0 : wacn, sysId, nac);

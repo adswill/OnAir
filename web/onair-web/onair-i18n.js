@@ -12,7 +12,7 @@
   "use strict";
   const CAT = {
     en: {
-      "menu.view": "View", "menu.help": "Help", "menu.settings": "Settings...", "menu.theme": "Theme: {v}", "menu.wholeSpan": "Whole span", "menu.shortcuts": "Keyboard shortcuts", "menu.github": "OnAir on GitHub",
+      "menu.view": "View", "menu.help": "Help", "menu.settings": "Settings...", "menu.theme": "Theme: {v}", "menu.wholeSpan": "Whole span", "menu.shortcuts": "Keyboard shortcuts", "menu.github": "OnAir SDR on GitHub",
       "theme.dark": "Dark", "theme.light": "Light", "theme.auto": "Automatic",
       "conn.offline": "offline", "conn.connecting": "connecting", "conn.busy": "busy", "conn.error": "error", "conn.signin": "sign in", "conn.noreceiver": "no receiver",
       "state.offline": "Offline", "state.connecting": "Connecting", "state.idle": "Idle", "state.receiving": "Receiving", "state.muted": "Muted",
@@ -51,7 +51,7 @@
       "dir.title": "OnAir Web stations", "dir.sub": "Receivers shared by their owners. Open one to listen in your browser.",
     },
     lt: {
-      "menu.view": "Rodinys", "menu.help": "Pagalba", "menu.settings": "Nustatymai...", "menu.theme": "Tema: {v}", "menu.wholeSpan": "Visas ruozas", "menu.shortcuts": "Klaviaturos nuorodos", "menu.github": "OnAir GitHub",
+      "menu.view": "Rodinys", "menu.help": "Pagalba", "menu.settings": "Nustatymai...", "menu.theme": "Tema: {v}", "menu.wholeSpan": "Visas ruozas", "menu.shortcuts": "Klaviaturos nuorodos", "menu.github": "OnAir SDR GitHub",
       "theme.dark": "Tamsi", "theme.light": "Šviesi", "theme.auto": "Automatinė",
       "conn.offline": "neprisijungta", "conn.connecting": "jungiamasi", "conn.busy": "užimta", "conn.error": "klaida", "conn.signin": "prisijunkite", "conn.noreceiver": "nėra imtuvo",
       "state.offline": "Neprisijungta", "state.connecting": "Jungiamasi", "state.idle": "Laukia", "state.receiving": "Klausoma", "state.muted": "Nutildyta",

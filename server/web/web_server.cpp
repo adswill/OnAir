@@ -119,7 +119,7 @@ static const char* kPlaceholder =
     "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
     "<title>OnAir Web</title><style>body{font:16px system-ui,sans-serif;max-width:40em;margin:3em auto;padding:0 1em;color:#222;background:#fafafa}"
     "@media (prefers-color-scheme:dark){body{color:#ddd;background:#161616}}code{font-size:90%}</style></head><body>"
-    "<h1>OnAir Web</h1><p>This OnAir server accepts web listeners, but its browser interface is not installed (set <code>web_root</code> "
+    "<h1>OnAir Web</h1><p>This OnAir SDR server accepts web listeners, but its browser interface is not installed (set <code>web_root</code> "
     "to the folder with the OnAir Web files).</p><p>Server information: <a href=\"/web/v1/info\">/web/v1/info</a>. "
     "Programs connect to <code>/web/v1/ws</code> (protocol onair-web.v1).</p></body></html>";
 

@@ -20,7 +20,7 @@ each good frame over in `core/src/sonde/sonde_rx.cpp`.
 Read from the SondeHub wiki (github.com/projecthorus/sondehub-infra/wiki: "SondeHub Telemetry Format", "API (Beta)") and from the
 reference uploaders radiosonde_auto_rx (`auto_rx/autorx/sondehub.py`) and ChaseMapper (`chasemapper/sondehub.py`):
 
-| Rule | Source | OnAir |
+| Rule | Source | OnAir SDR |
 |---|---|---|
 | Telemetry: PUT `https://api.v2.sondehub.org/sondes/telemetry`, a JSON array, gzip-compressed | API page, auto_rx | same, with `Content-Encoding: gzip`, `Content-Type: application/json` |
 | `Date` header (RFC 7231) is required: SondeHub uses it to correct a wrong receiver clock | API page | `Thu, 12 Nov 2026 10:20:30 GMT` |

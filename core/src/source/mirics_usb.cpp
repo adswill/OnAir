@@ -170,11 +170,11 @@ private:
                 if (r.name != where_) continue;
                 libusb_device_handle* h = nullptr;
                 const int rc = libusb_wrap_sys_device(ctx_, (intptr_t)r.fd, &h);
-                if (rc == LIBUSB_ERROR_NOT_SUPPORTED) { err = DIAG_TEXT(651935, "This build of OnAir has no USB library for the Mirics radio (android/docs/USB.md, LIBUSB_SRC)."); return false; }
+                if (rc == LIBUSB_ERROR_NOT_SUPPORTED) { err = DIAG_TEXT(651935, "This build of OnAir SDR has no USB library for the Mirics radio (android/docs/USB.md, LIBUSB_SRC)."); return false; }
                 if (rc != 0 || !h) { err = "Mirics: " + usbFdErrorText(rc); return false; }
                 return claim(h, err);
             }
-            err = "The Mirics radio is not connected any more, or Android has not given OnAir access to it: plug it in and tap Allow";
+            err = "The Mirics radio is not connected any more, or Android has not given OnAir SDR access to it: plug it in and tap Allow";
             return false;
 #else
             err = DIAG_TEXT(783606, "The USB library of this build is older than 1.0.24, so it cannot open the Mirics radio Android handed over.");
@@ -202,7 +202,7 @@ private:
             libusb_device_handle* h = nullptr;
             const int r = libusb_open(pick, &h);
             if (r != 0) {
-                err = kOnWindows ? DIAG_TEXT(582446, "Windows did not let OnAir open the Mirics radio (%s): install the WinUSB driver for it with Zadig, or use the SDRplay API instead.", libusb_error_name(r))
+                err = kOnWindows ? DIAG_TEXT(582446, "Windows did not let OnAir SDR open the Mirics radio (%s): install the WinUSB driver for it with Zadig, or use the SDRplay API instead.", libusb_error_name(r))
                                  : "Mirics: open: " + usbErrorText(r);
             } else {
 #ifdef __linux__

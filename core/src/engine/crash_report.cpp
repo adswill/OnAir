@@ -63,7 +63,7 @@ struct Out {
 char gVersion[32] = ONAIR_VERSION;
 // An illegal instruction at start is nearly always a part built for newer processors (AVX2 on a 2nd-generation Core i5, #226): said in
 // plain words in the report, on standard error and (Windows) in a message box, as the user sees no console.
-[[maybe_unused]] const char kIllegalNote[] = "This computer's processor does not have an instruction a part of OnAir uses (most often AVX2, which Intel "
+[[maybe_unused]] const char kIllegalNote[] = "This computer's processor does not have an instruction a part of OnAir SDR uses (most often AVX2, which Intel "
                             "processors before 2013 and AMD before about 2015 lack). Please send this report: a build for older processors can be made.";
 bool gPrevCrashed = false;
 std::string gPrevReport;
@@ -101,7 +101,7 @@ void report(EXCEPTION_POINTERS* ep, const char* what) {
     HANDLE h = CreateFileW(gReportW, GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
     if (h != INVALID_HANDLE_VALUE) {
         Out o{gBuf, 0, sizeof gBuf};
-        o.put("OnAir "); o.put(gVersion); o.put(" crashed: exception "); o.hex(r->ExceptionCode);
+        o.put("OnAir SDR "); o.put(gVersion); o.put(" crashed: exception "); o.hex(r->ExceptionCode);
         o.put(", address "); putAddr(o, (uintptr_t)r->ExceptionAddress);
         if (what) { o.put(" ["); o.put(what); o.put("]"); }
         if (r->ExceptionCode == EXCEPTION_ACCESS_VIOLATION && r->NumberParameters >= 2) {
@@ -146,7 +146,7 @@ void report(EXCEPTION_POINTERS* ep, const char* what) {
     if (r->ExceptionCode == EXCEPTION_ILLEGAL_INSTRUCTION) {   // the program would vanish without a word (#226)
         wchar_t msg[600];
         MultiByteToWideChar(CP_UTF8, 0, kIllegalNote, -1, msg, 600);
-        MessageBoxW(nullptr, msg, L"OnAir cannot run on this processor", MB_OK | MB_ICONERROR | MB_TOPMOST);
+        MessageBoxW(nullptr, msg, L"OnAir SDR cannot run on this processor", MB_OK | MB_ICONERROR | MB_TOPMOST);
     }
 }
 
@@ -195,7 +195,7 @@ const char* sigName(int s) {
 void onSignal(int sig, siginfo_t* si, void* uctx) {
     char buf[768];
     Out o{buf, 0, sizeof buf};
-    o.put("OnAir "); o.put(gVersion); o.put(" crashed: signal "); o.dec(sig);
+    o.put("OnAir SDR "); o.put(gVersion); o.put(" crashed: signal "); o.dec(sig);
     o.put(" ("); o.put(sigName(sig)); o.put("), address "); o.hex((uintptr_t)(si ? si->si_addr : nullptr));
     if (sig == SIGILL) { o.put("\n"); o.put(kIllegalNote); }
     o.put("\nstack:\n");

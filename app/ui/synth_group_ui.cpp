@@ -69,7 +69,7 @@ void runningStatus(App& a, const std::string& name) {
             ImGui::TableNextColumn();
             if (m.deliveredPct > 0 && m.deliveredPct < 99.0) ImGui::TextColored(ImVec4(0.95f, 0.78f, 0.25f, 1), "%.1f %%", m.deliveredPct);
             else ImGui::Text("%.1f %%", m.deliveredPct);
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip(tr("Samples received against the radio's rate. Below 100 %% the USB link (or the hub) loses samples. Thrown away by OnAir: %llu"), (unsigned long long)m.queueDropped);
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip(tr("Samples received against the radio's rate. Below 100 %% the USB link (or the hub) loses samples. Thrown away by OnAir SDR: %llu"), (unsigned long long)m.queueDropped);
             ImGui::TableNextColumn(); ImGui::Text("%lld", m.dropouts);
         }
         ImGui::EndTable();

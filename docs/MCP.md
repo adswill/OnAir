@@ -1,4 +1,4 @@
-# OnAir and AI assistants (MCP)
+# OnAir SDR and AI assistants (MCP)
 
 OnAir speaks the **Model Context Protocol** (MCP, [modelcontextprotocol.io](https://modelcontextprotocol.io)), so an AI assistant of your choice (Claude Desktop, Claude Code, any MCP client, a local model behind one) can drive the radio. You say, for example:
 

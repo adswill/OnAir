@@ -178,7 +178,7 @@ because NEC's TL has no velocity factor.
 ### The pattern file (for Tools > Propagation)
 
 "Export the pattern for Propagation" writes `<data folder>/antennas/<name>.csv`. On macOS the data folder is
-`~/Library/Application Support/OnAir`; elsewhere it is OnAir's data directory (`plat::dataDir()`). "Pattern as..." writes the same file
+`~/Library/Application Support/OnAir`; elsewhere it is OnAir SDR's data directory (`plat::dataDir()`). "Pattern as..." writes the same file
 wherever you choose. The format is plain text:
 
 ```

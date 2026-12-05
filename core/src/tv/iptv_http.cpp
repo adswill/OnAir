@@ -25,7 +25,7 @@ bool httpsAvailable() {
     return tls::available();
 #endif
 }
-const char* httpsMissingText() { return "This build of OnAir has no TLS support, so https:// streams cannot be opened. http:// and udp:// streams work. See docs/IPTV.md."; }
+const char* httpsMissingText() { return "This build of OnAir SDR has no TLS support, so https:// streams cannot be opened. http:// and udp:// streams work. See docs/IPTV.md."; }
 
 static std::string lc(std::string s) { for (auto& c : s) c = (char)std::tolower((unsigned char)c); return s; }
 
@@ -137,7 +137,7 @@ std::string statusText(int s) {
     case 403: return "403 Forbidden: the server refuses this request (try another User-Agent or Referer under Advanced, the link may have expired, or the stream is not available in your country)";
     case 404: return "404 Not Found: the stream or segment no longer exists at this address";
     case 410: return "410 Gone: this link has expired";
-    case 429: return "429 Too Many Requests: the server is limiting requests, OnAir will retry more slowly";
+    case 429: return "429 Too Many Requests: the server is limiting requests, OnAir SDR will retry more slowly";
     case 451: return "451 Unavailable For Legal Reasons: blocked in your region";
     case 500: return "500 Server error at the stream provider";
     case 502: return "502 Bad Gateway at the stream provider";

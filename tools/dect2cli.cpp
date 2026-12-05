@@ -90,7 +90,7 @@ int main(int argc, char** argv) {
     for (int i = 1; i < argc; i++) {
         std::string a = argv[i];
         auto next = [&]() { return i + 1 < argc ? argv[++i] : (char*)""; };
-        if (a == "--version") { printf("dect2cli (OnAir)\nAIS frame layer: %s\n", dect2::ais::protoImplementation()); return 0; }   // always the Rust crate now
+        if (a == "--version") { printf("dect2cli (OnAir SDR)\nAIS frame layer: %s\n", dect2::ais::protoImplementation()); return 0; }   // always the Rust crate now
         else if (a == "--hackrf") haveDev = true;   // the first radio found (a HackRF when one is plugged in): kept as it was
         else if (a == "--list-devices") listDevices = true;
         else if (a == "--device") devSel = next();
@@ -150,7 +150,7 @@ int main(int argc, char** argv) {
         else if (a == "--record") record = next();
         else if (a == "--iridium-bits") iridiumBits = next();
         else if (a == "--dme-pairs") dmePairs = next();   // with --standard dme: the time (s) of every pulse pair, one per line
-        else if (a == "--iridium-parsed") { fprintf(stderr, "--iridium-parsed: OnAir writes .bits only; run iridium-toolkit's iridium-parser.py on an --iridium-bits file for output.parsed\n"); return 1; }
+        else if (a == "--iridium-parsed") { fprintf(stderr, "--iridium-parsed: OnAir SDR writes .bits only; run iridium-toolkit's iridium-parser.py on an --iridium-bits file for output.parsed\n"); return 1; }
         else if (a == "--ts") out.file = true, out.path = next();
         else if (a == "--udp") { std::string hp = next(); auto c = hp.find(':'); out.udp = true; out.host = hp.substr(0, c); if (c != std::string::npos) out.port = atoi(hp.c_str() + c + 1); }
         else if (a == "--gain") { tune.gainDb = atof(next()); }

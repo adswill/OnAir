@@ -1,4 +1,4 @@
-# OnAir 3.7
+# OnAir SDR 3.7
 
 More satellite modes, one-button sharing, an Android app that lists every mode, a reworked auto gain, and a lot of smarter decoding. Most of it was tested on generated signals, so please read the known limits below.
 

@@ -1,7 +1,7 @@
 # HF data modes from Rivet (4.0)
 
 A Discord user asked for "more HF data modes", naming Rivet (https://github.com/priyom/Rivet), the decoder of the Enigma 2000 / priyom.org
-community for number stations and HF utility signals. This branch (feat40-rivet) adds the Rivet modes that OnAir did not have.
+community for number stations and HF utility signals. This branch (feat40-rivet) adds the Rivet modes that OnAir SDR did not have.
 
 ## Licence
 
@@ -17,7 +17,7 @@ and needs the audio at those rates. Here the channel (any sample rate) is search
 the last 16 seconds are replayed once the tones are found, every tone has its own sliding matched filter and the symbol clock follows the
 peak of the filter outputs.
 
-## Rivet's modes against OnAir
+## Rivet's modes against OnAir SDR
 
 | Rivet mode | In OnAir before | Done here |
 |---|---|---|

@@ -247,7 +247,7 @@ void NavtexDecoder::onChar(const Slot& s) {
     }
     if (parity_ >= 0) process(false);
     if (recent_ >= 14) {                     // lost the signal
-        DIAG_DEBUG_EVERY(241425, 10.0, "The NAVTEX signal was lost after %llu good and %llu unreadable characters, so OnAir waits for the next phasing signal.", (unsigned long long)validChars_, (unsigned long long)badChars_);
+        DIAG_DEBUG_EVERY(241425, 10.0, "The NAVTEX signal was lost after %llu good and %llu unreadable characters, so OnAir SDR waits for the next phasing signal.", (unsigned long long)validChars_, (unsigned long long)badChars_);
         process(true);
         locked_ = false; sinceChar_ = 0;
         for (int i = 0; i < 7; i++) { validRun_[i] = 0; hpos_[i] = 0; for (int k = 0; k < 32; k++) hvalid_[i][k] = false; }

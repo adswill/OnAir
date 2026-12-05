@@ -1,4 +1,4 @@
-# ESP32 and nRF24L01 modules as an OnAir radio (design, 3.7)
+# ESP32 and nRF24L01 modules as an OnAir SDR radio (design, 3.7)
 
 Status: written without hardware. The firmware and the OnAir driver are tested only against a simulated serial device (see Testing). **Untested on a real ESP32 or nRF24 module.**
 
@@ -31,7 +31,7 @@ The device boots with transmit **off**: it ignores TX until the host sends TX_EN
 
 Wiring (default, editable at the top of the sketch): nRF24 SCK 18, MISO 19, MOSI 23, CSN 5, CE 4. Use a 10 uF capacitor across the module's supply (the usual nRF24 power problem).
 
-## OnAir side (core/src/esp32, app/esp32)
+## OnAir SDR side (core/src/esp32, app/esp32)
 
 * `esp32_proto`: frame builders and decoders over the shared header.
 * `esp32_port`: serial port interface, a POSIX implementation (macOS, Linux; Windows port is not written), a list of candidate ports (`/dev/cu.usbserial*`, `cu.usbmodem*`, `ttyUSB*`, `ttyACM*`) and auto-detection by sending HELLO and waiting for HELLO_ACK.

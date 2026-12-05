@@ -46,7 +46,7 @@ std::condition_variable cv;
 std::map<uint64_t, Tile> tiles;
 std::deque<uint64_t> queue;
 std::atomic<int> blockedCode{0};   // 403 or 429 from the tile server: no more requests this session (OSM tile usage policy), the map says so
-const std::string kUserAgent = std::string("OnAir/") + ONAIR_VERSION + " (+https://github.com/adswill/OnAir)";   // the app, its version and a contact URL
+const std::string kUserAgent = std::string("OnAir/") + ONAIR_VERSION + " (+https://github.com/adswill/OnAir-SDR)";   // the app, its version and a contact URL
 // one tile into `part`; false on any failure. A 403/429 is remembered in blockedCode and never retried.
 bool fetchTile(const std::string& url, const std::string& part) {
     if (blockedCode) return false;
@@ -820,8 +820,8 @@ void tilesMenu(ImVec4 buttonColour) {
     const bool keep = keepNew;
     if (ImGui::RadioButton("Keep them on this computer", keep) && !keep) { moveTree(temp, kept); setKeep(true); countedAt = -1e9; }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Tiles stay until you delete them here, so the map also works offline where you have looked before.\nSwitching to this keeps the tiles of this session too.");
-    if (ImGui::RadioButton("Delete them when OnAir closes", !keep) && keep) setKeep(false);
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("New tiles go to a temporary folder that is emptied when OnAir closes.\nTiles kept before stay (and are still used) until you delete them below.");
+    if (ImGui::RadioButton("Delete them when OnAir SDR closes", !keep) && keep) setKeep(false);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("New tiles go to a temporary folder that is emptied when OnAir SDR closes.\nTiles kept before stay (and are still used) until you delete them below.");
     ImGui::Spacing();
     const long nk = uk.files(), nt = ut.files();
     if (nk + nt == 0) ImGui::TextDisabled("No tiles downloaded yet.");
@@ -1000,7 +1000,7 @@ void tileControls(const char* privacy, bool fullBtn) {
     if (ImGui::IsItemHovered())
         ImGui::SetTooltip("Fetch map tiles from the OpenStreetMap tile server (tile.openstreetmap.org) and %s.\nOnly tile numbers are sent%s%s. "
                           "Switch off to work offline: the map then shows the tiles already downloaded, or a plain grid.\nThis switch and the tiles menu are the same on every map.",
-                          keepNew ? "keep them on this computer until you delete them (the tiles menu)" : "keep them only until OnAir closes (the tiles menu)",
+                          keepNew ? "keep them on this computer until you delete them (the tiles menu)" : "keep them only until OnAir SDR closes (the tiles menu)",
                           privacy ? ", " : "", privacy ? privacy : "");
     if (canFull) {
         ImGui::SameLine(0, 6 * gUi);

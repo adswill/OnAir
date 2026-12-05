@@ -1,4 +1,4 @@
-# DVB-S/S2 in OnAir against DecSAT
+# DVB-S/S2 in OnAir SDR against DecSAT
 
 [DecSAT](https://github.com/CasualArclamp/DecSAT) by Arclamp (CasualArclamp, GPL-3.0-or-later) is a satellite signal analyser written in Rust. The owner of OnAir asked
 for everything it does that fits OnAir. This table lists every capability of DecSAT (its README, `docs/DESIGN.md`, `docs/STATUS.md`, its crates and apps), what OnAir had

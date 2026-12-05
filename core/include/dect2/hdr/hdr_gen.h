@@ -31,25 +31,25 @@ std::unique_ptr<ModeSynth> makeHdrSynth(const SynthConfig& cfg, double sampleRat
 // What the test signal carries, for the tests
 struct HdrTestContent {
     std::string callSign = "WONR";
-    std::string name = "OnAir HD";
+    std::string name = "OnAir SDR HD";
     std::string longName = "ONAIR HD RADIO TEST STATION";
     std::string slogan = "Station data you can see, sound you cannot hear";
-    std::string message = "This is a test signal made by OnAir. HD Radio sound uses the HDC codec, which OnAir does not decode.";
+    std::string message = "This is a test signal made by OnAir SDR. HD Radio sound uses the HDC codec, which OnAir SDR does not decode.";
     std::string country = "US";
     int facilityId = 54321;
     double lat = 40.75, lon = -73.99;
     int altM = 96;
     struct Prog { int number; int type; std::string sigName, title, artist, album, genre; };
     std::vector<Prog> programs = {
-        {0, 5, "OnAir HD", "Test Pattern", "The OnAir Band", "Signals Vol. 1", "Rock"},
-        {1, 14, "OnAir HD2", "Second Program", "OnAir Quartet", "Data Only", "Jazz"},
+        {0, 5, "OnAir SDR HD", "Test Pattern", "The OnAir SDR Band", "Signals Vol. 1", "Rock"},
+        {1, 14, "OnAir SDR HD2", "Second Program", "OnAir SDR Quartet", "Data Only", "Jazz"},
     };
-    Prog extended = {2, 9, "OnAir HD3", "Third Program", "OnAir Trio", "Extended Partitions", "Pop"};   // MP3 only, on P3
+    Prog extended = {2, 9, "OnAir SDR HD3", "Third Program", "OnAir SDR Trio", "Extended Partitions", "Pop"};   // MP3 only, on P3
     int artPort = 0x1000;          // HD1 album art (LOT, primary image)
     int artLot = 1;
     std::string artName = "onair_logo.png";
     int trafficPort = 0x1100;      // a station data service listed in the SIG (traffic, nothing sent on it)
-    std::string trafficName = "OnAir Traffic";
+    std::string trafficName = "OnAir SDR Traffic";
 };
 const HdrTestContent& hdrTestContent();
 const std::vector<uint8_t>& hdrTestLogoPng();    // the LOT image (a 64 x 64 palette PNG)

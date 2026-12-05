@@ -44,5 +44,5 @@ echo; ls -la $OUT
 
 if [ -n "$TAG" ]; then
   echo "== publishing $TAG"
-  gh release create "$TAG" $OUT/* --title "OnAir $TAG" --generate-notes
+  gh release create "$TAG" $OUT/* --title "OnAir SDR $TAG" --generate-notes
 fi

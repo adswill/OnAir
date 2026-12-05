@@ -17,7 +17,7 @@
 | **Amateur** | 52 | FT8, FT4, WSPR, JS8Call, RTTY, PSK, MT63, FSQ, IFKP, ARDOP, SSTV, FreeDV, APRS, LoRa APRS, MeshCom and more |
 | **HF utility** | 41 | ALE, beacons, Datawell buoys, CODAR, STANAG 4539, 3G-ALE, Link 11 CLEW, STANAG 4481, CIS data modes |
 | **Tools** | 29 | General receiver, spectrum analyser, spectrum explorer, signal workbench, measurement meters (MER, SINAD, noise figure, phase noise, occupied bandwidth, intermodulation and more); also a gain optimiser, a direction finder, a pass planner and a remote-control API |
-| **KA family (own modes)** | 6 | KAAL, KAPP, KAFT, KAVB, KAIT, KAWS: digital modes designed for OnAir, in development (see below) |
+| **KA family (own modes)** | 6 | KAAL, KAPP, KAFT, KAVB, KAIT, KAWS: digital modes designed for OnAir SDR, in development (see below) |
 
 The compact family table is in the [README](../README.md#modes); the full numbered list is [MODES.md](../MODES.md). The KA family has its own page: [KA-FAMILY.md](KA-FAMILY.md).
 

@@ -1,4 +1,4 @@
-# OnAir 4.2
+# OnAir SDR 4.2
 
 OnAir 4.2 adds 1 new receiver, Kenwood FleetSync (receive only). It fixes Auto gain falling to the minimum after a strong burst, adds one slider per gain stage, makes the SPECTRAN V6 gain checked against the device (with the V6 ECO fixes from datosg's pull request #538), adds a new radiosonde type (GTH), a TETRA name book, a pager scan, live UDP / RTP input for the TV transmitters, one station location for the whole program, a Help > Hardware page and a one-window Report a problem with a privacy notice, and a long list of fixes from your reports. SondeHub upload is switched off in the app until SondeHub has validated OnAir's decoders (#526).
 

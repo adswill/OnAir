@@ -1,4 +1,4 @@
-# OnAir plugin registry tools
+# OnAir SDR plugin registry tools
 
 A registry is a folder of static files; OnAir's Store reads it over HTTPS (or from a local folder). No server, no database. Design and trust model: `docs/PLUGIN-MARKETPLACE-3.9.md` in the OnAir repository.
 

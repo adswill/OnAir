@@ -160,7 +160,7 @@ void alertsOnProvenHit(App& a, double freqHz, const std::string& mode, bool newF
         if (f.sound) automationapp::playCue(a, dect2::cues::tune(dect2::cues::Cue::SignalFound, 48000), 0.5f);
         if (f.webhook) {
             const std::string url = r.webhookUrl, body = dect2::scan::alertPayloadJson(r, h);
-            std::thread([url, body] { plat::postJson(url, body, "OnAir (scan alerts)"); }).detach();
+            std::thread([url, body] { plat::postJson(url, body, "OnAir SDR (scan alerts)"); }).detach();
         }
     }
 }

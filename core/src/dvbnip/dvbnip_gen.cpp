@@ -147,7 +147,7 @@ NipTestStream makeTestStream() {
     t.nif.version = "2024-09-01T10:00:00Z";
     t.nif.type = "Physical Network";
     NifNetwork n;
-    n.actual = true; n.type = "Satellite"; n.name = "TestSat"; n.providerName = "OnAir Test"; n.hasPosition = true; n.orbitalPosition = 19.2; n.networkId = 1;
+    n.actual = true; n.type = "Satellite"; n.name = "TestSat"; n.providerName = "OnAir SDR Test"; n.hasPosition = true; n.orbitalPosition = 19.2; n.networkId = 1;
     NifStream a;
     a.linkLayer = "GSE-Lite"; a.providerName = "Test A"; a.carrierId = 1021; a.linkId = 0; a.serviceId = 0; a.s2x = true; a.receiverProfiles = "Broadcast services"; a.s2xMode = "S2X";
     a.frequencyKHz = 1152300; a.polarization = "horizontal"; a.rollOff = 0.25; a.symbolRateKs = 22000; a.isi = 0;
@@ -164,14 +164,14 @@ NipTestStream makeTestStream() {
     t.nif.networks.push_back(o);
 
     t.sif.version = "2024-09-01T10:00:00Z";
-    t.sif.providerName = "OnAir Test";
+    t.sif.providerName = "OnAir SDR Test";
     SifStream s;
     s.networkId = 1; s.carrierId = 1021; s.linkId = 0; s.serviceId = 0;
     s.uris = {"https://dvb.gw/test.example/list.xml", "https://dvb.gw/test.example/one.mpd"};
     s.applications = {"https://dvb.gw/test.example/app.xml"};
     t.sif.streams.push_back(s);
 
-    t.list.name = "Test FTA"; t.list.provider = "OnAir Test"; t.list.version = "1";
+    t.list.name = "Test FTA"; t.list.provider = "OnAir SDR Test"; t.list.version = "1";
     for (int i = 1; i <= 2; i++) {
         DvbiService x;
         x.uniqueId = "tag:test.example,2024:svc" + std::to_string(i);

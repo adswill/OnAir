@@ -86,12 +86,12 @@ const char* driverNote() {
     switch (fixit::currentOs()) {
     case fixit::OsWin: return N_("Windows: most USB radios (RTL-SDR, HackRF, Airspy) need the WinUSB driver once. Run Zadig, pick the radio, choose WinUSB and press Install. SDRplay radios use the SDRplay API instead.");
     case fixit::OsLinux: return N_("Linux: your account needs permission to open the radio. The udev rules (install-udev-rules.sh, done by the .deb) give it; unplug and replug afterwards. If the kernel's TV driver grabs an RTL-SDR, the rules blacklist it.");
-    default: return N_("macOS: USB radios need no driver. If one is not found, try another cable or port (some cables only charge), and allow OnAir if macOS asks about USB accessories. SDRplay radios need the SDRplay API.");
+    default: return N_("macOS: USB radios need no driver. If one is not found, try another cable or port (some cables only charge), and allow OnAir SDR if macOS asks about USB accessories. SDRplay radios need the SDRplay API.");
     }
 }
 
 void radioStep(App& a) {
-    ImGui::TextUnformatted(tr("Your radio. OnAir looks for radios on USB and picks one for you; a radio on the network is added by its address. You can also go on without one."));
+    ImGui::TextUnformatted(tr("Your radio. OnAir SDR looks for radios on USB and picks one for you; a radio on the network is added by its address. You can also go on without one."));
     ImGui::Spacing();
     int radios = 0, demo = -1, cur = -1;
     for (int i = 0; i < (int)a.devices.size(); i++) {
@@ -114,7 +114,7 @@ void radioStep(App& a) {
     if (demo >= 0) {
         if (ImGui::RadioButton(tr("No radio yet: use the test signal"), a.devIdx == demo)) a.devIdx = demo;
         ImGui::Indent(ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x);
-        ImGui::TextDisabled("%s", tr("A test signal made inside OnAir (a TV programme, FM and more). You can try everything with it; recordings (IQ files) open from Source."));
+        ImGui::TextDisabled("%s", tr("A test signal made inside OnAir SDR (a TV programme, FM and more). You can try everything with it; recordings (IQ files) open from Source."));
         ImGui::Unindent(ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x);
     }
     ImGui::Spacing();
@@ -209,13 +209,13 @@ void locationStep(App& a) {
         ImGui::TextDisabled(tr("TV: %s, %d MHz channels.  Band plan: %s.  Time zone: %s."), d.tv.c_str(), d.tvMhz, d.bandPlan.empty() ? tr("automatic") : d.bandPlan.c_str(), d.tz.empty() ? tr("the computer's") : d.tz.c_str());
     } else {
         ImGui::Spacing();
-        ImGui::TextDisabled("%s", tr("Skipped: nothing is changed. OnAir keeps its automatic choices from the system language."));
+        ImGui::TextDisabled("%s", tr("Skipped: nothing is changed. OnAir SDR keeps its automatic choices from the system language."));
     }
 }
 
 // the antenna: what you connect decides what you hear; hints follow the interests ticked on the next screen (or the ones saved)
 void antennaStep(App& a) {
-    ImGui::TextUnformatted(tr("Which antenna will you use? It matters more than the radio. OnAir uses the answer for hints only; nothing is changed in the radio."));
+    ImGui::TextUnformatted(tr("Which antenna will you use? It matters more than the radio. OnAir SDR uses the answer for hints only; nothing is changed in the radio."));
     ImGui::Spacing();
     const learn::AntennaDef* A = learn::antennas();
     for (int i = 0; i < learn::AntCount; i++) {
@@ -243,13 +243,13 @@ void codecStep(App& a) {
     else
         ImGui::TextUnformatted(tr("Only digital voice modes need a codec. You can skip this screen and come back from Help > Voice codecs."));
     ImGui::Spacing();
-    ImGui::TextDisabled("%s", tr("OnAir does not include or download these codecs (they are patented). You build or install them on your own computer; whether you may use them is your own responsibility. FreeDV, M17, DAB, DRM and TV need nothing."));
+    ImGui::TextDisabled("%s", tr("OnAir SDR does not include or download these codecs (they are patented). You build or install them on your own computer; whether you may use them is your own responsibility. FreeDV, M17, DAB, DRM and TV need nothing."));
     ImGui::Spacing();
     appcodec::wizardCodecPanel();
 }
 
 void interestStep(App& a) {
-    ImGui::TextUnformatted(tr("What interests you? Tick what you like, or nothing. This sets which modes are listed first, where OnAir starts and a few starter presets."));
+    ImGui::TextUnformatted(tr("What interests you? Tick what you like, or nothing. This sets which modes are listed first, where OnAir SDR starts and a few starter presets."));
     ImGui::Spacing();
     const setup::InterestDef* I = setup::interests();
     for (int i = 0; i < setup::IntCount; i++) {
@@ -266,7 +266,7 @@ void interestStep(App& a) {
 void doneStep(App& a) {
     const setup::Derived d = derived(a);
     const learn::Region& r = learn::regions(nullptr)[learn::clampRegion(d.region)];
-    ImGui::TextUnformatted(tr("All set. This is what OnAir will use:"));
+    ImGui::TextUnformatted(tr("All set. This is what OnAir SDR will use:"));
     ImGui::Spacing();
     const bool okDev = a.devIdx >= 0 && a.devIdx < (int)a.devices.size();
     ImGui::TextDisabled(tr("Radio: %s"), okDev ? a.devices[a.devIdx].name.c_str() : tr("none"));
@@ -279,8 +279,8 @@ void doneStep(App& a) {
     ImGui::TextDisabled(tr("Antenna: %s"), tr(learn::antennas()[std::max(0, std::min((int)learn::AntCount - 1, a.setupAntenna))].label));
     const std::string startName = a.setupInterests ? modeNameById(setup::startModeFor(a.setupInterests), r) : std::string();
     ImGui::Spacing();
-    if (!startName.empty()) { ImGui::TextUnformatted(tr("OnAir will start in:")); ImGui::SameLine(); ImGui::TextColored(pal::accent(), "%s", startName.c_str()); }
-    else ImGui::TextUnformatted(tr("OnAir keeps the mode it has."));
+    if (!startName.empty()) { ImGui::TextUnformatted(tr("OnAir SDR will start in:")); ImGui::SameLine(); ImGui::TextColored(pal::accent(), "%s", startName.c_str()); }
+    else ImGui::TextUnformatted(tr("OnAir SDR keeps the mode it has."));
     ImGui::Spacing();
     ImGui::Checkbox(tr("Easy mode (recommended)"), &a.setupEasy);
     ImGui::Indent(ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x);
@@ -298,7 +298,7 @@ void helpButton() {
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("What the setup does"));
     if (ImGui::BeginPopup("##setuphelppop")) {
         ImGui::PushTextWrapPos(ImGui::GetFontSize() * 34);
-        ImGui::TextUnformatted(tr("The setup has six short screens and every one can be skipped. Nothing is forced.\n\nRadio: OnAir looks for radios on USB and on the network and picks one. \"?\" beside a radio opens its help page. Without a radio, the test signal lets you try OnAir.\n\nLocation: one click on a region preset (Lithuania, the EU, ...) or a city, a locator or coordinates give your country, the band plan, the TV channels, the FM band and step, the default frequencies and the units.\n\nAntenna: hints for what you can hear with the antenna you have.\n\nInterests: decide which modes are starred and listed first, where OnAir starts and a few starter presets. Everything stays available.\n\nCodecs: digital voice needs a codec plug-in that you install yourself; Look again checks the folder.\n\nEasy mode on the last screen opens every mode in its Simple view. Run the setup again any time from Help > Setup and lessons > Run setup again, or from Settings."));
+        ImGui::TextUnformatted(tr("The setup has six short screens and every one can be skipped. Nothing is forced.\n\nRadio: OnAir SDR looks for radios on USB and on the network and picks one. \"?\" beside a radio opens its help page. Without a radio, the test signal lets you try OnAir SDR.\n\nLocation: one click on a region preset (Lithuania, the EU, ...) or a city, a locator or coordinates give your country, the band plan, the TV channels, the FM band and step, the default frequencies and the units.\n\nAntenna: hints for what you can hear with the antenna you have.\n\nInterests: decide which modes are starred and listed first, where OnAir SDR starts and a few starter presets. Everything stays available.\n\nCodecs: digital voice needs a codec plug-in that you install yourself; Look again checks the folder.\n\nEasy mode on the last screen opens every mode in its Simple view. Run the setup again any time from Help > Setup and lessons > Run setup again, or from Settings."));
         ImGui::PopTextWrapPos();
         ImGui::EndPopup();
     }

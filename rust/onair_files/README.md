@@ -22,7 +22,7 @@ No allocation: callers pass (pointer, length) buffers, text fields come back as 
 * The SigMF writers do not cut descriptions at 1023 bytes (a `snprintf` buffer), write a non-finite rate or frequency as 0 (was `nan` / `inf`, not JSON), and the recorder leaves out a centre
   frequency of 1e18 or more (its `%.1f` text was cut at 95 digits).
 * Doubles that do not fit a 64 bit unsigned (`sample_start`, `header_bytes`) saturate (the cast was undefined).
-* A data type that OnAir cannot play no longer leaves a half-set endianness in the result; the b-tree code refuses a usable page size under 36 bytes and checks that a page is long enough for its header.
+* A data type that OnAir SDR cannot play no longer leaves a half-set endianness in the result; the b-tree code refuses a usable page size under 36 bytes and checks that a page is long enough for its header.
 
 ## Stays in C++
 

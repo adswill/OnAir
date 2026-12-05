@@ -96,7 +96,7 @@ bool parseLipLong(const Bits& b, size_t p, size_t end, SdsMsg& o) {
     else if (timeType == 2) {
         m.tpDay = (int)r.get(5); m.tpHour = (int)r.get(5); m.tpMin = (int)r.get(6); m.tpSec = (int)r.get(6);
         m.hasTimePos = !r.bad && m.tpDay >= 1 && m.tpHour <= 23 && m.tpMin <= 59 && m.tpSec <= 59;
-    } else if (timeType == 3) { DIAG_DEBUG_EVERY(767779, 5, "A LIP long location report has the reserved time type 3, so OnAir ignores it."); return false; }
+    } else if (timeType == 3) { DIAG_DEBUG_EVERY(767779, 5, "A LIP long location report has the reserved time type 3, so OnAir SDR ignores it."); return false; }
     const int shape = (int)r.get(4);
     m.shape = shape;
     auto point = [&] {
@@ -127,7 +127,7 @@ bool parseLipLong(const Bits& b, size_t p, size_t end, SdsMsg& o) {
     case 7: point(); m.horizUncM = lipHorizUncM((int)r.get(6)); altitude(); r.get(3); break;
     case 9: point(); r.get(16); m.horizUncM = 2.0 * (double)r.get(16); r.get(8); r.get(8); m.confidencePct = (int)kConf[r.get(3)]; break;
     case 10: point(); m.horizUncM = kErrM[r.get(3)]; m.posErrorM = (int)m.horizUncM; break;
-    default: DIAG_DEBUG_EVERY(609222, 5, "A LIP long location report has the reserved location shape %d, so OnAir ignores it.", shape); return false;
+    default: DIAG_DEBUG_EVERY(609222, 5, "A LIP long location report has the reserved location shape %d, so OnAir SDR ignores it.", shape); return false;
     }
     const int vt = (int)r.get(3);
     static const int vbits[8] = {0, 7, 10, 15, 21, 15, 21, 32};
@@ -147,7 +147,7 @@ bool parseLipLong(const Bits& b, size_t p, size_t end, SdsMsg& o) {
     m.ackRequested = (int)r.get(1);
     const int addType = (int)r.get(1);
     const int add = (int)r.get(8);
-    if (r.bad) { DIAG_DEBUG_EVERY(367383, 5, "A LIP long location report ends before its fixed part is complete, so OnAir drops it."); return false; }
+    if (r.bad) { DIAG_DEBUG_EVERY(367383, 5, "A LIP long location report ends before its fixed part is complete, so OnAir SDR drops it."); return false; }
     if (addType == 0) m.reason = add;
     // type 5 elements: identifier 5 bits, length 6 bits (0: a 7 bit extension counts octets from 8), data; fill bits shorter than an element end it
     while (r.left() >= 11) {

@@ -150,7 +150,7 @@ bool registryPanel(App& a, dp::Manager& mgr, const std::function<void(const std:
 
     // what this tab does with the network
     const std::string host = hostOf(S.builtUrl);
-    ImGui::TextWrapped(tr("Nothing is fetched until you press Refresh, open a plugin or install one. The registry is %s; that server sees your IP address and the OnAir version, nothing else. No account, no telemetry."), host.empty() ? tr("the registry folder") : host.c_str());
+    ImGui::TextWrapped(tr("Nothing is fetched until you press Refresh, open a plugin or install one. The registry is %s; that server sees your IP address and the OnAir SDR version, nothing else. No account, no telemetry."), host.empty() ? tr("the registry folder") : host.c_str());
     ImGui::PushStyleColor(ImGuiCol_Text, pal::warnAmber());
     ImGui::TextWrapped("%s", tr("Plugins are native code and run with this program's rights. There is no sandbox for untrusted plugins yet: install only plugins you trust. Reviewed means a person looked at it, not a guarantee."));
     ImGui::PopStyleColor();
@@ -183,7 +183,7 @@ bool registryPanel(App& a, dp::Manager& mgr, const std::function<void(const std:
     { std::string m; bool bad; { std::lock_guard<std::mutex> lk(S.mu); m = S.msg; bad = S.msgBad; }
       if (!m.empty()) { ImGui::PushStyleColor(ImGuiCol_Text, bad ? pal::badRed() : pal::okGreen()); ImGui::TextWrapped("%s", m.c_str()); ImGui::PopStyleColor(); } }
     if (!st.notice().empty() && st.source() == ps::Source::Cache) ImGui::TextDisabled("%s", st.notice().c_str());
-    if (st.hiddenCount()) ImGui::TextDisabled("%zu %s", st.hiddenCount(), tr("listing(s) hidden: not for this computer, this plugin interface version or this OnAir version."));
+    if (st.hiddenCount()) ImGui::TextDisabled("%zu %s", st.hiddenCount(), tr("listing(s) hidden: not for this computer, this plugin interface version or this OnAir SDR version."));
 
     ImGui::SetNextItemWidth(200 * gUi);
     ImGui::InputTextWithHint("##sq", tr("Search"), S.query, sizeof S.query);
@@ -288,7 +288,7 @@ bool registryPanel(App& a, dp::Manager& mgr, const std::function<void(const std:
 
     // the registry address and key: another registry, or a local folder for testing
     if (ImGui::CollapsingHeader(trw("Advanced: registry address and key"))) {
-        ImGui::TextWrapped("%s", tr("The registry is a folder of files on an https:// address (or a local folder). Its list is signed; OnAir only accepts a list signed with the key below (64 hex digits). Do not use a registry whose key you did not get from its owner."));
+        ImGui::TextWrapped("%s", tr("The registry is a folder of files on an https:// address (or a local folder). Its list is signed; OnAir SDR only accepts a list signed with the key below (64 hex digits). Do not use a registry whose key you did not get from its owner."));
         ImGui::SetNextItemWidth(-1);
         ImGui::InputText("##sru", S.urlBuf, sizeof S.urlBuf);
         ImGui::SetNextItemWidth(-1);
@@ -314,7 +314,7 @@ bool pluginStoreTab(App& a, dp::Manager& mgr, const std::function<void(const std
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Anyone with a GitHub account can publish here. Plugins are not reviewed."));
     ImGui::SameLine();
     ImGui::RadioButton(tr("Reviewed registry"), &source, 1);
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A small signed list kept by the OnAir maintainers: listed, reviewed and verified plugins."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A small signed list kept by the OnAir SDR maintainers: listed, reviewed and verified plugins."));
     if (source != was) { plat::prefs().setS("storeSource", source ? "registry" : "community"); plat::prefs().flush(); }
     ImGui::Separator();
     return source == 0 ? pluginMarketPanel(a, mgr, stopIfActive) : registryPanel(a, mgr, stopIfActive);

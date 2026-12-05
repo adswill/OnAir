@@ -1,4 +1,4 @@
-# OnAir on a Raspberry Pi: the ready image
+# OnAir SDR on a Raspberry Pi: the ready image
 
 A memory-card image with OnAir already installed. You flash it, plug an SDR into the Pi, start it, and the OnAir web page is on your home network. Nothing to install and no command line.
 

@@ -94,7 +94,7 @@ void startHit(App& a, const HuntLock& lk) {
     if (plat::prefs().getB("scanRecordHits", false) && !dect2::AudioRecorder::instance().active()) {
         const std::string name = dect2::scan::hitFileName(h.atMs, h.freqHz, h.mode);
         dect2::AudioRecOptions o;
-        char tag[96]; std::snprintf(tag, sizeof tag, "OnAir scan %.3f MHz", h.freqHz / 1e6);
+        char tag[96]; std::snprintf(tag, sizeof tag, "OnAir SDR scan %.3f MHz", h.freqHz / 1e6);
         o.tag = tag;
         std::string err;
         if (dect2::AudioRecorder::instance().start(recordingsDir() + "/" + name, o, err)) { h.recording = name; S.hitRec = true; }

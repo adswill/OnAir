@@ -2,7 +2,7 @@
 
 **View > Controls (keys and mouse) ...** (also in the command palette, Ctrl+K) lists what the keys, the extra mouse buttons and the mouse
 wheel do on the spectrum and the waterfall, and lets you change every one of them. Nothing here has to be touched: the defaults are what
-OnAir has always done, and a fresh install behaves as before.
+OnAir SDR has always done, and a fresh install behaves as before.
 
 ## What the wheel does by default
 

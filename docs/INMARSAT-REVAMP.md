@@ -11,7 +11,7 @@ Everything marked **needs a user test with a real capture** has only been checke
 |---|---|---|---|
 | Aero | `core/src/aero` (`AeroReceiver`) | Band search finds P carriers (up to 6) in one capture, demodulates 600 / 1200 / 10500 bit/s, SU layer, ACARS, ADS-C, positions | P channel data only, its own search, no voice, no channel table in the UI |
 | Inmarsat-C | `core/src/inmc` (`InmcReceiver`) | NCS common channel 1200 sym/s BPSK, EGC (SafetyNET, FleetNET), searches up to 3 more channels | one UI, separate mode from Aero |
-| Voice | none (3.3) | `docs/CODECS.md`: OnAir "does not tune voice channels" | C channels not detected or decoded. 3.6: done, see section 4.4 |
+| Voice | none (3.3) | `docs/CODECS.md`: OnAir SDR "does not tune voice channels" | C channels not detected or decoded. 3.6: done, see section 4.4 |
 
 Two separate modes, each with a private band search, each decoding what it finds without a shared view of the band.
 

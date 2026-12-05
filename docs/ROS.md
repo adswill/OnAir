@@ -1,4 +1,4 @@
-# ROS: what is publicly known, and what OnAir does with it
+# ROS: what is publicly known, and what OnAir SDR does with it
 
 ROS is a weak-signal HF chat mode written by José Alberto Nieto Ros, EA5HVK. The program is proprietary and its protocol has never been
 published. This page lists what public sources say about the signal, what they leave out, and what OnAir builds from that.
@@ -58,7 +58,7 @@ None of the public pages describe any of the following, and a decoder needs all 
 **So ROS cannot be decoded from public information.** OnAir does not decode it, does not read any text from it, and does not pretend to.
 Getting those details would mean reverse engineering the program, and this project does not do that.
 
-## What OnAir does
+## What OnAir SDR does
 
 OnAir identifies ROS HF from the publicly reported physical layer.
 

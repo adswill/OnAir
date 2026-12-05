@@ -1,4 +1,4 @@
-# OnAir plugin SDK
+# OnAir SDR plugin SDK
 
 - `include/onair_plugin.h` the stable C ABI (public domain)
 - `cmake/OnAirPlugin.cmake` `onair_add_plugin()`: builds a plugin and copies its manifest

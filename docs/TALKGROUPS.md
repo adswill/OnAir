@@ -12,7 +12,7 @@ Open **Talkgroup names** in the mode's Receiver tab (P25: the Talkgroups tab; tr
 * **Export CSV** writes the names of this system type in the own format (it re-imports anywhere).
 
 Each system type (DMR, TETRA, P25) has its own numbering, so a name belongs to a type and a number. The whole list is kept in `<data folder>/talkgroups.csv`
-(own format) and read at the start. OnAir ships no lists: get them from RadioReference (talkgroup pages, for subscribers), your network operator or
+(own format) and read at the start. OnAir SDR ships no lists: get them from RadioReference (talkgroup pages, for subscribers), your network operator or
 your own notes. Receive only: the names are labels for what is already decoded.
 
 Code: `core/src/common/tg_dir.cpp` (parse, edit, filter), `app/voice/tgdir_ui.cpp` (editor and file), wired in `app/dmr`, `app/tetra`, `app/p25`,

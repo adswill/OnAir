@@ -23,7 +23,7 @@ namespace settings {
 constexpr const char* kProfileExt = ".onairprofile";
 
 inline std::string profileCompose(const std::string& settingsText, const std::string& keysText) {
-    std::string o = "# OnAir settings profile\n[settings]\n";
+    std::string o = "# OnAir SDR settings profile\n[settings]\n";
     o += settingsText;
     if (!o.empty() && o.back() != '\n') o += '\n';
     o += "[keys]\n";

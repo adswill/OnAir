@@ -418,7 +418,7 @@ bool decodeImage(const std::string& path, int& w, int& h, std::vector<uint32_t>&
     if (!f) { DIAG_DEBUG(173178, "The picture file %s could not be opened, so it was not decoded.", path.c_str()); return false; }
     const std::vector<uint8_t> data((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
     std::vector<uint8_t> px;
-    if (!dect2::decodePng(data.data(), data.size(), w, h, px) || w > 4096 || h > 4096) { DIAG_DEBUG(704587, "The picture file %s is not a PNG OnAir can decode or is larger than 4096 pixels, so it was not shown.", path.c_str()); return false; }
+    if (!dect2::decodePng(data.data(), data.size(), w, h, px) || w > 4096 || h > 4096) { DIAG_DEBUG(704587, "The picture file %s is not a PNG OnAir SDR can decode or is larger than 4096 pixels, so it was not shown.", path.c_str()); return false; }
     rgba.resize((size_t)w * h);
     memcpy(rgba.data(), px.data(), px.size());   // bytes R, G, B, A in memory, as on macOS
     return true;
@@ -469,7 +469,7 @@ std::string dataDir() {
 }
 bool setDataDir(const std::string& path) { return writeDataDirPointer(defaultDataDir(), path); }
 void locateStart() {}
-int locateState(double&, double&, double&, std::string& msg) { msg = "this system has no location service in OnAir yet: enter the position by hand"; return 3; }
+int locateState(double&, double&, double&, std::string& msg) { msg = "this system has no location service in OnAir SDR yet: enter the position by hand"; return 3; }
 
 namespace {
 

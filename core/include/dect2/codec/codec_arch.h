@@ -91,7 +91,7 @@ inline bool runningUnderRosetta() {
 }
 
 inline std::string rosettaNotice() {
-    return "You are running the Intel version of OnAir on an Apple Silicon Mac (Rosetta): it is slower and cannot load arm64 plug-ins. "
+    return "You are running the Intel version of OnAir SDR on an Apple Silicon Mac (Rosetta): it is slower and cannot load arm64 plug-ins. "
            "Download the Apple Silicon (arm64) build.";
 }
 
@@ -102,9 +102,9 @@ inline std::string archMismatchMessage(const std::string& err) {
     const size_t h1 = err.find('\'', h + 6), n1 = err.find('\'', nd + 6);
     if (h1 == std::string::npos || n1 == std::string::npos) return "";
     const std::string have = err.substr(h + 6, h1 - h - 6), need = err.substr(nd + 6, n1 - nd - 6);
-    std::string m = "This plug-in is built for " + have + " but OnAir is running as " + need + ". Build or download the " + need +
+    std::string m = "This plug-in is built for " + have + " but OnAir SDR is running as " + need + ". Build or download the " + need +
                     " version (or a universal one: -arch arm64 -arch x86_64)";
-    if (need == "x86_64" && have == "arm64") m += ", or use the Apple Silicon build of OnAir";
+    if (need == "x86_64" && have == "arm64") m += ", or use the Apple Silicon build of OnAir SDR";
     return m + ".";
 }
 

@@ -81,7 +81,7 @@ std::string avsServiceMessage(int streamType, int profile, bool haveDecoder) {
     if (fam.empty()) return std::string();
     if (streamType == 0x42 && !avsNeverDecodable(streamType, profile) && haveDecoder) return std::string();
     if ((streamType == 0xD2 || streamType == 0xD4) && haveDecoder) return std::string();
-    return "Video: " + fam + " (OnAir cannot decode this video) \xE2\x80\x94 audio, subtitles and data still work";
+    return "Video: " + fam + " (OnAir SDR cannot decode this video) \xE2\x80\x94 audio, subtitles and data still work";
 }
 
 using Clock = std::chrono::steady_clock;
@@ -1140,7 +1140,7 @@ void Player::threadMain() {
                 while (avf && avd->receive(pic)) {
                     if (pic.format != AV_PIX_FMT_YUV420P && pic.format != AV_PIX_FMT_YUVJ420P) {
                         std::lock_guard<std::mutex> lk(I.smu);
-                        I.st.videoNote = "AVS+ video: the add-on gave a picture format OnAir does not handle (" + std::to_string(pic.format) + ")";
+                        I.st.videoNote = "AVS+ video: the add-on gave a picture format OnAir SDR does not handle (" + std::to_string(pic.format) + ")";
                         break;
                     }
                     for (int k = 0; k < 4; k++) { avf->data[k] = const_cast<uint8_t*>(pic.data[k]); avf->linesize[k] = pic.linesize[k]; }

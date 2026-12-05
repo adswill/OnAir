@@ -303,7 +303,7 @@ bool sameKey(const Memory& a, const Memory& b) { return a.freqHz == b.freqHz && 
 
 const char* listFormatName(ListFormat f) {
     switch (f) {
-        case ListFormat::OnAirJson: return "OnAir JSON"; case ListFormat::OnAirCsv: return "OnAir CSV"; case ListFormat::SdrppJson: return "SDR++ Frequency Manager JSON";
+        case ListFormat::OnAirJson: return "OnAir SDR JSON"; case ListFormat::OnAirCsv: return "OnAir SDR CSV"; case ListFormat::SdrppJson: return "SDR++ Frequency Manager JSON";
         case ListFormat::SdrSharpXml: return "SDR# frequency list (XML)"; case ListFormat::SdrCsv: return "Frequency list CSV (SDRangel / SDR#)"; case ListFormat::ChirpCsv: return "CHIRP CSV";
         default: return "Unknown";
     }

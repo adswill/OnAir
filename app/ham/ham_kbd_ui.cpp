@@ -152,7 +152,7 @@ void hamKbdPanel(HamKbdCtx& c, int preset) {
     ImGui::PushStyleColor(ImGuiCol_Button, c.armed ? ImVec4(0.75f, 0.1f, 0.1f, 1) : ImVec4(0.3f, 0.3f, 0.3f, 1));
     if (ImGui::Button(c.armed ? tr("ARMED: click to disarm") : tr("Arm TX"))) c.armed = !c.armed;
     ImGui::PopStyleColor();
-    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible."));
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir SDR warns you and still sends: you are responsible."));
     ImGui::SameLine();
     if (ImGui::Button(tr("Halt TX"))) { c.armed = false; c.tx.abort(); c.status = "Halted"; }
     ImGui::SameLine(); ImGui::TextDisabled("%s: %.0f s / 10 min", tr("On air"), k.duty.used(now));

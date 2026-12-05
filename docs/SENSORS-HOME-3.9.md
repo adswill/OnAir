@@ -5,7 +5,7 @@ Round-4 items 3, 5 and 7 (scratchpad r4-per-mode list). Branch feat39-r4.
 ## Names (item 5)
 - In **Sensors**, right-click a sensor and choose **Name...** ("Garden", "Freezer"). The name is kept per model, id and channel (the sensor's key) and is shown in the table, the side list, the graph title, the automations (`name` field) and Home Assistant. An empty name removes it.
 - Names are saved with the settings (`sensorsNames`), with the time each named sensor was last heard.
-- **Battery change.** Most sensors pick a new id when the battery is changed. OnAir shows a hint when a named sensor has gone quiet and a sensor with the same model and channel appears after it (within 6 h). "Quiet" means it has not been heard for 3 of its learned intervals, or for 10 minutes when the interval is not known. **Move the name** moves the name to the new sensor. **No** hides the hint for this session. A new sensor is offered for one name only, the one that went quiet closest in time.
+- **Battery change.** Most sensors pick a new id when the battery is changed. OnAir SDR shows a hint when a named sensor has gone quiet and a sensor with the same model and channel appears after it (within 6 h). "Quiet" means it has not been heard for 3 of its learned intervals, or for 10 minutes when the interval is not known. **Move the name** moves the name to the new sensor. **No** hides the hint for this session. A new sensor is offered for one name only, the one that went quiet closest in time.
 
 ## The sensor.reading event
 - The receiver sends `sensor.reading` once per transmission. The radio's repeats within 2 s count as one reading. The event only goes out when something wants it: an automation, Integrations or the message archive.

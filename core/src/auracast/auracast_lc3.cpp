@@ -86,7 +86,7 @@ bool current(Lc3Api& a, std::string& why) {
     if (l.test) { a = *l.test; return true; }
     search(l);
     if (!l.haveReal) {
-        why = "install liblc3 for sound, see the ? help (the LC3 codec is not part of OnAir)";
+        why = "install liblc3 for sound, see the ? help (the LC3 codec is not part of OnAir SDR)";
         return false;
     }
     a = l.real;

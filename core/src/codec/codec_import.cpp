@@ -83,7 +83,7 @@ ElfInfo elfCheck(const unsigned char* d, size_t n) {
         default: r.abi = "unknown"; break;
     }
     if (r.abi != "arm64-v8a" || cls != 2) {
-        r.problem = "this library is built for " + r.abi + "; OnAir on Android needs arm64-v8a (build it with the NDK for arm64-v8a)";
+        r.problem = "this library is built for " + r.abi + "; OnAir SDR on Android needs arm64-v8a (build it with the NDK for arm64-v8a)";
         return r;
     }
     if (type != 3) { r.problem = "this is not a shared library (.so) but an executable or object file"; return r; }
@@ -221,7 +221,7 @@ ImportCheck checkCodecName(const std::string& fileName) {
         }
     }
     if (r.id.empty()) {
-        r.problem = "OnAir does not use a library with this name; see Settings > Codecs for the names it accepts";
+        r.problem = "OnAir SDR does not use a library with this name; see Settings > Codecs for the names it accepts";
         return r;
     }
     r.ok = true;

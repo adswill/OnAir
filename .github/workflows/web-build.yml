@@ -1,6 +1,6 @@
 # 5.0 web version: the desktop app (dect2) compiled to WebAssembly with Emscripten, for the browser.
 # Output: the artifact onair-web (dect2.html, dect2.js, dect2.wasm). Nothing is deployed.
-#   gh workflow run web-build.yml -R adswill/OnAir --ref feat50-web
+#   gh workflow run web-build.yml -R adswill/OnAir-SDR --ref feat50-web
 #
 # Fast by design (docs/CI-FAST.md, 5.0): 8 part jobs each compile 1/8 of the objects (tools/ci_objs.py) into the compiler cache, then one
 # link job builds dect2 from cache hits and links. ccache runs as the compiler launcher in front of em++ (a hit never starts the em++

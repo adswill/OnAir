@@ -67,8 +67,8 @@ const Api* scan() {
         r->version(&id, &cp);
         int ma = 0, mi = 0;
         if (id) r->versionText = id;
-        if (!parseVersion(id, ma, mi)) { r->problem = "cannot read the FAAD2 version (\"" + r->versionText + "\"): not a layout OnAir knows"; return r; }
-        if (ma != 2 || mi < 7 || mi > 99) { r->problem = "FAAD2 version " + r->versionText + " is not one OnAir knows (2.7 to 2.11); build the patch on a 2.10 or 2.11 source"; return r; }
+        if (!parseVersion(id, ma, mi)) { r->problem = "cannot read the FAAD2 version (\"" + r->versionText + "\"): not a layout OnAir SDR knows"; return r; }
+        if (ma != 2 || mi < 7 || mi > 99) { r->problem = "FAAD2 version " + r->versionText + " is not one OnAir SDR knows (2.7 to 2.11); build the patch on a 2.10 or 2.11 source"; return r; }
     }
     // The canary: decode one byte of nothing. Any FAAD2 refuses it with an error; the answer has to be inside the ranges of our layout.
     FaadHandle h = nullptr;
@@ -79,7 +79,7 @@ const Api* scan() {
     unsigned char junk[1] = {0};
     r->decode(h, &info, junk, 1);
     r->close(h);
-    if (!plausible(info)) { r->problem = "the frame info of this FAAD2 does not have the layout OnAir expects (a different FAAD2 version?)"; return r; }
+    if (!plausible(info)) { r->problem = "the frame info of this FAAD2 does not have the layout OnAir SDR expects (a different FAAD2 version?)"; return r; }
     r->ok = true;
     return r;
 }

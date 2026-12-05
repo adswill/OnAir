@@ -1,6 +1,6 @@
 # OnAir Web relay: a public address with no port forwarding
 
-Status: the client (`server/web/web_relay.*`, started by `onair-server` when `web_relay=1`) is built and tested against a fake relay on this computer (`tests/server/test_web_relay.cpp`). The relay service is built (`relay/`, one file, Node 18+, no dependencies; tested end to end on this computer) but **not deployed yet**, so nothing in OnAir has ever contacted `relay.on-air.dev`. Until it exists the Share window falls back to the Cloudflare tunnel (see "What the window does" below). This file is the specification the relay service has to meet.
+Status: the client (`server/web/web_relay.*`, started by `onair-server` when `web_relay=1`) is built and tested against a fake relay on this computer (`tests/server/test_web_relay.cpp`). The relay service is built (`relay/`, one file, Node 18+, no dependencies; tested end to end on this computer) but **not deployed yet**, so nothing in OnAir SDR has ever contacted `relay.on-air.dev`. Until it exists the Share window falls back to the Cloudflare tunnel (see "What the window does" below). This file is the specification the relay service has to meet.
 
 **Live status (2026-11-09):** `relay.on-air.dev` is not deployed (the name does not resolve). OnAir 3.7 therefore defaults to "automatic": relay first, then a Cloudflare tunnel, so sharing works before the relay exists. See docs/ONAIR-WEB-DEPLOY.md, section 5b.
 
@@ -14,7 +14,7 @@ browser --https--> relay.on-air.dev (abc123.relay.on-air.dev) --- one outbound w
 
 The relay sees the traffic of its own domain (it ends TLS there), like any reverse proxy or tunnel service (Cloudflare Tunnel, ngrok). A host who does not want that uses their own address (docs/ONAIR-WEB.md, "On the internet") or runs their own relay: the address is a setting (`web_relay_url`).
 
-## The server side (what OnAir does)
+## The server side (what OnAir SDR does)
 
 Settings (`server.conf`): `web_relay=1`, `web_relay_url=wss://relay.on-air.dev/relay/v1/host` (wss only; `ws://` is accepted only for 127.0.0.1 and localhost, for tests). Setting `web_relay=1` also sets `web_trust_proxy=1`.
 

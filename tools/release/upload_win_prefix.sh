@@ -4,11 +4,11 @@
 
 # Stores the Windows dependency prefix for release.yml: run this on the maintainer's Mac once, and again when tools/package/cross_deps_windows.sh or
 # packaging/windows/mingw-toolchain.cmake changes (after running cross_deps_windows.sh). The file goes on the draft release "ci-windows-prefix" of
-# adswill/OnAir: a draft is visible only to people with write access, and it never becomes a public release.
+# adswill/OnAir-SDR: a draft is visible only to people with write access, and it never becomes a public release.
 #   tools/release/upload_win_prefix.sh [prefix folder, default ~/onair-win-prefix]
 set -eu
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
-REPO=adswill/OnAir
+REPO=adswill/OnAir-SDR
 TAG=ci-windows-prefix
 P=${1:-$HOME/onair-win-prefix}
 [ -f "$P/bin/libSoapySDR.dll" ] && [ -f "$P/lib/libssl.a" ] || { echo "error: $P does not look like a finished prefix (tools/package/cross_deps_windows.sh)"; exit 1; }

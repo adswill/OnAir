@@ -70,7 +70,7 @@ void starCard(App& a, ImVec2 disp) {
     ImGui::PopStyleVar();
     ImGui::PopStyleColor();
     ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + 360 * u);
-    ImGui::TextUnformatted(tr("Enjoying OnAir? A star on GitHub helps others find it. Thank you!"));
+    ImGui::TextUnformatted(tr("Enjoying OnAir SDR? A star on GitHub helps others find it. Thank you!"));
     ImGui::PopTextWrapPos();
     ImGui::Spacing();
     bool done = false;

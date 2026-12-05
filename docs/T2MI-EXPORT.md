@@ -1,6 +1,6 @@
 # DVB-T2 baseband export (BB frames and T2-MI)
 
-OnAir can write the baseband frames of the PLP it decodes to a file and/or send them by UDP, so that outside tools (T2-MI extractors,
+OnAir SDR can write the baseband frames of the PLP it decodes to a file and/or send them by UDP, so that outside tools (T2-MI extractors,
 re-modulators, analysers) can use what the receiver recovered after LDPC and BCH.
 
 Command line (`onair-cli`, DVB-T2):

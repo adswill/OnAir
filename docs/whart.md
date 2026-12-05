@@ -1,7 +1,7 @@
 # WirelessHART (IEC 62591) monitor
 
 WirelessHART is the industrial process-control mesh on the 2.4 GHz band. It uses the IEEE 802.15.4 O-QPSK physical layer on channels 11 - 25
-and hops from channel to channel every 10 ms slot. OnAir receives it; it does not transmit it. Set the radio near 2440 MHz: the 20 Msps window
+and hops from channel to channel every 10 ms slot. OnAir SDR receives it; it does not transmit it. Set the radio near 2440 MHz: the 20 Msps window
 is split into the 2 MHz 802.15.4 channels it holds, so the hopping does not matter, and each frame is read as WirelessHART link and network headers.
 
 ## What is shown

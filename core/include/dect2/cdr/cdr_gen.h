@@ -41,11 +41,11 @@ struct CdrTxConfig {
     int rate = 3;                  // LDPC rate index: 0 1/4, 1 1/3, 2 1/2, 3 3/4
     int alloc = 1;                 // sub-frame allocation mode 1..3
     bool textService = true;
-    std::string network = "OnAir CDR";
+    std::string network = "OnAir SDR CDR";
     uint32_t freq10Hz = 10610000;  // 106.1 MHz, in the network information table
     uint64_t networkId = 0x100;
     uint16_t serviceA = 0x1001, serviceB = 0x1002, serviceText = 0x1003;
-    std::string text = "OnAir CDR test signal. CDR sound uses the DRA+ codec.";
+    std::string text = "OnAir SDR CDR test signal. CDR sound uses the DRA+ codec.";
     uint32_t seed = 1;
     // Bytes of service 0x1001, split across its audio units and repeated for as long as the signal runs.
     // Empty: filler bytes. This is not DRA+; a receiver can only play it with a decoder written for these bytes.

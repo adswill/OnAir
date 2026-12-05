@@ -288,7 +288,7 @@ ParseResult parseDefinition(const std::string& text) {
     const aj::Value* ver = root.get("onair_mode");
     if (!ver) c.err("onair_mode", "required: the format version, 1 (\"onair_mode\": 1)");
     else if (ver->type != aj::Value::Num || ver->n < 1 || std::floor(ver->n) != ver->n) c.err("onair_mode", "must be the format version, 1");
-    else if (ver->n > kFormatVersion) c.err("onair_mode", "version " + std::to_string((int)ver->n) + " is newer than this OnAir reads (" + std::to_string(kFormatVersion) + "): update OnAir");
+    else if (ver->n > kFormatVersion) c.err("onair_mode", "version " + std::to_string((int)ver->n) + " is newer than this OnAir SDR reads (" + std::to_string(kFormatVersion) + "): update OnAir SDR");
     d.name = str(c, root, "", "name", "");
     if (d.name.empty()) c.err("name", "required");
     d.id = str(c, root, "", "id", "");

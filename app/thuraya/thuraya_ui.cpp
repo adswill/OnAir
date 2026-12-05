@@ -311,7 +311,7 @@ std::string accessText(int ac, bool barredCell, bool priority) {
 std::string investigateText(const dect2::ThurayaTelemetry& t) {
     std::string s;
     char b[400];
-    s += "OnAir Thuraya investigate report\n";
+    s += "OnAir SDR Thuraya investigate report\n";
     snprintf(b, sizeof b, "dial %.6f MHz, %.3f Msps, %.0f s, receiver error %.0f Hz\n", t.dialMhz, t.inputRate / 1e6, t.timeSec, t.cfoHz); s += b;
     s += "\nSatellites and beams:\n";
     for (const auto& bm : t.beams) {

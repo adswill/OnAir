@@ -1,4 +1,4 @@
-# Wireshark output (OnAir 3.8)
+# Wireshark output (OnAir SDR 3.8)
 
 View > Wireshark has one switch per mode. All switches are off by default. With a switch on, the mode's decoded packets go to:
 

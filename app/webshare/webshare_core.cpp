@@ -202,7 +202,7 @@ std::string locationText(double lat, double lon, int decimals) {
 std::string settingsToText(const ShareSettings& s) {
     std::ostringstream o;
     auto b = [](bool v) { return v ? "1" : "0"; };
-    o << "# OnAir Web setup (written by OnAir; edit in Server > Share on web)\n"
+    o << "# OnAir Web setup (written by OnAir SDR; edit in Server > Share on web)\n"
       << "rig=" << s.rig << "\nwhole_span=" << b(s.wholeSpan) << "\ncentre_mhz=" << num(s.centreMHz) << "\nspan_mhz=" << num(s.spanMHz) << "\nrate_auto=" << b(s.rateAuto)
       << "\nrate_msps=" << num(s.rateMsps) << "\ngain_manual=" << b(s.gainManual) << "\ngain_db=" << num(s.gainDb) << "\ndata_off=" << joinSet(s.dataOff)
       << "\nrestricted_on=" << joinSet(s.restrictedOn) << "\nlegal_ack=" << b(s.legalAck) << "\ndemods=" << s.demods << "\nmax_users=" << s.maxUsers << "\nuser_kbps=" << s.userKbps
@@ -304,9 +304,9 @@ Plan resolvePlan(const ShareSettings& s, const RigCaps& rig) {
     p.loHz = std::max(0.0, p.centreHz - p.rateHz * 0.48);
     p.hiHz = p.centreHz + p.rateHz * 0.48;
     if (!rig.test && rig.maxHz > 0 && (p.centreHz < rig.minHz || p.centreHz > rig.maxHz))
-        p.warning = "The centre is outside what this radio is specified for (" + mhz(rig.minHz) + " - " + mhz(rig.maxHz) + "). OnAir will still try; nothing is limited.";
+        p.warning = "The centre is outside what this radio is specified for (" + mhz(rig.minHz) + " - " + mhz(rig.maxHz) + "). OnAir SDR will still try; nothing is limited.";
     else if (!rig.test && rig.maxRate > 0 && p.rateHz > rig.maxRate * 1.0001)
-        p.warning = "That is above the " + num(std::round(rig.maxRate / 1e5) / 10) + " Msps the radio reports. OnAir will ask the driver anyway; nothing is limited, but it may refuse.";
+        p.warning = "That is above the " + num(std::round(rig.maxRate / 1e5) / 10) + " Msps the radio reports. OnAir SDR will ask the driver anyway; nothing is limited, but it may refuse.";
     return p;
 }
 
@@ -377,7 +377,7 @@ std::string relayStatusUrl(const std::string& relayUrl) {
 
 std::string buildServerConf(const ShareSettings& s, const Plan& plan, int port, int apiPort, const std::string& publicUrl, const std::string& adminToken) {
     std::ostringstream c;
-    c << "# written by OnAir (Server > Share on web); changes made here are overwritten\n"
+    c << "# written by OnAir SDR (Server > Share on web); changes made here are overwritten\n"
       << "web=1\nweb_port=" << port << "\nweb_bind=" << (s.link == "lan" || (s.link == "own" && s.bindAll) ? "0.0.0.0" : "127.0.0.1") << "\nweb_name=" << s.name << "\n"
       << "port=" << apiPort << "\nlan=0\nweb_trust_proxy=" << (s.link == "lan" || s.link == "relay" || s.link == "tunnel" || s.link == "own" || s.link == "auto" ? 1 : 0) << "\n";
     if (s.link == "relay" || s.link == "auto") c << "web_relay=1\nweb_relay_url=" << s.relayUrl << "\n";
@@ -431,7 +431,7 @@ std::string buildServerConf(const ShareSettings& s, const Plan& plan, int port, 
 
 std::string buildDirectoryConf(const ShareSettings& s, const Plan& plan, int port, const std::string& publicUrl, const std::string& ack, const std::string& keyFile) {
     std::ostringstream c;
-    c << "# written by OnAir (the listing program)\nweb=1\nweb_port=" << port << "\nweb_name=" << s.name << "\nweb_max_users=" << std::clamp(s.maxUsers, 1, 1000) << "\n"
+    c << "# written by OnAir SDR (the listing program)\nweb=1\nweb_port=" << port << "\nweb_name=" << s.name << "\nweb_max_users=" << std::clamp(s.maxUsers, 1, 1000) << "\n"
       << "web_public_url=" << publicUrl << "\nweb_directory=1\nweb_directory_url=" << s.dirUrl << "\nweb_directory_key=" << keyFile << "\n"
       << "web_directory_loc=" << s.loc << "\nweb_directory_loc_decimals=" << s.locDecimals << "\nweb_directory_freq=" << coverageText(plan) << "\n"
       << "web_directory_radio=" << (s.radioLabel.empty() ? plan.device : s.radioLabel) << "\nweb_directory_contact=" << s.contact << "\nweb_directory_desc=" << s.desc << "\n"
@@ -625,7 +625,7 @@ bool parseInviteToken(const std::string& json, std::string& token) {
 std::string easySummary(const ShareSettings& s, const RigCaps& rig, const Plan& plan) {
     std::ostringstream o;
     o << (rig.name.empty() ? std::string("no radio found") : rig.name) << ", " << rangeSpecMHz(plan.loHz, plan.hiHz) << " MHz, up to " << s.maxUsers << " listeners, ";
-    o << (s.link == "auto" ? "with a public link" : s.link == "relay" ? "through the OnAir relay" : s.link == "tunnel" ? "through a Cloudflare tunnel" : s.link == "own" ? "at your own address" : "on this network only") << ", ";
+    o << (s.link == "auto" ? "with a public link" : s.link == "relay" ? "through the OnAir SDR relay" : s.link == "tunnel" ? "through a Cloudflare tunnel" : s.link == "own" ? "at your own address" : "on this network only") << ", ";
     o << (s.inviteOnly ? "invite links only" : !s.accessPassword ? "open to anyone with the link" : "with a password");
     if (s.audioOnly) o << ", audio only";
     return o.str();

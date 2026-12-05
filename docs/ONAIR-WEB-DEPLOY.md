@@ -6,7 +6,7 @@ There are four separate things (the relay service is section 5):
 
 | What | Where it lives | Where it runs |
 | --- | --- | --- |
-| The **browser client** (`web/onair-web/`) | inside every OnAir download and `onair-server` | on the host's own server, served at `/` of the web port. It talks only to that server. It is **not** a Cloudflare page: a static copy on web.on-air.dev could not reach other people's receivers (the page's CSP is `connect-src 'self'`, and the server only accepts WebSocket origins it is told about). |
+| The **browser client** (`web/onair-web/`) | inside every OnAir SDR download and `onair-server` | on the host's own server, served at `/` of the web port. It talks only to that server. It is **not** a Cloudflare page: a static copy on web.on-air.dev could not reach other people's receivers (the page's CSP is `connect-src 'self'`, and the server only accepts WebSocket origins it is told about). |
 | The **directory** (`web/onair-directory/`) | Cloudflare Worker + D1 + static page | https://web.on-air.dev (list of shared receivers, "Listen" opens the host's own address) |
 | The **map site** (`web/map/`) | Cloudflare Worker + Durable Object | https://map.on-air.dev |
 

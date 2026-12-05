@@ -132,7 +132,7 @@ struct AppHost : sd::Host {
         if (r.audio) {
             dect2::AudioRecOptions o;
             o.format = (dect2::AudioRecFormat)a->audioRecFmt;
-            o.tag = "OnAir scheduler";
+            o.tag = "OnAir SDR scheduler";
             const std::string path = base + dect2::AudioRecorder::extension(o.format);
             if (!dect2::AudioRecorder::instance().start(path, o, err)) return false;
             started.push_back({path, "audio"});
@@ -627,7 +627,7 @@ void schedulerWindow(App& a) {
     if (!a.schedulerOpen) return;
     firstWindowSize(980 * gUi, 640 * gUi);
     if (!ImGui::Begin("Scheduler###scheduler", &a.schedulerOpen)) { ImGui::End(); return; }
-    ImGui::TextDisabled("%s", "Jobs run while this window is shut and while the program window is hidden. They need OnAir to be running.");
+    ImGui::TextDisabled("%s", "Jobs run while this window is shut and while the program window is hidden. They need OnAir SDR to be running.");
     drawJobs(a);
     if (S.editing) drawEditor(a);
     if (ImGui::CollapsingHeader("Next 24 hours", ImGuiTreeNodeFlags_DefaultOpen)) drawUpcoming();

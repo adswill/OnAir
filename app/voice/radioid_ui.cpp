@@ -103,7 +103,7 @@ void section(RadioIdKind k) {
         ImGui::BeginDisabled(busy);
         if (ImGui::Button(busy ? tr("Downloading ...##rid") : tr("Download##rid"))) startDownload(k);
         ImGui::EndDisabled();
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", tr("Downloads the list when you click, never by itself. It is kept in the data folder and read at the next start. OnAir does not ship the list."), dect2::radioIdUrl(k));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n%s", tr("Downloads the list when you click, never by itself. It is kept in the data folder and read at the next start. OnAir SDR does not ship the list."), dect2::radioIdUrl(k));
         flowNext(6 * gUi);
         if (ImGui::Button(tr("Import file ...##rid"))) {
             const std::string p = openFileDialog();

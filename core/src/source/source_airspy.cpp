@@ -161,7 +161,7 @@ protected:
             // a handle that was kept open and the radio is gone (unplugged): it cannot be closed safely either, and it stays claimed until the program ends
             dev_ = nullptr;
             DIAG_ERROR(602375, "A kept-open Airspy handle no longer answers a sample type request, so the radio was probably unplugged and is given up.");
-            err = "Airspy: the radio does not answer (unplugged?). Plug it in again; if it stays away, restart OnAir";
+            err = "Airspy: the radio does not answer (unplugged?). Plug it in again; if it stays away, restart OnAir SDR";
             return false;
         }
         if (!configure(s, err, false)) return false;

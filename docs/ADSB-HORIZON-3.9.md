@@ -3,7 +3,7 @@
 Round-4 item 16 (scratchpad r4-per-mode list; tar1090 + heywhatsthat). Branch feat39-r4.
 
 - **ADS-B > Display > Theoretical range**:
-  - **Import upintheair.json...** reads the file heywhatsthat.com makes for a panorama (the one tar1090 uses). OnAir only reads the file; download it in your browser.
+  - **Import upintheair.json...** reads the file heywhatsthat.com makes for a panorama (the one tar1090 uses). OnAir SDR only reads the file; download it in your browser.
   - **Work out from elevation files** uses the SRTM / GeoTIFF files already added in the propagation tool (`prop_terrain`) and the antenna position. It gives rings for 10 000, 20 000 and 40 000 ft. The antenna height above ground can be set (default 10 m).
 - The rings are drawn dashed on the map, labelled with their altitude, next to the actual range outline. The choice and the file are saved.
 - Method for the worked-out rings: for each of 360 bearings, step out 0.5 km at a time up to 500 km. The highest terrain angle seen from the antenna is kept, with a 4/3 earth radius for refraction. An aircraft at a given altitude is visible until its angle falls below that terrain angle. Missing heights count as sea level.

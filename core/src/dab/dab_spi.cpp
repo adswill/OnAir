@@ -580,7 +580,7 @@ void SpiStore::handleSi(const SpiNode& top) {
         std::vector<Bearer> bs;
         for (const SpiNode& k : s->kids) if (k.name == "bearer" || k.name == "serviceID") { Bearer b = parseBearer(k.get("id")); if (b.ok) bs.push_back(b); }
         if (bs.empty()) {
-            DIAG_DEBUG_EVERY(493523, 60.0, "An SPI service entry has no DAB bearer OnAir can read, so its names and logos are not stored.");
+            DIAG_DEBUG_EVERY(493523, 60.0, "An SPI service entry has no DAB bearer OnAir SDR can read, so its names and logos are not stored.");
             continue;
         }
         SpiService sv;

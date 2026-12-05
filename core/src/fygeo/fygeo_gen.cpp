@@ -38,7 +38,7 @@ std::vector<uint16_t> fy4TestPicture(int ch) {
 }
 
 const char* fy4TestText() {
-    return "OnAir FY-4 test signal\r\nThis is a synthetic FengYun-4 LRIT message made by OnAir; nothing is transmitted.\r\n";
+    return "OnAir SDR FY-4 test signal\r\nThis is a synthetic FengYun-4 LRIT message made by OnAir SDR; nothing is transmitted.\r\n";
 }
 
 fygeo::Fy4Headers fy4TestImageHeaders(int round, int ch, int seg, const char* sat) {

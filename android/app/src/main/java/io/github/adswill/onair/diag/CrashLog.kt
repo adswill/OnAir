@@ -25,7 +25,7 @@ object CrashLog {
     private fun seenMarker(ctx: Context) = File(ctx.filesDir, "crash.seen")
 
     fun header(): String =
-        "OnAir ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}, ${BuildConfig.BUILD_TYPE}) on ${Build.MANUFACTURER} ${Build.MODEL}, " +
+        "OnAir SDR ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}, ${BuildConfig.BUILD_TYPE}) on ${Build.MANUFACTURER} ${Build.MODEL}, " +
             "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ABI ${Build.SUPPORTED_ABIS.firstOrNull() ?: "?"}"
 
     @Synchronized
@@ -82,7 +82,7 @@ object CrashLog {
         val send = Intent(Intent.ACTION_SEND_MULTIPLE).apply {
             type = "text/plain"
             putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
-            putExtra(Intent.EXTRA_SUBJECT, "OnAir ${BuildConfig.VERSION_NAME} log")
+            putExtra(Intent.EXTRA_SUBJECT, "OnAir SDR ${BuildConfig.VERSION_NAME} log")
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         return Intent.createChooser(send, null).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)

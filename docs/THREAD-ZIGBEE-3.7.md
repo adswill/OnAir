@@ -13,7 +13,7 @@ Both use the same receive-only 802.15.4 receiver (core/src/zigbee). Nothing is s
 ## Thread (new, family 244)
 - 2.4 GHz channels 11 - 26, O-QPSK 250 kbit/s (the Zigbee PHY), receive only.
 - Shown in the clear: Thread beacons (network name, extended PAN ID, version), MAC headers, devices by 802.15.4 address, MAC commands, frames sent without link security (MLE Discovery Request / Response, the Joiner scan), their 6LoWPAN headers (mesh, fragments, IPHC with inline addresses, UDP ports) and the MLE command / CoAP code.
-- Encrypted: almost all Thread traffic is AES-CCM at the link layer. Those frames show the 802.15.4 header, the frame counter and key index and are marked encrypted; the IPv6 / MLE / CoAP content is NOT readable without the network key. OnAir does not decrypt it and does not ask for or recover keys.
+- Encrypted: almost all Thread traffic is AES-CCM at the link layer. Those frames show the 802.15.4 header, the frame counter and key index and are marked encrypted; the IPv6 / MLE / CoAP content is NOT readable without the network key. OnAir SDR does not decrypt it and does not ask for or recover keys.
 - Verified: byte-by-byte frame tests (tests/thread/test_thread_proto.cpp), synthetic O-QPSK loopback with +-100 kHz offset, chip clock error, 10 dB SNR, 4 / 5 Msps, Zigbee mode not calling Thread frames Thread. NOT verified: a real Thread network.
 
 ## Not done

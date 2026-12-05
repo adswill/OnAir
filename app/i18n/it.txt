@@ -53,7 +53,7 @@ Text	Testo
 The capture rate of the sound card. The engine runs at this rate; there is no radio to tune.	La frequenza di cattura della scheda audio. Il motore gira a questa frequenza; non c'è una radio da sintonizzare.
 The microphone starts only when you press START TRANSMITTING.	Il microfono parte solo quando premi START TRANSMITTING.
 this mode has no transmit generator	questo modo non ha un generatore di trasmissione
-This vocoder cannot encode: OnAir loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.	Questo vocoder non può codificare: OnAir carica mbelib solo per la decodifica (AMBE/IMBE). ID destinazione / talkgroup / colour code vanno comunque in onda; i bit di voce sono il pattern di prova. Un tono a 1 kHz, silenzio o un WAV/MP3 possono essere inviati come NFM analogico.
+This vocoder cannot encode: OnAir SDR loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.	Questo vocoder non può codificare: OnAir SDR carica mbelib solo per la decodifica (AMBE/IMBE). ID destinazione / talkgroup / colour code vanno comunque in onda; i bit di voce sono il pattern di prova. Un tono a 1 kHz, silenzio o un WAV/MP3 possono essere inviati come NFM analogico.
 To	To
 USB audio	Audio USB
 View	Visualizza
@@ -142,7 +142,7 @@ Instrument palette	Tavolozza Strumento
 Mono palette	Tavolozza Mono
 Show in Discord	Mostra su Discord
 Show the frequency	Mostra la frequenza
-Shows on your Discord profile that you are using OnAir, the mode and the frequency. Needs the Discord desktop app running.	Mostra sul tuo profilo Discord che stai usando OnAir, il modo e la frequenza. Richiede l'app Discord per desktop in esecuzione.
+Shows on your Discord profile that you are using OnAir SDR, the mode and the frequency. Needs the Discord desktop app running.	Mostra sul tuo profilo Discord che stai usando OnAir SDR, il modo e la frequenza. Richiede l'app Discord per desktop in esecuzione.
 Discord application ID not set in this build	ID applicazione Discord non impostato in questa versione
 Passes	Passaggi
 Data feeds...	Flussi di dati...
@@ -198,7 +198,7 @@ no stations yet: run the scan	ancora nessuna stazione: esegui la scansione
 no saved channels yet: run the scan	ancora nessun canale salvato: esegui la scansione
 Hz	Hz
 Frequency in MHz (%.3f to %.3f)	Frequenza in MHz (da %.3f a %.3f)
-OnAir crashed	OnAir si è arrestato
+OnAir SDR crashed	OnAir SDR si è arrestato
 no picture - press Esc	nessuna immagine - premi Esc
 no picture	nessuna immagine
 Video	Video
@@ -489,7 +489,7 @@ Import CSV...	Importa CSV...
 Export CSV...	Esporta CSV...
 Columns: frequency_mhz, mode, name, dwell_s, lockout, priority.\nmode is a mode id: fm, dab, airband, dmr, pocsag, ft8 ...	Colonne: frequency_mhz, mode, name, dwell_s, lockout, priority.\nmode è un id di modo: fm, dab, airband, dmr, pocsag, ft8 ...
 imported %d entries%s	importate %d voci%s
- (some with a mode OnAir does not know)	 (alcune con un modo che OnAir non conosce)
+ (some with a mode OnAir SDR does not know)	 (alcune con un modo che OnAir SDR non conosce)
 exported	esportato
 could not write	impossibile scrivere
 start MHz	inizio MHz
@@ -549,10 +549,10 @@ Skip this version	Salta questa versione
 Release page	Pagina della release
 Download page	Pagina di download
 Checking and preparing the new version…	Controllo e preparazione della nuova versione…
-Downloaded and checked. It is installed when you close OnAir.	Scaricata e verificata. Viene installata quando chiudi OnAir.
+Downloaded and checked. It is installed when you close OnAir SDR.	Scaricata e verificata. Viene installata quando chiudi OnAir SDR.
 Restart now and update	Riavvia ora e aggiorna
 Windows asks for permission to run the installer.	Windows chiede il permesso di eseguire il programma di installazione.
-This copy of OnAir cannot replace itself.	Questa copia di OnAir non può sostituire se stessa.
+This copy of OnAir SDR cannot replace itself.	Questa copia di OnAir SDR non può sostituire se stessa.
 The update to v%s did not install (setup exit code %d).	L'aggiornamento a v%s non è stato installato (codice di uscita dell'installazione %d).
 Only github.com is contacted. Downloads are checked against the SHA-256 GitHub lists for the file.	Viene contattato solo github.com. I download sono verificati con lo SHA-256 che GitHub elenca per il file.
 checking…	controllo…
@@ -596,7 +596,7 @@ Another program is using the HackRF	Un altro programma sta usando l'HackRF
 Australia and New Zealand	Australia e Nuova Zelanda
 Average	Media
 CPU load now: %.0f%% (100%% = one core)	Carico CPU ora: %.0f%% (100%% = un core)
-Calls and data are shown, but the voice is silent until you install the codec yourself. OnAir does not ship it (patents).	Chiamate e dati vengono mostrati, ma la voce resta muta finché non installi tu il codec. OnAir non lo include (brevetti).
+Calls and data are shown, but the voice is silent until you install the codec yourself. OnAir SDR does not ship it (patents).	Chiamate e dati vengono mostrati, ma la voce resta muta finché non installi tu il codec. OnAir SDR non lo include (brevetti).
 Cancel	Annulla
 Carrier MHz	Portante MHz
 Channel MHz	Canale MHz
@@ -612,7 +612,7 @@ Choose a frequency inside the range shown in the message.	Scegli una frequenza n
 Choose the file again.	Scegli di nuovo il file.
 Close other programs that use the radio.	Chiudi gli altri programmi che usano la radio.
 Close programs that hold the sound device exclusively.	Chiudi i programmi che tengono la scheda audio in esclusiva.
-Close the other program (a second OnAir, SDR software, hackrf_info).	Chiudi l'altro programma (un secondo OnAir, software SDR, hackrf_info).
+Close the other program (a second OnAir SDR, SDR software, hackrf_info).	Chiudi l'altro programma (un secondo OnAir SDR, software SDR, hackrf_info).
 Close this receiver: it stops and lets go of its radio	Chiudi questo ricevitore: si ferma e libera la sua radio
 Colour map	Mappa colori
 Converter (up-converter / LNB)	Convertitore (up-converter / LNB)
@@ -634,7 +634,7 @@ Files: audio and IQ	File: audio e IQ
 Fill under the line	Riempi sotto la linea
 Find "SDRplay API Service" and press Start (or Restart).	Trova "SDRplay API Service" e premi Avvia (o Riavvia).
 Fix the address of the network radio (host:port).	Correggi l'indirizzo della radio di rete (host:porta).
-Download OnAir again and unpack or install the whole package: the codec2 library belongs next to the program.	Scarica di nuovo OnAir e decomprimi o installa l'intero pacchetto: la libreria codec2 deve stare accanto al programma.
+Download OnAir SDR again and unpack or install the whole package: the codec2 library belongs next to the program.	Scarica di nuovo OnAir SDR e decomprimi o installa l'intero pacchetto: la libreria codec2 deve stare accanto al programma.
 Follow the steps in the full instructions to install the codec.	Segui i passaggi nelle istruzioni complete per installare il codec.
 For an RSP, install the SDRplay API first (sdrplay.com).	Per un RSP, installa prima la SDRplay API (sdrplay.com).
 Found %s (%s)	Trovato %s (%s)
@@ -647,13 +647,13 @@ How far the converter's oscillator runs fast (positive) or slow. The LO used is 
 How fast the max-hold line falls; 0: it stays until reset	Quanto velocemente scende la linea di max hold; 0: resta finché non viene azzerata
 How to fix	Come risolvere
 Images	Immagini
-Install OnAir's blacklist file (the .deb package does it), or run: sudo systemctl restart sdrplay	Installa il file di blacklist di OnAir (il pacchetto .deb lo fa), oppure esegui: sudo systemctl restart sdrplay
+Install OnAir SDR's blacklist file (the .deb package does it), or run: sudo systemctl restart sdrplay	Installa il file di blacklist di OnAir SDR (il pacchetto .deb lo fa), oppure esegui: sudo systemctl restart sdrplay
 Install the SDRplay API	Installa la SDRplay API
 Install the SDRplay API from sdrplay.com if you have not.	Installa la SDRplay API da sdrplay.com se non l'hai fatto.
 Install the WinUSB driver once with Zadig (zadig.akeo.ie): choose the radio, then the driver WinUSB, then Install.	Installa una volta il driver WinUSB con Zadig (zadig.akeo.ie): scegli la radio, poi il driver WinUSB, poi Installa.
 Install the udev rules (install-udev-rules.sh), then unplug and replug the radio.	Installa le regole udev (install-udev-rules.sh), poi scollega e ricollega la radio.
-Install the udev rules: run install-udev-rules.sh from the OnAir folder (the .deb does it).	Installa le regole udev: esegui install-udev-rules.sh dalla cartella di OnAir (il .deb lo fa).
-Install the udev rules: run install-udev-rules.sh from the OnAir folder (the .deb package does it for you).	Installa le regole udev: esegui install-udev-rules.sh dalla cartella di OnAir (il pacchetto .deb lo fa per te).
+Install the udev rules: run install-udev-rules.sh from the OnAir SDR folder (the .deb does it).	Installa le regole udev: esegui install-udev-rules.sh dalla cartella di OnAir SDR (il .deb lo fa).
+Install the udev rules: run install-udev-rules.sh from the OnAir SDR folder (the .deb package does it for you).	Installa le regole udev: esegui install-udev-rules.sh dalla cartella di OnAir SDR (il pacchetto .deb lo fa per te).
 Intensity (dB)	Intensità (dB)
 IoT, 2.4 GHz	IoT, 2,4 GHz
 IoT, sub-GHz	IoT, sub-GHz
@@ -685,13 +685,13 @@ No sound output	Nessuna uscita audio
 North America	Nord America
 Not a locator or coordinates	Non è un locatore né coordinate
 On Windows a HackRF needs its WinUSB driver once: install it with Zadig (zadig.akeo.ie).	Su Windows un HackRF ha bisogno una volta del driver WinUSB: installalo con Zadig (zadig.akeo.ie).
-OnAir %s	OnAir %s
-OnAir cannot see a HackRF on the USB ports.	OnAir non vede nessun HackRF sulle porte USB.
-OnAir could not open the speakers, so there will be no sound.	OnAir non è riuscito ad aprire gli altoparlanti, quindi non ci sarà audio.
-OnAir could not use the rtl_tcp server, or the connection dropped.	OnAir non è riuscito a usare il server rtl_tcp, oppure la connessione è caduta.
-OnAir found the SDRplay software, but its background service does not answer, so the RSP cannot be opened.	OnAir ha trovato il software SDRplay, ma il suo servizio in background non risponde, quindi l'RSP non può essere aperto.
-OnAir lists a radio when the computer sees it. You can still try everything with the synthetic signal or an IQ file.	OnAir elenca una radio quando il computer la vede. Puoi comunque provare tutto con il segnale sintetico o un file IQ.
-OnAir needs SDRplay API 3.07 or a newer 3.x.	OnAir richiede la SDRplay API 3.07 o una 3.x più recente.
+OnAir SDR %s	OnAir SDR %s
+OnAir SDR cannot see a HackRF on the USB ports.	OnAir SDR non vede nessun HackRF sulle porte USB.
+OnAir SDR could not open the speakers, so there will be no sound.	OnAir SDR non è riuscito ad aprire gli altoparlanti, quindi non ci sarà audio.
+OnAir SDR could not use the rtl_tcp server, or the connection dropped.	OnAir SDR non è riuscito a usare il server rtl_tcp, oppure la connessione è caduta.
+OnAir SDR found the SDRplay software, but its background service does not answer, so the RSP cannot be opened.	OnAir SDR ha trovato il software SDRplay, ma il suo servizio in background non risponde, quindi l'RSP non può essere aperto.
+OnAir SDR lists a radio when the computer sees it. You can still try everything with the synthetic signal or an IQ file.	OnAir SDR elenca una radio quando il computer la vede. Puoi comunque provare tutto con il segnale sintetico o un file IQ.
+OnAir SDR needs SDRplay API 3.07 or a newer 3.x.	OnAir SDR richiede la SDRplay API 3.07 o una 3.x più recente.
 Only one program can use an rtl_tcp server at a time: close any other client.	Un solo programma alla volta può usare un server rtl_tcp: chiudi ogni altro client.
 Only one program can use the radio at a time.	Un solo programma alla volta può usare la radio.
 Only one receiver plays its sound at a time: click to hear this one	Un solo ricevitore alla volta riproduce il suo audio: clicca per ascoltare questo
@@ -703,7 +703,7 @@ Open firmware page	Apri la pagina del firmware
 Open the SDRplay API page	Apri la pagina della SDRplay API
 Open the device list	Apri l'elenco dei dispositivi
 Or choose another radio from the list.	Oppure scegli un'altra radio dall'elenco.
-Or install OnAir's blacklist file (the .deb package does it).	Oppure installa il file di blacklist di OnAir (il pacchetto .deb lo fa).
+Or install OnAir SDR's blacklist file (the .deb package does it).	Oppure installa il file di blacklist di OnAir SDR (il pacchetto .deb lo fa).
 Or set the UHD_IMAGES_DIR variable to the folder with the images.	Oppure imposta la variabile UHD_IMAGES_DIR sulla cartella con le immagini.
 Own accent colour	Colore di evidenziazione personale
 PSK Reporter	PSK Reporter
@@ -716,7 +716,7 @@ Plug the radio in, directly or through a powered hub.	Collega la radio, direttam
 Press "Look again" in the ? help next to the sound.	Premi "Cerca di nuovo" nell'aiuto ? accanto all'audio.
 Press the refresh button next to the radio list.	Premi il pulsante di aggiornamento accanto all'elenco delle radio.
 Press the refresh button next to the source.	Premi il pulsante di aggiornamento accanto alla sorgente.
-Put the library in the OnAir codecs folder (button below).	Metti la libreria nella cartella dei codec di OnAir (pulsante qui sotto).
+Put the library in the OnAir SDR codecs folder (button below).	Metti la libreria nella cartella dei codec di OnAir SDR (pulsante qui sotto).
 Put the panels back to their automatic sizes (drag the bars between panels to resize them)	Riporta i pannelli alle dimensioni automatiche (trascina le barre tra i pannelli per ridimensionarli)
 Radar chirps, HF	Chirp radar, HF
 Radio settings (%d changed)###radioset	Impostazioni radio (%d modificate)###radioset
@@ -726,8 +726,8 @@ Reduce CPU when hidden	Riduci CPU quando nascosto
 Remote driver	Driver remoto
 Reset	Ripristina
 Reset layout	Ripristina disposizione
-Restart OnAir (the installer starts SDRplay's background service).	Riavvia OnAir (il programma di installazione avvia il servizio in background di SDRplay).
-Restart OnAir.	Riavvia OnAir.
+Restart OnAir SDR (the installer starts SDRplay's background service).	Riavvia OnAir SDR (il programma di installazione avvia il servizio in background di SDRplay).
+Restart OnAir SDR.	Riavvia OnAir SDR.
 Restart the Mac, or run in Terminal: sudo launchctl kickstart -k system/com.sdrplay.service	Riavvia il Mac, oppure esegui nel Terminale: sudo launchctl kickstart -k system/com.sdrplay.service
 Right-click the speaker icon, open Sound settings and pick an output device.	Clic destro sull'icona dell'altoparlante, apri le impostazioni Audio e scegli un dispositivo di uscita.
 Run in a terminal: sudo systemctl restart sdrplay	Esegui in un terminale: sudo systemctl restart sdrplay
@@ -784,7 +784,7 @@ The radio's USB connection failed	Il collegamento USB della radio non è riuscit
 The recording file is missing, moved or not readable.	Il file di registrazione manca, è stato spostato o non è leggibile.
 The rtl_tcp address is not valid	L'indirizzo rtl_tcp non è valido
 The server has no radio	Il server non ha radio
-The text and data are shown, but speech needs the codec2 library. It comes with OnAir, so this copy is probably incomplete.	Testo e dati vengono mostrati, ma il parlato richiede la libreria codec2. Viene fornita con OnAir, quindi questa copia è probabilmente incompleta.
+The text and data are shown, but speech needs the codec2 library. It comes with OnAir SDR, so this copy is probably incomplete.	Testo e dati vengono mostrati, ma il parlato richiede la libreria codec2. Viene fornita con OnAir SDR, quindi questa copia è probabilmente incompleta.
 The voice codec (mbelib) is not installed	Il codec vocale (mbelib) non è installato
 This frequency is not reachable through the converter.	Questa frequenza non è raggiungibile attraverso il convertitore.
 This is a Linux problem. On this system, unplug the radio, plug it in again and press the refresh button.	È un problema di Linux. Su questo sistema, scollega la radio, ricollegala e premi il pulsante di aggiornamento.
@@ -866,8 +866,8 @@ WSJT, 14.100 MHz	WSJT, 14,100 MHz
 %s, %llu spots sent in %llu packets, %llu duplicates skipped	%s, %llu spot inviati in %llu pacchetti, %llu duplicati saltati
 offset %+.3f %+.3f	offset %+.3f %+.3f
 sigma %.3f per axis (%.0f%% of the half-distance to a neighbour)	sigma %.3f per asse (%.0f%% della semi-distanza da un vicino)
-A second OnAir (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. Without 'allow remote control' the clients cannot change the frequency or gain.	Un secondo OnAir (Aggiungi radio di rete, rtl_tcp), SDR# o SDR++ si connette all'indirizzo di questo computer e alla porta. I campioni sono inviati come IQ a 8 bit alla frequenza a cui gira la radio. Senza 'consenti il controllo remoto' i client non possono cambiare frequenza o guadagno.
-Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir'. Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'.	Invia le stazioni FT8, FT4, FT2, WSPR, JS8Call, PSK31 e CW che decodifichi a pskreporter.info, così compaiono sulla sua mappa pubblica e nelle statistiche. Un rapporto contiene: il nominativo del mittente, la frequenza, l'SNR, il modo, il suo locatore quando il messaggio ne ha uno, e quando è stato sentito; con il tuo nominativo, locatore, testo dell'antenna e 'OnAir'. I rapporti sono raggruppati e inviati ogni 5 minuti; la stessa stazione sulla stessa banda viene inviata una volta ogni 10 minuti. Non viene inviato nulla finché non spunti la casella. Gli spot sono pubblici: usa il tuo nominativo radioamatoriale valido. CW e PSK31 sono segnalati solo quando il testo dice 'DE nominativo'.
+A second OnAir SDR (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. Without 'allow remote control' the clients cannot change the frequency or gain.	Un secondo OnAir SDR (Aggiungi radio di rete, rtl_tcp), SDR# o SDR++ si connette all'indirizzo di questo computer e alla porta. I campioni sono inviati come IQ a 8 bit alla frequenza a cui gira la radio. Senza 'consenti il controllo remoto' i client non possono cambiare frequenza o guadagno.
+Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir SDR'. Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'.	Invia le stazioni FT8, FT4, FT2, WSPR, JS8Call, PSK31 e CW che decodifichi a pskreporter.info, così compaiono sulla sua mappa pubblica e nelle statistiche. Un rapporto contiene: il nominativo del mittente, la frequenza, l'SNR, il modo, il suo locatore quando il messaggio ne ha uno, e quando è stato sentito; con il tuo nominativo, locatore, testo dell'antenna e 'OnAir SDR'. I rapporti sono raggruppati e inviati ogni 5 minuti; la stessa stazione sulla stessa banda viene inviata una volta ogni 10 minuti. Non viene inviato nulla finché non spunti la casella. Gli spot sono pubblici: usa il tuo nominativo radioamatoriale valido. CW e PSK31 sono segnalati solo quando il testo dice 'DE nominativo'.
 BW	BW
 CH	CH
 Channel scan	Scansione canali
@@ -887,7 +887,7 @@ Longest range: %.0f %s at %.0f deg (%llu reports)	Portata massima: %.0f %s a %.0
 Nothing heard yet: the plot fills in as positions arrive.	Ancora nulla ascoltato: il grafico si riempie man mano che arrivano le posizioni.
 Pass of %s in %d:%02d (max %.0f deg): the receiver starts by itself	Passaggio di %s tra %d:%02d (max %.0f gradi): il ricevitore parte da solo
 Plug the radio into a USB 3 port directly on the computer, not through a USB 2 hub.	Collega la radio a una porta USB 3 direttamente sul computer, non tramite un hub USB 2.
-Put the file in OnAir's codecs folder (button below).	Metti il file nella cartella dei codec di OnAir (pulsante qui sotto).
+Put the file in OnAir SDR's codecs folder (button below).	Metti il file nella cartella dei codec di OnAir SDR (pulsante qui sotto).
 Range	Portata
 Rolling window: a sector's furthest position counts only for this long	Finestra mobile: la posizione più lontana di un settore conta solo per questo tempo
 Save CSV...	Salva CSV...
@@ -896,7 +896,7 @@ Set the receiver position first: ranges are measured from it.	Imposta prima la p
 The RX888 MkII sends up to 256 MB per second. It needs a USB 3 (SuperSpeed) port and a USB 3 cable; on a USB 2 port it cannot stream.	L'RX888 MkII invia fino a 256 MB al secondo. Richiede una porta USB 3 (SuperSpeed) e un cavo USB 3; su una porta USB 2 non può trasmettere.
 The RX888 is on a USB 2 port	L'RX888 è su una porta USB 2
 The RX888 needs its firmware file	L'RX888 richiede il suo file firmware
-The RX888 MkII has no program of its own in its USB chip: OnAir loads SDDC_FX3.img into RAM when the radio is in boot-loader mode (nothing is flashed to the radio). Official OnAir packages include this file; a copy built by hand may not.	L'RX888 MkII non ha un programma proprio nel chip USB: OnAir carica SDDC_FX3.img in RAM in modalità boot-loader (nulla viene scritto nella radio). I pacchetti ufficiali OnAir includono questo file; una copia compilata a mano potrebbe non includerlo.
+The RX888 MkII has no program of its own in its USB chip: OnAir SDR loads SDDC_FX3.img into RAM when the radio is in boot-loader mode (nothing is flashed to the radio). Official OnAir SDR packages include this file; a copy built by hand may not.	L'RX888 MkII non ha un programma proprio nel chip USB: OnAir SDR carica SDDC_FX3.img in RAM in modalità boot-loader (nulla viene scritto nella radio). I pacchetti ufficiali OnAir SDR includono questo file; una copia compilata a mano potrebbe non includerlo.
 Use a USB 3 cable (the one that came with the radio).	Usa un cavo USB 3 (quello fornito con la radio).
 last downloaded %s	ultimo download %s
 remind %.0f min before	ricorda %.0f min prima
@@ -915,7 +915,7 @@ listening on %s port %d, %d HTTP and %d WebSocket client(s), %d requests, %d ref
 -	-
 8 MHz	8 MHz
 MHz	MHz
-OnAir still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	OnAir la richiede comunque alla radio, ma la radio o il suo driver potrebbe non raggiungere questa frequenza, oppure il segnale potrebbe essere debole o assente.
+OnAir SDR still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	OnAir SDR la richiede comunque alla radio, ma la radio o il suo driver potrebbe non raggiungere questa frequenza, oppure il segnale potrebbe essere debole o assente.
 This frequency is outside what this radio is specified for	Questa frequenza è fuori da ciò per cui questa radio è specificata
 Undo gain	Annulla guadagno
 
@@ -928,9 +928,9 @@ Frequency (MHz)	Frequenza (MHz)
 +14 dB amplifier	Amplificatore da +14 dB
 Repeat until stopped	Ripeti fino all'arresto
 seconds	secondi
-This radio has no transmit driver in OnAir.	Questa radio non ha un driver di trasmissione in OnAir.
+This radio has no transmit driver in OnAir SDR.	Questa radio non ha un driver di trasmissione in OnAir SDR.
 Before you transmit	Prima di trasmettere
-Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others (including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. OnAir does not limit the frequency or the power: the radio's own limits are the only ones.	Trasmettere richiede una licenza o un'autorizzazione dove ti trovi. Sei responsabile di ciò che emetti e di non interferire con altri (inclusi i servizi su cui le persone fanno affidamento per la sicurezza). Collega un'antenna, un attenuatore o un carico fittizio alla radio prima di iniziare. OnAir non limita né la frequenza né la potenza: valgono solo i limiti della radio stessa.
+Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others (including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. OnAir SDR does not limit the frequency or the power: the radio's own limits are the only ones.	Trasmettere richiede una licenza o un'autorizzazione dove ti trovi. Sei responsabile di ciò che emetti e di non interferire con altri (inclusi i servizi su cui le persone fanno affidamento per la sicurezza). Collega un'antenna, un attenuatore o un carico fittizio alla radio prima di iniziare. OnAir SDR non limita né la frequenza né la potenza: valgono solo i limiti della radio stessa.
 I understand	Ho capito
 TX VGA 0 to 47 dB; the +14 dB amplifier has its own switch	TX VGA da 0 a 47 dB; l'amplificatore da +14 dB ha un suo interruttore
 the AD9361's TX attenuation shown as a gain: -89.75 dB (least power) to 0 dB (most)	l'attenuazione TX dell'AD9361 mostrata come guadagno: -89,75 dB (potenza minima) a 0 dB (massima)
@@ -948,7 +948,7 @@ Bluetooth LE advertisements, JSON (UDP)	Advertisement Bluetooth LE, JSON (UDP)
 LoRa / LoRaWAN / Meshtastic, JSON (UDP)	LoRa / LoRaWAN / Meshtastic, JSON (UDP)
 JSON lines (one object a line) unless GNSS, which is NMEA. Off until you turn a feed on. Only modes that already have structured messages are sent.	Righe JSON (un oggetto per riga), tranne GNSS che è NMEA. Spento finché non attivi un feed. Si inviano solo i modi che hanno già messaggi strutturati.
 Support	Supporto
-Support OnAir on Ko-fi	Supporta OnAir su Ko-fi
+Support OnAir SDR on Ko-fi	Supporta OnAir SDR su Ko-fi
 Documentation	Documentazione
 Troubleshooting	Risoluzione dei problemi
 Website	Sito web
@@ -980,14 +980,14 @@ Bright numbers: preferred scanning channels (PSC), where FILS discovery is sent.
 start the receiver to see the channels	avvia il ricevitore per vedere i canali
 # map server start-up question
 Keep sending positions	Continua a inviare le posizioni
-OnAir asks this question at every start. "No, do not ask again" stops it until OnAir is updated.	OnAir pone questa domanda a ogni avvio. «No, non chiedere più» la ferma fino al prossimo aggiornamento di OnAir.
-Nothing is sent in this session. OnAir asks again the next time it starts.	In questa sessione non viene inviato nulla. OnAir lo richiede al prossimo avvio.
-Nothing is sent and this question is not shown again until OnAir is updated. You can still turn it on later in the Server menu.	Non viene inviato nulla e questa domanda non viene più mostrata fino al prossimo aggiornamento di OnAir. Puoi sempre attivarlo più tardi nel menu Server.
+OnAir SDR asks this question at every start. "No, do not ask again" stops it until OnAir SDR is updated.	OnAir SDR pone questa domanda a ogni avvio. «No, non chiedere più» la ferma fino al prossimo aggiornamento di OnAir SDR.
+Nothing is sent in this session. OnAir SDR asks again the next time it starts.	In questa sessione non viene inviato nulla. OnAir SDR lo richiede al prossimo avvio.
+Nothing is sent and this question is not shown again until OnAir SDR is updated. You can still turn it on later in the Server menu.	Non viene inviato nulla e questa domanda non viene più mostrata fino al prossimo aggiornamento di OnAir SDR. Puoi sempre attivarlo più tardi nel menu Server.
 #  Wi-Fi HaLow
 (hidden)	(nascosta)
 The radio runs at %.1f Msps: %d MHz channels need at least %.0f Msps (%.0f recommended). Pick the RATE in the top bar or another receive width.	La radio funziona a %.1f Msps: i canali da %d MHz richiedono almeno %.0f Msps (%.0f consigliati). Scegli la VELOCITÀ nella barra in alto o un'altra larghezza di ricezione.
 At %.1f Msps channels up to %d MHz are read; 16 MHz channels need 16 Msps or more (20 recommended).	A %.1f Msps si leggono canali fino a %d MHz; quelli da 16 MHz richiedono 16 Msps o più (20 consigliati).
-Receive only: OnAir never transmits, probes, joins or answers a network, and nothing is decrypted. The security type is what the beacon announces, shown for information. Sub-GHz Wi-Fi HaLow (802.11ah) is for low power sensors and cameras at long range; 1, 2, 4, 8 and 16 MHz channels. 1 and 2 MHz channels work from 2.4 Msps (an RTL-SDR), 4 MHz from 4 Msps, 8 MHz from 10 Msps, 16 MHz from 20 Msps.	Solo ricezione: OnAir non trasmette mai, non interroga, non si unisce né risponde a una rete e nulla viene decifrato. Il tipo di sicurezza è quello annunciato dal beacon, solo a titolo informativo. Il Wi-Fi HaLow (802.11ah) sub-GHz serve sensori e telecamere a basso consumo e lungo raggio; canali da 1, 2, 4, 8 e 16 MHz. I canali da 1 e 2 MHz funzionano da 2,4 Msps (un RTL-SDR), 4 MHz da 4 Msps, 8 MHz da 10 Msps, 16 MHz da 20 Msps.
+Receive only: OnAir SDR never transmits, probes, joins or answers a network, and nothing is decrypted. The security type is what the beacon announces, shown for information. Sub-GHz Wi-Fi HaLow (802.11ah) is for low power sensors and cameras at long range; 1, 2, 4, 8 and 16 MHz channels. 1 and 2 MHz channels work from 2.4 Msps (an RTL-SDR), 4 MHz from 4 Msps, 8 MHz from 10 Msps, 16 MHz from 20 Msps.	Solo ricezione: OnAir SDR non trasmette mai, non interroga, non si unisce né risponde a una rete e nulla viene decifrato. Il tipo di sicurezza è quello annunciato dal beacon, solo a titolo informativo. Il Wi-Fi HaLow (802.11ah) sub-GHz serve sensori e telecamere a basso consumo e lungo raggio; canali da 1, 2, 4, 8 e 16 MHz. I canali da 1 e 2 MHz funzionano da 2,4 Msps (un RTL-SDR), 4 MHz da 4 Msps, 8 MHz da 10 Msps, 16 MHz da 20 Msps.
 channel	canale
 Filter	Filtro
 SSID, BSSID, vendor, security, country	SSID, BSSID, produttore, sicurezza, paese
@@ -1013,7 +1013,7 @@ Security	Sicurezza
 Beacon	Beacon
 Country	Paese
 Last seen	Ultima volta visto
-What the beacon announces, for information. OnAir does not decrypt or test anything.	Ciò che il beacon annuncia, solo a titolo informativo. OnAir non decifra né verifica nulla.
+What the beacon announces, for information. OnAir SDR does not decrypt or test anything.	Ciò che il beacon annuncia, solo a titolo informativo. OnAir SDR non decifra né verifica nulla.
 nothing heard yet	ancora nulla di ricevuto
 no network passes the filter	nessuna rete supera il filtro
 start the receiver to see the frames	avvia il ricevitore per vedere i frame
@@ -1218,7 +1218,7 @@ Ham It Down: 1500 MHz down-converter for about 1.5 to 3 GHz (2.4 GHz, 2.3/3.4 GH
 Contrast	Contrasto
 Below 1 lifts the weak signals, above 1 darkens the noise (double click: 1)	Sotto 1 solleva i segnali deboli, sopra 1 scurisce il rumore (doppio clic: 1)
 Credits and licences	Crediti e licenze
-OnAir is free software under the GNU General Public License v3 or later. It is built on the work of the people and projects below; thank you.	OnAir è software libero sotto la GNU General Public License v3 o successiva. È costruito sul lavoro delle persone e dei progetti qui sotto; grazie.
+OnAir SDR is free software under the GNU General Public License v3 or later. It is built on the work of the people and projects below; thank you.	OnAir SDR è software libero sotto la GNU General Public License v3 o successiva. È costruito sul lavoro delle persone e dei progetti qui sotto; grazie.
 Click a link to open it in your browser. The full notices and open licence points are in THIRD_PARTY.md.	Fai clic su un link per aprirlo nel browser. Le note complete e i punti di licenza aperti sono in THIRD_PARTY.md.
 Project	Progetto
 Author	Autore
@@ -1312,13 +1312,13 @@ HDC sound codec not installed (no sound; click ? for the steps)	Codec audio HDC 
 sound: HD%d (HDC)	audio: HD%d (HDC)
 sound: HD%d, waiting for audio	audio: HD%d, in attesa di audio
 The HD Radio sound codec (HDC) is not installed	Il codec audio HD Radio (HDC) non è installato
-The station, program data and pictures are shown, but HD Radio sound stays silent until you install the codec yourself. OnAir does not ship it (HDC is patented and owned by Xperi).	Stazione, dati del programma e immagini vengono mostrati, ma l'audio HD Radio resta muto finché non installi il codec da solo. OnAir non lo include (HDC è brevettato e appartiene a Xperi).
+The station, program data and pictures are shown, but HD Radio sound stays silent until you install the codec yourself. OnAir SDR does not ship it (HDC is patented and owned by Xperi).	Stazione, dati del programma e immagini vengono mostrati, ma l'audio HD Radio resta muto finché non installi il codec da solo. OnAir SDR non lo include (HDC è brevettato e appartiene a Xperi).
 Build the HDC-patched FAAD2 as the full instructions explain (it needs the open-source nrsc5 patch).	Compila il FAAD2 con la patch HDC come spiegano le istruzioni complete (serve la patch open source di nrsc5).
-Put the library (libfaad_hdc) in the OnAir codecs folder (button below).	Metti la libreria (libfaad_hdc) nella cartella dei codec di OnAir (pulsante qui sotto).
+Put the library (libfaad_hdc) in the OnAir SDR codecs folder (button below).	Metti la libreria (libfaad_hdc) nella cartella dei codec di OnAir SDR (pulsante qui sotto).
 The HD Radio sound library cannot be used	La libreria audio HD Radio non può essere usata
-OnAir found a library for HDC, but it is not a FAAD2 build with the HDC patch that OnAir knows how to call, so it was left alone.	OnAir ha trovato una libreria per HDC, ma non è una build di FAAD2 con la patch HDC che OnAir sa chiamare, quindi è stata ignorata.
+OnAir SDR found a library for HDC, but it is not a FAAD2 build with the HDC patch that OnAir SDR knows how to call, so it was left alone.	OnAir SDR ha trovato una libreria per HDC, ma non è una build di FAAD2 con la patch HDC che OnAir SDR sa chiamare, quindi è stata ignorata.
 Build the library again from FAAD2 2.10 or 2.11 with the nrsc5 patch, as the full instructions explain.	Ricompila la libreria da FAAD2 2.10 o 2.11 con la patch di nrsc5, come spiegano le istruzioni complete.
-Replace the file in the OnAir codecs folder (button below).	Sostituisci il file nella cartella dei codec di OnAir (pulsante qui sotto).
+Replace the file in the OnAir SDR codecs folder (button below).	Sostituisci il file nella cartella dei codec di OnAir SDR (pulsante qui sotto).
 # band plans (scan tab, TV channel list)
 Band plan	Piano di banda
 None (built-in ranges)	Nessuno (intervalli integrati)
@@ -1392,9 +1392,9 @@ Saves the sound you hear, in any mode, to a file (before the volume slider, so t
 MP3 needs the LAME library (libmp3lame), which is not installed	MP3 richiede la libreria LAME (libmp3lame), che non è installata
 WAV: 16-bit, large. FLAC: lossless, about half the size. MP3: small (needs libmp3lame). FM stereo is kept as stereo.	WAV: 16 bit, grande. FLAC: senza perdita, circa metà dimensione. MP3: piccolo (richiede libmp3lame). L'FM stereo resta stereo.
 One file per transmission: a new file starts after 3 s of silence	Un file per trasmissione: dopo 3 s di silenzio ne inizia uno nuovo
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	Il modulo SoapyRemote manca in questa installazione di OnAir, quindi non può raggiungere una radio remota. Reinstalla OnAir, e segnalalo se succede di nuovo. Il computer della radio deve eseguire SoapySDRServer --bind.
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	Il modulo SoapyRemote manca in questa installazione di OnAir, quindi non può raggiungere una radio remota. Reinstalla OnAir (o esegui brew install soapyremote), e segnalalo se succede di nuovo. Il computer della radio deve eseguire SoapySDRServer --bind.
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; other systems: github.com/pothosware/SoapyRemote), then restart OnAir. The radio's computer must run SoapySDRServer --bind.	Questo SoapySDR non ha il modulo client SoapyRemote, quindi non può raggiungere una radio remota. Installalo (Debian/Ubuntu: sudo apt install soapysdr-module-remote; altri sistemi: github.com/pothosware/SoapyRemote) e riavvia OnAir. Il computer della radio deve eseguire SoapySDRServer --bind.
+The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR, and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	Il modulo SoapyRemote manca in questa installazione di OnAir SDR, quindi non può raggiungere una radio remota. Reinstalla OnAir SDR, e segnalalo se succede di nuovo. Il computer della radio deve eseguire SoapySDRServer --bind.
+The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR (or run brew install soapyremote), and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	Il modulo SoapyRemote manca in questa installazione di OnAir SDR, quindi non può raggiungere una radio remota. Reinstalla OnAir SDR (o esegui brew install soapyremote), e segnalalo se succede di nuovo. Il computer della radio deve eseguire SoapySDRServer --bind.
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; other systems: github.com/pothosware/SoapyRemote), then restart OnAir SDR. The radio's computer must run SoapySDRServer --bind.	Questo SoapySDR non ha il modulo client SoapyRemote, quindi non può raggiungere una radio remota. Installalo (Debian/Ubuntu: sudo apt install soapysdr-module-remote; altri sistemi: github.com/pothosware/SoapyRemote) e riavvia OnAir SDR. Il computer della radio deve eseguire SoapySDRServer --bind.
 # frequency database
 %zu built in, %zu yours	%zu integrate, %zu tue
 Add entry...	Aggiungi voce...
@@ -1478,7 +1478,7 @@ Listeners:	Ascoltatori:
 video	video
 audio	audio
 profile	profilo
-Video: %s (OnAir cannot decode this video) — audio, subtitles and data still work	Video: %s (OnAir non può decodificare questo video) — audio, sottotitoli e dati funzionano comunque
+Video: %s (OnAir SDR cannot decode this video) — audio, subtitles and data still work	Video: %s (OnAir SDR non può decodificare questo video) — audio, sottotitoli e dati funzionano comunque
 Open in an external player	Apri in un player esterno
 Save the transport stream to a file	Salva il transport stream in un file
 Stream it as UDP to %s	Invia in streaming UDP a %s
@@ -1630,7 +1630,7 @@ Hides tone-only pages and pages whose text could not be decoded.	Nasconde le chi
 hidden	nascosti
 # LBJ (Chinese railway train warning)
 What LBJ carries	Cosa trasmette l'LBJ
-LBJ is the Chinese railway train approach warning on about 821.2375 MHz. Every locomotive sends 1200 bit/s POCSAG numeric pages: a short message every few seconds with the train number, the speed (km/h) and the kilometre post, and longer messages with the locomotive type and number and the route.\n\nOnAir decodes the pages itself (receive only). A value that is blank had damaged digits; a row in grey had errors that were corrected, so check it against the next message of the same train.	L'LBJ è l'avviso cinese di avvicinamento dei treni su circa 821,2375 MHz. Ogni locomotiva invia pagine numeriche POCSAG a 1200 bit/s: ogni pochi secondi un messaggio breve con numero del treno, velocità (km/h) e progressiva chilometrica, e messaggi più lunghi con tipo e numero della locomotiva e linea.\n\nOnAir decodifica le pagine da solo (solo ricezione). Un valore vuoto aveva cifre danneggiate; una riga grigia aveva errori corretti, quindi confrontala con il messaggio successivo dello stesso treno.
+LBJ is the Chinese railway train approach warning on about 821.2375 MHz. Every locomotive sends 1200 bit/s POCSAG numeric pages: a short message every few seconds with the train number, the speed (km/h) and the kilometre post, and longer messages with the locomotive type and number and the route.\n\nOnAir SDR decodes the pages itself (receive only). A value that is blank had damaged digits; a row in grey had errors that were corrected, so check it against the next message of the same train.	L'LBJ è l'avviso cinese di avvicinamento dei treni su circa 821,2375 MHz. Ogni locomotiva invia pagine numeriche POCSAG a 1200 bit/s: ogni pochi secondi un messaggio breve con numero del treno, velocità (km/h) e progressiva chilometrica, e messaggi più lunghi con tipo e numero della locomotiva e linea.\n\nOnAir SDR decodifica le pagine da solo (solo ricezione). Un valore vuoto aveva cifre danneggiate; una riga grigia aveva errori corretti, quindi confrontala con il messaggio successivo dello stesso treno.
 tune to about 821.2375 MHz and start the receiver	sintonizza circa 821,2375 MHz e avvia il ricevitore
 FM, 1200 bit/s FSK, %.2f Msps	FM, FSK a 1200 bit/s, %.2f Msps
 %llu messages, %llu sync words, %llu blank, %llu failed checks	%llu messaggi, %llu parole di sincronismo, %llu vuoti, %llu controlli falliti
@@ -1681,7 +1681,7 @@ Password	Password
 blank if the owner set none	vuota se il proprietario non l'ha impostata
 Find KiwiSDR…	Trova KiwiSDR…
 pick a public receiver from the list	scegli un ricevitore pubblico dall'elenco
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. Public ones have few user slots and many end a session after about 30 minutes: use one connection per receiver and leave when you are done. The password is kept in OnAir's settings.	Un KiwiSDR è un ricevitore su internet che copre da 0 a 30 MHz; OnAir ne usa il flusso IQ a 12 kHz. Quelli pubblici hanno pochi posti utente e molti chiudono la sessione dopo circa 30 minuti: usa una sola connessione per ricevitore ed esci quando hai finito. La password è salvata nelle impostazioni di OnAir.
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir SDR takes its 12 kHz IQ stream. Public ones have few user slots and many end a session after about 30 minutes: use one connection per receiver and leave when you are done. The password is kept in OnAir SDR's settings.	Un KiwiSDR è un ricevitore su internet che copre da 0 a 30 MHz; OnAir SDR ne usa il flusso IQ a 12 kHz. Quelli pubblici hanno pochi posti utente e molti chiudono la sessione dopo circa 30 minuti: usa una sola connessione per ricevitore ed esci quando hai finito. La password è salvata nelle impostazioni di OnAir SDR.
 S-meter %.0f dBm%s	S-meter %.0f dBm%s
 , ADC overload	, sovraccarico ADC
 Find KiwiSDR	Trova KiwiSDR
@@ -1696,7 +1696,7 @@ Distance	Distanza
 offline	offline
 full	pieno
 Adds this receiver to the Network radios (it does not connect until you pick it as the radio).	Aggiunge questo ricevitore alle radio di rete (non si collega finché non lo scegli come radio).
-The downloaded list has no receivers OnAir can read.	L'elenco scaricato non contiene ricevitori che OnAir sappia leggere.
+The downloaded list has no receivers OnAir SDR can read.	L'elenco scaricato non contiene ricevitori che OnAir SDR sappia leggere.
 Could not download the list. Check the internet connection.	Impossibile scaricare l'elenco. Controlla la connessione a internet.
 # live transcripts (docs/TRANSCRIBE.md)
 Voice (radio calls)	Voce (chiamate radio)
@@ -1724,7 +1724,7 @@ checking	verifica
 CPU threads	Thread della CPU
 Keep transcripts (days)	Conserva le trascrizioni (giorni)
 Download the speech model %s (%d MB)?	Scaricare il modello vocale %s (%d MB)?
-OnAir asks the model repository (huggingface.co) for this one file and sends nothing else. The file is checked against a fixed SHA-256 checksum and thrown away if it does not match. The model is MIT licensed.	OnAir chiede questo solo file al repository dei modelli (huggingface.co) e non invia altro. Il file viene verificato con una somma SHA-256 fissa e scartato se non corrisponde. Il modello ha licenza MIT.
+OnAir SDR asks the model repository (huggingface.co) for this one file and sends nothing else. The file is checked against a fixed SHA-256 checksum and thrown away if it does not match. The model is MIT licensed.	OnAir SDR chiede questo solo file al repository dei modelli (huggingface.co) e non invia altro. Il file viene verificato con una somma SHA-256 fissa e scartato se non corrisponde. Il modello ha licenza MIT.
 Download	Scarica
 Delete all saved transcripts? This cannot be undone.	Eliminare tutte le trascrizioni salvate? Non si può annullare.
 Delete all	Elimina tutto
@@ -1998,7 +1998,7 @@ Timeshift	Timeshift
 Play	Riproduci
 behind live	indietro rispetto alla diretta
 Live	Diretta
-Recordings run only while OnAir is open and the computer is awake; a sleeping computer records nothing. Scrambled services are recorded as they arrive and are not decoded. For personal use only.	Le registrazioni funzionano solo con OnAir aperto e il computer attivo; un computer in sospensione non registra nulla. I servizi criptati vengono registrati così come arrivano e non vengono decodificati. Solo per uso personale.
+Recordings run only while OnAir SDR is open and the computer is awake; a sleeping computer records nothing. Scrambled services are recorded as they arrive and are not decoded. For personal use only.	Le registrazioni funzionano solo con OnAir SDR aperto e il computer attivo; un computer in sospensione non registra nulla. I servizi criptati vengono registrati così come arrivano e non vengono decodificati. Solo per uso personale.
 Scheduled	Pianificate
 recording	registrazione
 conflict	conflitto
@@ -2041,7 +2041,7 @@ Last 24 hours (UTC), 15 minute cells, darker: fewer stations	Ultime 24 ore (UTC)
 # plugins (plugin/plugin_app.cpp, the PLUGINS group, View > Plugins)
 %s asks for these permissions:	%s richiede questi permessi:
 A crash or a hang of the plugin then only ends its helper process. Takes effect the next time the plugin starts.	Un arresto anomalo o un blocco del plugin termina allora solo il suo processo ausiliario. Vale dal prossimo avvio del plugin.
-Add decoders and actions without rebuilding OnAir: install, enable and set up plugins	Aggiungi decodificatori e azioni senza ricompilare OnAir: installa, attiva e configura i plugin
+Add decoders and actions without rebuilding OnAir SDR: install, enable and set up plugins	Aggiungi decodificatori e azioni senza ricompilare OnAir SDR: installa, attiva e configura i plugin
 Add-ons	Estensioni
 Allow	Consenti
 Asks for	Richiede
@@ -2060,7 +2060,7 @@ No plugins installed. Use Install from file, or copy a plugin folder into the pl
 Not installed	Non installato
 Open its folder	Apri la sua cartella
 PLUGINS	PLUGIN
-Permissions are what OnAir hands the plugin. A plugin running inside OnAir can still use the system itself: install plugins you trust, or run them in a helper process.	I permessi indicano ciò che OnAir mette a disposizione del plugin. Un plugin eseguito dentro OnAir può comunque usare il sistema da sé: installa plugin di cui ti fidi oppure eseguili in un processo ausiliario.
+Permissions are what OnAir SDR hands the plugin. A plugin running inside OnAir SDR can still use the system itself: install plugins you trust, or run them in a helper process.	I permessi indicano ciò che OnAir SDR mette a disposizione del plugin. Un plugin eseguito dentro OnAir SDR può comunque usare il sistema da sé: installa plugin di cui ti fidi oppure eseguili in un processo ausiliario.
 Plugin idle	Plugin inattivo
 Plugin log	Registro del plugin
 Plugin modes run on receiver 1.	Le modalità plugin funzionano sul ricevitore 1.
@@ -2137,7 +2137,7 @@ sky + spill K	cielo + spillover K
 , %s wide	, larghezza %s
 , bursts (%.0f %% on)	, burst (%.0f %% attivo)
 , useful symbol %.4g us	, simbolo utile %.4g µs
-A score is the share of the evidence that holds; the percentages are calibrated on OnAir's own test signals, not on every real signal.	Un punteggio è la quota di indizi che risultano veri; le percentuali sono calibrate sui segnali di prova di OnAir, non su ogni segnale reale.
+A score is the share of the evidence that holds; the percentages are calibrated on OnAir SDR's own test signals, not on every real signal.	Un punteggio è la quota di indizi che risultano veri; le percentuali sono calibrate sui segnali di prova di OnAir SDR, non su ogni segnale reale.
 Add to memory	Aggiungi a Memory
 Best guess	Ipotesi migliore
 Copy as text	Copia come testo
@@ -2153,7 +2153,7 @@ Opened %s	Aperto %s
 Perhaps %s (%.0f %%).	Forse %s (%.0f %%).
 Signals in the view	Segnali nella vista
 The frequency list has here:	L'elenco frequenze qui riporta:
-What is this? Click a signal, or drag across it, and OnAir says what it is and how sure it is. Key I. Shift+drag does it without the tool.	Che cos'è? Fai clic su un segnale o trascina sopra e OnAir dice che cos'è e quanto è sicuro. Tasto I. Maiusc+trascina funziona anche senza lo strumento.
+What is this? Click a signal, or drag across it, and OnAir SDR says what it is and how sure it is. Key I. Shift+drag does it without the tool.	Che cos'è? Fai clic su un segnale o trascina sopra e OnAir SDR dice che cos'è e quanto è sicuro. Tasto I. Maiusc+trascina funziona anche senza lo strumento.
 Why?	Perché?
 Identify selected	Identifica la selezionata
 Tune the radio to the selected signal and say what it is (needs the receiver in a mode whose sample rate covers it)	Sintonizza la radio sul segnale selezionato e dice che cos'è (il ricevitore deve essere in una modalità la cui frequenza di campionamento lo copra)
@@ -2310,7 +2310,7 @@ The live rooms server did not answer in time.	Il server delle stanze live non ha
 The live rooms server is full right now. Try again later.	Il server delle stanze live è pieno al momento. Riprova più tardi.
 Too many rooms were started from here. Try again in a few minutes.	Da qui sono state avviate troppe stanze. Riprova tra qualche minuto.
 The live rooms server refused the request.	Il server delle stanze live ha rifiutato la richiesta.
-The live rooms server sent an answer OnAir does not understand.	Il server delle stanze live ha inviato una risposta che OnAir non comprende.
+The live rooms server sent an answer OnAir SDR does not understand.	Il server delle stanze live ha inviato una risposta che OnAir SDR non comprende.
 Checking the live rooms server...	Controllo del server delle stanze live...
 Check the live rooms server again	Controlla di nuovo il server delle stanze live
 Live rooms: while you are live, anyone with the room link can watch this receiver's waterfall, the mode and the frequency you are tuned to, and chat with each other. The room list on the web also shows its title. Nothing is sent before you press Go live, and nothing is stored after the room ends. Your location, your name and the audio are never sent.	Stanze live: finché sei in diretta, chiunque abbia il link della stanza può vedere la cascata di questo ricevitore, la modalità e la frequenza sintonizzata, e chattare con gli altri. L'elenco delle stanze sul web mostra anche il titolo. Non viene inviato nulla prima di premere Vai in diretta e nulla viene conservato dopo la fine della stanza. La tua posizione, il tuo nome e l'audio non vengono mai inviati.
@@ -2464,7 +2464,7 @@ One per line: a call sign. Without an SSID (LY1ABC) every SSID matches; with one
 One per line: a frequency in MHz (162.025), with a unit (162025 kHz) or a range (144-146). Anything decoded on it counts.	Una per riga: una frequenza in MHz (162.025), con unità (162025 kHz) o un intervallo (144-146). Conta tutto ciò che viene decodificato su di essa.
 One per line: a word or a phrase (not case sensitive). A trailing * matches word starts (fire*). Searched in pager, ACARS, APRS and other decoded text.	Uno per riga: una parola o una frase (senza distinzione tra maiuscole e minuscole). Un * finale corrisponde agli inizi di parola (fire*). Cercato nei messaggi dei pager, ACARS, APRS e in altri testi decodificati.
 New list...	Nuova lista...
-Make a list on the left: aircraft, ships, APRS call signs, frequencies or words. OnAir tells you when something on it is heard.	Crea una lista a sinistra: aerei, navi, nominativi APRS, frequenze o parole. OnAir ti avvisa quando se ne sente uno.
+Make a list on the left: aircraft, ships, APRS call signs, frequencies or words. OnAir SDR tells you when something on it is heard.	Crea una lista a sinistra: aerei, navi, nominativi APRS, frequenze o parole. OnAir SDR ti avvisa quando se ne sente uno.
 On	Attiva
 Tolerance (kHz)	Tolleranza (kHz)
 entries	voci
@@ -2788,7 +2788,7 @@ Tone decoders	Decodificatori di toni
 The test signal repeats every 40 s: CTCSS 123.0 Hz under speech-like noise, DCS D023N, DTMF 159#, a ZVEI1 call 12345, SELCAL AM-CP and a two-tone page.	Il segnale di prova si ripete ogni 40 s: CTCSS 123,0 Hz sotto un rumore simile al parlato, DCS D023N, DTMF 159#, una chiamata ZVEI1 12345, SELCAL AM-CP e una chiamata a due toni.
 CTCSS, DCS, DTMF, selcall	CTCSS, DCS, DTMF, chiamata selettiva
 # COSPAS-SARSAT 406 MHz
-A 406 MHz distress beacon (EPIRB on a boat, ELT in an aircraft, PLB carried by a person) sends a burst of about half a second every 50 seconds: an unmodulated carrier, then 112 or 144 bits at 400 bit/s. The message holds a 15 digit hex ID that is unique to the beacon, the country, the kind of beacon, and often a position (rounded to 15 minutes in a short message, to 4 seconds in a long one). Two BCH checks protect the message; up to three damaged bits in the first field are repaired.\n\nOnAir only receives. Test beacons and self-test bursts are marked. If you think you heard a real one, tell the rescue coordination centre of your country; do not rely on this program for safety.	Un radiofaro di emergenza a 406 MHz (EPIRB su una barca, ELT in un aeromobile, PLB portato da una persona) invia circa ogni 50 secondi un burst di mezzo secondo: una portante non modulata, poi 112 o 144 bit a 400 bit/s. Il messaggio contiene un ID esadecimale di 15 cifre unico per il radiofaro, il paese, il tipo di radiofaro e spesso una posizione (arrotondata a 15 minuti in un messaggio corto, a 4 secondi in uno lungo). Due controlli BCH proteggono il messaggio; fino a tre bit danneggiati del primo campo vengono riparati.\n\nOnAir riceve soltanto. I radiofari di prova e i burst di autotest sono segnalati. Se pensate di averne sentito uno vero, avvisate il centro di coordinamento del soccorso del vostro paese; non fate affidamento su questo programma per la vostra sicurezza.
+A 406 MHz distress beacon (EPIRB on a boat, ELT in an aircraft, PLB carried by a person) sends a burst of about half a second every 50 seconds: an unmodulated carrier, then 112 or 144 bits at 400 bit/s. The message holds a 15 digit hex ID that is unique to the beacon, the country, the kind of beacon, and often a position (rounded to 15 minutes in a short message, to 4 seconds in a long one). Two BCH checks protect the message; up to three damaged bits in the first field are repaired.\n\nOnAir SDR only receives. Test beacons and self-test bursts are marked. If you think you heard a real one, tell the rescue coordination centre of your country; do not rely on this program for safety.	Un radiofaro di emergenza a 406 MHz (EPIRB su una barca, ELT in un aeromobile, PLB portato da una persona) invia circa ogni 50 secondi un burst di mezzo secondo: una portante non modulata, poi 112 o 144 bit a 400 bit/s. Il messaggio contiene un ID esadecimale di 15 cifre unico per il radiofaro, il paese, il tipo di radiofaro e spesso una posizione (arrotondata a 15 minuti in un messaggio corto, a 4 secondi in uno lungo). Due controlli BCH proteggono il messaggio; fino a tre bit danneggiati del primo campo vengono riparati.\n\nOnAir SDR riceve soltanto. I radiofari di prova e i burst di autotest sono segnalati. Se pensate di averne sentito uno vero, avvisate il centro di coordinamento del soccorso del vostro paese; non fate affidamento su questo programma per la vostra sicurezza.
 EPIRB (boat)	EPIRB (barca)
 ELT (aircraft)	ELT (aeromobile)
 PLB (person)	PLB (persona)
@@ -3120,7 +3120,7 @@ start the receiver to see the codes	avvia il ricevitore per vedere i codici
 Squawk and altitude, 1090 MHz	Squawk e quota, 1090 MHz
 Mode A is the squawk, Mode C the altitude in 100 ft steps. A reply does not say which of the two it is: a code shows as A/C until it can only be a squawk or is matched to a Mode S aircraft by its squawk or its altitude.	Il modo A è lo squawk, il modo C la quota a passi di 100 ft. Una risposta non dice quale dei due sia: un codice appare come A/C finché può essere solo uno squawk o finché non viene associato a un aeromobile Mode S tramite squawk o quota.
 # BLE tracker detector
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. Identifiers stay in memory for 30 minutes after a tracker was last heard, are shown as the last two address bytes only and are never saved.	Solo ricezione: i tracker di oggetti vengono riconosciuti dai loro annunci pubblici. OnAir non si connette mai a uno, non gli invia nulla e non legge i dati del suo proprietario. Gli identificativi restano in memoria per 30 minuti dopo l'ultima ricezione, sono mostrati solo come gli ultimi due byte dell'indirizzo e non vengono mai salvati.
+Receive only: item trackers are recognised from their public advertisements. OnAir SDR never connects to one, sends to one or reads its owner's data. Identifiers stay in memory for 30 minutes after a tracker was last heard, are shown as the last two address bytes only and are never saved.	Solo ricezione: i tracker di oggetti vengono riconosciuti dai loro annunci pubblici. OnAir SDR non si connette mai a uno, non gli invia nulla e non legge i dati del suo proprietario. Gli identificativi restano in memoria per 30 minuti dopo l'ultima ricezione, sono mostrati solo come gli ultimi due byte dell'indirizzo e non vengono mai salvati.
 your own	tuo
 following you	ti segue
 separated from its owner	separato dal proprietario
@@ -3217,7 +3217,7 @@ Unknown frequency? Turn on Whole span (top right of the spectrum): every pager c
 Watch list	Watch list
 Capcodes (RICs) to watch, separated by spaces or commas; a range like 2000-2099. Watched rows are marked; Messages > Watched only shows just them.	Capcodes (RICs) to watch, separated by spaces or commas; a range like 2000-2099. Watched rows are marked; Messages > Watched only shows just them.
 Off	Off
-Decimate in OnAir	Decimate in OnAir
+Decimate in OnAir SDR	Decimate in OnAir SDR
 Setting up the server…	Setting up the server…
 How to run rtl_tcp, SpyServer, SoapySDRServer, SDR++ server, KiwiSDR or TCI on the radio's computer, and what to do when it does not connect (opens the guide in the browser)	How to run rtl_tcp, SpyServer, SoapySDRServer, SDR++ server, KiwiSDR or TCI on the radio's computer, and what to do when it does not connect (opens the guide in the browser)
 Use docking	Use docking
@@ -3229,7 +3229,7 @@ Dock as a tab of the spectrum	Dock as a tab of the spectrum
 Undock	Undock
 Next tab	Next tab
 Previous tab	Previous tab
-The radio runs this many times faster than the mode asks, and OnAir filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.	The radio runs this many times faster than the mode asks, and OnAir filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.
+The radio runs this many times faster than the mode asks, and OnAir SDR filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.	The radio runs this many times faster than the mode asks, and OnAir SDR filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.
 At a set speed each row is the highest level of the frames in between, so a short burst is never missed.\nAverage: the mean level instead, which calms the noise and shows steady weak signals better.	At a set speed each row is the highest level of the frames in between, so a short burst is never missed.\nAverage: the mean level instead, which calms the noise and shows steady weak signals better.
 Export results CSV...	Esporta risultati in CSV...
 Nothing to export: no row matches the search.	Niente da esportare: nessuna riga corrisponde alla ricerca.
@@ -3271,16 +3271,16 @@ Units	Unità
 Follow the region	Segui la regione
 Metric	Metriche
 Imperial	Imperiali
-Which antenna will you use? It matters more than the radio. OnAir uses the answer for hints only; nothing is changed in the radio.	Quale antenna userai? Conta più della radio. OnAir usa la risposta solo per consigli; nella radio non cambia nulla.
+Which antenna will you use? It matters more than the radio. OnAir SDR uses the answer for hints only; nothing is changed in the radio.	Quale antenna userai? Conta più della radio. OnAir SDR usa la risposta solo per consigli; nella radio non cambia nulla.
 What this means for you	Cosa significa per te
 Digital voice (DMR, P25, NXDN, dPMR, D-STAR, Yaesu, TETRA) is silent until you install its codec plug-in. The calls, IDs and data work without it.	La voce digitale (DMR, P25, NXDN, dPMR, D-STAR, Yaesu, TETRA) resta muta finché non installi il plug-in del codec. Chiamate, ID e dati funzionano senza.
 Only digital voice modes need a codec. You can skip this screen and come back from Help > Voice codecs.	Solo i modi di voce digitale richiedono un codec. Puoi saltare questa schermata e tornarci da Aiuto > Codec vocali.
-OnAir does not include or download these codecs (they are patented). You build or install them on your own computer; whether you may use them is your own responsibility. FreeDV, M17, DAB, DRM and TV need nothing.	OnAir non include né scarica questi codec (sono brevettati). Li compili o li installi sul tuo computer; se puoi usarli è una tua responsabilità. FreeDV, M17, DAB, DRM e TV non richiedono nulla.
+OnAir SDR does not include or download these codecs (they are patented). You build or install them on your own computer; whether you may use them is your own responsibility. FreeDV, M17, DAB, DRM and TV need nothing.	OnAir SDR non include né scarica questi codec (sono brevettati). Li compili o li installi sul tuo computer; se puoi usarli è una tua responsabilità. FreeDV, M17, DAB, DRM e TV non richiedono nulla.
 Antenna: %s	Antenna: %s
 Easy mode (recommended)	Modalità facile (consigliata)
 Every mode opens its Simple view: the spectrum and one screen with a Start button and the key controls. The detailed tabs are one click away (Simple | Advanced above them).	Ogni modo si apre nella vista Semplice: lo spettro e una schermata con un pulsante Avvia e i controlli principali. Le schede dettagliate sono a un clic (Semplice | Avanzata sopra).
 Change any of this at any time: Help > Setup and lessons > Run setup again, Mode > Modes shown, View > Language, Settings > Appearance > Font look.	Puoi cambiare tutto in qualsiasi momento: Aiuto > Configurazione e lezioni > Esegui di nuovo la configurazione, Modo > Modi mostrati, Vista > Lingua, Impostazioni > Aspetto > Stile del carattere.
-The setup has six short screens and every one can be skipped. Nothing is forced.\n\nRadio: OnAir looks for radios on USB and on the network and picks one. "?" beside a radio opens its help page. Without a radio, the test signal lets you try OnAir.\n\nLocation: one click on a region preset (Lithuania, the EU, ...) or a city, a locator or coordinates give your country, the band plan, the TV channels, the FM band and step, the default frequencies and the units.\n\nAntenna: hints for what you can hear with the antenna you have.\n\nInterests: decide which modes are starred and listed first, where OnAir starts and a few starter presets. Everything stays available.\n\nCodecs: digital voice needs a codec plug-in that you install yourself; Look again checks the folder.\n\nEasy mode on the last screen opens every mode in its Simple view. Run the setup again any time from Help > Setup and lessons > Run setup again, or from Settings.	La configurazione ha sei schermate brevi e ognuna si può saltare. Nulla è obbligatorio.\n\nRadio: OnAir cerca radio su USB e in rete e ne sceglie una. «?» accanto a una radio apre la sua pagina di aiuto. Senza radio, il segnale di prova ti lascia provare OnAir.\n\nPosizione: un clic su un preset di regione (Lituania, UE, ...) o una città, un locator o delle coordinate impostano il paese, il piano di banda, i canali TV, la banda FM e il passo, le frequenze predefinite e le unità.\n\nAntenna: consigli su cosa puoi sentire con la tua antenna.\n\nInteressi: decidono quali modi sono segnati e elencati per primi, dove parte OnAir e alcuni preset iniziali. Tutto resta disponibile.\n\nCodec: la voce digitale richiede un plug-in di codec che installi tu; Cerca di nuovo controlla la cartella.\n\nLa modalità facile nell'ultima schermata apre ogni modo nella vista Semplice. Esegui di nuovo la configurazione quando vuoi da Aiuto > Configurazione e lezioni > Esegui di nuovo la configurazione, o dalle Impostazioni.
+The setup has six short screens and every one can be skipped. Nothing is forced.\n\nRadio: OnAir SDR looks for radios on USB and on the network and picks one. "?" beside a radio opens its help page. Without a radio, the test signal lets you try OnAir SDR.\n\nLocation: one click on a region preset (Lithuania, the EU, ...) or a city, a locator or coordinates give your country, the band plan, the TV channels, the FM band and step, the default frequencies and the units.\n\nAntenna: hints for what you can hear with the antenna you have.\n\nInterests: decide which modes are starred and listed first, where OnAir SDR starts and a few starter presets. Everything stays available.\n\nCodecs: digital voice needs a codec plug-in that you install yourself; Look again checks the folder.\n\nEasy mode on the last screen opens every mode in its Simple view. Run the setup again any time from Help > Setup and lessons > Run setup again, or from Settings.	La configurazione ha sei schermate brevi e ognuna si può saltare. Nulla è obbligatorio.\n\nRadio: OnAir SDR cerca radio su USB e in rete e ne sceglie una. «?» accanto a una radio apre la sua pagina di aiuto. Senza radio, il segnale di prova ti lascia provare OnAir SDR.\n\nPosizione: un clic su un preset di regione (Lituania, UE, ...) o una città, un locator o delle coordinate impostano il paese, il piano di banda, i canali TV, la banda FM e il passo, le frequenze predefinite e le unità.\n\nAntenna: consigli su cosa puoi sentire con la tua antenna.\n\nInteressi: decidono quali modi sono segnati e elencati per primi, dove parte OnAir SDR e alcuni preset iniziali. Tutto resta disponibile.\n\nCodec: la voce digitale richiede un plug-in di codec che installi tu; Cerca di nuovo controlla la cartella.\n\nLa modalità facile nell'ultima schermata apre ogni modo nella vista Semplice. Esegui di nuovo la configurazione quando vuoi da Aiuto > Configurazione e lezioni > Esegui di nuovo la configurazione, o dalle Impostazioni.
 Interests	Interessi
 Codecs	Codec
 Done	Fatto
@@ -3349,7 +3349,7 @@ Looking for signals...	Ricerca segnali...
 Start the receiver to begin.	Avvia il ricevitore per iniziare.
 The decoders' share of one processor core, against the limit. Above the limit the lowest ranked signals are paused.	La quota di un core del processore usata dai decoder, rispetto al limite. Oltre il limite i segnali di rango più basso vengono messi in pausa.
 Find every signal in the whole capture (digital voice, TETRA, pagers, packet radio, air band, Inmarsat, TV) and decode all of them at once.	Trova ogni segnale nell'intera acquisizione (voce digitale, TETRA, cercapersone, packet radio, banda aerea, Inmarsat, TV) e li decodifica tutti insieme.
-One capture, every signal in it. OnAir finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand.	Una acquisizione, tutti i segnali al suo interno. OnAir li trova, dice cos'è ciascuno e avvia il decoder giusto. Disattivane uno, fissa quelli che non devono mai essere messi in pausa, oppure assegna a mano la modalità a un segnale sconosciuto.
+One capture, every signal in it. OnAir SDR finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand.	Una acquisizione, tutti i segnali al suo interno. OnAir SDR li trova, dice cos'è ciascuno e avvia il decoder giusto. Disattivane uno, fissa quelli che non devono mai essere messi in pausa, oppure assegna a mano la modalità a un segnale sconosciuto.
 When the decoders take longer than this share of one core, the lowest ranked signal is paused (never a pinned one or the one you listen to) and comes back when there is room. 0: no limit.	Se i decoder superano questa quota di un core, il segnale di rango più basso viene messo in pausa (mai uno fissato o quello che ascolti) e torna quando c'è spazio. 0: nessun limite.
 This computer cannot keep up: %d signals are paused to save CPU. Pin the ones you need, or raise the limit.	Questo computer non riesce a stare al passo: %d segnali sono in pausa per risparmiare CPU. Fissa quelli che ti servono o alza il limite.
 TV channels in the capture: %.0f MHz wide	Canali TV nell'acquisizione: larghi %.0f MHz
@@ -3375,10 +3375,10 @@ Allow again##wsUnban	Consenti di nuovo##wsUnban
 Make an invite link	Crea un link di invito
 Copy invite link	Copia il link di invito
 Server settings	Impostazioni del server
-Connected to the OnAir relay.	Connesso al relay OnAir.
-Connecting to the OnAir relay ...	Connessione al relay OnAir ...
+Connected to the OnAir SDR relay.	Connesso al relay OnAir SDR.
+Connecting to the OnAir SDR relay ...	Connessione al relay OnAir SDR ...
 The relay link dropped (%s). Trying again in %d s.	Il collegamento al relay è caduto (%s). Nuovo tentativo tra %d s.
-The OnAir relay refuses or cannot be reached: %s	Il relay OnAir rifiuta o non è raggiungibile: %s
+The OnAir SDR relay refuses or cannot be reached: %s	Il relay OnAir SDR rifiuta o non è raggiungibile: %s
 Blocked: %s (%d min left)	Bloccato: %s (ancora %d min)
 Processor %.0f%% of the %.0f%% limit	Processore %.0f%% del limite %.0f%%
 Upload %.0f of %.0f kbit/s	Upload %.0f di %.0f kbit/s
@@ -3395,7 +3395,7 @@ Password (8 characters or more)	Password (8 caratteri o più)
 Apply changes	Applica le modifiche
 What to do:	Cosa fare:
 Will share: %s, %s MHz, up to %d listeners, %s, %s.	Verrà condiviso: %s, %s MHz, fino a %d ascoltatori, %s, %s.
-through the OnAir relay (no router settings needed)	tramite il relay OnAir (nessuna impostazione del router)
+through the OnAir SDR relay (no router settings needed)	tramite il relay OnAir SDR (nessuna impostazione del router)
 through a Cloudflare tunnel	tramite un tunnel Cloudflare
 at your own address	al tuo indirizzo
 on this network only	solo su questa rete
@@ -3403,7 +3403,7 @@ invite links only	solo con link di invito
 open to anyone with the link	aperto a chiunque abbia il link
 with a password	con password
 no radio found	nessuna radio trovata
-Join the OnAir Discord	Unisciti al Discord di OnAir
+Join the OnAir SDR Discord	Unisciti al Discord di OnAir SDR
 
 # Multi-radio trunking (trunk pool)
 tuning	sintonia
@@ -3554,7 +3554,7 @@ Downloading orbits from CelesTrak (the built-in set is used meanwhile).	Scarico 
 Writes the packets as a SatNOGS-ready file (one telemetry record per line), a CSV and a KISS file to the data folder. Nothing is uploaded.	Scrive i pacchetti nella cartella dati come file pronto per SatNOGS (un record di telemetria per riga), CSV e file KISS. Non viene caricato nulla.
 Press the button: it does the rest.	Premi il pulsante: fa tutto il resto.
 BPSK	BPSK
-A country file (cty.dat, wl_cty.dat) from country-files.com gives every DXCC entity with its CQ and ITU zone. Thanks to Jim Reisert AD1C and the country-files.com team. OnAir does not bundle it: load one you have, or press Download (only on your click).	Un file dei paesi (cty.dat, wl_cty.dat) da country-files.com fornisce ogni entità DXCC con le zone CQ e ITU. Grazie a Jim Reisert AD1C e al team di country-files.com. OnAir non lo include: carica un file che hai o premi Scarica (solo con un tuo clic).
+A country file (cty.dat, wl_cty.dat) from country-files.com gives every DXCC entity with its CQ and ITU zone. Thanks to Jim Reisert AD1C and the country-files.com team. OnAir SDR does not bundle it: load one you have, or press Download (only on your click).	Un file dei paesi (cty.dat, wl_cty.dat) da country-files.com fornisce ogni entità DXCC con le zone CQ e ITU. Grazie a Jim Reisert AD1C e al team di country-files.com. OnAir SDR non lo include: carica un file che hai o premi Scarica (solo con un tuo clic).
 Show country and zone in decoded messages	Mostra paese e zona nei messaggi decodificati
 Load file...	Carica file...
 Download from country-files.com	Scarica da country-files.com
@@ -3572,7 +3572,7 @@ Used by every Remove after row set to Custom.	Usato da ogni riga Rimuovi dopo im
 Default	Predefinito
 Custom	Personalizzato
 Join the Discord to get access to built codecs	Entra nel Discord per accedere ai codec già compilati
-Opens the OnAir Discord in your browser. OnAir itself never downloads or includes a codec.	Apre il Discord di OnAir nel browser. OnAir non scarica né include mai un codec.
+Opens the OnAir SDR Discord in your browser. OnAir SDR itself never downloads or includes a codec.	Apre il Discord di OnAir SDR nel browser. OnAir SDR non scarica né include mai un codec.
 Unknown language	Unknown language
 Teletext subtitles	Teletext subtitles
 DVB subtitles	DVB subtitles
@@ -3593,12 +3593,12 @@ T2-Lite carries at most 4 Mbit/s for a programme (EN 302 755 annex I.10): lower 
 A code rate of T2-Lite only (EN 302 755 annex I, table I.1): set the profile to T2-Lite or Any.	Un code rate solo di T2-Lite (EN 302 755 allegato I, tabella I.1): imposta il profilo su T2-Lite o Any.
 T2-Lite carries at most	T2-Lite trasporta al massimo
 The total rate of the transport stream: video, audio, tables and null packets that pad it to a constant rate. Keep it at or below the net bitrate of the DVB link, e.g. DVB-T 8 MHz, 64-QAM, code rate 2/3, guard interval 1/4 carries about 19.9 Mbit/s; QPSK 1/2 about 5 Mbit/s. For DVB-T2-Lite keep it at or below 4 Mbit/s, the most a T2-Lite programme may carry (the transmitter then says the exact rate). Auto uses the estimate on the right plus a small margin.	La velocità totale del transport stream: video, audio, tabelle e pacchetti nulli che lo riempiono fino a una velocità costante. Tienila pari o inferiore al bitrate netto del collegamento DVB, ad es. DVB-T 8 MHz, 64-QAM, code rate 2/3, intervallo di guardia 1/4 trasporta circa 19,9 Mbit/s; QPSK 1/2 circa 5 Mbit/s. Per DVB-T2-Lite tienila a 4 Mbit/s o meno, il massimo che un programma T2-Lite può trasportare (il trasmettitore indica poi la velocità esatta). Auto usa la stima a destra più un piccolo margine.
-Enjoying OnAir? A star on GitHub helps others find it. Thank you!	Ti piace OnAir? Una stella su GitHub aiuta gli altri a trovarlo. Grazie!
+Enjoying OnAir SDR? A star on GitHub helps others find it. Thank you!	Ti piace OnAir SDR? Una stella su GitHub aiuta gli altri a trovarlo. Grazie!
 Star on GitHub	Stella su GitHub
 Maybe later	Forse più tardi
 Don't ask again	Non chiedere più
 Star reminder	Promemoria stella
-Now and then a small card asks if you would star OnAir on GitHub. Off: it never shows. Nothing is sent anywhere.	Ogni tanto una piccola scheda chiede se vuoi dare una stella a OnAir su GitHub. Disattivato: non appare mai. Non viene inviato nulla.
+Now and then a small card asks if you would star OnAir SDR on GitHub. Off: it never shows. Nothing is sent anywhere.	Ogni tanto una piccola scheda chiede se vuoi dare una stella a OnAir SDR su GitHub. Disattivato: non appare mai. Non viene inviato nulla.
 Export this session	Esporta questa sessione
 Export this session...	Esporta questa sessione…
 One zip with the decoded log (CSV, KML, GPX), a list of your recordings, settings, the radio and a text summary. Good for forum posts and bug reports. Credentials and folders are never included.	Uno zip con il registro decodificato (CSV, KML, GPX), l'elenco delle registrazioni, le impostazioni, la radio e un riepilogo di testo. Utile per forum e segnalazioni. Credenziali e cartelle non sono mai incluse.
@@ -3607,7 +3607,7 @@ My location	La mia posizione
 Snapshot of the spectrum and waterfall	Istantanea di spettro e cascata
 Place (optional, shown in the caption)	Luogo (facoltativo, nella didascalia)
 Save snapshot...	Salva istantanea…
-A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir version in a caption.	Un PNG di ciò che mostrano ora spettro e cascata, con frequenza, modo, ora e versione di OnAir nella didascalia.
+A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir SDR version in a caption.	Un PNG di ciò che mostrano ora spettro e cascata, con frequenza, modo, ora e versione di OnAir SDR nella didascalia.
 Copy caption	Copia didascalia
 Copied: paste it with the picture	Copiato: incollalo con l'immagine
 Nothing to save: no waterfall yet	Niente da salvare: ancora nessuna cascata
@@ -3632,7 +3632,7 @@ How finely the narrowband spectrum and waterfall are resolved: fine has half the
 Put back	Riaggancia
 Samples	Campioni
 Skip bytes	Byte da saltare
-A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, so it is the one set in OnAir: set there what the sender is tuned to. Skip bytes: left out in front of every datagram (UDP) or of the connection (TCP), for a sender that puts something of its own there.	Uno stream senza intestazione contiene solo I e Q, uno dopo l'altro: indica cosa sono e a che velocità arrivano. Nulla nello stream dice la frequenza, quindi vale quella impostata in OnAir: imposta lì quella su cui è sintonizzato il mittente. Byte da saltare: scartati all'inizio di ogni datagramma (UDP) o della connessione (TCP), per un mittente che vi mette qualcosa di suo.
+A stream without a header is only I and Q, one after the other: say what they are and how fast they come. Nothing in it says the frequency, so it is the one set in OnAir SDR: set there what the sender is tuned to. Skip bytes: left out in front of every datagram (UDP) or of the connection (TCP), for a sender that puts something of its own there.	Uno stream senza intestazione contiene solo I e Q, uno dopo l'altro: indica cosa sono e a che velocità arrivano. Nulla nello stream dice la frequenza, quindi vale quella impostata in OnAir SDR: imposta lì quella su cui è sintonizzato il mittente. Byte da saltare: scartati all'inizio di ogni datagramma (UDP) o della connessione (TCP), per un mittente che vi mette qualcosa di suo.
 IQ stream without a header: taken as %.6g Msps, %d-bit; %.1f Mbit/s arrive	Stream IQ senza intestazione: letto come %.6g Msps, %d bit; arrivano %.1f Mbit/s
 ATSC 8-VSB receiver	Ricevitore ATSC 8-VSB
 Hide this radio	Nascondi questa radio
@@ -3696,11 +3696,11 @@ Rig connected:	Rig collegato:
 Hamlib rigs	Rig Hamlib
 This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	Questa build non ha Hamlib. Ricompila con -DDECT2_HAVE_HAMLIB=ON dopo aver installato Hamlib.
 About CAT radios	Info sulle radio CAT
-A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	Una radio controllata via CAT (un Icom IC-R8600, un IC-7300, un rigctld in rete): OnAir e il rig seguono reciprocamente frequenza e modo. IQ o audio arrivano da una scheda audio. OnAir non trasmette mai con questo.
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir SDR and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir SDR never transmits through this.	Una radio controllata via CAT (un Icom IC-R8600, un IC-7300, un rigctld in rete): OnAir SDR e il rig seguono reciprocamente frequenza e modo. IQ o audio arrivano da una scheda audio. OnAir SDR non trasmette mai con questo.
 Hamlib + audio	Hamlib + audio
 Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	Hamlib segue frequenza e modo del rig in entrambe le direzioni; IQ o audio vengono catturati alla frequenza della scheda audio.
 radio runs at %s	la radio gira a %s
-The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	La radio gira a %s; era stato richiesto %s. Il driver ha arrotondato la frequenza, oppure OnAir fa girare la radio più veloce di proposito (sintonia con offset lontano dal picco DC, Decima in OnAir) e la riporta alla frequenza richiesta da sola.
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir SDR runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir SDR) and brings it back to the asked rate itself.	La radio gira a %s; era stato richiesto %s. Il driver ha arrotondato la frequenza, oppure OnAir SDR fa girare la radio più veloce di proposito (sintonia con offset lontano dal picco DC, Decima in OnAir SDR) e la riporta alla frequenza richiesta da sola.
 The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	La frequenza di campionamento della radio per questo modo, ricordata per questa radio. La frequenza standard è quella del modo; spunta Personalizzata per scegliere qualsiasi frequenza: quelle che la radio elenca, o una digitata che va al driver così com'è. Una frequenza che la radio non elenca, o inferiore a quella che il decodificatore richiede, mostra solo un avviso.
 Custom##srcustom	Personalizzato##srcustom
 content	contenuto
@@ -3868,10 +3868,10 @@ Noise, SNR and frequency offsets here are for the receiver's test signal: the tr
 Other programs	Altri programmi
 Calibration of this radio	Calibrazione di questa radio
 This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	Correzione di frequenza, bilanciamento I/Q, perdita di portante e potenza di uscita misurata di questa radio. Salvata per radio e applicata a ogni trasmissione su di essa.
-Quit OnAir?##exitask	Uscire da OnAir?##exitask
-A recording is running: it ends when OnAir quits.	È in corso una registrazione: termina quando OnAir si chiude.
+Quit OnAir SDR?##exitask	Uscire da OnAir SDR?##exitask
+A recording is running: it ends when OnAir SDR quits.	È in corso una registrazione: termina quando OnAir SDR si chiude.
 The receiver is running.	Il ricevitore è attivo.
-Quit OnAir?	Uscire da OnAir?
+Quit OnAir SDR?	Uscire da OnAir SDR?
 Settings > General > Confirm before quitting	Impostazioni > Generali > Chiedi conferma prima di uscire
 Quit	Esci
 IQ recording stopped: the disk is almost full	Registrazione IQ interrotta: il disco è quasi pieno
@@ -3896,19 +3896,19 @@ Profiles	Profili
 The interface language. Same as the system follows the computer.	La lingua dell'interfaccia. Uguale a quella del computer.
 Choose which modes the mode lists, picker and keys 1-9 show.	Scegli quali modi mostrano gli elenchi, il selettore e i tasti 1-9.
 Start-up mode	Modo all'avvio
-The mode OnAir opens with: the one you had last (default) or always the same one.	Il modo con cui si apre OnAir: quello dell'ultima sessione (predefinito) o sempre lo stesso.
+The mode OnAir SDR opens with: the one you had last (default) or always the same one.	Il modo con cui si apre OnAir SDR: quello dell'ultima sessione (predefinito) o sempre lo stesso.
 Open in	Apri in
-The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	La schermata con cui si apre OnAir: il modo dell'ultima sessione (predefinito), Ascolto (Generale) o il decodificatore (il modo dell'ultima sessione, mai Generale). Un nuovo profilo si apre in Ascolto (Generale) sulla banda FM.
+The screen OnAir SDR opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	La schermata con cui si apre OnAir SDR: il modo dell'ultima sessione (predefinito), Ascolto (Generale) o il decodificatore (il modo dell'ultima sessione, mai Generale). Un nuovo profilo si apre in Ascolto (Generale) sulla banda FM.
 The mode of the last run|Listen (General)|The decoder	Il modo dell'ultima sessione|Ascolto (Generale)|Il decodificatore
 Start-up frequency	Frequenza all'avvio
-The frequency OnAir starts on: the last one (default) or a fixed frequency below.	La frequenza su cui parte OnAir: l'ultima (predefinita) o una frequenza fissa qui sotto.
+The frequency OnAir SDR starts on: the last one (default) or a fixed frequency below.	La frequenza su cui parte OnAir SDR: l'ultima (predefinita) o una frequenza fissa qui sotto.
 The last frequency|A fixed frequency	L'ultima frequenza|Una frequenza fissa
 Fixed start-up frequency (MHz)	Frequenza fissa all'avvio (MHz)
 Used when Start-up frequency is A fixed frequency.	Usata quando Frequenza all'avvio è Una frequenza fissa.
-Start the receiver when OnAir starts	Avvia il ricevitore all'avvio di OnAir
+Start the receiver when OnAir SDR starts	Avvia il ricevitore all'avvio di OnAir SDR
 Opens the radio you used last and starts receiving at once. Off (default): press Start.	Apre la radio usata per ultima e inizia subito la ricezione. Disattivo (predefinito): premi Avvia.
 After a crash, restore the last session	Dopo un arresto anomalo, ripristina l'ultima sessione
-When OnAir did not end normally: ask (default), restore it at once, or never offer it.	Quando OnAir non si è chiuso normalmente: chiedi (predefinito), ripristina subito o non proporlo mai.
+When OnAir SDR did not end normally: ask (default), restore it at once, or never offer it.	Quando OnAir SDR non si è chiuso normalmente: chiedi (predefinito), ripristina subito o non proporlo mai.
 Ask|Always restore|Never offer	Chiedi|Ripristina sempre|Non proporlo mai
 Keep the frequency when changing mode	Mantieni la frequenza quando cambi modo
 Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	Cambiando modo si mantiene la frequenza su cui è la radio invece di saltare al valore predefinito del nuovo modo (anche il Browser dei modi ha la stessa casella; Maiusc+clic lo fa una volta).
@@ -4037,7 +4037,7 @@ Spectrum click	Clic sullo spettro
 Retune the radio or only move the decode offset (sticky LO).	Risintonizza la radio o sposta solo l'offset di decodifica (LO bloccato).
 Click centres the radio	Il clic centra la radio
 A click on the spectrum puts the radio centre there.	Un clic sullo spettro porta lì il centro della radio.
-Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Sintonia: premi sullo spettro o sulla cascata per sintonizzare lì e trascina per continuare la sintonia; Maiusc o Ctrl per passi fini; trascina la scala delle frequenze, trascina con il tasto destro o centrale, oppure usa la rotella sulla scala per spostarti. Spostamento: un trascinamento sposta la vista e un clic sintonizza (il vecchio OnAir).
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir SDR).	Sintonia: premi sullo spettro o sulla cascata per sintonizzare lì e trascina per continuare la sintonia; Maiusc o Ctrl per passi fini; trascina la scala delle frequenze, trascina con il tasto destro o centrale, oppure usa la rotella sulla scala per spostarti. Spostamento: un trascinamento sposta la vista e un clic sintonizza (il vecchio OnAir SDR).
 Dragging the band moves the tuned frequency	Trascinare la banda sposta la frequenza sintonizzata
 When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	Quando trascini la vista oltre il bordo della banda, la frequenza sintonizzata si sposta con la radio. Disattivo: si sposta solo il centro della radio.
 Click snaps to a multiple of (Hz)	Il clic si aggancia a un multiplo di (Hz)
@@ -4067,7 +4067,7 @@ TV sound speakers	Altoparlanti per l'audio TV
 Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Automatico riproduce l'audio TV 5.1 o 7.1 (Dolby Digital, Dolby Digital Plus, la base di Dolby Atmos) su tutti gli altoparlanti che il dispositivo ha, altrimenti lo mixa in stereo. Oppure sempre stereo, stereo con matrice Dolby Surround (Lt/Rt) per un decodificatore surround, 5.1 o 7.1.
 Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	Automatico (gli altoparlanti del dispositivo)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1
 Pass Dolby audio through to my receiver (bitstream, experimental)	Passa l'audio Dolby al mio ricevitore (bitstream, sperimentale)
-Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Invia Dolby Digital e Dolby Digital Plus (con il suo Dolby Atmos) intatti via HDMI o ottico a un ricevitore AV o una soundbar, che lo decodifica: OnAir non decodifica nulla. Funziona solo con dispositivi che accettano un bitstream; gli altoparlanti di un portatile non lo possono ricevere. Non ancora provato su hardware reale. Il volume si imposta allora sul ricevitore.
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir SDR decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Invia Dolby Digital e Dolby Digital Plus (con il suo Dolby Atmos) intatti via HDMI o ottico a un ricevitore AV o una soundbar, che lo decodifica: OnAir SDR non decodifica nulla. Funziona solo con dispositivi che accettano un bitstream; gli altoparlanti di un portatile non lo possono ricevere. Non ancora provato su hardware reale. Il volume si imposta allora sul ricevitore.
 Output device	Dispositivo di uscita
 The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	L'uscita audio per ogni modo che non ha scelto la propria nel suo menu Audio. Predefinito: quello del sistema.
 Audio AGC for new modes	AGC audio per i nuovi modi
@@ -4101,7 +4101,7 @@ Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; de
 Data folder	Cartella dei dati
 Where recordings, layouts and settings live.	Dove stanno registrazioni, disposizioni e impostazioni.
 IQ file name	Nome del file IQ
-Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Segnaposto: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Vuoto: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Mantieni {freq}MHz e {rate}Msps così OnAir può rileggere il file.
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir SDR can read the file back.	Segnaposto: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Vuoto: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Mantieni {freq}MHz e {rate}Msps così OnAir SDR può rileggere il file.
 Split IQ recordings every (MB)	Dividi le registrazioni IQ ogni (MB)
 Starts a new file when one reaches this size. 0: one file.	Inizia un nuovo file quando uno raggiunge questa dimensione. 0: un solo file.
 Stop recording below free space (MB)	Ferma la registrazione sotto lo spazio libero (MB)
@@ -4155,8 +4155,8 @@ Mouse wheel changes sliders	La rotella del mouse cambia i cursori
 On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	Attivo (predefinito): la rotella sopra un cursore ne cambia il valore. Disattivo: la rotella scorre il pannello e i cursori cambiano solo trascinando, con clic o con la tastiera.
 System notifications	Notifiche di sistema
 Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	Gli avvisi (liste di controllo, automazioni, promemoria dei passaggi) vanno anche al centro notifiche del sistema.
-Banner in OnAir	Banner in OnAir
-Alerts show a banner at the top of the OnAir window.	Gli avvisi mostrano un banner in cima alla finestra di OnAir.
+Banner in OnAir SDR	Banner in OnAir SDR
+Alerts show a banner at the top of the OnAir SDR window.	Gli avvisi mostrano un banner in cima alla finestra di OnAir SDR.
 Banner time (seconds)	Durata del banner (secondi)
 How long the banner stays.	Quanto resta visibile il banner.
 Alert sounds	Suoni di avviso
@@ -4190,7 +4190,7 @@ When the tiles take more room, the ones used longest ago are deleted.	Quando le 
 Map badges	Distintivi della mappa
 Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	Accedi con GitHub e guadagna distintivi per ciò che condividi sulla mappa live (Server > Distintivi). Disattivi finché non accedi e attivi Guadagna distintivi; il tuo profilo e la classifica sono su map.on-air.dev.
 Keep map tiles between runs	Mantieni le tessere della mappa tra un'esecuzione e l'altra
-Off: the tiles of a session are deleted when OnAir ends.	Disattivo: le tessere di una sessione vengono cancellate quando OnAir termina.
+Off: the tiles of a session are deleted when OnAir SDR ends.	Disattivo: le tessere di una sessione vengono cancellate quando OnAir SDR termina.
 Streamer mode	Modalità streamer
 Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	Tiene i dettagli privati fuori dallo schermo mentre trasmetti in streaming o condividi lo schermo. Gli interruttori sotto dicono quali. Anche File > Modalità streamer; un avviso resta nella barra di stato finché è attiva.
 Hide my location	Nascondi la mia posizione
@@ -4204,7 +4204,7 @@ The data folder path is not shown in Settings.	Il percorso della cartella dei da
 What leaves this computer	Cosa esce da questo computer
 The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	Il controllo degli aggiornamenti (se attivo) invia una richiesta HTTPS a api.github.com, o al tuo specchio, con l'intestazione User-Agent: OnAir/<versione>. GitHub quindi vede il tuo indirizzo IP e la versione dell'app, nient'altro. Lo Store dei plug-in (Visualizza > Plug-in > Store) contatta il suo registro solo quando premi Aggiorna, apri la pagina di un plug-in o ne installi uno: richieste HTTPS all'indirizzo del registro con l'intestazione User-Agent: OnAir-Store/<versione>; quel server vede il tuo indirizzo IP e la versione dell'app, nient'altro. Inviare la tua stazione al server della mappa e lo stato Discord sono facoltativi e disattivati finché non li attivi. L'elenco live delle stazioni di terra HFDL (sotto) è disattivo finché non lo attivi.
 Casting to a TV or speaker	Trasmissione su TV o altoparlante
-OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir cerca TV, altoparlanti e Chromecast sulla tua rete solo quando premi Trova dispositivi nell'elenco Cast: un pacchetto di ricerca (SSDP o mDNS) va alla tua rete locale, mai a Internet. Il cast invia il servizio in riproduzione da questo computer a quel dispositivo sulla tua rete, usando un indirizzo con chiave segreta; non viene caricato nulla.
+OnAir SDR looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir SDR cerca TV, altoparlanti e Chromecast sulla tua rete solo quando premi Trova dispositivi nell'elenco Cast: un pacchetto di ricerca (SSDP o mDNS) va alla tua rete locale, mai a Internet. Il cast invia il servizio in riproduzione da questo computer a quel dispositivo sulla tua rete, usando un indirizzo con chiave segreta; non viene caricato nulla.
 Fetch online map tiles	Scarica le tessere delle mappe online
 The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.	Le schermate delle mappe caricano le tessere OpenStreetMap (o quelle del tuo server). Vengono inviati solo i numeri delle tessere; il server vede il tuo indirizzo IP e l'area. Disattivo: solo mappe offline.
 HFDL: live ground-station list (hfdl.observer)	HFDL: elenco live delle stazioni di terra (hfdl.observer)
@@ -4233,15 +4233,15 @@ Save every setting of this window and the keys under a name, switch between them
 Verbose logging	Log dettagliato
 USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	Conteggi dei trasferimenti USB, velocità dei dati, riavvii per stallo e tempi dei frame nel log. Per le segnalazioni di bug.
 FFmpeg libraries	Librerie FFmpeg
-Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Incluso (predefinito): l'FFmpeg dentro OnAir. Cartella esterna: una tua build di FFmpeg (libavcodec e libavutil condivise, per esempio una build ufficiale con codec software) viene usata dagli add-on facoltativi che caricano FFmpeg a runtime (AC-4, AVS+). OnAir non include né scarica codec aggiuntivi; i decodificatori TV, DAB e DRM continuano a usare l'FFmpeg incluso.
+Bundled (default): the FFmpeg inside OnAir SDR. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir SDR ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Incluso (predefinito): l'FFmpeg dentro OnAir SDR. Cartella esterna: una tua build di FFmpeg (libavcodec e libavutil condivise, per esempio una build ufficiale con codec software) viene usata dagli add-on facoltativi che caricano FFmpeg a runtime (AC-4, AVS+). OnAir SDR non include né scarica codec aggiuntivi; i decodificatori TV, DAB e DRM continuano a usare l'FFmpeg incluso.
 Optional libraries and codecs	Librerie e codec facoltativi
-Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	Ogni libreria che OnAir carica a runtime e non include (MP3, AAC, codec vocali, driver radio), con trovata o mancante, la cartella in cui metterla e la fonte ufficiale.
+Every library OnAir SDR loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	Ogni libreria che OnAir SDR carica a runtime e non include (MP3, AAC, codec vocali, driver radio), con trovata o mancante, la cartella in cui metterla e la fonte ufficiale.
 Log SDRconnect websocket traffic	Registra il traffico websocket di SDRconnect
-Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	Scrive con l'ora ogni messaggio che OnAir invia e riceve da SDRconnect (nRSP-ST) in sdrconnect-ws.log nella cartella dei dati. Per le segnalazioni di bug. I dati IQ non vengono registrati.
+Write every message OnAir SDR sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	Scrive con l'ora ogni messaggio che OnAir SDR invia e riceve da SDRconnect (nRSP-ST) in sdrconnect-ws.log nella cartella dei dati. Per le segnalazioni di bug. I dati IQ non vengono registrati.
 Receiver on its own thread	Ricevitore su un thread proprio
 At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	Con frequenze di campionamento alte il ricevitore gira su un secondo core della CPU, dietro la parte frontale, così un computer veloce regge di più. Automatico: da 4 Msps su un computer con 4 o più core, non in modalità risparmio energetico. I risultati sono uguali; ha effetto alla prossima Avvia.
 Decoding threads (-1 = automatic)	Thread di decodifica (-1 = automatico)
-How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	Quanti thread di lavoro usano i decodificatori, da 0 a 64. -1 lascia scegliere a OnAir in base al numero di core della CPU. Un numero più basso lascia core liberi per altri programmi; ha effetto alla prossima avvio. La variabile d'ambiente DECT2_THREADS ha comunque la precedenza.
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir SDR choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	Quanti thread di lavoro usano i decodificatori, da 0 a 64. -1 lascia scegliere a OnAir SDR in base al numero di core della CPU. Un numero più basso lascia core liberi per altri programmi; ha effetto alla prossima avvio. La variabile d'ambiente DECT2_THREADS ha comunque la precedenza.
 MIDI controller	Controller MIDI
 A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	Una manopola MIDI muove il guadagno della radio: l'LNA e il VGA dell'HackRF, o il guadagno complessivo di una radio che lo ha. Imposta sotto i numeri dei controller. I pulsanti con una spia (alimentazione antenna) ricevono la spia accesa e spenta dall'app.
 MIDI port	Porta MIDI
@@ -4381,7 +4381,7 @@ no elevation files (add them in Propagation, Terrain): worked out over sea level
 Theoretical range (terrain horizon)	Portata teorica (orizzonte del terreno)
 Show on the map##hz	Mostra sulla mappa##hz
 Import upintheair.json...##hz	Importa upintheair.json...##hz
-The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.	Il file che heywhatsthat.com crea per il tuo panorama (il contorno di portata di tar1090). Scaricalo nel browser; OnAir lo legge soltanto.
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir SDR only reads it.	Il file che heywhatsthat.com crea per il tuo panorama (il contorno di portata di tar1090). Scaricalo nel browser; OnAir SDR lo legge soltanto.
 Work out from elevation files##hz	Calcola dai file di elevazione##hz
 From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.	Dai file SRTM / GeoTIFF che hai aggiunto nello strumento di propagazione, nella posizione dell'antenna, per 10 000, 20 000 e 40 000 piedi.
 Antenna above ground (m)##hz	Antenna sopra il suolo (m)##hz
@@ -4790,20 +4790,20 @@ Could not reach the map server	Impossibile raggiungere il server della mappa
 Sign in with GitHub first.	Accedi prima con GitHub.
 The map server did not save it	Il server della mappa non lo ha salvato
 Saved.	Salvato.
-GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	L'accesso con GitHub passa dal marketplace dei plug-in di OnAir, che in questa build non è ancora configurato.
+GitHub sign-in goes through the OnAir SDR plugin marketplace, which is not set up in this build yet.	L'accesso con GitHub passa dal marketplace dei plug-in di OnAir SDR, che in questa build non è ancora configurato.
 Sign-in cancelled.	Accesso annullato.
 The code expired. Press Sign in with GitHub again.	Il codice è scaduto. Premi di nuovo Accedi con GitHub.
 Signed in as	Accesso effettuato come
 The sign-in was refused on GitHub.	L'accesso è stato rifiutato da GitHub.
 Signed in with GitHub as	Accesso effettuato con GitHub come
 Sign out##badges	Esci##badges
-Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Disconnette OnAir da GitHub per i distintivi della mappa e il marketplace dei plug-in (un solo accesso serve per entrambi).
+Signs OnAir SDR out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Disconnette OnAir SDR da GitHub per i distintivi della mappa e il marketplace dei plug-in (un solo accesso serve per entrambi).
 Asking GitHub for a code...	Richiesta di un codice a GitHub...
 Open GitHub, sign in there and enter this code:	Apri GitHub, accedi lì e inserisci questo codice:
 Open GitHub##badges	Apri GitHub##badges
 Copy code##badges	Copia codice##badges
 Cancel##badgesignin	Annulla##badgesignin
-Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Accedi con GitHub per guadagnare distintivi per ciò che condividi sulla mappa live, e mostrarli su un profilo pubblico se vuoi. OnAir mostra un codice che inserisci su github.com; OnAir non vede mai la tua password e non conserva alcun token GitHub. Lo stesso accesso è usato dal marketplace dei plug-in.
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir SDR shows a code that you enter on github.com; OnAir SDR never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Accedi con GitHub per guadagnare distintivi per ciò che condividi sulla mappa live, e mostrarli su un profilo pubblico se vuoi. OnAir SDR mostra un codice che inserisci su github.com; OnAir SDR non vede mai la tua password e non conserva alcun token GitHub. Lo stesso accesso è usato dal marketplace dei plug-in.
 Sign in with GitHub##badges	Accedi con GitHub##badges
 Badge earned	Distintivo ottenuto
 View##badgetoast	Vedi##badgetoast
@@ -4811,7 +4811,7 @@ Badges...##mapbadges	Distintivi...##mapbadges
 Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	Accedi con GitHub e guadagna distintivi per ciò che condividi sulla mappa live; il tuo profilo e la classifica sono su map.on-air.dev.
 Badges	Distintivi
 Earn badges	Guadagna distintivi
-Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	I tuoi messaggi sulla mappa portano il tuo accesso OnAir, e la mappa conta ciò che condividi per statistiche e distintivi. Disattivo: i messaggi restano anonimi come prima.
+Your map posts carry your OnAir SDR sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	I tuoi messaggi sulla mappa portano il tuo accesso OnAir SDR, e la mappa conta ciò che condividi per statistiche e distintivi. Disattivo: i messaggi restano anonimi come prima.
 Public profile and leaderboard	Profilo pubblico e classifica
 Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	Mostra i tuoi distintivi e le statistiche su map.on-air.dev/u/<il tuo login GitHub>, ti inserisce in classifica e mette il tuo distintivo principale accanto al nome sulla mappa. Disattivo: solo tu puoi vederli.
 Use my area for range badges	Usa la mia area per i distintivi di portata
@@ -4895,7 +4895,7 @@ Only one receiver plays its sound at a time	Un solo ricevitore suona alla volta
 Demodulator blocks mixed in	Blocchi demodulatore mescolati
 local	locale
 Local time	Ora locale
-No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Nessun ricevitore per questo blocco: OnAir ne gestisce al massimo quattro. Rimuovi un altro blocco Sorgente radio, oppure chiudi un ricevitore.
+No receiver for this block: OnAir SDR runs four at most. Remove another Radio source block, or close a receiver.	Nessun ricevitore per questo blocco: OnAir SDR ne gestisce al massimo quattro. Rimuovi un altro blocco Sorgente radio, oppure chiudi un ricevitore.
 Resume	Riprendi
 Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	In pausa: il decodificatore della sorgente si ferma (gira il ricevitore Generale sulla stessa frequenza), gli altri blocchi continuano a funzionare
 Paused.	In pausa.
@@ -5029,7 +5029,7 @@ Shift (Hz, 0 = automatic)	Spostamento (Hz, 0 = automatico)
 The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	Il link Dropbox con i file del codec già pronti è pubblicato su Discord: scarica i file per il tuo sistema, mettili nella cartella dei codec e premi Cerca di nuovo.
 Look again##wizcodecs	Cerca di nuovo##wizcodecs
 Copy build command##wizcodecs	Copia comando di build##wizcodecs
-Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Librerie che OnAir può usare quando le aggiungi. Metti il file nella cartella dei codec; resta dopo gli aggiornamenti. Scaricane ciascuna solo dalla sua pagina ufficiale qui sotto: una DLL da un sito non ufficiale può essere un malware.
+Libraries OnAir SDR can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Librerie che OnAir SDR può usare quando le aggiungi. Metti il file nella cartella dei codec; resta dopo gli aggiornamenti. Scaricane ciascuna solo dalla sua pagina ufficiale qui sotto: una DLL da un sito non ufficiale può essere un malware.
 File names	Nomi dei file
 Put it in	Mettilo in
 Official source	Fonte ufficiale
@@ -5296,7 +5296,7 @@ no position known yet for the transmitters heard: the reasons are below the map	
 What you can do:	Cosa puoi fare:
 qt-dab's transmitter list was found on this computer:	La lista dei trasmettitori di qt-dab è stata trovata su questo computer:
 use it	usala
-FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	Dati di FMLIST, per uso personale: OnAir li legge dove sono e non li copia, esporta o condivide mai.
+FMLIST's data, for personal use: OnAir SDR reads it where it is and never copies, exports or shares it.	Dati di FMLIST, per uso personale: OnAir SDR li legge dove sono e non li copia, esporta o condivide mai.
 Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	Hai una lista di trasmettitori (qt-dab .txdata.tii, o un CSV)? "importa lista..." qui sotto.
 Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	Sai dove si trova un trasmettitore? Mettilo nella tua lista ("esporta quelli sentiti", compila, "importa lista..."), oppure condividilo con tutti: "condividi..." sulla sua riga (facoltativo).
 from your own file	dal tuo file
@@ -5435,7 +5435,7 @@ no file yet	nessun file per ora
 Files	File
 Announcement channel	Canale di annuncio
 no session yet	nessuna sessione per ora
-Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Alcune sessioni usano ROUTE. OnAir le elenca ma non le riceve ancora.
+Some sessions use ROUTE. OnAir SDR lists them but does not receive them yet.	Alcune sessioni usano ROUTE. OnAir SDR le elenca ma non le riceve ancora.
 DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: dati internet inviati su una portante satellitare DVB-S2. Imposta la portante nella barra di sintonia.
 no services yet	nessun servizio per ora
 symbol rate	velocità di simbolo
@@ -5498,7 +5498,7 @@ Download from Open Repeater	Scarica da Open Repeater
 Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	Scarica i ripetitori entro 300 km dalla tua posizione da openrepeater.org (dati CC0) con la tua chiave API personale (account gratuito, 30 richieste al giorno), e conserva una copia su questo computer. Servono la tua posizione (Visualizza > Mappa) e la chiave sotto.
 Open Repeater API key	Chiave API di Open Repeater
 Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Dati dei ripetitori: Open Repeater (openrepeater.org), CC0. La tua chiave e l'elenco restano su questo computer; non ne viene incluso nessuno.
-OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir non include un elenco di ripetitori. Scaricane uno da Open Repeater con la tua chiave API gratuita, oppure esporta un CSV da un elenco di ripetitori che usi (colonne per la frequenza di uscita e la posizione) e importalo qui. Resta su questo computer.
+OnAir SDR ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir SDR non include un elenco di ripetitori. Scaricane uno da Open Repeater con la tua chiave API gratuita, oppure esporta un CSV da un elenco di ripetitori che usi (colonne per la frequenza di uscita e la posizione) e importalo qui. Resta su questo computer.
 Set your position (View > Map) to see the ones near you.	Imposta la tua posizione (Visualizza > Mappa) per vedere quelli vicini.
 None within 300 km in this list.	Nessuno entro 300 km in questo elenco.
 Call	Nominativo
@@ -5650,7 +5650,7 @@ Auto: 	Auto:
 Dual AD9361: 	AD9361 doppio: 
 Look %.0f°, beamwidth %.0f°, noise gain %.1f dB	Direzione %.0f°, apertura del fascio %.0f°, guadagno di rumore %.1f dB
 Promiscuous (find unknown addresses)	Promiscuo (trova indirizzi sconosciuti)
-The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	Il chip è impostato su un indirizzo di 2 byte senza CRC e OnAir cerca i frame nei byte grezzi. Riceve molto meno della modalità SDR: solo i frame che il filtro del chip lascia passare.
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir SDR. Sees much less than the SDR mode: only frames the chip's matcher lets through.	Il chip è impostato su un indirizzo di 2 byte senza CRC e OnAir SDR cerca i frame nei byte grezzi. Riceve molto meno della modalità SDR: solo i frame che il filtro del chip lascia passare.
 Channel (0 = hop)	Canale (0 = salto)
 Hop time (ms)	Tempo di salto (ms)
 Channels (bit mask 37/38/39)	Canali (maschera di bit 37/38/39)
@@ -5969,7 +5969,7 @@ How long each blank lasts after a click: as short as removes the click	Quanto du
 Drag on spectrum	Trascinamento sullo spettro
 Tune (like SDR++)	Sintonizza (come SDR++)
 Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Premi per sintonizzare lì e trascina per continuare a sintonizzare (Maiusc o Ctrl: passi fini). Trascina la scala delle frequenze, trascina con il tasto destro o centrale, oppure gira la rotella sulla scala per spostare la vista.
-Pan (old OnAir)	Sposta vista (OnAir precedente)
+Pan (old OnAir SDR)	Sposta vista (OnAir SDR precedente)
 A drag moves the view, a click tunes	Un trascinamento sposta la vista, un clic sintonizza
 Spectrum click (a pan past the band retunes the radio)	Clic sullo spettro (uno spostamento oltre la banda risintonizza la radio)
 Retune radio	Risintonizza la radio
@@ -6119,7 +6119,7 @@ Focus RX here	Metti a fuoco RX qui
 Set RX here	Imposta RX qui
 ARMED: click to disarm	ARMATO: clic per disarmare
 Arm TX	Arma TX
-Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	Non si trasmette nulla se non è armato. Senza licenza o fuori dalle bande radioamatoriali OnAir avvisa e trasmette comunque: ne sei responsabile.
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir SDR warns you and still sends: you are responsible.	Non si trasmette nulla se non è armato. Senza licenza o fuori dalle bande radioamatoriali OnAir SDR avvisa e trasmette comunque: ne sei responsabile.
 Halt TX	Ferma TX
 Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber è un'immagine: vedi la vista Hellschreiber del ricevitore.
 Callsigns heard (click to work):	Nominativi sentiti (clic per lavorarli):
@@ -6199,19 +6199,19 @@ call or country	nominativo o paese
 Stations heard in the last hour (from your own decodes). Double click: call the station.	Stazioni sentite nell'ultima ora (dalle tue decodifiche). Doppio clic: chiama la stazione.
 Your callsign and your grid locator go into every message and every log entry.	Il tuo nominativo e il tuo locatore vanno in ogni messaggio e in ogni voce del registro.
 From my position: 	Dalla mia posizione: 
-4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 o 6 caratteri, es. KO24 o KO24pq. La vista Mappa di OnAir mostra il locatore di qualsiasi luogo.
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir SDR shows the locator of any place.	4 o 6 caratteri, es. KO24 o KO24pq. La vista Mappa di OnAir SDR mostra il locatore di qualsiasi luogo.
 That does not look like a callsign.	Non sembra un nominativo.
 A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	Un locatore è composto da 2 lettere, 2 cifre e facoltativamente 2 lettere (KO24 / KO24pq).
 Callsign of	Nominativo di
-OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir trasmette solo dopo che premi Arma. Ti avvisa quando non è impostata una licenza o il segnale è fuori da una banda radioamatoriale o dal piano del tuo paese, e poi lascia la decisione a te: sei responsabile di essere autorizzato a trasmettere. La tua classe di licenza e il piano di banda sono da seguire tu.
-You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	Sei anche responsabile del tuo hardware: sovrapilotare l'uscita o un duty cycle lungo può danneggiare la radio. Mentre trasmetti, e per 10 minuti dopo, nulla viene caricato sul server della mappa OnAir.
+OnAir SDR transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir SDR trasmette solo dopo che premi Arma. Ti avvisa quando non è impostata una licenza o il segnale è fuori da una banda radioamatoriale o dal piano del tuo paese, e poi lascia la decisione a te: sei responsabile di essere autorizzato a trasmettere. La tua classe di licenza e il piano di banda sono da seguire tu.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir SDR map server.	Sei anche responsabile del tuo hardware: sovrapilotare l'uscita o un duty cycle lungo può danneggiare la radio. Mentre trasmetti, e per 10 minuti dopo, nulla viene caricato sul server della mappa OnAir SDR.
 Licence class	Classe di licenza
 choose or type	scegli o digita
 Use the region of my grid	Usa la regione del mio locatore
 The band bar warns when the dial is outside your region's band.	La barra delle bande avvisa quando la sintonia è fuori dalla banda della tua regione.
 I hold an amateur licence for this callsign and will follow its rules	Sono in possesso di una licenza radioamatoriale per questo nominativo e ne seguirò le regole
-Without it OnAir warns you when you transmit: you are responsible for being allowed to.	Senza di essa OnAir ti avvisa quando trasmetti: sei responsabile di essere autorizzato.
-Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	Scritta nel registro (TX_PWR) e mostrata a te; OnAir non imposta la potenza della radio.
+Without it OnAir SDR warns you when you transmit: you are responsible for being allowed to.	Senza di essa OnAir SDR ti avvisa quando trasmetti: sei responsabile di essere autorizzato.
+Written into the log (TX_PWR) and shown to you; OnAir SDR does not set the rig's power.	Scritta nel registro (TX_PWR) e mostrata a te; OnAir SDR non imposta la potenza della radio.
 Callsign lookup (optional)	Ricerca nominativo (facoltativa)
 PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: una radio Hamlib attiva la trasmissione via CAT; nessuno significa VOX (la radio si attiva dall'audio). Uscita audio è la scheda audio che alimenta la radio. L'audio in ricezione arriva dalla sorgente scelta nella barra degli strumenti (un SDR, o la scheda audio della radio come sorgente audio).
 Start with a low level and raise it until the rig shows a little power and no ALC.	Inizia con un livello basso e alzalo finché la radio mostra un po' di potenza e nessun ALC.
@@ -6228,9 +6228,9 @@ dBm = dBFS +	dBm = dBFS +
 Usual	Solito
 Back to the usual frequency of this mode on this band (forgets the remembered one).	Torna alla frequenza abituale di questa modalità su questa banda (dimentica quella ricordata).
 More modes	Altre modalità
-Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	Ogni altra modalità radioamatoriale che OnAir decodifica (JS8Call, SSTV, voce digitale, pacchetto, SSB / AM / FM): apre la propria schermata. Il registro, la rubrica e le segnalazioni restano nella vista Ham.
+Every other amateur mode OnAir SDR decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	Ogni altra modalità radioamatoriale che OnAir SDR decodifica (JS8Call, SSTV, voce digitale, pacchetto, SSB / AM / FM): apre la propria schermata. Il registro, la rubrica e le segnalazioni restano nella vista Ham.
 Spot sources (off by default)	Fonti di segnalazione (disattivate di default)
-Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Privacy: un cluster DX e la Reverse Beacon Network sono server telnet che chiedono il tuo nominativo; OnAir invia solo quello. Le segnalazioni POTA e SOTA vengono lette dalle loro pagine pubbliche; nulla su di te viene inviato. PSK Reporter viene interrogato su quali stazioni hanno sentito il tuo nominativo (il nominativo è nella richiesta). Nulla gira finché è disattivato.
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir SDR sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Privacy: un cluster DX e la Reverse Beacon Network sono server telnet che chiedono il tuo nominativo; OnAir SDR invia solo quello. Le segnalazioni POTA e SOTA vengono lette dalle loro pagine pubbliche; nulla su di te viene inviato. PSK Reporter viene interrogato su quali stazioni hanno sentito il tuo nominativo (il nominativo è nella richiesta). Nulla gira finché è disattivato.
 DX cluster	Cluster DX
 cluster host	host del cluster
 RBN (CW, RTTY)	RBN (CW, RTTY)
@@ -6263,12 +6263,12 @@ Start the activation	Avvia l'attivazione
 activated	attivato
 QSOs still needed today	QSO ancora necessari oggi
 Export the POTA file for 	Esporta il file POTA per 
-Upload the file at pota.app yourself; OnAir does not send it.	Carica tu il file su pota.app; OnAir non lo invia.
+Upload the file at pota.app yourself; OnAir SDR does not send it.	Carica tu il file su pota.app; OnAir SDR non lo invia.
 Export the SOTA CSV	Esporta il CSV SOTA
 Hunting	Caccia
 Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	Stazioni scelte dalle segnalazioni POTA / SOTA; il loro riferimento va nel registro con il QSO.
 Clear the list	Svuota la lista
-Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	Facoltativo. Con un account su QRZ.com (abbonamento XML) o HamQTH, OnAir cerca nome, QTH e locatore della stazione con cui lavori. Nome utente e password restano nelle impostazioni di OnAir su questo computer e vengono inviati solo a quel servizio, via HTTPS, nel corpo della richiesta. Disattivato: si usano solo la cache e il tuo registro.
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir SDR looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir SDR's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	Facoltativo. Con un account su QRZ.com (abbonamento XML) o HamQTH, OnAir SDR cerca nome, QTH e locatore della stazione con cui lavori. Nome utente e password restano nelle impostazioni di OnAir SDR su questo computer e vengono inviati solo a quel servizio, via HTTPS, nel corpo della richiesta. Disattivato: si usano solo la cache e il tuo registro.
 Online lookup	Ricerca online
 User	Utente
 Calls in the cache:	Nominativi in cache:
@@ -6290,7 +6290,7 @@ Import Cabrillo	Importa Cabrillo
 QSL confirmations from a downloaded ADIF file:	Conferme QSL da un file ADIF scaricato:
 Back up the log now	Esegui subito il backup del registro
 backups (one a day, the last 30 kept) in	backup (uno al giorno, ne vengono conservati gli ultimi 30) in
-OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir non conserva il tuo certificato LoTW. Con TQSL installato, OnAir scrive i QSO non ancora inviati in un file e chiede a TQSL di firmarlo e caricarlo; TQSL usa il tuo certificato e la posizione della tua stazione.
+OnAir SDR does not hold your LoTW certificate. With TQSL installed, OnAir SDR writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir SDR non conserva il tuo certificato LoTW. Con TQSL installato, OnAir SDR scrive i QSO non ancora inviati in un file e chiede a TQSL di firmarlo e caricarlo; TQSL usa il tuo certificato e la posizione della tua stazione.
 TQSL program	Programma TQSL
 Station location	Posizione della stazione
 Sign and upload with TQSL	Firma e carica con TQSL
@@ -6319,7 +6319,7 @@ Audio level into the rig. Set it so the rig shows no ALC action and the power st
 Split (fake it)	Split (simulato)
 Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	Modi a slot con una radio CAT: per ogni trasmissione la sintonia della radio si sposta a passi di 500 Hz così il tuo audio resta tra 1500 e 2000 Hz (più pulito, nessuna armonica nella banda passante), e poi torna indietro. La frequenza RF è la stessa.
 Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	Si ferma subito: la raffica viene interrotta, PTT rilasciato, QSO e beacon fermati, TX disarmata (Esc)
-Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Non si trasmette nulla se non è armato. Senza licenza, fuori dalle bande radioamatoriali o fuori dal piano del tuo paese OnAir ti avvisa e trasmette comunque: ne sei responsabile. Si disarma di nuovo quando fermi o scatta il watchdog.
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir SDR warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Non si trasmette nulla se non è armato. Senza licenza, fuori dalle bande radioamatoriali o fuori dal piano del tuo paese OnAir SDR ti avvisa e trasmette comunque: ne sei responsabile. Si disarma di nuovo quando fermi o scatta il watchdog.
 Hold TX frequency: calling a station does not move your TX frequency to theirs.	Mantieni frequenza TX: chiamare una stazione non sposta la tua frequenza TX su quella sua.
 Auto-seq	Auto-sequenza
 Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	Risponde da sola alle risposte al tuo CQ o alla tua chiamata: rapporto, R-rapporto, RR73, 73.
@@ -6460,7 +6460,7 @@ no band on this hour	nessuna banda in quest'ora
 now 	ora 
 Band hopping##hfhop	Cambio banda##hfhop
 Hop bands every 2 minutes	Cambia banda ogni 2 minuti
-For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	Per una radio a banda stretta: all'inizio di ogni slot di 2 minuti la sintonia passa alla banda successiva attivata per quest'ora UTC. La radio segue quando è sotto il controllo di OnAir.
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir SDR's control.	Per una radio a banda stretta: all'inizio di ogni slot di 2 minuti la sintonia passa alla banda successiva attivata per quest'ora UTC. La radio segue quando è sotto il controllo di OnAir SDR.
 Coordinated (the same band as other stations)	Coordinato (la stessa banda delle altre stazioni)
 The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	Il ciclo di 20 minuti 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, una banda per slot di 2 minuti dall'ora, come il salto coordinato di WSJT-X. Una banda disattivata cede il suo slot alla successiva. Le tue frequenze non fanno parte di quel ciclo: con questa opzione attiva vengono usate solo in un'ora in cui non è spuntata nessuna banda standard; disattivala per passarci a turno.
 copy down	copia
@@ -6587,7 +6587,7 @@ Satellite passes	Passaggi satellitari
 Time signals	Segnali orari
 Receiver status	Stato del ricevitore
 Publish to an MQTT broker	Pubblica su un broker MQTT
-OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir si connette solo al broker che digiti qui, e solo mentre questa casella è selezionata. Non esiste un server predefinito.
+OnAir SDR connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir SDR si connette solo al broker che digiti qui, e solo mentre questa casella è selezionata. Non esiste un server predefinito.
 Broker address	Indirizzo del broker
 e.g. 192.168.1.20 or broker.example.org	es. 192.168.1.20 o broker.example.org
 Port##mqtt	Porta##mqtt
@@ -6612,7 +6612,7 @@ a path in a folder you can write to	un percorso in una cartella in cui puoi scri
 Rotate at (MB, 0 = never)	Ruota a (MB, 0 = mai)
 Send a test message##web	Invia un messaggio di prova##web
 Save decoded messages to files	Salva i messaggi decodificati su file
-Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Ogni messaggio decodificato da OnAir, in ogni modalità, viene aggiunto a un file nella cartella sotto: un file per giorno per modalità (ad esempio onair-Inmarsat-C-2026-10-31.jsonl). Ogni record contiene l'ora UTC, la modalità, mittente / ID, frequenza, qualità del segnale e il testo del messaggio con tutti i campi decodificati.
+Every message OnAir SDR decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Ogni messaggio decodificato da OnAir SDR, in ogni modalità, viene aggiunto a un file nella cartella sotto: un file per giorno per modalità (ad esempio onair-Inmarsat-C-2026-10-31.jsonl). Ogni record contiene l'ora UTC, la modalità, mittente / ID, frequenza, qualità del segnale e il testo del messaggio con tutti i campi decodificati.
 a folder you can write to	una cartella in cui puoi scrivere
 Use the default	Usa il predefinito
 This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	È separato dal database dei messaggi e dall'output UDP (Impostazioni > Server), che invia via rete e non scrive alcun file.
@@ -6621,9 +6621,9 @@ At most this many events per second (0 = no limit)	Al massimo questo numero di e
 Saved messages	Messaggi salvati
 Dropped (queue full):	Scartati (coda piena):
 over the rate limit:	oltre il limite di frequenza:
-The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	La password e i token sono memorizzati nella cartella delle integrazioni della cartella dati (leggibile solo da te). Non vengono mai inseriti in un log, in un messaggio o in questa finestra. Questa finestra non invia nulla alla mappa OnAir.
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir SDR map by this window.	La password e i token sono memorizzati nella cartella delle integrazioni della cartella dati (leggibile solo da te). Non vengono mai inseriti in un log, in un messaggio o in questa finestra. Questa finestra non invia nulla alla mappa OnAir SDR.
 Integrations	Integrazioni
-Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Invia ciò che OnAir decodifica ad altri programmi: MQTT (Home Assistant, Node-RED ...), un webhook o un file. Tutto è disattivato finché non selezioni la casella e digiti l'indirizzo.
+Send what OnAir SDR decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Invia ciò che OnAir SDR decodifica ad altri programmi: MQTT (Home Assistant, Node-RED ...), un webhook o un file. Tutto è disattivato finché non selezioni la casella e digiti l'indirizzo.
 Save messages	Salva messaggi
 MQTT	MQTT
 Webhook and file	Webhook e file
@@ -6631,17 +6631,17 @@ NOW	ORA
 %d min left	%d min rimasti
 NEXT	DOPO
 no programme information for this channel in the guide	nessuna informazione sul programma per questo canale nella guida
-OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir riproduce la televisione trasmessa via internet. Non include canali: aggiungi una playlist (M3U / M3U8) del tuo fornitore o di un'altra fonte che sei autorizzato a usare, oppure incolla l'indirizzo di un flusso. Sei responsabile di ciò che apri.
+OnAir SDR plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir SDR riproduce la televisione trasmessa via internet. Non include canali: aggiungi una playlist (M3U / M3U8) del tuo fornitore o di un'altra fonte che sei autorizzato a usare, oppure incolla l'indirizzo di un flusso. Sei responsabile di ciò che apri.
 Internet TV	TV via internet
 Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Apre: playlist (M3U / M3U8, un indirizzo o un file); flussi HLS (.m3u8, in diretta o on demand, più bitrate, AES-128); MPEG-TS via http o https; udp:// e rtp:// (anche multicast).
-Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Non ancora: RTSP, DASH, HLS con MP4 frammentato (CMAF). Mai: flussi protetti da DRM (Widevine, PlayReady, FairPlay); OnAir te lo segnala e si ferma.
-OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir non include canali. Sei responsabile di ciò che apri; usa fonti che sei autorizzato a guardare.
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir SDR tells you and stops.	Non ancora: RTSP, DASH, HLS con MP4 frammentato (CMAF). Mai: flussi protetti da DRM (Widevine, PlayReady, FairPlay); OnAir SDR te lo segnala e si ferma.
+OnAir SDR comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir SDR non include canali. Sei responsabile di ciò che apri; usa fonti che sei autorizzato a guardare.
 Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Canali pubblici gratuiti: il progetto della comunità iptv-org (github.com/iptv-org/iptv) mantiene playlist di flussi pubblicamente disponibili. È solo un riferimento testuale: non viene scaricato nulla.
 If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Se un flusso risponde 403 o rifiuta di riprodursi, in Avanzate ci sono User-Agent, Referer e intestazioni. Dettagli: docs/IPTV.md.
 A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	Un indirizzo di playlist viene aggiunto alle tue liste e i suoi canali sono mostrati a destra. Un singolo flusso (HLS .m3u8, MPEG-TS via http, udp:// o rtp://, anche multicast) inizia a riprodursi.
 Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	Associato ai canali tramite il loro tvg-id. La playlist spesso indica una propria guida; viene compilata per te.
 One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	Una per riga, Nome: valore. Ad esempio Authorization o Cookie, se il tuo fornitore te ne dà una.
-By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Per impostazione predefinita OnAir rifiuta un server https il cui certificato non è verificabile (autofirmato, scaduto, nome errato) e mostra il motivo. Seleziona questa casella per aprirlo comunque.
+By default OnAir SDR refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Per impostazione predefinita OnAir SDR rifiuta un server https il cui certificato non è verificabile (autofirmato, scaduto, nome errato) e mostra il motivo. Seleziona questa casella per aprirlo comunque.
 Pick a channel in the list on the right, or add a playlist or a stream address above.	Scegli un canale nell'elenco a destra, o aggiungi una playlist o un indirizzo di flusso qui sopra.
 Press the ? button for what is supported and where to find free public channels.	Premi il pulsante ? per sapere cosa è supportato e dove trovare canali pubblici gratuiti.
 No channels yet. Add a playlist on the left.	Nessun canale ancora. Aggiungi una playlist a sinistra.
@@ -6700,7 +6700,7 @@ This cannot be undone.	Non è possibile annullare l'operazione.
 Delete ALL voice keys?	Eliminare TUTTE le chiavi vocali?
 Every key is removed from this computer. Export them first if you want a copy.	Ogni chiave viene rimossa da questo computer. Esportale prima se vuoi una copia.
 Delete all keys	Elimina tutte le chiavi
-This is an OnAir export locked with a passphrase. Type it to see what is inside.	Questa è un'esportazione di OnAir protetta da una frase d'accesso. Digitala per vedere il contenuto.
+This is an OnAir SDR export locked with a passphrase. Type it to see what is inside.	Questa è un'esportazione di OnAir SDR protetta da una frase d'accesso. Digitala per vedere il contenuto.
 to import	da importare
 already there	già presenti
 problems	problemi
@@ -6722,9 +6722,9 @@ protected by a passphrase	protetto da una frase d'accesso
 protected by the 	protetto dal 
 If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Se hai reimpostato o cancellato il portachiavi, il vecchio file delle chiavi non può più essere aperto. Puoi spostarlo da parte (viene conservato come keys.oavk.discarded) e avviare un nuovo archivio.
 Move the old key file aside	Sposta da parte il vecchio file delle chiavi
-OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir decifra una chiamata solo con una chiave che aggiungi qui. Una chiamata che indica un ID chiave usa solo le chiavi con quell'ID; una chiamata che non lo indica viene provata con le tue chiavi attive per il suo protocollo, in quest'ordine. OnAir non cerca mai una chiave.
+OnAir SDR decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir SDR never searches for a key.	OnAir SDR decifra una chiamata solo con una chiave che aggiungi qui. Una chiamata che indica un ID chiave usa solo le chiavi con quell'ID; una chiamata che non lo indica viene provata con le tue chiavi attive per il suo protocollo, in quest'ordine. OnAir SDR non cerca mai una chiave.
 Choose a passphrase	Scegli una frase d'accesso
-This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	Questo sistema non ha un portachiavi utilizzabile da OnAir, quindi le tue chiavi sono bloccate con una frase d'accesso che digiti ad ogni avvio di OnAir. Se la dimentichi, le chiavi non potranno essere recuperate.
+This system has no keychain OnAir SDR can use, so your keys are locked with a passphrase you type each time OnAir SDR starts. If you forget it the keys cannot be recovered.	Questo sistema non ha un portachiavi utilizzabile da OnAir SDR, quindi le tue chiavi sono bloccate con una frase d'accesso che digiti ad ogni avvio di OnAir SDR. Se la dimentichi, le chiavi non potranno essere recuperate.
 Set passphrase	Imposta frase d'accesso
 Add key...	Aggiungi chiave...
 Lock now	Blocca ora
@@ -6870,9 +6870,9 @@ Skip the ones I have	Salta quelli che ho
 Replace mine with the file's	Sostituisci i miei con quelli del file
 Fill in what mine is missing	Completa ciò che manca nei miei
 Could not read 	Impossibile leggere 
-Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	Legge le memorie di OnAir (JSON o CSV), SDR++ Frequency Manager, elenchi di frequenze SDR#, CSV CHIRP, file CSV di sole frequenze o righe 'frequenza,nome'. Vedi cosa è nuovo e cosa hai già prima che venga aggiunto qualsiasi elemento.
+Reads OnAir SDR memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	Legge le memorie di OnAir SDR (JSON o CSV), SDR++ Frequency Manager, elenchi di frequenze SDR#, CSV CHIRP, file CSV di sole frequenze o righe 'frequenza,nome'. Vedi cosa è nuovo e cosa hai già prima che venga aggiunto qualsiasi elemento.
 Export as...	Esporta come...
-Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	Scrive le memorie degli elenchi attivi. I file CHIRP e SDR# mantengono scostamenti dei ripetitori, toni e demodulatore; i file OnAir mantengono tutto.
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir SDR files keep everything.	Scrive le memorie degli elenchi attivi. I file CHIRP e SDR# mantengono scostamenti dei ripetitori, toni e demodulatore; i file OnAir SDR mantengono tutto.
 lines had no frequency and are left out	righe senza frequenza, escluse
 Same frequency and mode	Stessa frequenza e modalità
 Tick all	Seleziona tutto
@@ -6907,7 +6907,7 @@ new node within (km, 0 off)##mw	nuovo nodo entro (km, 0 = off)##mw
 %zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	%zu nodi monitorati. Gli avvisi sono le automazioni Nodo mesh silenzioso, Nodo mesh con batteria bassa e Nuovo nodo mesh vicino a me (disattivate finché non le attivi).
 LoRaWAN packet forwarder (receive only)	Inoltro pacchetti LoRaWAN (solo ricezione)
 Forward LoRaWAN uplinks to my network server##lwf	Inoltra gli uplink LoRaWAN al mio server di rete##lwf
-Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Inoltro pacchetti UDP Semtech: gli uplink ricevuti da OnAir vanno alla tua voce di gateway su ChirpStack o The Things Network (registra un gateway con l'EUI sotto). I downlink non vengono mai trasmessi.
+Semtech UDP packet forwarder: the uplinks OnAir SDR hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Inoltro pacchetti UDP Semtech: gli uplink ricevuti da OnAir SDR vanno alla tua voce di gateway su ChirpStack o The Things Network (registra un gateway con l'EUI sotto). I downlink non vengono mai trasmessi.
 gateway EUI, 16 hex digits	EUI del gateway, 16 cifre esadecimali
 %llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	%llu inviati, %llu confermati, keep-alive %llu / %llu%s%s
 queued	in coda
@@ -6920,15 +6920,15 @@ The name in your adverts and in front of your channel messages	Il nome nei tuoi 
 key	chiave
 Your public key (the first byte is your path hash):	La tua chiave pubblica (il primo byte è l'hash del percorso):
 Arm transmit	Abilita trasmissione
-Nothing goes on the air until this is on. It is off at every start of OnAir.	Non viene trasmesso nulla finché non è attivo. È disattivato a ogni avvio di OnAir.
+Nothing goes on the air until this is on. It is off at every start of OnAir SDR.	Non viene trasmesso nulla finché non è attivo. È disattivato a ogni avvio di OnAir SDR.
 with	con
 half duplex: the receiver pauses while it sends	half duplex: il ricevitore si ferma mentre trasmette
 the receiver keeps listening	il ricevitore continua ad ascoltare
 Airtime, last hour	Tempo di trasmissione, ultima ora
-Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	Conteggiato da OnAir dall'avvio; il limite è quello della banda, non di OnAir. Non viene bloccato nulla.
+Counted by OnAir SDR since it started; the limit is the band's, not OnAir SDR's. Nothing is blocked.	Conteggiato da OnAir SDR dall'avvio; il limite è quello della banda, non di OnAir SDR. Non viene bloccato nulla.
 over the duty-cycle limit of this band: stop sending	oltre il limite di duty cycle di questa banda: smetti di inviare
 Airtime, last hour:	Tempo di trasmissione, ultima ora:
- (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	 (nessun limite di duty cycle per questa frequenza nella tabella di OnAir: verifica le regole locali)
+ (no duty-cycle limit for this frequency in OnAir SDR's table: check your local rules)	 (nessun limite di duty cycle per questa frequenza nella tabella di OnAir SDR: verifica le regole locali)
 , receiver paused	, ricevitore in pausa
 frames waiting: arm transmit to send them	frame in attesa: abilita la trasmissione per inviarli
 Advanced##mcadv	Avanzate##mcadv
@@ -7101,7 +7101,7 @@ Folder...	Cartella...
 Really reset	Ripristinare davvero
 Reset to bundled	Ripristina quelli inclusi
 Updates (off by default)	Aggiornamenti (disattivati di default)
-OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir non scarica mai dataset da solo. Con questa opzione attiva, i pulsanti qui sotto scaricano un piccolo manifest (manifest.json) dalle fonti che elenchi, e solo da quelle. Ogni file viene verificato con sha256 e dimensione del manifest prima di essere installato. I dati che hai importato tu non vengono mai sostituiti senza il tuo clic.
+OnAir SDR never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir SDR non scarica mai dataset da solo. Con questa opzione attiva, i pulsanti qui sotto scaricano un piccolo manifest (manifest.json) dalle fonti che elenchi, e solo da quelle. Ogni file viene verificato con sha256 e dimensione del manifest prima di essere installato. I dati che hai importato tu non vengono mai sostituiti senza il tuo clic.
 Allow update checks (my click only)	Consenti controlli aggiornamenti (solo al mio clic)
 Offline mode	Modalità offline
 No network access from this window while on	Nessun accesso alla rete da questa finestra quando è attiva
@@ -7113,7 +7113,7 @@ switch on 'Allow update checks' first	attiva prima “Consenti controlli aggiorn
 offline mode is on	la modalità offline è attiva
 Install	Installa
 Ignored (address outside your sources):	Ignorati (indirizzo fuori dalle tue fonti):
-The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	I dati di riferimento usati da OnAir. Il tuo file sovrapposto a un dataset ha la precedenza su quello incluso (per chiave nelle liste), e Ripristina quelli inclusi lo rimuove di nuovo. Tile della mappa, elementi satellitari ed elenchi di stazioni scaricati sono in Visualizza > Pacchetti dati.
+The reference data OnAir SDR uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	I dati di riferimento usati da OnAir SDR. Il tuo file sovrapposto a un dataset ha la precedenza su quello incluso (per chiave nelle liste), e Ripristina quelli inclusi lo rimuove di nuovo. Tile della mappa, elementi satellitari ed elenchi di stazioni scaricati sono in Visualizza > Pacchetti dati.
 Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Crediti e licenze di ogni dataset: Guida > Crediti (THIRD_PARTY.md). I dati importati restano sul tuo computer.
 Datasets	Dataset
 Huffman table loaded	Tabella di Huffman caricata
@@ -7355,7 +7355,7 @@ Auto gain: %s	Guadagno automatico: %s
 About rules	Info sulle regole
 That file could not be read (or it is too large).	Impossibile leggere quel file (o è troppo grande).
 Not a usable backup: 	Non è un backup utilizzabile:
-Not an OnAir backup (no readable manifest).	Non è un backup di OnAir (nessun manifest leggibile).
+Not an OnAir SDR backup (no readable manifest).	Non è un backup di OnAir SDR (nessun manifest leggibile).
 The backup does not match its manifest: 	Il backup non corrisponde al suo manifest:
 Secrets: 	Segreti:
 The secrets block is damaged.	Il blocco dei segreti è danneggiato.
@@ -7367,12 +7367,12 @@ settings would be set	impostazioni verrebbero impostate
 Could not make the safety backup, so nothing was restored: 	Impossibile creare il backup di sicurezza, quindi non è stato ripristinato nulla:
 files restored	file ripristinati
 settings set	impostazioni applicate
-Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.	Chiudi OnAir e riavvialo subito, senza cambiare nulla prima: un OnAir in esecuzione scriverebbe le vecchie impostazioni sopra quelle ripristinate.
+Close OnAir SDR and start it again now, without changing anything first: a running OnAir SDR would write its old settings over the restored ones.	Chiudi OnAir SDR e riavvialo subito, senza cambiare nulla prima: un OnAir SDR in esecuzione scriverebbe le vecchie impostazioni sopra quelle ripristinate.
 Backup and restore	Backup e ripristino
 Make a backup	Crea un backup
 One .onairbackup file (a plain zip) with what you tick below. Recordings, models and the codec files are not included.	Un file .onairbackup (zip semplice) con ciò che selezioni sotto. Registrazioni, modelli e file dei codec non sono inclusi.
 Include secrets (voice keys, QRZ / Club Log / eQSL and other credentials)	Includi i segreti (chiavi vocali, QRZ / Club Log / eQSL e altre credenziali)
-Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Attenzione: i segreti sono cifrati con la tua passphrase (PBKDF2, AES-256, HMAC). Senza la passphrase non possono essere recuperati, e OnAir non può reimpostarla. Conserva il file in modo riservato. Le chiavi vocali protette dal portachiavi di questo computer non si apriranno su un altro computer.
+Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir SDR cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Attenzione: i segreti sono cifrati con la tua passphrase (PBKDF2, AES-256, HMAC). Senza la passphrase non possono essere recuperati, e OnAir SDR non può reimpostarla. Conserva il file in modo riservato. Le chiavi vocali protette dal portachiavi di questo computer non si apriranno su un altro computer.
 Passphrase again	Ripeti la passphrase
 The two passphrases differ.	Le due passphrase non coincidono.
 The passphrase needs at least 8 characters.	La passphrase deve avere almeno 8 caratteri.
@@ -7387,7 +7387,7 @@ Back up once a week (without secrets)	Backup una volta a settimana (senza segret
 Folder:	Cartella:
 Restore from a backup	Ripristina da un backup
 Open backup ...	Apri backup ...
-Made by OnAir	Creato da OnAir
+Made by OnAir SDR	Creato da OnAir SDR
 Tick what to restore:	Seleziona cosa ripristinare:
 files	file
 This backup holds encrypted secrets (voice keys, credentials). Enter its passphrase to restore them; leave it empty to restore everything else.	Questo backup contiene segreti cifrati (chiavi vocali, credenziali). Inserisci la sua passphrase per ripristinarli; lasciala vuota per ripristinare il resto.
@@ -7427,17 +7427,17 @@ Personal information	Dati personali
 The debug dump and the screenshot contain personal information.	Il dump di debug e lo screenshot contengono dati personali.
 The debug dump contains personal information.	Il dump di debug contiene dati personali.
 The screenshot contains personal information.	Lo screenshot contiene dati personali.
-They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	Possono contenere ciò che hai inserito in OnAir (chiavi, password, nominativi, posizioni, messaggi) e informazioni su questo computer. Chiunque riceva lo zip, o possa vedere la segnalazione su GitHub, può leggerli.
+They can hold what you entered in OnAir SDR (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	Possono contenere ciò che hai inserito in OnAir SDR (chiavi, password, nominativi, posizioni, messaggi) e informazioni su questo computer. Chiunque riceva lo zip, o possa vedere la segnalazione su GitHub, può leggerli.
 You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.	Puoi escluderli: premi Annulla e deseleziona. La segnalazione è però molto meno utile per trovare il problema.
 By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.	Premendo "Accetto, continua" confermi di essere stato informato che questi dati personali sono salvati nello zip e vengono inviati quando lo condividi.
 I agree, continue	Accetto, continua
 Abort	Annulla
 Report a problem	Segnala un problema
-OnAir saved its current state.	OnAir ha salvato il suo stato attuale.
-OnAir crashed the last time it ran. Its state at the crash was saved.	OnAir si è bloccato l'ultima volta che è stato eseguito. Il suo stato al momento del blocco è stato salvato.
-OnAir did not respond for a while. Its state at that moment was saved.	OnAir non ha risposto per un po'. Il suo stato in quel momento è stato salvato.
-OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.	OnAir non ha risposto l'ultima volta che è stato eseguito ed è stato chiuso. Il suo stato in quel momento è stato salvato.
-Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.	Rispondi alle tre domande e premi Salva. Allega lo zip a una nuova segnalazione su GitHub (github.com/adswill/OnAir/issues). OnAir non carica nulla.
+OnAir SDR saved its current state.	OnAir SDR ha salvato il suo stato attuale.
+OnAir SDR crashed the last time it ran. Its state at the crash was saved.	OnAir SDR si è bloccato l'ultima volta che è stato eseguito. Il suo stato al momento del blocco è stato salvato.
+OnAir SDR did not respond for a while. Its state at that moment was saved.	OnAir SDR non ha risposto per un po'. Il suo stato in quel momento è stato salvato.
+OnAir SDR did not respond the last time it ran, and was closed. Its state at that moment was saved.	OnAir SDR non ha risposto l'ultima volta che è stato eseguito ed è stato chiuso. Il suo stato in quel momento è stato salvato.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir-SDR/issues). Nothing is uploaded by OnAir SDR.	Rispondi alle tre domande e premi Salva. Allega lo zip a una nuova segnalazione su GitHub (github.com/adswill/OnAir-SDR/issues). OnAir SDR non carica nulla.
 No stack dump	Nessun dump dello stack
 What were you doing?	Cosa stavi facendo?
 How can you reproduce it?	Come si può riprodurlo?
@@ -7445,7 +7445,7 @@ What is the core problem, or what do you want changed?	Qual è il problema princ
 Troubleshooter (optional)	Risoluzione dei problemi (facoltativo)
 In the zip	Nello zip
 Debug dump: the stacks of all threads	Dump di debug: gli stack di tutti i thread
-Screenshot of the OnAir window	Screenshot della finestra di OnAir
+Screenshot of the OnAir SDR window	Screenshot della finestra di OnAir SDR
 Information about this computer (processor, SIMD, graphics, memory)	Informazioni su questo computer (processore, SIMD, grafica, memoria)
 Log, newest part	Log, parte più recente
 The crash report of the last run	Il rapporto del blocco dell'ultima esecuzione
@@ -7529,8 +7529,8 @@ Add a target...	Aggiungi un destinatario...
 more frames like it	altri frame simili
 SondeHub (tracker.sondehub.org)	SondeHub (tracker.sondehub.org)
 off by default, see note	disattivato di default, vedi nota
-SondeHub upload is switched off until SondeHub has validated OnAir's decoders (see issue #526)	Il caricamento su SondeHub è disattivato finché SondeHub non ha convalidato i decodificatori di OnAir (vedi issue #526)
-The SondeHub database and map. Not APRS-IS: OnAir sends the frames over HTTPS in SondeHub's own format, every 15 s.	Il database e la mappa di SondeHub. Non APRS-IS: OnAir invia i frame tramite HTTPS nel formato proprio di SondeHub, ogni 15 s.
+SondeHub upload is switched off until SondeHub has validated OnAir SDR's decoders (see issue #526)	Il caricamento su SondeHub è disattivato finché SondeHub non ha convalidato i decodificatori di OnAir SDR (vedi issue #526)
+The SondeHub database and map. Not APRS-IS: OnAir SDR sends the frames over HTTPS in SondeHub's own format, every 15 s.	Il database e la mappa di SondeHub. Non APRS-IS: OnAir SDR invia i frame tramite HTTPS nel formato proprio di SondeHub, ogni 15 s.
 %s, %llu frames uploaded, %llu station uploads, %llu dropped, %llu retries	%s, %llu frame caricati, %llu caricamenti di stazione, %llu persi, %llu tentativi
 %llu frames kept back (last: %s)	%llu frame trattenuti (ultimo: %s)
 last upload:	ultimo caricamento:
@@ -7593,16 +7593,16 @@ Share my radio	Condividi la mia radio
 My station	La mia stazione
 Serial / NMEA output	Uscita seriale / NMEA
 Install the Aaronia RTSA-Suite PRO	Installa Aaronia RTSA-Suite PRO
-OnAir drives the SPECTRAN V6 and V6 ECO through Aaronia's RTSA API library, which comes with the RTSA-Suite PRO. OnAir cannot include it.	OnAir pilota lo SPECTRAN V6 e lo V6 ECO tramite la libreria RTSA API di Aaronia, che viene fornita con RTSA-Suite PRO. OnAir non può includerla.
+OnAir SDR drives the SPECTRAN V6 and V6 ECO through Aaronia's RTSA API library, which comes with the RTSA-Suite PRO. OnAir SDR cannot include it.	OnAir SDR pilota lo SPECTRAN V6 e lo V6 ECO tramite la libreria RTSA API di Aaronia, che viene fornita con RTSA-Suite PRO. OnAir SDR non può includerla.
 Aaronia offers the RTSA-Suite PRO for Windows and Linux. On a Mac, use the SPECTRAN from a Windows or Linux computer.	Aaronia offre RTSA-Suite PRO per Windows e Linux. Su un Mac, usa lo SPECTRAN da un computer Windows o Linux.
 Download the RTSA-Suite PRO for Windows from aaronia.com/downloads and install it (with its SPECTRAN V6 driver).	Scarica RTSA-Suite PRO per Windows da aaronia.com/downloads e installalo (con il driver SPECTRAN V6).
 Download the RTSA-Suite PRO for Linux from aaronia.com/downloads and install it (to /opt/aaronia-rtsa-suite).	Scarica RTSA-Suite PRO per Linux da aaronia.com/downloads e installalo (in /opt/aaronia-rtsa-suite).
 Add Aaronia's udev rule as its installer explains, then unplug and replug the SPECTRAN.	Aggiungi la regola udev di Aaronia come spiega il suo installer, poi scollega e ricollega lo SPECTRAN.
-Restart OnAir and press the refresh button next to the radio list.	Riavvia OnAir e premi il pulsante di aggiornamento accanto all'elenco delle radio.
+Restart OnAir SDR and press the refresh button next to the radio list.	Riavvia OnAir SDR e premi il pulsante di aggiornamento accanto all'elenco delle radio.
 Open Aaronia downloads	Apri i download di Aaronia
 SPECTRAN notes	Note SPECTRAN
 Install the Tektronix RSA API	Installa la RSA API di Tektronix
-OnAir drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir cannot include it.	OnAir pilota i Tektronix RSA306, RSA500A e RSA600A tramite la libreria RSA API di Tektronix, scaricabile gratuitamente da tek.com. OnAir non può includerla.
+OnAir SDR drives the Tektronix RSA306, RSA500A and RSA600A through Tektronix's RSA API library, a free download from tek.com. OnAir SDR cannot include it.	OnAir SDR pilota i Tektronix RSA306, RSA500A e RSA600A tramite la libreria RSA API di Tektronix, scaricabile gratuitamente da tek.com. OnAir SDR non può includerla.
 Tektronix offers the RSA API for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.	Tektronix offre la RSA API per Windows e Linux. Su un Mac, usa l'analizzatore da un computer Windows o Linux.
 Close SignalVu-PC if it is open.	Chiudi SignalVu-PC se è aperto.
 Download the RSA API for Linux from tek.com (Support > Software, search for "RSA API") and install it as its notes explain, with its udev rule.	Scarica la RSA API per Linux da tek.com (Support > Software, cerca "RSA API") e installala come spiegano le sue note, con la sua regola udev.
@@ -7611,54 +7611,54 @@ Tektronix RSA notes	Note Tektronix RSA
 Signal Hound BB60, SP145 or SM200: a USB real-time spectrum analyser, with 27 to 40 MHz of live bandwidth.	Signal Hound BB60, SP145 o SM200: un analizzatore di spettro in tempo reale su USB, con 27-40 MHz di banda in diretta.
 Signal Hound BB60, SP145 or SM200: a real-time spectrum analyser on USB 3 (a VSG60A: a signal generator, to transmit). Needs Signal Hound's API library.	Signal Hound BB60, SP145 o SM200: un analizzatore di spettro in tempo reale su USB 3 (un VSG60A: un generatore di segnali, per trasmettere). Richiede la libreria API di Signal Hound.
 Install the Signal Hound API	Installa la API di Signal Hound
-OnAir drives the Signal Hound BB60, SP145 and SM200 through Signal Hound's API libraries, which come with Spike and with Signal Hound's SDK. OnAir cannot include them.	OnAir pilota i Signal Hound BB60, SP145 e SM200 tramite le librerie API di Signal Hound, che arrivano con Spike e con l'SDK di Signal Hound. OnAir non può includerle.
+OnAir SDR drives the Signal Hound BB60, SP145 and SM200 through Signal Hound's API libraries, which come with Spike and with Signal Hound's SDK. OnAir SDR cannot include them.	OnAir SDR pilota i Signal Hound BB60, SP145 e SM200 tramite le librerie API di Signal Hound, che arrivano con Spike e con l'SDK di Signal Hound. OnAir SDR non può includerle.
 Signal Hound offers its APIs for Windows and Linux. On a Mac, use the analyser from a Windows or Linux computer.	Signal Hound offre le sue API per Windows e Linux. Su un Mac, usa l'analizzatore da un computer Windows o Linux.
-Install Spike from signalhound.com: it brings the USB driver and the API libraries, which OnAir finds in Spike's folder.	Installa Spike da signalhound.com: porta il driver USB e le librerie API, che OnAir trova nella cartella di Spike.
+Install Spike from signalhound.com: it brings the USB driver and the API libraries, which OnAir SDR finds in Spike's folder.	Installa Spike da signalhound.com: porta il driver USB e le librerie API, che OnAir SDR trova nella cartella di Spike.
 Close Spike if it is open.	Chiudi Spike se è aperto.
 Download Signal Hound's SDK from signalhound.com and install the library of your device (libbb_api, libsp_api or libsm_api) to /usr/local/lib as its notes explain, with its udev rule.	Scarica l'SDK di Signal Hound da signalhound.com e installa la libreria del tuo apparecchio (libbb_api, libsp_api o libsm_api) in /usr/local/lib come spiegano le sue note, con la sua regola udev.
 Open the Spike download	Apri il download di Spike
 Open the Signal Hound SDK download	Apri il download dell'SDK di Signal Hound
 Signal Hound notes	Note Signal Hound
 Set up the RX888 MkII on Windows	Configura la RX888 MkII su Windows
-OnAir talks to the RX888 MkII over USB with libusb. On Windows the radio needs the WinUSB driver from Zadig for both USB IDs: 04B4:00F3 (boot loader) and 04B4:00F1 (running, "RX888mk2"). Use a USB 3 port; official packages include SDDC_FX3.img in the codecs folder.	OnAir comunica con la RX888 MkII via USB con libusb. Su Windows la radio richiede il driver WinUSB di Zadig per entrambi gli ID USB: 04B4:00F3 (boot loader) e 04B4:00F1 (in esecuzione, "RX888mk2"). Usa una porta USB 3; i pacchetti ufficiali includono SDDC_FX3.img nella cartella codecs.
+OnAir SDR talks to the RX888 MkII over USB with libusb. On Windows the radio needs the WinUSB driver from Zadig for both USB IDs: 04B4:00F3 (boot loader) and 04B4:00F1 (running, "RX888mk2"). Use a USB 3 port; official packages include SDDC_FX3.img in the codecs folder.	OnAir SDR comunica con la RX888 MkII via USB con libusb. Su Windows la radio richiede il driver WinUSB di Zadig per entrambi gli ID USB: 04B4:00F3 (boot loader) e 04B4:00F1 (in esecuzione, "RX888mk2"). Usa una porta USB 3; i pacchetti ufficiali includono SDDC_FX3.img nella cartella codecs.
 On macOS and Linux this Windows driver step does not apply; use udev rules on Linux if the radio is not listed.	Su macOS e Linux questo passaggio del driver Windows non serve; su Linux usa le regole udev se la radio non compare nell'elenco.
 Install WinUSB with Zadig (zadig.akeo.ie): Options → List All Devices.	Installa WinUSB con Zadig (zadig.akeo.ie): Options → List All Devices.
 Install WinUSB for 04B4:00F3, then again for 04B4:00F1 (RX888mk2).	Installa WinUSB per 04B4:00F3, poi di nuovo per 04B4:00F1 (RX888mk2).
 Unplug the USB cable, plug into a USB 3 port on the computer, then press refresh in the radio list.	Scollega il cavo USB, collegalo a una porta USB 3 del computer, poi premi aggiorna nell'elenco delle radio.
-Install OnAir's udev rules (install-udev-rules.sh), then unplug and replug the radio.	Installa le regole udev di OnAir (install-udev-rules.sh), poi scollega e ricollega la radio.
+Install OnAir SDR's udev rules (install-udev-rules.sh), then unplug and replug the radio.	Installa le regole udev di OnAir SDR (install-udev-rules.sh), poi scollega e ricollega la radio.
 Open Zadig	Apri Zadig
 RX888 notes	Note RX888
 The IC-R8600 needs Icom's firmware file	L'IC-R8600 richiede il file firmware di Icom
-The I/Q OUT port of the IC-R8600 has no program of its own: OnAir loads Icom's firmware into its RAM each time (nothing is flashed to the radio). The file is Icom's, so OnAir cannot include it.	La porta I/Q OUT dell'IC-R8600 non ha un programma proprio: OnAir carica ogni volta il firmware di Icom nella sua RAM (sulla radio non viene scritto nulla). Il file è di Icom, quindi OnAir non può includerlo.
+The I/Q OUT port of the IC-R8600 has no program of its own: OnAir SDR loads Icom's firmware into its RAM each time (nothing is flashed to the radio). The file is Icom's, so OnAir SDR cannot include it.	La porta I/Q OUT dell'IC-R8600 non ha un programma proprio: OnAir SDR carica ogni volta il firmware di Icom nella sua RAM (sulla radio non viene scritto nulla). Il file è di Icom, quindi OnAir SDR non può includerlo.
 Copy that file to this computer.	Copia quel file su questo computer.
 Open Radio settings for the radio and choose Import Icom firmware.	Apri le impostazioni della radio e scegli Importa firmware Icom.
 Set up the IC-R8600 I/Q port on Windows	Configura la porta I/Q dell'IC-R8600 su Windows
-OnAir talks to the IC-R8600 I/Q port over USB with libusb. On Windows it needs the WinUSB driver for both USB IDs: 0C26:0022 (before the firmware) and 0C26:0023 (running). Icom's own driver, HDSDR and OnAir cannot share the port.	OnAir comunica con la porta I/Q dell'IC-R8600 via USB con libusb. Su Windows serve il driver WinUSB per entrambi gli ID USB: 0C26:0022 (prima del firmware) e 0C26:0023 (in esecuzione). Il driver di Icom, HDSDR e OnAir non possono condividere la porta.
+OnAir SDR talks to the IC-R8600 I/Q port over USB with libusb. On Windows it needs the WinUSB driver for both USB IDs: 0C26:0022 (before the firmware) and 0C26:0023 (running). Icom's own driver, HDSDR and OnAir SDR cannot share the port.	OnAir SDR comunica con la porta I/Q dell'IC-R8600 via USB con libusb. Su Windows serve il driver WinUSB per entrambi gli ID USB: 0C26:0022 (prima del firmware) e 0C26:0023 (in esecuzione). Il driver di Icom, HDSDR e OnAir SDR non possono condividere la porta.
 This is a Windows driver problem. On this system, close any other program that uses the radio, unplug the I/Q USB cable, plug it in again and press the refresh button.	È un problema del driver Windows. Su questo sistema, chiudi gli altri programmi che usano la radio, scollega il cavo USB I/Q, ricollegalo e premi il pulsante di aggiornamento.
 Close HDSDR and any other program that uses the radio.	Chiudi HDSDR e ogni altro programma che usa la radio.
 In Zadig (zadig.akeo.ie), List All Devices and install WinUSB for 0C26:0022, then again for 0C26:0023 once it has appeared.	In Zadig (zadig.akeo.ie), List All Devices e installa WinUSB per 0C26:0022, poi di nuovo per 0C26:0023 quando compare.
 Unplug and replug the I/Q USB cable, then press the refresh button.	Scollega e ricollega il cavo USB I/Q, poi premi il pulsante di aggiornamento.
 The RX888 came back on the Cypress driver	La RX888 è tornata con il driver Cypress
-OnAir loaded the RX888 firmware, and the radio then reconnects as USB ID 04B4:00F1. The Cypress driver from the official RX-888 setup (the one HDSDR and ExtIO use) has that device. OnAir talks to the radio with libusb instead, and it does not ship a driver.	OnAir ha caricato il firmware della RX888 e la radio si riconnette con ID USB 04B4:00F1. Il driver Cypress del setup ufficiale RX-888 (quello usato da HDSDR ed ExtIO) gestisce quel dispositivo. OnAir comunica con la radio tramite libusb e non include alcun driver.
+OnAir SDR loaded the RX888 firmware, and the radio then reconnects as USB ID 04B4:00F1. The Cypress driver from the official RX-888 setup (the one HDSDR and ExtIO use) has that device. OnAir SDR talks to the radio with libusb instead, and it does not ship a driver.	OnAir SDR ha caricato il firmware della RX888 e la radio si riconnette con ID USB 04B4:00F1. Il driver Cypress del setup ufficiale RX-888 (quello usato da HDSDR ed ExtIO) gestisce quel dispositivo. OnAir SDR comunica con la radio tramite libusb e non include alcun driver.
 This is a Windows driver. On this system, unplug the radio, plug it into a USB 3 port and try again.	È un driver Windows. Su questo sistema, scollega la radio, collegala a una porta USB 3 e riprova.
 Install the WinUSB driver once with Zadig (zadig.akeo.ie): Options, List All Devices, choose the device whose USB ID is 04B4:00F1, choose the driver WinUSB, then Install.	Installa una volta il driver WinUSB con Zadig (zadig.akeo.ie): Options, List All Devices, scegli il dispositivo con ID USB 04B4:00F1, scegli il driver WinUSB, poi Install.
-Do the same for 04B4:00F3 if OnAir can no longer see the radio before it starts.	Fai lo stesso per 04B4:00F3 se OnAir non vede più la radio prima dell'avvio.
+Do the same for 04B4:00F3 if OnAir SDR can no longer see the radio before it starts.	Fai lo stesso per 04B4:00F3 se OnAir SDR non vede più la radio prima dell'avvio.
 Unplug the radio, plug it into a USB 3 port and press the refresh button.	Scollega la radio, collegala a una porta USB 3 e premi il pulsante di aggiornamento.
 The RX888 did not come back after its firmware loaded	La RX888 non è tornata dopo il caricamento del firmware
-Starting the RX888 loads a program into its USB chip. The radio disconnects (that is the USB sound) and connects again as a new device. OnAir looked for that new device and it did not show up in time.	Avviare la RX888 carica un programma nel suo chip USB. La radio si disconnette (è il suono USB) e si ricollega come nuovo dispositivo. OnAir ha cercato il nuovo dispositivo, ma non è comparso in tempo.
+Starting the RX888 loads a program into its USB chip. The radio disconnects (that is the USB sound) and connects again as a new device. OnAir SDR looked for that new device and it did not show up in time.	Avviare la RX888 carica un programma nel suo chip USB. La radio si disconnette (è il suono USB) e si ricollega come nuovo dispositivo. OnAir SDR ha cercato il nuovo dispositivo, ma non è comparso in tempo.
 Unplug the radio, plug it into a USB 3 port on the computer and press the refresh button.	Scollega la radio, collegala a una porta USB 3 del computer e premi il pulsante di aggiornamento.
 Try once more.	Riprova ancora una volta.
-In Zadig (zadig.akeo.ie), List All Devices and install the WinUSB driver for USB ID 04B4:00F1. The USB package from the official RX-888 setup hides this device from OnAir, and OnAir does not ship a driver.	In Zadig (zadig.akeo.ie), List All Devices e installa il driver WinUSB per l'ID USB 04B4:00F1. Il pacchetto USB del setup ufficiale RX-888 nasconde questo dispositivo a OnAir, e OnAir non include un driver.
+In Zadig (zadig.akeo.ie), List All Devices and install the WinUSB driver for USB ID 04B4:00F1. The USB package from the official RX-888 setup hides this device from OnAir SDR, and OnAir SDR does not ship a driver.	In Zadig (zadig.akeo.ie), List All Devices e installa il driver WinUSB per l'ID USB 04B4:00F1. Il pacchetto USB del setup ufficiale RX-888 nasconde questo dispositivo a OnAir SDR, e OnAir SDR non include un driver.
 Press the refresh button.	Premi il pulsante di aggiornamento.
 The radio is busy	La radio è occupata
-Another program, or another receiver in OnAir, is using this radio. Only one can use it at a time.	Un altro programma, o un altro ricevitore in OnAir, sta usando questa radio. Ne può usare uno solo alla volta.
-Close the other program (another SDR program, a second OnAir, a command line tool).	Chiudi l'altro programma (un altro programma SDR, un secondo OnAir, uno strumento da riga di comando).
+Another program, or another receiver in OnAir SDR, is using this radio. Only one can use it at a time.	Un altro programma, o un altro ricevitore in OnAir SDR, sta usando questa radio. Ne può usare uno solo alla volta.
+Close the other program (another SDR program, a second OnAir SDR, a command line tool).	Chiudi l'altro programma (un altro programma SDR, un secondo OnAir SDR, uno strumento da riga di comando).
 Unplug the radio, plug it in again and press the refresh button next to the radio list.	Scollega la radio, ricollegala e premi il pulsante di aggiornamento accanto all'elenco delle radio.
 This account may not use the radio	Questo account non può usare la radio
 The radio is plugged in, but the system does not let your account open it.	La radio è collegata, ma il sistema non permette al tuo account di aprirla.
 If it still fails, close other SDR programs.	Se continua a non funzionare, chiudi gli altri programmi SDR.
 The radio has the wrong driver	La radio ha il driver sbagliato
-The system gave the radio a driver OnAir cannot use.	Il sistema ha assegnato alla radio un driver che OnAir non può usare.
+The system gave the radio a driver OnAir SDR cannot use.	Il sistema ha assegnato alla radio un driver che OnAir SDR non può usare.
 Close other SDR programs that may have taken the radio.	Chiudi gli altri programmi SDR che potrebbero averla occupata.
 Plug the radio in on USB 3 for an RX888 MkII.	Per una RX888 MkII collega la radio a una porta USB 3.
 Install WinUSB with Zadig (zadig.akeo.ie) for 04B4:00F3 and 04B4:00F1, then unplug and replug.	Installa WinUSB con Zadig (zadig.akeo.ie) per 04B4:00F3 e 04B4:00F1, poi scollega e ricollega.
@@ -7681,7 +7681,7 @@ This computer	Questo computer
 Green: OK. Amber: works, below the recommended. Red: below the minimum.	Verde: OK. Giallo: funziona, sotto il consigliato. Rosso: sotto il minimo.
 Trying the encoders of this computer...	Prova degli encoder di questo computer...
 work on this computer	funziona su questo computer
-A red cross on an optional line is not a problem: OnAir uses another encoder, or the add-on is only for some countries.	Una croce rossa su una voce facoltativa non è un problema: OnAir usa un altro encoder, oppure il componente aggiuntivo serve solo in alcuni paesi.
+A red cross on an optional line is not a problem: OnAir SDR uses another encoder, or the add-on is only for some countries.	Una croce rossa su una voce facoltativa non è un problema: OnAir SDR usa un altro encoder, oppure il componente aggiuntivo serve solo in alcuni paesi.
 Media	Media
 FFmpeg name	Nome FFmpeg
 works	funziona
@@ -7693,7 +7693,7 @@ A driver library is only needed for its own radio. A radio with a red cross is p
 Driver or radio	Driver o radio
 ready	pronta
 cannot be opened	non apribile
-No radio OnAir knows is plugged in.	Nessuna radio nota a OnAir è collegata.
+No radio OnAir SDR knows is plugged in.	Nessuna radio nota a OnAir SDR è collegata.
 Hardware	Hardware
 Copy to clipboard	Copia negli appunti
 Copies everything on this page as text, for a bug report or a forum post	Copia tutto il contenuto di questa pagina come testo, per una segnalazione di bug o un messaggio nel forum
@@ -8087,10 +8087,10 @@ Firmware found.	Firmware trovato.
 Needs Icom firmware, see ?	Richiede il firmware Icom, vedi ?
 Import Icom firmware...	Importa firmware Icom...
 Firmware stored in 	Firmware salvato in
-Choose IC-R8600_usb_iq.spt (or spt_seq.json). OnAir converts it, checks its SHA-256 and keeps a copy in your OnAir folder.	Scegli IC-R8600_usb_iq.spt (o spt_seq.json). OnAir lo converte, ne verifica lo SHA-256 e conserva una copia nella tua cartella OnAir.
+Choose IC-R8600_usb_iq.spt (or spt_seq.json). OnAir SDR converts it, checks its SHA-256 and keeps a copy in your OnAir SDR folder.	Scegli IC-R8600_usb_iq.spt (o spt_seq.json). OnAir SDR lo converte, ne verifica lo SHA-256 e conserva una copia nella tua cartella OnAir SDR.
 Icom IC-R8600 (I/Q)	Icom IC-R8600 (I/Q)
 Where to get it	Dove trovarlo
-What OnAir does	Cosa fa OnAir
+What OnAir SDR does	Cosa fa OnAir SDR
 Windows, Linux	Windows, Linux
 Driver written from the work of Topol (in collaboration with AI, MIT) and Pieter Ibelings (ic-r8600-usb-iq, MIT).	Driver scritto a partire dal lavoro di Topol (in collaborazione con AI, MIT) e Pieter Ibelings (ic-r8600-usb-iq, MIT).
 Loading driver settings...	Caricamento delle impostazioni del driver...
@@ -8110,7 +8110,7 @@ Connect the antenna to the port the radio labels for receive, and tighten the co
 Does the spectrum show signal when you tune to a station you know is on the air?	Lo spettro mostra un segnale quando sintonizzi una stazione che sai essere in onda?
 Check the frequency and the band for the mode, then raise the gain a little. Make sure the sample rate is Auto.	Controlla la frequenza e la banda per la modalità, poi alza un po' il guadagno. Assicurati che la frequenza di campionamento sia Automatica.
 Does the radio accept the sample rate the mode needs?	La radio accetta la frequenza di campionamento richiesta dalla modalità?
-Set the sample rate to Auto. A radio cannot run at every rate, so OnAir then picks the nearest rate the radio offers.	Imposta la frequenza di campionamento su Automatica. Una radio non può funzionare a ogni frequenza, quindi OnAir sceglie la più vicina offerta dalla radio.
+Set the sample rate to Auto. A radio cannot run at every rate, so OnAir SDR then picks the nearest rate the radio offers.	Imposta la frequenza di campionamento su Automatica. Una radio non può funzionare a ogni frequenza, quindi OnAir SDR sceglie la più vicina offerta dalla radio.
 Do you hear sound when Listen is on?	Senti l'audio quando Ascolta è attivo?
 Turn Listen on, raise the volume, and choose the output device in the audio output popup.	Attiva Ascolta, alza il volume e scegli il dispositivo di uscita nel menu dell'uscita audio.
 Answer what you can. Each No shows one thing to try.	Rispondi a ciò che puoi. Ogni No indica una cosa da provare.
@@ -8143,7 +8143,7 @@ El max	El max
 Park azimuth	Azimut di parcheggio
 Park elevation	Elevazione di parcheggio
 Calibrate with a geostationary satellite	Calibra con un satellite geostazionario
-Peak the dish on a DVB-S signal from the satellite (signal meter or OnAir lock). Leave the rotator as it is — even if it reads 0° when you are not on north. OnAir compares the true sky direction to the mechanical reading and stores the offset.	Punta la parabola sul segnale DVB-S del satellite (misuratore di segnale o aggancio di OnAir). Lascia il rotore com'è, anche se legge 0° quando non sei a nord. OnAir confronta la direzione reale del cielo con la lettura meccanica e salva lo scostamento.
+Peak the dish on a DVB-S signal from the satellite (signal meter or OnAir SDR lock). Leave the rotator as it is — even if it reads 0° when you are not on north. OnAir SDR compares the true sky direction to the mechanical reading and stores the offset.	Punta la parabola sul segnale DVB-S del satellite (misuratore di segnale o aggancio di OnAir SDR). Lascia il rotore com'è, anche se legge 0° quando non sei a nord. OnAir SDR confronta la direzione reale del cielo con la lettura meccanica e salva lo scostamento.
 Set the receiver position in ADS-B or View > Map first.	Imposta prima la posizione del ricevitore in ADS-B o in Visualizza > Mappa.
 No catalogued GEO slots above 5° elevation from here.	Nessuna posizione GEO catalogata sopra 5° di elevazione da qui.
 Calibrate azimuth from peaked satellite	Calibra l'azimut dal satellite puntato
@@ -8187,8 +8187,8 @@ no list yet: press Refresh	nessun elenco ancora: premi Aggiorna
 Alive only	Solo attivi
 receiver position not set: passes are for a placeholder	posizione del ricevitore non impostata: i passaggi sono calcolati per una posizione provvisoria
 Next pass	Prossimo passaggio
-Sets the frequency and opens the OnAir mode that fits this mode	Imposta la frequenza e apre la modalità OnAir adatta a questa modalità
-Sets the frequency (OnAir has no decoder for this mode)	Imposta la frequenza (OnAir non ha un decodificatore per questa modalità)
+Sets the frequency and opens the OnAir SDR mode that fits this mode	Imposta la frequenza e apre la modalità OnAir SDR adatta a questa modalità
+Sets the frequency (OnAir SDR has no decoder for this mode)	Imposta la frequenza (OnAir SDR non ha un decodificatore per questa modalità)
 Press Refresh to download the list	Premi Aggiorna per scaricare l'elenco
 analysing	analisi in corso
 reading the recording	lettura della registrazione
@@ -8338,7 +8338,7 @@ Any radio	Qualsiasi radio
 Connected to	Collegata a
 Closed captions (CC)	Sottotitoli (CC)
 LAN swarm	Sciame LAN
-Finds other OnAir programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached.	Trova gli altri programmi OnAir su questa rete locale ed elenca cosa stanno facendo. Disattivato finché non lo accendi. Resta su questa rete (non va nulla su internet) e non invia IQ né audio. Controllare un altro nodo richiede un accoppiamento una tantum; trasmissione e tasti vocali non sono mai raggiungibili.
+Finds other OnAir SDR programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached.	Trova gli altri programmi OnAir SDR su questa rete locale ed elenca cosa stanno facendo. Disattivato finché non lo accendi. Resta su questa rete (non va nulla su internet) e non invia IQ né audio. Controllare un altro nodo richiede un accoppiamento una tantum; trasmissione e tasti vocali non sono mai raggiungibili.
 Join the swarm...	Unisciti allo sciame...
 This is exactly what will be announced every 5 seconds:	Questo è esattamente ciò che verrà annunciato ogni 5 secondi:
 Switch on	Accendi
@@ -8382,7 +8382,7 @@ Brings in the frequencies of a US county (with your own RadioReference account) 
 Fetching...	Fetching...
 Get the county's frequencies	Get the county's frequencies
 Load CSV...	Load CSV...
-Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.	Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.
+Needs your own RadioReference premium account and your own application key from RadioReference. OnAir SDR does not include a key. They stay in OnAir SDR's settings on this computer and are sent only to RadioReference.	Needs your own RadioReference premium account and your own application key from RadioReference. OnAir SDR does not include a key. They stay in OnAir SDR's settings on this computer and are sent only to RadioReference.
 No frequencies found in that file.	No frequencies found in that file.
 Nothing found for that ZIP code.	Nothing found for that ZIP code.
 RadioReference...	RadioReference...

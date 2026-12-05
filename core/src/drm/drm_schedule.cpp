@@ -227,7 +227,7 @@ bool parsePage(const std::string& html, Schedule& out, std::string& err) {
     out = Schedule();
     parseJsonPart(html, out);
     parseMediumWave(html, out);
-    if (out.items.empty()) { DIAG(497861, "The DRM Association broadcast schedule page holds no entries OnAir can read (its layout may have changed), so the schedule list stays empty."); err = "the page has no schedule OnAir can read (its layout may have changed)"; return false; }
+    if (out.items.empty()) { DIAG(497861, "The DRM Association broadcast schedule page holds no entries OnAir SDR can read (its layout may have changed), so the schedule list stays empty."); err = "the page has no schedule OnAir SDR can read (its layout may have changed)"; return false; }
     return true;
 }
 

@@ -6,7 +6,7 @@ triplexer, **no notch filters**, same built-in HF upconverter (28.8 MHz LO) as t
 180 mA). No direct sampling is needed (it gives nothing). It needs the RTL-SDR Blog librtlsdr (V1.4.0 DLL or newer); older libraries give no
 signal.
 
-What OnAir does: lists it as "RTL-SDR Blog V4 Lite", treats it like a V4 (HF from 0.5 MHz through the library's upconverter, direct sampling
+What OnAir SDR does: lists it as "RTL-SDR Blog V4 Lite", treats it like a V4 (HF from 0.5 MHz through the library's upconverter, direct sampling
 never asked for), normal RTL-SDR sample rates and gain table, bias tee through `rtlsdr_set_bias_tee`. No notch controls are shown.
 Tested with the stub driver only, not with a real V4L.
 

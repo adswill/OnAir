@@ -1,4 +1,4 @@
-# OnAir branding
+# OnAir SDR branding
 
 OnAir name and logo © 2026 Kristijonas Adomaitis. All rights reserved; the logo is not covered by the GPL licence of the source code.
 

@@ -40,7 +40,7 @@ struct GenConfig {
     double intervalSec = 0.02;
     uint8_t advA[6] = {0x11, 0x22, 0x33, 0x44, 0x55, 0xC6};
     uint32_t broadcastId = 0x0A1B2C;
-    std::string name = "OnAir Auracast";
+    std::string name = "OnAir SDR Auracast";
     bool publicAnn = true; int features = 0x06;   // standard + high quality, not encrypted
     int sid = 3, did = 0x123;
     uint32_t syncAa = 0x50655F2A, syncCrcInit = 0x1234AB;

@@ -7,7 +7,7 @@
 Before a release, a full run that found five failures used to mean: fix them, then another full run of hours, which found two more. The
 gather jobs of ci.yml call this on the shards' ctest logs and print the failures with a quick.yml command that rebuilds and reruns only
 those tests (one job, minutes). Run the full scope again only once that passes.
-  tools/ci_failed.py --logs DIR --os linux|macos|windows --ref BRANCH [--repo adswill/OnAir]
+  tools/ci_failed.py --logs DIR --os linux|macos|windows --ref BRANCH [--repo adswill/OnAir-SDR]
 """
 import argparse, glob, os, re
 
@@ -18,7 +18,7 @@ def main():
     ap.add_argument("--logs", required=True, help="directory with the downloaded shard artifacts (ctest-*.log anywhere below)")
     ap.add_argument("--os", required=True)
     ap.add_argument("--ref", required=True)
-    ap.add_argument("--repo", default="adswill/OnAir")
+    ap.add_argument("--repo", default="adswill/OnAir-SDR")
     a = ap.parse_args()
     failed = {}
     for f in glob.glob(os.path.join(a.logs, "**", "ctest-*.log"), recursive=True):

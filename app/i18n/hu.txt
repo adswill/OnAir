@@ -61,7 +61,7 @@ Text	Szöveg
 The capture rate of the sound card. The engine runs at this rate; there is no radio to tune.	A hangkártya rögzítési sebessége. A motor ezen a sebességen fut; nincs hangolható rádió.
 The microphone starts only when you press START TRANSMITTING.	A mikrofon csak akkor indul, amikor megnyomod az ADÁS INDÍTÁSA gombot.
 this mode has no transmit generator	ennek az üzemmódnak nincs adásgenerátora
-This vocoder cannot encode: OnAir loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.	Ez a vokóder nem tud kódolni: az OnAir az mbelib-et csak dekódolásra tölti be (AMBE/IMBE). A cél azonosító / talkgroup / színkód így is kimegy; a hangbitek a tesztminta. Helyette egy 1 kHz-es hang, csend vagy WAV/MP3 küldhető analóg NFM-ként.
+This vocoder cannot encode: OnAir SDR loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.	Ez a vokóder nem tud kódolni: az OnAir SDR az mbelib-et csak dekódolásra tölti be (AMBE/IMBE). A cél azonosító / talkgroup / színkód így is kimegy; a hangbitek a tesztminta. Helyette egy 1 kHz-es hang, csend vagy WAV/MP3 küldhető analóg NFM-ként.
 To	To
 USB audio	USB hang
 View	Nézet
@@ -150,7 +150,7 @@ Instrument palette	Műszer színséma
 Mono palette	Mono színséma
 Show in Discord	Megjelenítés a Discordon
 Show the frequency	A frekvencia megjelenítése
-Shows on your Discord profile that you are using OnAir, the mode and the frequency. Needs the Discord desktop app running.	Megjeleníti a Discord-profilodon, hogy az OnAir-t használod, az üzemmódot és a frekvenciát. A Discord asztali alkalmazásnak futnia kell.
+Shows on your Discord profile that you are using OnAir SDR, the mode and the frequency. Needs the Discord desktop app running.	Megjeleníti a Discord-profilodon, hogy az OnAir-t használod, az üzemmódot és a frekvenciát. A Discord asztali alkalmazásnak futnia kell.
 Discord application ID not set in this build	A Discord alkalmazásazonosító nincs beállítva ebben a kiadásban
 Passes	Átvonulások
 Data feeds...	Adatforrások...
@@ -206,7 +206,7 @@ no stations yet: run the scan	még nincs állomás: indítsd el a keresést
 no saved channels yet: run the scan	még nincsenek mentett csatornák: indítsd el a keresést
 Hz	Hz
 Frequency in MHz (%.3f to %.3f)	Frekvencia MHz-ben (%.3f – %.3f)
-OnAir crashed	Az OnAir összeomlott
+OnAir SDR crashed	Az OnAir SDR összeomlott
 no picture - press Esc	nincs kép - nyomd meg az Esc-et
 no picture	nincs kép
 Video	Videó
@@ -496,7 +496,7 @@ Import CSV...	CSV importálása...
 Export CSV...	CSV exportálása...
 Columns: frequency_mhz, mode, name, dwell_s, lockout, priority.\nmode is a mode id: fm, dab, airband, dmr, pocsag, ft8 ...	Oszlopok: frequency_mhz, mode, name, dwell_s, lockout, priority.\nA mode egy üzemmód-azonosító: fm, dab, airband, dmr, pocsag, ft8 ...
 imported %d entries%s	%d bejegyzés importálva%s
- (some with a mode OnAir does not know)	 (némelyik olyan üzemmóddal, amelyet az OnAir nem ismer)
+ (some with a mode OnAir SDR does not know)	 (némelyik olyan üzemmóddal, amelyet az OnAir SDR nem ismer)
 exported	exportálva
 could not write	nem sikerült írni
 start MHz	kezdő MHz
@@ -556,10 +556,10 @@ Skip this version	Ennek a verziónak a kihagyása
 Release page	Kiadási oldal
 Download page	Letöltési oldal
 Checking and preparing the new version…	Az új verzió ellenőrzése és előkészítése…
-Downloaded and checked. It is installed when you close OnAir.	Letöltve és ellenőrizve. Az OnAir bezárásakor települ.
+Downloaded and checked. It is installed when you close OnAir SDR.	Letöltve és ellenőrizve. Az OnAir SDR bezárásakor települ.
 Restart now and update	Újraindítás és frissítés most
 Windows asks for permission to run the installer.	A Windows engedélyt kér a telepítő futtatásához.
-This copy of OnAir cannot replace itself.	Ez az OnAir-példány nem tudja lecserélni önmagát.
+This copy of OnAir SDR cannot replace itself.	Ez az OnAir-példány nem tudja lecserélni önmagát.
 The update to v%s did not install (setup exit code %d).	A v%s verzióra frissítés nem települt (telepítő kilépési kódja: %d).
 Only github.com is contacted. Downloads are checked against the SHA-256 GitHub lists for the file.	Csak a github.com-mal létesít kapcsolatot. A letöltéseket a GitHub által a fájlhoz megadott SHA-256 ellenőrzi.
 checking…	ellenőrzés…
@@ -604,7 +604,7 @@ Another program is using the HackRF	Egy másik program használja a HackRF-et
 Australia and New Zealand	Ausztrália és Új-Zéland
 Average	Átlag
 CPU load now: %.0f%% (100%% = one core)	Jelenlegi CPU-terhelés: %.0f%% (100%% = egy mag)
-Calls and data are shown, but the voice is silent until you install the codec yourself. OnAir does not ship it (patents).	A hívások és az adatok megjelennek, de a hang némán marad, amíg Ön nem telepíti a kodeket. Az OnAir nem tartalmazza (szabadalmak).
+Calls and data are shown, but the voice is silent until you install the codec yourself. OnAir SDR does not ship it (patents).	A hívások és az adatok megjelennek, de a hang némán marad, amíg Ön nem telepíti a kodeket. Az OnAir SDR nem tartalmazza (szabadalmak).
 Cancel	Mégse
 Carrier MHz	Vivő MHz
 Channel MHz	Csatorna MHz
@@ -620,7 +620,7 @@ Choose a frequency inside the range shown in the message.	Válasszon az üzenetb
 Choose the file again.	Válassza ki újra a fájlt.
 Close other programs that use the radio.	Zárja be a rádiót használó többi programot.
 Close programs that hold the sound device exclusively.	Zárja be azokat a programokat, amelyek kizárólagosan használják a hangeszközt.
-Close the other program (a second OnAir, SDR software, hackrf_info).	Zárja be a másik programot (egy második OnAir, SDR-szoftver, hackrf_info).
+Close the other program (a second OnAir SDR, SDR software, hackrf_info).	Zárja be a másik programot (egy második OnAir SDR, SDR-szoftver, hackrf_info).
 Close this receiver: it stops and lets go of its radio	A vevő bezárása: leáll és elengedi a rádióját
 Colour map	Színskála
 Converter (up-converter / LNB)	Konverter (felfelé konverter / LNB)
@@ -642,7 +642,7 @@ Files: audio and IQ	Fájlok: hang és IQ
 Fill under the line	Vonal alatti kitöltés
 Find "SDRplay API Service" and press Start (or Restart).	Keresse meg az „SDRplay API Service” szolgáltatást, és nyomja meg az Indítás (vagy Újraindítás) gombot.
 Fix the address of the network radio (host:port).	Javítsa ki a hálózati rádió címét (gép:port).
-Download OnAir again and unpack or install the whole package: the codec2 library belongs next to the program.	Töltse le újra az OnAirt, és csomagolja ki vagy telepítse a teljes csomagot: a codec2 könyvtár a program mellett van.
+Download OnAir SDR again and unpack or install the whole package: the codec2 library belongs next to the program.	Töltse le újra az OnAirt, és csomagolja ki vagy telepítse a teljes csomagot: a codec2 könyvtár a program mellett van.
 Follow the steps in the full instructions to install the codec.	A kodek telepítéséhez kövesse a teljes útmutató lépéseit.
 For an RSP, install the SDRplay API first (sdrplay.com).	RSP esetén először telepítse az SDRplay API-t (sdrplay.com).
 Found %s (%s)	Megtalálva: %s (%s)
@@ -655,13 +655,13 @@ How far the converter's oscillator runs fast (positive) or slow. The LO used is 
 How fast the max-hold line falls; 0: it stays until reset	Milyen gyorsan esik a csúcstartó vonal; 0: törlésig megmarad
 How to fix	A javítás módja
 Images	Képek
-Install OnAir's blacklist file (the .deb package does it), or run: sudo systemctl restart sdrplay	Telepítse az OnAir tiltólista-fájlját (a .deb csomag megteszi), vagy futtassa: sudo systemctl restart sdrplay
+Install OnAir SDR's blacklist file (the .deb package does it), or run: sudo systemctl restart sdrplay	Telepítse az OnAir SDR tiltólista-fájlját (a .deb csomag megteszi), vagy futtassa: sudo systemctl restart sdrplay
 Install the SDRplay API	SDRplay API telepítése
 Install the SDRplay API from sdrplay.com if you have not.	Ha még nem tette, telepítse az SDRplay API-t a sdrplay.com oldalról.
 Install the WinUSB driver once with Zadig (zadig.akeo.ie): choose the radio, then the driver WinUSB, then Install.	Telepítse egyszer a WinUSB illesztőprogramot a Zadiggal (zadig.akeo.ie): válassza ki a rádiót, majd a WinUSB illesztőt, végül a Telepítést.
 Install the udev rules (install-udev-rules.sh), then unplug and replug the radio.	Telepítse az udev-szabályokat (install-udev-rules.sh), majd húzza ki és dugja vissza a rádiót.
-Install the udev rules: run install-udev-rules.sh from the OnAir folder (the .deb does it).	Telepítse az udev-szabályokat: futtassa az install-udev-rules.sh fájlt az OnAir mappából (a .deb megteszi).
-Install the udev rules: run install-udev-rules.sh from the OnAir folder (the .deb package does it for you).	Telepítse az udev-szabályokat: futtassa az install-udev-rules.sh fájlt az OnAir mappából (a .deb csomag megteszi helyette).
+Install the udev rules: run install-udev-rules.sh from the OnAir SDR folder (the .deb does it).	Telepítse az udev-szabályokat: futtassa az install-udev-rules.sh fájlt az OnAir SDR mappából (a .deb megteszi).
+Install the udev rules: run install-udev-rules.sh from the OnAir SDR folder (the .deb package does it for you).	Telepítse az udev-szabályokat: futtassa az install-udev-rules.sh fájlt az OnAir SDR mappából (a .deb csomag megteszi helyette).
 Intensity (dB)	Intenzitás (dB)
 IoT, 2.4 GHz	IoT, 2,4 GHz
 IoT, sub-GHz	IoT, sub-GHz
@@ -693,13 +693,13 @@ No sound output	Nincs hangkimenet
 North America	Észak-Amerika
 Not a locator or coordinates	Nem lokátor és nem koordináták
 On Windows a HackRF needs its WinUSB driver once: install it with Zadig (zadig.akeo.ie).	Windowson a HackRF-hez egyszer kell a WinUSB illesztőprogram: telepítse a Zadiggal (zadig.akeo.ie).
-OnAir %s	OnAir %s
-OnAir cannot see a HackRF on the USB ports.	Az OnAir nem lát HackRF-et az USB-portokon.
-OnAir could not open the speakers, so there will be no sound.	Az OnAir nem tudta megnyitni a hangszórókat, ezért nem lesz hang.
-OnAir could not use the rtl_tcp server, or the connection dropped.	Az OnAir nem tudta használni az rtl_tcp szervert, vagy megszakadt a kapcsolat.
-OnAir found the SDRplay software, but its background service does not answer, so the RSP cannot be opened.	Az OnAir megtalálta az SDRplay szoftvert, de a háttérszolgáltatása nem válaszol, ezért az RSP nem nyitható meg.
-OnAir lists a radio when the computer sees it. You can still try everything with the synthetic signal or an IQ file.	Az OnAir akkor listáz egy rádiót, amikor a számítógép látja. A szintetikus jellel vagy egy IQ-fájllal így is kipróbálhat mindent.
-OnAir needs SDRplay API 3.07 or a newer 3.x.	Az OnAir-hez SDRplay API 3.07 vagy újabb 3.x szükséges.
+OnAir SDR %s	OnAir SDR %s
+OnAir SDR cannot see a HackRF on the USB ports.	Az OnAir SDR nem lát HackRF-et az USB-portokon.
+OnAir SDR could not open the speakers, so there will be no sound.	Az OnAir SDR nem tudta megnyitni a hangszórókat, ezért nem lesz hang.
+OnAir SDR could not use the rtl_tcp server, or the connection dropped.	Az OnAir SDR nem tudta használni az rtl_tcp szervert, vagy megszakadt a kapcsolat.
+OnAir SDR found the SDRplay software, but its background service does not answer, so the RSP cannot be opened.	Az OnAir SDR megtalálta az SDRplay szoftvert, de a háttérszolgáltatása nem válaszol, ezért az RSP nem nyitható meg.
+OnAir SDR lists a radio when the computer sees it. You can still try everything with the synthetic signal or an IQ file.	Az OnAir SDR akkor listáz egy rádiót, amikor a számítógép látja. A szintetikus jellel vagy egy IQ-fájllal így is kipróbálhat mindent.
+OnAir SDR needs SDRplay API 3.07 or a newer 3.x.	Az OnAir-hez SDRplay API 3.07 vagy újabb 3.x szükséges.
 Only one program can use an rtl_tcp server at a time: close any other client.	Egyszerre csak egy program használhat egy rtl_tcp szervert: zárja be a többi klienst.
 Only one program can use the radio at a time.	Egyszerre csak egy program használhatja a rádiót.
 Only one receiver plays its sound at a time: click to hear this one	Egyszerre csak egy vevő játssza a hangját: kattintson, hogy ezt hallja
@@ -711,7 +711,7 @@ Open firmware page	Firmware-oldal megnyitása
 Open the SDRplay API page	Az SDRplay API oldalának megnyitása
 Open the device list	Eszközlista megnyitása
 Or choose another radio from the list.	Vagy válasszon másik rádiót a listából.
-Or install OnAir's blacklist file (the .deb package does it).	Vagy telepítse az OnAir tiltólista-fájlját (a .deb csomag megteszi).
+Or install OnAir SDR's blacklist file (the .deb package does it).	Vagy telepítse az OnAir SDR tiltólista-fájlját (a .deb csomag megteszi).
 Or set the UHD_IMAGES_DIR variable to the folder with the images.	Vagy állítsa az UHD_IMAGES_DIR változót a képfájlokat tartalmazó mappára.
 Own accent colour	Saját kiemelőszín
 PSK Reporter	PSK Reporter
@@ -724,7 +724,7 @@ Plug the radio in, directly or through a powered hub.	Csatlakoztassa a rádiót 
 Press "Look again" in the ? help next to the sound.	Nyomja meg a „Keresés újra” gombot a hang melletti ? súgóban.
 Press the refresh button next to the radio list.	Nyomja meg a rádiólista melletti frissítés gombot.
 Press the refresh button next to the source.	Nyomja meg a forrás melletti frissítés gombot.
-Put the library in the OnAir codecs folder (button below).	Tegye a könyvtárat az OnAir kodekmappájába (lenti gomb).
+Put the library in the OnAir SDR codecs folder (button below).	Tegye a könyvtárat az OnAir SDR kodekmappájába (lenti gomb).
 Put the panels back to their automatic sizes (drag the bars between panels to resize them)	A panelek visszaállítása az automatikus méretre (a panelek közti sávok húzásával méretezhetők át)
 Radar chirps, HF	Radar-chirpek, HF
 Radio settings (%d changed)###radioset	Rádiobeállítások (%d módosítva)###radioset
@@ -734,8 +734,8 @@ Reduce CPU when hidden	CPU-terhelés csökkentése rejtett állapotban
 Remote driver	Távoli illesztő
 Reset	Visszaállítás
 Reset layout	Elrendezés visszaállítása
-Restart OnAir (the installer starts SDRplay's background service).	Indítsa újra az OnAir-t (a telepítő elindítja az SDRplay háttérszolgáltatását).
-Restart OnAir.	Indítsa újra az OnAir-t.
+Restart OnAir SDR (the installer starts SDRplay's background service).	Indítsa újra az OnAir-t (a telepítő elindítja az SDRplay háttérszolgáltatását).
+Restart OnAir SDR.	Indítsa újra az OnAir-t.
 Restart the Mac, or run in Terminal: sudo launchctl kickstart -k system/com.sdrplay.service	Indítsa újra a Mac-et, vagy futtassa a Terminálban: sudo launchctl kickstart -k system/com.sdrplay.service
 Right-click the speaker icon, open Sound settings and pick an output device.	Kattintson jobb gombbal a hangszóró ikonra, nyissa meg a hangbeállításokat, és válasszon kimeneti eszközt.
 Run in a terminal: sudo systemctl restart sdrplay	Futtassa terminálban: sudo systemctl restart sdrplay
@@ -779,7 +779,7 @@ The USRP software is installed, but the firmware images it loads are missing.	Az
 The address of the network radio must look like host:port, for example 192.168.1.20:1234.	A hálózati rádió címe gép:port alakú legyen, például 192.168.1.20:1234.
 The file could not be opened	A fájl nem nyitható meg
 The firmware inside the HackRF is older than the software talking to it.	A HackRF firmware régebbi, mint a vele kommunikáló szoftver.
-OnAir still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	Az OnAir ennek ellenére elkéri a rádiótól, de a rádió vagy az illesztőprogramja nem biztos, hogy eléri ezt a frekvenciát, vagy a jel gyenge lehet, illetve hiányozhat.
+OnAir SDR still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	Az OnAir SDR ennek ellenére elkéri a rádiótól, de a rádió vagy az illesztőprogramja nem biztos, hogy eléri ezt a frekvenciát, vagy a jel gyenge lehet, illetve hiányozhat.
 The most receivers are open	A legtöbb vevő nyitva van
 The network radio (rtl_tcp) does not answer	A hálózati rádió (rtl_tcp) nem válaszol
 The picture holds the last %.0f s.	A kép az utolsó %.0f másodpercet tartalmazza.
@@ -793,7 +793,7 @@ The radio's USB connection failed	A rádió USB-kapcsolata megszakadt
 The recording file is missing, moved or not readable.	A felvételfájl hiányzik, át lett helyezve vagy nem olvasható.
 The rtl_tcp address is not valid	Az rtl_tcp cím érvénytelen
 The server has no radio	A kiszolgálón nincs rádió
-The text and data are shown, but speech needs the codec2 library. It comes with OnAir, so this copy is probably incomplete.	A szöveg és az adatok megjelennek, de a beszédhez a codec2 könyvtár kell. Az OnAirhez tartozik, ezért ez a példány valószínűleg hiányos.
+The text and data are shown, but speech needs the codec2 library. It comes with OnAir SDR, so this copy is probably incomplete.	A szöveg és az adatok megjelennek, de a beszédhez a codec2 könyvtár kell. Az OnAirhez tartozik, ezért ez a példány valószínűleg hiányos.
 The voice codec (mbelib) is not installed	A hangkodek (mbelib) nincs telepítve
 This frequency is not reachable through the converter.	Ez a frekvencia nem érhető el a konverteren keresztül.
 This is a Linux problem. On this system, unplug the radio, plug it in again and press the refresh button.	Ez Linux-probléma. Ezen a rendszeren húzza ki a rádiót, dugja vissza, majd nyomja meg a frissítés gombot.
@@ -877,17 +877,17 @@ WSJT, 14.100 MHz	WSJT, 14.100 MHz
 %s, %llu spots sent in %llu packets, %llu duplicates skipped	%s, %llu spot elküldve %llu csomagban, %llu duplikátum kihagyva
 offset %+.3f %+.3f	eltolás %+.3f %+.3f
 sigma %.3f per axis (%.0f%% of the half-distance to a neighbour)	sigma %.3f tengelyenként (a szomszédig mért fél távolság %.0f%%-a)
-A second OnAir (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. Without 'allow remote control' the clients cannot change the frequency or gain.	Egy második OnAir (Hálózati rádió hozzáadása, rtl_tcp), SDR# vagy SDR++ csatlakozik ennek a számítógépnek a címéhez és a porthoz. A minták 8 bites IQ-ként, a rádió működési sebességével kerülnek elküldésre. „Távvezérlés engedélyezése” nélkül a kliensek nem tudják módosítani a frekvenciát vagy az erősítést.
-Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir'. Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'.	A dekódolt FT8, FT4, FT2, WSPR, JS8Call, PSK31 és CW állomásokat elküldi a pskreporter.info oldalnak, így megjelennek annak nyilvános térképén és statisztikáin. Egy jelentés tartalma: a feladó hívójele, frekvencia, SNR, üzemmód, a lokátora, ha az üzenet tartalmaz ilyet, és mikor hallották; valamint a saját hívójeled, lokátorod, antennaszöveged és az „OnAir”. A jelentések csoportosan, 5 percenként kerülnek elküldésre; ugyanaz az állomás ugyanazon a sávon 10 percenként egyszer kerül elküldésre. Addig semmi sem kerül elküldésre, amíg be nem jelölöd a négyzetet. A spotok nyilvánosak: használd a saját érvényes amatőrrádiós hívójeled. A CW és a PSK31 csak akkor kerül jelentésre, ha a szöveg tartalmazza: „DE hívójel”.
+A second OnAir SDR (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. Without 'allow remote control' the clients cannot change the frequency or gain.	Egy második OnAir SDR (Hálózati rádió hozzáadása, rtl_tcp), SDR# vagy SDR++ csatlakozik ennek a számítógépnek a címéhez és a porthoz. A minták 8 bites IQ-ként, a rádió működési sebességével kerülnek elküldésre. „Távvezérlés engedélyezése” nélkül a kliensek nem tudják módosítani a frekvenciát vagy az erősítést.
+Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir SDR'. Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'.	A dekódolt FT8, FT4, FT2, WSPR, JS8Call, PSK31 és CW állomásokat elküldi a pskreporter.info oldalnak, így megjelennek annak nyilvános térképén és statisztikáin. Egy jelentés tartalma: a feladó hívójele, frekvencia, SNR, üzemmód, a lokátora, ha az üzenet tartalmaz ilyet, és mikor hallották; valamint a saját hívójeled, lokátorod, antennaszöveged és az „OnAir SDR”. A jelentések csoportosan, 5 percenként kerülnek elküldésre; ugyanaz az állomás ugyanazon a sávon 10 percenként egyszer kerül elküldésre. Addig semmi sem kerül elküldésre, amíg be nem jelölöd a négyzetet. A spotok nyilvánosak: használd a saját érvényes amatőrrádiós hívójeled. A CW és a PSK31 csak akkor kerül jelentésre, ha a szöveg tartalmazza: „DE hívójel”.
 BW	BW
 CH	CH
 Channel scan	Csatornakeresés
 FM	FM
 # RX888 MkII
 The RX888 needs its firmware file	Az RX888-nak szüksége van a firmware-fájljára
-The RX888 MkII has no program of its own in its USB chip: OnAir loads SDDC_FX3.img into RAM when the radio is in boot-loader mode (nothing is flashed to the radio). Official OnAir packages include this file; a copy built by hand may not.	Az RX888 MkII USB-chipjében nincs saját program: az OnAir a boot-loader módban SDDC_FX3.img-et tölt a RAM-ba (semmit nem ír a rádióba). A hivatalos OnAir csomagok tartalmazzák; egy kézzel épített másolatban lehet, hogy nincs benne.
+The RX888 MkII has no program of its own in its USB chip: OnAir SDR loads SDDC_FX3.img into RAM when the radio is in boot-loader mode (nothing is flashed to the radio). Official OnAir SDR packages include this file; a copy built by hand may not.	Az RX888 MkII USB-chipjében nincs saját program: az OnAir SDR a boot-loader módban SDDC_FX3.img-et tölt a RAM-ba (semmit nem ír a rádióba). A hivatalos OnAir SDR csomagok tartalmazzák; egy kézzel épített másolatban lehet, hogy nincs benne.
 Download SDDC_FX3.img from the Releases page of the SDDC_Driver project (button below).	Töltse le az SDDC_FX3.img fájlt az SDDC_Driver projekt Releases oldaláról (lenti gomb).
-Put the file in OnAir's codecs folder (button below).	Tegye a fájlt az OnAir kodekmappájába (lenti gomb).
+Put the file in OnAir SDR's codecs folder (button below).	Tegye a fájlt az OnAir SDR kodekmappájába (lenti gomb).
 The RX888 is on a USB 2 port	Az RX888 USB 2 porton van
 The RX888 MkII sends up to 256 MB per second. It needs a USB 3 (SuperSpeed) port and a USB 3 cable; on a USB 2 port it cannot stream.	Az RX888 MkII másodpercenként akár 256 MB-ot küld. USB 3 (SuperSpeed) portra és USB 3 kábelre van szüksége; USB 2 porton nem tud streamelni.
 Plug the radio into a USB 3 port directly on the computer, not through a USB 2 hub.	Dugja a rádiót közvetlenül a számítógép egyik USB 3 portjába, ne USB 2 elosztón keresztül.
@@ -930,9 +930,9 @@ Frequency (MHz)	Frekvencia (MHz)
 +14 dB amplifier	+14 dB-es erősítő
 Repeat until stopped	Ismétlés leállításig
 seconds	másodperc
-This radio has no transmit driver in OnAir.	Ennek a rádiónak nincs adó-illesztőprogramja az OnAirben.
+This radio has no transmit driver in OnAir SDR.	Ennek a rádiónak nincs adó-illesztőprogramja az OnAirben.
 Before you transmit	Adás előtt
-Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others (including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. OnAir does not limit the frequency or the power: the radio's own limits are the only ones.	Az adáshoz az Ön tartózkodási helyén engedély vagy licenc kell. Ön felel azért, amit kibocsát, és azért, hogy ne zavarjon másokat (azokat a szolgáltatásokat is beleértve, amelyekre az emberek a biztonságukért támaszkodnak). Indítás előtt csatlakoztasson a rádióhoz antennát, csillapítót vagy műterhelést. Az OnAir nem korlátozza sem a frekvenciát, sem a teljesítményt: csak maga a rádió korlátai érvényesek.
+Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others (including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. OnAir SDR does not limit the frequency or the power: the radio's own limits are the only ones.	Az adáshoz az Ön tartózkodási helyén engedély vagy licenc kell. Ön felel azért, amit kibocsát, és azért, hogy ne zavarjon másokat (azokat a szolgáltatásokat is beleértve, amelyekre az emberek a biztonságukért támaszkodnak). Indítás előtt csatlakoztasson a rádióhoz antennát, csillapítót vagy műterhelést. Az OnAir SDR nem korlátozza sem a frekvenciát, sem a teljesítményt: csak maga a rádió korlátai érvényesek.
 I understand	Megértettem
 TX VGA 0 to 47 dB; the +14 dB amplifier has its own switch	TX VGA 0-tól 47 dB-ig; a +14 dB-es erősítőnek saját kapcsolója van
 the AD9361's TX attenuation shown as a gain: -89.75 dB (least power) to 0 dB (most)	az AD9361 TX csillapítása erősítésként megjelenítve: -89,75 dB (legkisebb teljesítmény) és 0 dB (legnagyobb) között
@@ -950,7 +950,7 @@ Bluetooth LE advertisements, JSON (UDP)	Bluetooth LE hirdetések, JSON (UDP)
 LoRa / LoRaWAN / Meshtastic, JSON (UDP)	LoRa / LoRaWAN / Meshtastic, JSON (UDP)
 JSON lines (one object a line) unless GNSS, which is NMEA. Off until you turn a feed on. Only modes that already have structured messages are sent.	JSON-sorok (egy objektum soronként), kivéve a GNSS-t, az NMEA. Ki van kapcsolva, amíg be nem kapcsol egy adatfolyamot. Csak a már strukturált üzenetekkel rendelkező módok mennek.
 Support	Támogatás
-Support OnAir on Ko-fi	Az OnAir támogatása a Ko-fi-n
+Support OnAir SDR on Ko-fi	Az OnAir SDR támogatása a Ko-fi-n
 Documentation	Dokumentáció
 Troubleshooting	Hibaelhárítás
 Website	Weboldal
@@ -982,14 +982,14 @@ Bright numbers: preferred scanning channels (PSC), where FILS discovery is sent.
 start the receiver to see the channels	indítsd el a vevőt a csatornák megtekintéséhez
 # map server start-up question
 Keep sending positions	Pozíciók küldésének folytatása
-OnAir asks this question at every start. "No, do not ask again" stops it until OnAir is updated.	Az OnAir minden indításkor feltészi ezt a kérdést. A „Nem, ne kérdezz többet” az OnAir következő frissítéséig leállítja.
-Nothing is sent in this session. OnAir asks again the next time it starts.	Ebben a munkamenetben semmi sem kerül elküldésre. Az OnAir a következő indításkor újra rákérdez.
-Nothing is sent and this question is not shown again until OnAir is updated. You can still turn it on later in the Server menu.	Semmi sem kerül elküldésre, és a kérdés az OnAir következő frissítéséig nem jelenik meg. A Szerver menüben később is bekapcsolható.
+OnAir SDR asks this question at every start. "No, do not ask again" stops it until OnAir SDR is updated.	Az OnAir SDR minden indításkor feltészi ezt a kérdést. A „Nem, ne kérdezz többet” az OnAir SDR következő frissítéséig leállítja.
+Nothing is sent in this session. OnAir SDR asks again the next time it starts.	Ebben a munkamenetben semmi sem kerül elküldésre. Az OnAir SDR a következő indításkor újra rákérdez.
+Nothing is sent and this question is not shown again until OnAir SDR is updated. You can still turn it on later in the Server menu.	Semmi sem kerül elküldésre, és a kérdés az OnAir SDR következő frissítéséig nem jelenik meg. A Szerver menüben később is bekapcsolható.
 #  Wi-Fi HaLow
 (hidden)	(rejtett)
 The radio runs at %.1f Msps: %d MHz channels need at least %.0f Msps (%.0f recommended). Pick the RATE in the top bar or another receive width.	A rádió %.1f Msps sebességgel megy: a %d MHz-es csatornákhoz legalább %.0f Msps kell (%.0f ajánlott). Válassz SEBESSÉGET a felső sávban, vagy másik vételi szélességet.
 At %.1f Msps channels up to %d MHz are read; 16 MHz channels need 16 Msps or more (20 recommended).	%.1f Msps mellett legfeljebb %d MHz-es csatornákat olvas; a 16 MHz-eshez 16 Msps vagy több kell (20 ajánlott).
-Receive only: OnAir never transmits, probes, joins or answers a network, and nothing is decrypted. The security type is what the beacon announces, shown for information. Sub-GHz Wi-Fi HaLow (802.11ah) is for low power sensors and cameras at long range; 1, 2, 4, 8 and 16 MHz channels. 1 and 2 MHz channels work from 2.4 Msps (an RTL-SDR), 4 MHz from 4 Msps, 8 MHz from 10 Msps, 16 MHz from 20 Msps.	Csak vétel: az OnAir sosem ad, nem kérdez, nem csatlakozik és nem válaszol hálózatnak, és semmit sem fejt vissza. A biztonság típusa azt mutatja, amit a beacon hirdet, csak tájékoztatásul. A sub-GHz Wi-Fi HaLow (802.11ah) alacsony fogyasztású, nagy hatótávú szenzorokhoz és kamerákhoz való; 1, 2, 4, 8 és 16 MHz-es csatornák. Az 1 és 2 MHz-es csatornák 2,4 Msps-től (RTL-SDR), a 4 MHz 4 Msps-től, a 8 MHz 10 Msps-től, a 16 MHz 20 Msps-től működnek.
+Receive only: OnAir SDR never transmits, probes, joins or answers a network, and nothing is decrypted. The security type is what the beacon announces, shown for information. Sub-GHz Wi-Fi HaLow (802.11ah) is for low power sensors and cameras at long range; 1, 2, 4, 8 and 16 MHz channels. 1 and 2 MHz channels work from 2.4 Msps (an RTL-SDR), 4 MHz from 4 Msps, 8 MHz from 10 Msps, 16 MHz from 20 Msps.	Csak vétel: az OnAir SDR sosem ad, nem kérdez, nem csatlakozik és nem válaszol hálózatnak, és semmit sem fejt vissza. A biztonság típusa azt mutatja, amit a beacon hirdet, csak tájékoztatásul. A sub-GHz Wi-Fi HaLow (802.11ah) alacsony fogyasztású, nagy hatótávú szenzorokhoz és kamerákhoz való; 1, 2, 4, 8 és 16 MHz-es csatornák. Az 1 és 2 MHz-es csatornák 2,4 Msps-től (RTL-SDR), a 4 MHz 4 Msps-től, a 8 MHz 10 Msps-től, a 16 MHz 20 Msps-től működnek.
 channel	csatorna
 Filter	Szűrő
 SSID, BSSID, vendor, security, country	SSID, BSSID, gyártó, biztonság, ország
@@ -1015,7 +1015,7 @@ Security	Biztonság
 Beacon	Jeladó
 Country	Ország
 Last seen	Utoljára látva
-What the beacon announces, for information. OnAir does not decrypt or test anything.	Amit a beacon hirdet, csak tájékoztatásul. Az OnAir nem fejt vissza és nem tesztel semmit.
+What the beacon announces, for information. OnAir SDR does not decrypt or test anything.	Amit a beacon hirdet, csak tájékoztatásul. Az OnAir SDR nem fejt vissza és nem tesztel semmit.
 nothing heard yet	még nincs vétel
 no network passes the filter	egy hálózat sem felel meg a szűrőnek
 start the receiver to see the frames	indítsd el a vevőt a keretek megtekintéséhez
@@ -1220,7 +1220,7 @@ Ham It Down: 1500 MHz down-converter for about 1.5 to 3 GHz (2.4 GHz, 2.3/3.4 GH
 Contrast	Kontraszt
 Below 1 lifts the weak signals, above 1 darkens the noise (double click: 1)	1 alatt a gyenge jelek erősödnek, 1 felett a zaj sötétedik (dupla kattintás: 1)
 Credits and licences	Köszönetnyilvánítás és licencek
-OnAir is free software under the GNU General Public License v3 or later. It is built on the work of the people and projects below; thank you.	Az OnAir szabad szoftver a GNU General Public License 3. vagy későbbi verziója alatt. Az alábbi emberek és projektek munkájára épül; köszönjük.
+OnAir SDR is free software under the GNU General Public License v3 or later. It is built on the work of the people and projects below; thank you.	Az OnAir SDR szabad szoftver a GNU General Public License 3. vagy későbbi verziója alatt. Az alábbi emberek és projektek munkájára épül; köszönjük.
 Click a link to open it in your browser. The full notices and open licence points are in THIRD_PARTY.md.	Kattints egy hivatkozásra, hogy megnyisd a böngészőben. A teljes közlemények és a nyitott licencpontok a THIRD_PARTY.md fájlban vannak.
 Project	Projekt
 Author	Szerző
@@ -1314,13 +1314,13 @@ HDC sound codec not installed (no sound; click ? for the steps)	A HDC hangkodek 
 sound: HD%d (HDC)	hang: HD%d (HDC)
 sound: HD%d, waiting for audio	hang: HD%d, hangra vár
 The HD Radio sound codec (HDC) is not installed	A HD Radio hangkodek (HDC) nincs telepítve
-The station, program data and pictures are shown, but HD Radio sound stays silent until you install the codec yourself. OnAir does not ship it (HDC is patented and owned by Xperi).	Az állomás, a műsoradatok és a képek megjelennek, de a HD Radio hang néma marad, amíg nem telepíted magad a kodeket. Az OnAir nem tartalmazza (a HDC szabadalmaztatott, az Xperi tulajdona).
+The station, program data and pictures are shown, but HD Radio sound stays silent until you install the codec yourself. OnAir SDR does not ship it (HDC is patented and owned by Xperi).	Az állomás, a műsoradatok és a képek megjelennek, de a HD Radio hang néma marad, amíg nem telepíted magad a kodeket. Az OnAir SDR nem tartalmazza (a HDC szabadalmaztatott, az Xperi tulajdona).
 Build the HDC-patched FAAD2 as the full instructions explain (it needs the open-source nrsc5 patch).	Fordítsd le a HDC-javítással ellátott FAAD2-t, ahogy a teljes útmutató leírja (kell hozzá az nrsc5 nyílt forrású javítása).
-Put the library (libfaad_hdc) in the OnAir codecs folder (button below).	Tedd a könyvtárat (libfaad_hdc) az OnAir kodekmappájába (gomb alul).
+Put the library (libfaad_hdc) in the OnAir SDR codecs folder (button below).	Tedd a könyvtárat (libfaad_hdc) az OnAir SDR kodekmappájába (gomb alul).
 The HD Radio sound library cannot be used	A HD Radio hangkönyvtár nem használható
-OnAir found a library for HDC, but it is not a FAAD2 build with the HDC patch that OnAir knows how to call, so it was left alone.	Az OnAir talált egy HDC-könyvtárat, de ez nem olyan FAAD2-fordítás HDC-javítással, amelyet az OnAir hívni tud, ezért nem használta.
+OnAir SDR found a library for HDC, but it is not a FAAD2 build with the HDC patch that OnAir SDR knows how to call, so it was left alone.	Az OnAir SDR talált egy HDC-könyvtárat, de ez nem olyan FAAD2-fordítás HDC-javítással, amelyet az OnAir SDR hívni tud, ezért nem használta.
 Build the library again from FAAD2 2.10 or 2.11 with the nrsc5 patch, as the full instructions explain.	Fordítsd le újra a könyvtárat a FAAD2 2.10 vagy 2.11 változatából az nrsc5 javításával, ahogy a teljes útmutató leírja.
-Replace the file in the OnAir codecs folder (button below).	Cseréld ki a fájlt az OnAir kodekmappájában (gomb alul).
+Replace the file in the OnAir SDR codecs folder (button below).	Cseréld ki a fájlt az OnAir SDR kodekmappájában (gomb alul).
 # band plans (scan tab, TV channel list)
 Band plan	Sávterv
 None (built-in ranges)	Nincs (beépített tartományok)
@@ -1394,9 +1394,9 @@ Saves the sound you hear, in any mode, to a file (before the volume slider, so t
 MP3 needs the LAME library (libmp3lame), which is not installed	Az MP3-hoz a LAME könyvtár (libmp3lame) kell, amely nincs telepítve
 WAV: 16-bit, large. FLAC: lossless, about half the size. MP3: small (needs libmp3lame). FM stereo is kept as stereo.	WAV: 16 bites, nagy. FLAC: veszteségmentes, nagyjából fele méret. MP3: kicsi (libmp3lame kell). Az FM sztereó sztereó marad.
 One file per transmission: a new file starts after 3 s of silence	Adásonként egy fájl: 3 s csend után új fájl kezdődik
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	Ebből az OnAir-telepítésből hiányzik a SoapyRemote modul, ezért nem éri el a távoli rádiót. Telepítse újra az OnAir-t, és jelezze, ha újra előfordul. A rádió számítógépén futnia kell a SoapySDRServer --bind parancsnak.
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	Ebből az OnAir-telepítésből hiányzik a SoapyRemote modul, ezért nem éri el a távoli rádiót. Telepítse újra az OnAir-t (vagy futtassa: brew install soapyremote), és jelezze, ha újra előfordul. A rádió számítógépén futnia kell a SoapySDRServer --bind parancsnak.
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; other systems: github.com/pothosware/SoapyRemote), then restart OnAir. The radio's computer must run SoapySDRServer --bind.	Ebből a SoapySDR-ből hiányzik a SoapyRemote kliensmodul, ezért nem éri el a távoli rádiót. Telepítse (Debian/Ubuntu: sudo apt install soapysdr-module-remote; más rendszereken: github.com/pothosware/SoapyRemote), majd indítsa újra az OnAir-t. A rádió számítógépén futnia kell a SoapySDRServer --bind parancsnak.
+The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR, and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	Ebből az OnAir-telepítésből hiányzik a SoapyRemote modul, ezért nem éri el a távoli rádiót. Telepítse újra az OnAir-t, és jelezze, ha újra előfordul. A rádió számítógépén futnia kell a SoapySDRServer --bind parancsnak.
+The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR (or run brew install soapyremote), and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	Ebből az OnAir-telepítésből hiányzik a SoapyRemote modul, ezért nem éri el a távoli rádiót. Telepítse újra az OnAir-t (vagy futtassa: brew install soapyremote), és jelezze, ha újra előfordul. A rádió számítógépén futnia kell a SoapySDRServer --bind parancsnak.
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; other systems: github.com/pothosware/SoapyRemote), then restart OnAir SDR. The radio's computer must run SoapySDRServer --bind.	Ebből a SoapySDR-ből hiányzik a SoapyRemote kliensmodul, ezért nem éri el a távoli rádiót. Telepítse (Debian/Ubuntu: sudo apt install soapysdr-module-remote; más rendszereken: github.com/pothosware/SoapyRemote), majd indítsa újra az OnAir-t. A rádió számítógépén futnia kell a SoapySDRServer --bind parancsnak.
 # frequency database
 %zu built in, %zu yours	%zu beépített, %zu saját
 Add entry...	Bejegyzés hozzáadása...
@@ -1480,7 +1480,7 @@ Listeners:	Hallgatók:
 video	videó
 audio	hang
 profile	profil
-Video: %s (OnAir cannot decode this video) — audio, subtitles and data still work	Videó: %s (az OnAir nem tudja dekódolni ezt a videót) — a hang, a feliratok és az adatok továbbra is működnek
+Video: %s (OnAir SDR cannot decode this video) — audio, subtitles and data still work	Videó: %s (az OnAir SDR nem tudja dekódolni ezt a videót) — a hang, a feliratok és az adatok továbbra is működnek
 Open in an external player	Megnyitás külső lejátszóban
 Save the transport stream to a file	A transport stream mentése fájlba
 Stream it as UDP to %s	Közvetítés UDP-n ide: %s
@@ -1632,7 +1632,7 @@ Hides tone-only pages and pages whose text could not be decoded.	Elrejti a csak 
 hidden	elrejtve
 # LBJ (Chinese railway train warning)
 What LBJ carries	Mit visz az LBJ
-LBJ is the Chinese railway train approach warning on about 821.2375 MHz. Every locomotive sends 1200 bit/s POCSAG numeric pages: a short message every few seconds with the train number, the speed (km/h) and the kilometre post, and longer messages with the locomotive type and number and the route.\n\nOnAir decodes the pages itself (receive only). A value that is blank had damaged digits; a row in grey had errors that were corrected, so check it against the next message of the same train.	Az LBJ a kínai vonat-közeledési figyelmeztetés kb. 821,2375 MHz-en. Minden mozdony 1200 bit/s sebességű numerikus POCSAG-üzeneteket küld: néhány másodpercenként rövid üzenetet a vonatszámmal, a sebességgel (km/h) és a kilométerszelvénnyel, valamint hosszabb üzeneteket a mozdony típusával, számával és az útvonallal.\n\nAz OnAir maga dekódolja az üzeneteket (csak vétel). Az üres érték sérült számjegyeket jelent; a szürke sorban javított hibák voltak, ezért ellenőrizd ugyanannak a vonatnak a következő üzenetével.
+LBJ is the Chinese railway train approach warning on about 821.2375 MHz. Every locomotive sends 1200 bit/s POCSAG numeric pages: a short message every few seconds with the train number, the speed (km/h) and the kilometre post, and longer messages with the locomotive type and number and the route.\n\nOnAir SDR decodes the pages itself (receive only). A value that is blank had damaged digits; a row in grey had errors that were corrected, so check it against the next message of the same train.	Az LBJ a kínai vonat-közeledési figyelmeztetés kb. 821,2375 MHz-en. Minden mozdony 1200 bit/s sebességű numerikus POCSAG-üzeneteket küld: néhány másodpercenként rövid üzenetet a vonatszámmal, a sebességgel (km/h) és a kilométerszelvénnyel, valamint hosszabb üzeneteket a mozdony típusával, számával és az útvonallal.\n\nAz OnAir SDR maga dekódolja az üzeneteket (csak vétel). Az üres érték sérült számjegyeket jelent; a szürke sorban javított hibák voltak, ezért ellenőrizd ugyanannak a vonatnak a következő üzenetével.
 tune to about 821.2375 MHz and start the receiver	hangolj kb. 821,2375 MHz-re és indítsd el a vevőt
 FM, 1200 bit/s FSK, %.2f Msps	FM, 1200 bit/s FSK, %.2f Msps
 %llu messages, %llu sync words, %llu blank, %llu failed checks	%llu üzenet, %llu szinkronszó, %llu üres, %llu sikertelen ellenőrzés
@@ -1683,7 +1683,7 @@ Password	Jelszó
 blank if the owner set none	üresen hagyható, ha a tulajdonos nem állított be
 Find KiwiSDR…	KiwiSDR keresése…
 pick a public receiver from the list	nyilvános vevő kiválasztása a listából
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. Public ones have few user slots and many end a session after about 30 minutes: use one connection per receiver and leave when you are done. The password is kept in OnAir's settings.	A KiwiSDR egy az interneten elérhető vevő, amely 0–30 MHz-et fed le; az OnAir a 12 kHz-es IQ-adatfolyamát veszi. A nyilvánosaknak kevés felhasználói helyük van, és sokan körülbelül 30 perc után megszakítják a munkamenetet: vevőnként egy kapcsolatot használj, és ha végeztél, lépj ki. A jelszót az OnAir beállításai tárolják.
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir SDR takes its 12 kHz IQ stream. Public ones have few user slots and many end a session after about 30 minutes: use one connection per receiver and leave when you are done. The password is kept in OnAir SDR's settings.	A KiwiSDR egy az interneten elérhető vevő, amely 0–30 MHz-et fed le; az OnAir SDR a 12 kHz-es IQ-adatfolyamát veszi. A nyilvánosaknak kevés felhasználói helyük van, és sokan körülbelül 30 perc után megszakítják a munkamenetet: vevőnként egy kapcsolatot használj, és ha végeztél, lépj ki. A jelszót az OnAir SDR beállításai tárolják.
 S-meter %.0f dBm%s	S-mérő %.0f dBm%s
 , ADC overload	, ADC túlvezérlés
 Find KiwiSDR	KiwiSDR keresése
@@ -1698,7 +1698,7 @@ Distance	Távolság
 offline	offline
 full	tele
 Adds this receiver to the Network radios (it does not connect until you pick it as the radio).	Hozzáadja ezt a vevőt a hálózati rádiókhoz (addig nem csatlakozik, amíg rádiónak nem választod).
-The downloaded list has no receivers OnAir can read.	A letöltött listában nincs olyan vevő, amelyet az OnAir olvasni tud.
+The downloaded list has no receivers OnAir SDR can read.	A letöltött listában nincs olyan vevő, amelyet az OnAir SDR olvasni tud.
 Could not download the list. Check the internet connection.	A listát nem sikerült letölteni. Ellenőrizd az internetkapcsolatot.
 # live transcripts (docs/TRANSCRIBE.md)
 Voice (radio calls)	Hang (rádióhívások)
@@ -1726,7 +1726,7 @@ checking	ellenőrzés
 CPU threads	CPU-szálak
 Keep transcripts (days)	Átiratok megőrzése (nap)
 Download the speech model %s (%d MB)?	Letöltöd a(z) %s beszédmodellt (%d MB)?
-OnAir asks the model repository (huggingface.co) for this one file and sends nothing else. The file is checked against a fixed SHA-256 checksum and thrown away if it does not match. The model is MIT licensed.	Az OnAir ezt az egy fájlt kéri el a modelltárból (huggingface.co), mást nem küld. A fájlt egy rögzített SHA-256 ellenőrzőösszeggel ellenőrzi, és eldobja, ha nem egyezik. A modell MIT licencű.
+OnAir SDR asks the model repository (huggingface.co) for this one file and sends nothing else. The file is checked against a fixed SHA-256 checksum and thrown away if it does not match. The model is MIT licensed.	Az OnAir SDR ezt az egy fájlt kéri el a modelltárból (huggingface.co), mást nem küld. A fájlt egy rögzített SHA-256 ellenőrzőösszeggel ellenőrzi, és eldobja, ha nem egyezik. A modell MIT licencű.
 Download	Letöltés
 Delete all saved transcripts? This cannot be undone.	Törlöd az összes mentett átiratot? Ez nem vonható vissza.
 Delete all	Összes törlése
@@ -2000,7 +2000,7 @@ Timeshift	Időeltolás
 Play	Lejátszás
 behind live	az élő adás mögött
 Live	Élő
-Recordings run only while OnAir is open and the computer is awake; a sleeping computer records nothing. Scrambled services are recorded as they arrive and are not decoded. For personal use only.	A felvételek csak akkor futnak, ha az OnAir meg van nyitva és a számítógép ébren van; alvó gép nem rögzít semmit. A kódolt szolgáltatások úgy kerülnek rögzítésre, ahogy megérkeznek, nem lesznek dekódolva. Kizárólag személyes használatra.
+Recordings run only while OnAir SDR is open and the computer is awake; a sleeping computer records nothing. Scrambled services are recorded as they arrive and are not decoded. For personal use only.	A felvételek csak akkor futnak, ha az OnAir SDR meg van nyitva és a számítógép ébren van; alvó gép nem rögzít semmit. A kódolt szolgáltatások úgy kerülnek rögzítésre, ahogy megérkeznek, nem lesznek dekódolva. Kizárólag személyes használatra.
 Scheduled	Ütemezett
 recording	rögzít
 conflict	ütközés
@@ -2043,7 +2043,7 @@ Last 24 hours (UTC), 15 minute cells, darker: fewer stations	Utolsó 24 óra (UT
 # plugins (plugin/plugin_app.cpp, the PLUGINS group, View > Plugins)
 %s asks for these permissions:	%s ezeket az engedélyeket kéri:
 A crash or a hang of the plugin then only ends its helper process. Takes effect the next time the plugin starts.	A bővítmény összeomlása vagy lefagyása ilyenkor csak a segédfolyamatát állítja le. A bővítmény következő indításakor lép érvénybe.
-Add decoders and actions without rebuilding OnAir: install, enable and set up plugins	Dekóderek és műveletek hozzáadása az OnAir újrafordítása nélkül: bővítmények telepítése, engedélyezése és beállítása
+Add decoders and actions without rebuilding OnAir SDR: install, enable and set up plugins	Dekóderek és műveletek hozzáadása az OnAir SDR újrafordítása nélkül: bővítmények telepítése, engedélyezése és beállítása
 Add-ons	Bővítmények
 Allow	Engedélyez
 Asks for	Kéri
@@ -2062,7 +2062,7 @@ No plugins installed. Use Install from file, or copy a plugin folder into the pl
 Not installed	Nincs telepítve
 Open its folder	Mappájának megnyitása
 PLUGINS	BŐVÍTMÉNYEK
-Permissions are what OnAir hands the plugin. A plugin running inside OnAir can still use the system itself: install plugins you trust, or run them in a helper process.	Az engedélyek azt jelentik, mit ad át az OnAir a bővítménynek. Az OnAiren belül futó bővítmény ettől még maga is használhatja a rendszert: csak megbízható bővítményt telepítsen, vagy futtassa segédfolyamatban.
+Permissions are what OnAir SDR hands the plugin. A plugin running inside OnAir SDR can still use the system itself: install plugins you trust, or run them in a helper process.	Az engedélyek azt jelentik, mit ad át az OnAir SDR a bővítménynek. Az OnAiren belül futó bővítmény ettől még maga is használhatja a rendszert: csak megbízható bővítményt telepítsen, vagy futtassa segédfolyamatban.
 Plugin idle	A bővítmény tétlen
 Plugin log	Bővítménynapló
 Plugin modes run on receiver 1.	A bővítménymódok az 1. vevőn futnak.
@@ -2139,7 +2139,7 @@ sky + spill K	ég + túlcsordulás K
 , %s wide	, %s széles
 , bursts (%.0f %% on)	, impulzusok (%.0f %% aktív)
 , useful symbol %.4g us	, hasznos szimbólum %.4g µs
-A score is the share of the evidence that holds; the percentages are calibrated on OnAir's own test signals, not on every real signal.	A pontszám a teljesülő bizonyítékok aránya; a százalékokat az OnAir saját tesztjelein kalibráltuk, nem minden valódi jelen.
+A score is the share of the evidence that holds; the percentages are calibrated on OnAir SDR's own test signals, not on every real signal.	A pontszám a teljesülő bizonyítékok aránya; a százalékokat az OnAir SDR saját tesztjelein kalibráltuk, nem minden valódi jelen.
 Add to memory	Hozzáadás a Memoryhoz
 Best guess	Legjobb tipp
 Copy as text	Másolás szövegként
@@ -2155,7 +2155,7 @@ Opened %s	%s megnyitva
 Perhaps %s (%.0f %%).	Talán %s (%.0f %%).
 Signals in the view	Jelek a nézetben
 The frequency list has here:	A frekvencialista itt ezt tartalmazza:
-What is this? Click a signal, or drag across it, and OnAir says what it is and how sure it is. Key I. Shift+drag does it without the tool.	Mi ez? Kattints egy jelre, vagy húzd át rajta, és az OnAir megmondja, mi az és mennyire biztos. I billentyű. A Shift+húzás az eszköz nélkül is működik.
+What is this? Click a signal, or drag across it, and OnAir SDR says what it is and how sure it is. Key I. Shift+drag does it without the tool.	Mi ez? Kattints egy jelre, vagy húzd át rajta, és az OnAir SDR megmondja, mi az és mennyire biztos. I billentyű. A Shift+húzás az eszköz nélkül is működik.
 Why?	Miért?
 Identify selected	A kijelölt azonosítása
 Tune the radio to the selected signal and say what it is (needs the receiver in a mode whose sample rate covers it)	A rádiót a kijelölt jelre hangolja, és megmondja, mi az (a vevőnek olyan módban kell lennie, amelynek mintavételi sebessége lefedi)
@@ -2312,7 +2312,7 @@ The live rooms server did not answer in time.	Az élő szobák kiszolgálója ne
 The live rooms server is full right now. Try again later.	Az élő szobák kiszolgálója éppen megtelt. Próbáld újra később.
 Too many rooms were started from here. Try again in a few minutes.	Innen túl sok szobát indítottak. Próbáld újra néhány perc múlva.
 The live rooms server refused the request.	Az élő szobák kiszolgálója elutasította a kérést.
-The live rooms server sent an answer OnAir does not understand.	Az élő szobák kiszolgálója olyan választ küldött, amelyet az OnAir nem ért.
+The live rooms server sent an answer OnAir SDR does not understand.	Az élő szobák kiszolgálója olyan választ küldött, amelyet az OnAir SDR nem ért.
 Checking the live rooms server...	Az élő szobák kiszolgálójának ellenőrzése...
 Check the live rooms server again	Az élő szobák kiszolgálójának újraellenőrzése
 Live rooms: while you are live, anyone with the room link can watch this receiver's waterfall, the mode and the frequency you are tuned to, and chat with each other. The room list on the web also shows its title. Nothing is sent before you press Go live, and nothing is stored after the room ends. Your location, your name and the audio are never sent.	Élő szobák: amíg élő adásban vagy, a szoba linkjével bárki láthatja ennek a vevőnek a vízesésdiagramját, a módot és a beállított frekvenciát, és csevegni tud másokkal. A weben a szobalista a címét is mutatja. Az Élő adás indítása gomb megnyomása előtt semmi nem kerül elküldésre, és a szoba megszűnése után semmi nem marad tárolva. A helyed, a neved és a hang soha nem kerül elküldésre.
@@ -2466,7 +2466,7 @@ One per line: a call sign. Without an SSID (LY1ABC) every SSID matches; with one
 One per line: a frequency in MHz (162.025), with a unit (162025 kHz) or a range (144-146). Anything decoded on it counts.	Soronként egy: frekvencia MHz-ben (162.025), mértékegységgel (162025 kHz) vagy tartomány (144-146). Minden dekódolt jel számít rajta.
 One per line: a word or a phrase (not case sensitive). A trailing * matches word starts (fire*). Searched in pager, ACARS, APRS and other decoded text.	Soronként egy: szó vagy kifejezés (kis- és nagybetű nem számít). A végén lévő * a szókezdetekre illeszkedik (fire*). Keresés a személyhívó, ACARS, APRS és más dekódolt szövegekben.
 New list...	Új lista...
-Make a list on the left: aircraft, ships, APRS call signs, frequencies or words. OnAir tells you when something on it is heard.	Hozz létre egy listát balra: repülők, hajók, APRS hívójelek, frekvenciák vagy szavak. Az OnAir szól, ha valamelyik hallható.
+Make a list on the left: aircraft, ships, APRS call signs, frequencies or words. OnAir SDR tells you when something on it is heard.	Hozz létre egy listát balra: repülők, hajók, APRS hívójelek, frekvenciák vagy szavak. Az OnAir SDR szól, ha valamelyik hallható.
 On	Be
 Tolerance (kHz)	Tűrés (kHz)
 entries	bejegyzés
@@ -2790,7 +2790,7 @@ Tone decoders	Hangdekóderek
 The test signal repeats every 40 s: CTCSS 123.0 Hz under speech-like noise, DCS D023N, DTMF 159#, a ZVEI1 call 12345, SELCAL AM-CP and a two-tone page.	A tesztjel 40 másodpercenként ismétlődik: CTCSS 123,0 Hz beszédszerű zaj alatt, DCS D023N, DTMF 159#, egy ZVEI1 hívás 12345, SELCAL AM-CP és egy kéthangos hívás.
 CTCSS, DCS, DTMF, selcall	CTCSS, DCS, DTMF, szelektív hívás
 # COSPAS-SARSAT 406 MHz
-A 406 MHz distress beacon (EPIRB on a boat, ELT in an aircraft, PLB carried by a person) sends a burst of about half a second every 50 seconds: an unmodulated carrier, then 112 or 144 bits at 400 bit/s. The message holds a 15 digit hex ID that is unique to the beacon, the country, the kind of beacon, and often a position (rounded to 15 minutes in a short message, to 4 seconds in a long one). Two BCH checks protect the message; up to three damaged bits in the first field are repaired.\n\nOnAir only receives. Test beacons and self-test bursts are marked. If you think you heard a real one, tell the rescue coordination centre of your country; do not rely on this program for safety.	A 406 MHz-es vészjeladó (EPIRB hajón, ELT repülőgépben, PLB személynél) körülbelül 50 másodpercenként egy kb. fél másodperces adást küld: modulálatlan vivő, majd 112 vagy 144 bit 400 bit/s sebességgel. Az üzenet tartalmaz egy, a jeladóra egyedi 15 jegyű hexa azonosítót, az országot, a jeladó fajtáját és gyakran egy pozíciót (rövid üzenetben 15 percre, hosszúban 4 másodpercre kerekítve). Két BCH-ellenőrzés védi az üzenetet; az első mező legfeljebb három sérült bitje javítható.\n\nAz OnAir csak vesz. A tesztjeladók és az önteszt-adások jelölve vannak. Ha úgy gondolja, valódit hallott, értesítse országa mentési koordinációs központját; biztonsága érdekében ne erre a programra támaszkodjon.
+A 406 MHz distress beacon (EPIRB on a boat, ELT in an aircraft, PLB carried by a person) sends a burst of about half a second every 50 seconds: an unmodulated carrier, then 112 or 144 bits at 400 bit/s. The message holds a 15 digit hex ID that is unique to the beacon, the country, the kind of beacon, and often a position (rounded to 15 minutes in a short message, to 4 seconds in a long one). Two BCH checks protect the message; up to three damaged bits in the first field are repaired.\n\nOnAir SDR only receives. Test beacons and self-test bursts are marked. If you think you heard a real one, tell the rescue coordination centre of your country; do not rely on this program for safety.	A 406 MHz-es vészjeladó (EPIRB hajón, ELT repülőgépben, PLB személynél) körülbelül 50 másodpercenként egy kb. fél másodperces adást küld: modulálatlan vivő, majd 112 vagy 144 bit 400 bit/s sebességgel. Az üzenet tartalmaz egy, a jeladóra egyedi 15 jegyű hexa azonosítót, az országot, a jeladó fajtáját és gyakran egy pozíciót (rövid üzenetben 15 percre, hosszúban 4 másodpercre kerekítve). Két BCH-ellenőrzés védi az üzenetet; az első mező legfeljebb három sérült bitje javítható.\n\nAz OnAir SDR csak vesz. A tesztjeladók és az önteszt-adások jelölve vannak. Ha úgy gondolja, valódit hallott, értesítse országa mentési koordinációs központját; biztonsága érdekében ne erre a programra támaszkodjon.
 EPIRB (boat)	EPIRB (hajó)
 ELT (aircraft)	ELT (repülőgép)
 PLB (person)	PLB (személy)
@@ -3122,7 +3122,7 @@ start the receiver to see the codes	indítsa el a vevőt a kódok megtekintésé
 Squawk and altitude, 1090 MHz	Squawk és magasság, 1090 MHz
 Mode A is the squawk, Mode C the altitude in 100 ft steps. A reply does not say which of the two it is: a code shows as A/C until it can only be a squawk or is matched to a Mode S aircraft by its squawk or its altitude.	Az A mód a squawk, a C mód a magasság 100 láb lépésekben. A válasz nem árulja el, melyik a kettő közül: a kód A/C-ként jelenik meg, amíg csak squawk lehet, vagy amíg squawk vagy magasság alapján nem társítják egy Mode S légijárműhöz.
 # BLE tracker detector
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. Identifiers stay in memory for 30 minutes after a tracker was last heard, are shown as the last two address bytes only and are never saved.	Csak vétel: a tárgykövetőket nyilvános hirdetéseikről ismeri fel. Az OnAir soha nem csatlakozik egyhez sem, nem küld neki semmit, és nem olvassa a tulajdonos adatait. Az azonosítók az utolsó vétel után 30 percig maradnak a memóriában, csak a cím utolsó két bájtjaként jelennek meg, és soha nem kerülnek mentésre.
+Receive only: item trackers are recognised from their public advertisements. OnAir SDR never connects to one, sends to one or reads its owner's data. Identifiers stay in memory for 30 minutes after a tracker was last heard, are shown as the last two address bytes only and are never saved.	Csak vétel: a tárgykövetőket nyilvános hirdetéseikről ismeri fel. Az OnAir SDR soha nem csatlakozik egyhez sem, nem küld neki semmit, és nem olvassa a tulajdonos adatait. Az azonosítók az utolsó vétel után 30 percig maradnak a memóriában, csak a cím utolsó két bájtjaként jelennek meg, és soha nem kerülnek mentésre.
 your own	a saját
 following you	követ téged
 separated from its owner	elvált a tulajdonosától
@@ -3219,7 +3219,7 @@ Unknown frequency? Turn on Whole span (top right of the spectrum): every pager c
 Watch list	Watch list
 Capcodes (RICs) to watch, separated by spaces or commas; a range like 2000-2099. Watched rows are marked; Messages > Watched only shows just them.	Capcodes (RICs) to watch, separated by spaces or commas; a range like 2000-2099. Watched rows are marked; Messages > Watched only shows just them.
 Off	Off
-Decimate in OnAir	Decimate in OnAir
+Decimate in OnAir SDR	Decimate in OnAir SDR
 Setting up the server…	Setting up the server…
 How to run rtl_tcp, SpyServer, SoapySDRServer, SDR++ server, KiwiSDR or TCI on the radio's computer, and what to do when it does not connect (opens the guide in the browser)	How to run rtl_tcp, SpyServer, SoapySDRServer, SDR++ server, KiwiSDR or TCI on the radio's computer, and what to do when it does not connect (opens the guide in the browser)
 Use docking	Use docking
@@ -3231,7 +3231,7 @@ Dock as a tab of the spectrum	Dock as a tab of the spectrum
 Undock	Undock
 Next tab	Next tab
 Previous tab	Previous tab
-The radio runs this many times faster than the mode asks, and OnAir filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.	The radio runs this many times faster than the mode asks, and OnAir filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.
+The radio runs this many times faster than the mode asks, and OnAir SDR filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.	The radio runs this many times faster than the mode asks, and OnAir SDR filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.
 At a set speed each row is the highest level of the frames in between, so a short burst is never missed.\nAverage: the mean level instead, which calms the noise and shows steady weak signals better.	At a set speed each row is the highest level of the frames in between, so a short burst is never missed.\nAverage: the mean level instead, which calms the noise and shows steady weak signals better.
 Export results CSV...	Találatok exportálása CSV-be...
 Nothing to export: no row matches the search.	Nincs mit exportálni: egyetlen sor sem felel meg a keresésnek.
@@ -3273,16 +3273,16 @@ Units	Mértékegységek
 Follow the region	A régió szerint
 Metric	Metrikus
 Imperial	Angolszász
-Which antenna will you use? It matters more than the radio. OnAir uses the answer for hints only; nothing is changed in the radio.	Milyen antennát fog használni? Fontosabb, mint a rádió. Az OnAir a választ csak tanácsokhoz használja; a rádión semmi sem változik.
+Which antenna will you use? It matters more than the radio. OnAir SDR uses the answer for hints only; nothing is changed in the radio.	Milyen antennát fog használni? Fontosabb, mint a rádió. Az OnAir SDR a választ csak tanácsokhoz használja; a rádión semmi sem változik.
 What this means for you	Mit jelent ez Önnek
 Digital voice (DMR, P25, NXDN, dPMR, D-STAR, Yaesu, TETRA) is silent until you install its codec plug-in. The calls, IDs and data work without it.	A digitális hang (DMR, P25, NXDN, dPMR, D-STAR, Yaesu, TETRA) addig néma, amíg nem telepíti a kodek bővítményét. A hívások, az azonosítók és az adatok enélkül is működnek.
 Only digital voice modes need a codec. You can skip this screen and come back from Help > Voice codecs.	Csak a digitális hangmódokhoz kell kodek. Átugorhatja ezt a képernyőt, és később visszatérhet a Súgó > Hangkodekek menüből.
-OnAir does not include or download these codecs (they are patented). You build or install them on your own computer; whether you may use them is your own responsibility. FreeDV, M17, DAB, DRM and TV need nothing.	Az OnAir nem tartalmazza és nem tölti le ezeket a kodekeket (szabadalmazottak). Ön készíti vagy telepíti őket a saját számítógépén; hogy használhatja-e őket, az az Ön felelőssége. A FreeDV, M17, DAB, DRM és TV nem igényel semmit.
+OnAir SDR does not include or download these codecs (they are patented). You build or install them on your own computer; whether you may use them is your own responsibility. FreeDV, M17, DAB, DRM and TV need nothing.	Az OnAir SDR nem tartalmazza és nem tölti le ezeket a kodekeket (szabadalmazottak). Ön készíti vagy telepíti őket a saját számítógépén; hogy használhatja-e őket, az az Ön felelőssége. A FreeDV, M17, DAB, DRM és TV nem igényel semmit.
 Antenna: %s	Antenna: %s
 Easy mode (recommended)	Egyszerű mód (ajánlott)
 Every mode opens its Simple view: the spectrum and one screen with a Start button and the key controls. The detailed tabs are one click away (Simple | Advanced above them).	Minden mód az Egyszerű nézetében nyílik meg: a színkép és egy képernyő Indítás gombbal és a fő vezérlőkkel. A részletes lapok egy kattintásra vannak (Egyszerű | Haladó fölöttük).
 Change any of this at any time: Help > Setup and lessons > Run setup again, Mode > Modes shown, View > Language, Settings > Appearance > Font look.	Mindez bármikor módosítható: Súgó > Beállítás és leckék > Beállítás újraindítása, Mód > Megjelenített módok, Nézet > Nyelv, Beállítások > Megjelenés > Betűstílus.
-The setup has six short screens and every one can be skipped. Nothing is forced.\n\nRadio: OnAir looks for radios on USB and on the network and picks one. "?" beside a radio opens its help page. Without a radio, the test signal lets you try OnAir.\n\nLocation: one click on a region preset (Lithuania, the EU, ...) or a city, a locator or coordinates give your country, the band plan, the TV channels, the FM band and step, the default frequencies and the units.\n\nAntenna: hints for what you can hear with the antenna you have.\n\nInterests: decide which modes are starred and listed first, where OnAir starts and a few starter presets. Everything stays available.\n\nCodecs: digital voice needs a codec plug-in that you install yourself; Look again checks the folder.\n\nEasy mode on the last screen opens every mode in its Simple view. Run the setup again any time from Help > Setup and lessons > Run setup again, or from Settings.	A beállításnak hat rövid képernyője van, és mindegyik átugorható. Semmi sem kötelező.\n\nRádió: az OnAir USB-n és hálózaton keres rádiókat, és választ egyet. A rádió melletti „?” megnyitja a súgóoldalát. Rádió nélkül a tesztjel lehetővé teszi az OnAir kipróbálását.\n\nHely: egy kattintás egy régióbeállításra (Litvánia, EU, ...) vagy egy város, lokátor vagy koordináták megadják az országot, a sávtervet, a TV-csatornákat, az FM-sávot és lépést, az alapértelmezett frekvenciákat és a mértékegységeket.\n\nAntenna: tanácsok arról, mit hallhat a meglévő antennával.\n\nÉrdeklődés: eldönti, mely módok kapnak csillagot és szerepelnek elöl, hol indul az OnAir, és néhány kezdő beállítást. Minden elérhető marad.\n\nKodekek: a digitális hanghoz kodek-bővítmény kell, amelyet Ön telepít; az Újra keresés ellenőrzi a mappát.\n\nAz utolsó képernyő egyszerű módja minden módot Egyszerű nézetben nyit meg. A beállítást bármikor újraindíthatja: Súgó > Beállítás és leckék > Beállítás újraindítása, vagy a Beállításokból.
+The setup has six short screens and every one can be skipped. Nothing is forced.\n\nRadio: OnAir SDR looks for radios on USB and on the network and picks one. "?" beside a radio opens its help page. Without a radio, the test signal lets you try OnAir SDR.\n\nLocation: one click on a region preset (Lithuania, the EU, ...) or a city, a locator or coordinates give your country, the band plan, the TV channels, the FM band and step, the default frequencies and the units.\n\nAntenna: hints for what you can hear with the antenna you have.\n\nInterests: decide which modes are starred and listed first, where OnAir SDR starts and a few starter presets. Everything stays available.\n\nCodecs: digital voice needs a codec plug-in that you install yourself; Look again checks the folder.\n\nEasy mode on the last screen opens every mode in its Simple view. Run the setup again any time from Help > Setup and lessons > Run setup again, or from Settings.	A beállításnak hat rövid képernyője van, és mindegyik átugorható. Semmi sem kötelező.\n\nRádió: az OnAir SDR USB-n és hálózaton keres rádiókat, és választ egyet. A rádió melletti „?” megnyitja a súgóoldalát. Rádió nélkül a tesztjel lehetővé teszi az OnAir SDR kipróbálását.\n\nHely: egy kattintás egy régióbeállításra (Litvánia, EU, ...) vagy egy város, lokátor vagy koordináták megadják az országot, a sávtervet, a TV-csatornákat, az FM-sávot és lépést, az alapértelmezett frekvenciákat és a mértékegységeket.\n\nAntenna: tanácsok arról, mit hallhat a meglévő antennával.\n\nÉrdeklődés: eldönti, mely módok kapnak csillagot és szerepelnek elöl, hol indul az OnAir SDR, és néhány kezdő beállítást. Minden elérhető marad.\n\nKodekek: a digitális hanghoz kodek-bővítmény kell, amelyet Ön telepít; az Újra keresés ellenőrzi a mappát.\n\nAz utolsó képernyő egyszerű módja minden módot Egyszerű nézetben nyit meg. A beállítást bármikor újraindíthatja: Súgó > Beállítás és leckék > Beállítás újraindítása, vagy a Beállításokból.
 Interests	Érdeklődés
 Codecs	Kodekek
 Done	Kész
@@ -3352,7 +3352,7 @@ Looking for signals...	Jelek keresése...
 Start the receiver to begin.	Indítsa el a vevőt a kezdéshez.
 The decoders' share of one processor core, against the limit. Above the limit the lowest ranked signals are paused.	A dekóderek egy processzormagból felhasznált része a korláthoz képest. A korlát felett a legalacsonyabb rangú jelek szünetelnek.
 Find every signal in the whole capture (digital voice, TETRA, pagers, packet radio, air band, Inmarsat, TV) and decode all of them at once.	Megkeres minden jelet a teljes felvételben (digitális beszéd, TETRA, személyhívó, packet rádió, repülési sáv, Inmarsat, TV), és mindet egyszerre dekódolja.
-One capture, every signal in it. OnAir finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand.	Egy felvétel, benne minden jel. Az OnAir megtalálja a jeleket, megmondja, mi mi, és elindítja a megfelelő dekódert. Kapcsolja ki az egyiket, rögzítse azokat, amelyek nem szünetelhetnek, vagy adja meg kézzel az ismeretlen jel módját.
+One capture, every signal in it. OnAir SDR finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand.	Egy felvétel, benne minden jel. Az OnAir SDR megtalálja a jeleket, megmondja, mi mi, és elindítja a megfelelő dekódert. Kapcsolja ki az egyiket, rögzítse azokat, amelyek nem szünetelhetnek, vagy adja meg kézzel az ismeretlen jel módját.
 When the decoders take longer than this share of one core, the lowest ranked signal is paused (never a pinned one or the one you listen to) and comes back when there is room. 0: no limit.	Ha a dekóderek ennél nagyobb részt használnak egy magból, a legalacsonyabb rangú jel szünetel (a rögzített és a hallgatott soha), és visszatér, ha van hely. 0: nincs korlát.
 This computer cannot keep up: %d signals are paused to save CPU. Pin the ones you need, or raise the limit.	Ez a gép nem bírja: %d jel szünetel a CPU kímélésére. Rögzítse a fontosakat, vagy emelje a korlátot.
 TV channels in the capture: %.0f MHz wide	TV-csatornák a felvételben: %.0f MHz széles
@@ -3378,10 +3378,10 @@ Allow again##wsUnban	Újra engedélyez##wsUnban
 Make an invite link	Meghívó link készítése
 Copy invite link	Meghívó link másolása
 Server settings	Szerverbeállítások
-Connected to the OnAir relay.	Csatlakozva az OnAir relére.
-Connecting to the OnAir relay ...	Csatlakozás az OnAir relére ...
+Connected to the OnAir SDR relay.	Csatlakozva az OnAir SDR relére.
+Connecting to the OnAir SDR relay ...	Csatlakozás az OnAir SDR relére ...
 The relay link dropped (%s). Trying again in %d s.	A relé kapcsolat megszakadt (%s). Új próba %d s múlva.
-The OnAir relay refuses or cannot be reached: %s	Az OnAir relé elutasít vagy nem érhető el: %s
+The OnAir SDR relay refuses or cannot be reached: %s	Az OnAir SDR relé elutasít vagy nem érhető el: %s
 Blocked: %s (%d min left)	Tiltva: %s (még %d perc)
 Processor %.0f%% of the %.0f%% limit	Processzor %.0f%% a %.0f%%-os korlátból
 Upload %.0f of %.0f kbit/s	Feltöltés %.0f / %.0f kbit/s
@@ -3398,7 +3398,7 @@ Password (8 characters or more)	Jelszó (legalább 8 karakter)
 Apply changes	Módosítások alkalmazása
 What to do:	Teendő:
 Will share: %s, %s MHz, up to %d listeners, %s, %s.	Megosztás: %s, %s MHz, legfeljebb %d hallgató, %s, %s.
-through the OnAir relay (no router settings needed)	az OnAir relén át (router-beállítás nélkül)
+through the OnAir SDR relay (no router settings needed)	az OnAir SDR relén át (router-beállítás nélkül)
 through a Cloudflare tunnel	Cloudflare-alagúton át
 at your own address	a saját címén
 on this network only	csak ezen a hálózaton
@@ -3406,7 +3406,7 @@ invite links only	csak meghívó linkkel
 open to anyone with the link	bárki számára, akinek megvan a link
 with a password	jelszóval
 no radio found	nem található rádió
-Join the OnAir Discord	Csatlakozz az OnAir Discordhoz
+Join the OnAir SDR Discord	Csatlakozz az OnAir SDR Discordhoz
 
 # Multi-radio trunking (trunk pool)
 tuning	hangolás
@@ -3550,7 +3550,7 @@ Downloading orbits from CelesTrak (the built-in set is used meanwhile).	Pályák
 Writes the packets as a SatNOGS-ready file (one telemetry record per line), a CSV and a KISS file to the data folder. Nothing is uploaded.	A csomagokat SatNOGS-kész fájlként (soronként egy telemetriarekord), CSV-ként és KISS-fájlként írja az adatmappába. Semmi nem kerül feltöltésre.
 Press the button: it does the rest.	Nyomja meg a gombot: a többit elintézi.
 BPSK	BPSK
-A country file (cty.dat, wl_cty.dat) from country-files.com gives every DXCC entity with its CQ and ITU zone. Thanks to Jim Reisert AD1C and the country-files.com team. OnAir does not bundle it: load one you have, or press Download (only on your click).	A country-files.com országfájlja (cty.dat, wl_cty.dat) minden DXCC-entitást megad CQ- és ITU-zónával. Köszönet Jim Reisert AD1C-nek és a country-files.com csapatának. Az OnAir nem tartalmazza: tölts be egyet, vagy nyomd meg a Letöltés gombot (csak a te kattintásodra).
+A country file (cty.dat, wl_cty.dat) from country-files.com gives every DXCC entity with its CQ and ITU zone. Thanks to Jim Reisert AD1C and the country-files.com team. OnAir SDR does not bundle it: load one you have, or press Download (only on your click).	A country-files.com országfájlja (cty.dat, wl_cty.dat) minden DXCC-entitást megad CQ- és ITU-zónával. Köszönet Jim Reisert AD1C-nek és a country-files.com csapatának. Az OnAir SDR nem tartalmazza: tölts be egyet, vagy nyomd meg a Letöltés gombot (csak a te kattintásodra).
 Show country and zone in decoded messages	Ország és zóna megjelenítése a dekódolt üzenetekben
 Load file...	Fájl betöltése...
 Download from country-files.com	Letöltés a country-files.com-ról
@@ -3568,7 +3568,7 @@ Used by every Remove after row set to Custom.	Minden Egyéni értékű Eltávol�
 Default	Alapértelmezett
 Custom	Egyéni
 Join the Discord to get access to built codecs	Csatlakozz a Discordhoz, hogy hozzáférj az elkészített kodekekhez
-Opens the OnAir Discord in your browser. OnAir itself never downloads or includes a codec.	Megnyitja az OnAir Discordot a böngészőben. Maga az OnAir soha nem tölt le és nem tartalmaz kodeket.
+Opens the OnAir SDR Discord in your browser. OnAir SDR itself never downloads or includes a codec.	Megnyitja az OnAir SDR Discordot a böngészőben. Maga az OnAir SDR soha nem tölt le és nem tartalmaz kodeket.
 Unknown language	Unknown language
 Teletext subtitles	Teletext subtitles
 DVB subtitles	DVB subtitles
@@ -3589,12 +3589,12 @@ T2-Lite carries at most 4 Mbit/s for a programme (EN 302 755 annex I.10): lower 
 A code rate of T2-Lite only (EN 302 755 annex I, table I.1): set the profile to T2-Lite or Any.	Csak a T2-Lite kódaránya (EN 302 755, I. melléklet, I.1 táblázat): állítsd a profilt T2-Lite vagy Any értékre.
 T2-Lite carries at most	A T2-Lite legfeljebb
 The total rate of the transport stream: video, audio, tables and null packets that pad it to a constant rate. Keep it at or below the net bitrate of the DVB link, e.g. DVB-T 8 MHz, 64-QAM, code rate 2/3, guard interval 1/4 carries about 19.9 Mbit/s; QPSK 1/2 about 5 Mbit/s. For DVB-T2-Lite keep it at or below 4 Mbit/s, the most a T2-Lite programme may carry (the transmitter then says the exact rate). Auto uses the estimate on the right plus a small margin.	A transzportfolyam teljes sebessége: videó, hang, táblázatok és nullcsomagok, amelyek állandó sebességre töltik ki. Tartsd a DVB-kapcsolat nettó bitsebességén vagy alatta, pl. a DVB-T 8 MHz, 64-QAM, 2/3 kódarány, 1/4 védőintervallum kb. 19,9 Mbit/s-ot visz át; a QPSK 1/2 kb. 5 Mbit/s-ot. DVB-T2-Lite esetén tartsd legfeljebb 4 Mbit/s-on, ennyit vihet át legfeljebb egy T2-Lite műsor (az adó ekkor megmondja a pontos sebességet). Az Auto a jobb oldali becslést használja egy kis tartalékkal.
-Enjoying OnAir? A star on GitHub helps others find it. Thank you!	Tetszik az OnAir? Egy GitHub-csillag segít másoknak megtalálni. Köszönjük!
+Enjoying OnAir SDR? A star on GitHub helps others find it. Thank you!	Tetszik az OnAir SDR? Egy GitHub-csillag segít másoknak megtalálni. Köszönjük!
 Star on GitHub	Csillag a GitHubon
 Maybe later	Talán később
 Don't ask again	Ne kérdezz többet
 Star reminder	Csillag-emlékeztető
-Now and then a small card asks if you would star OnAir on GitHub. Off: it never shows. Nothing is sent anywhere.	Időnként egy kis kártya megkérdezi, adnál-e csillagot az OnAirnek a GitHubon. Kikapcsolva: soha nem jelenik meg. Semmi sem kerül elküldésre.
+Now and then a small card asks if you would star OnAir SDR on GitHub. Off: it never shows. Nothing is sent anywhere.	Időnként egy kis kártya megkérdezi, adnál-e csillagot az OnAirnek a GitHubon. Kikapcsolva: soha nem jelenik meg. Semmi sem kerül elküldésre.
 Export this session	A munkamenet exportálása
 Export this session...	Munkamenet exportálása…
 One zip with the decoded log (CSV, KML, GPX), a list of your recordings, settings, the radio and a text summary. Good for forum posts and bug reports. Credentials and folders are never included.	Egyetlen zip a dekódolt naplóval (CSV, KML, GPX), a felvételek listájával, a beállításokkal, a rádióval és egy szöveges összefoglalóval. Fórumbejegyzésekhez és hibajelentésekhez jó. Hitelesítő adatok és mappák soha nem kerülnek bele.
@@ -3603,7 +3603,7 @@ My location	Saját helyem
 Snapshot of the spectrum and waterfall	Pillanatkép a spektrumról és a vízesésről
 Place (optional, shown in the caption)	Hely (nem kötelező, a feliratban)
 Save snapshot...	Pillanatkép mentése…
-A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir version in a caption.	PNG a spektrum és a vízesés mostani képéről; a feliratban frekvencia, mód, idő és az OnAir verziója.
+A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir SDR version in a caption.	PNG a spektrum és a vízesés mostani képéről; a feliratban frekvencia, mód, idő és az OnAir SDR verziója.
 Copy caption	Felirat másolása
 Copied: paste it with the picture	Másolva: illessze be a képpel együtt
 Nothing to save: no waterfall yet	Nincs mit menteni: még nincs vízesés
@@ -3854,10 +3854,10 @@ Noise, SNR and frequency offsets here are for the receiver's test signal: the tr
 Other programs	Más programok
 Calibration of this radio	Ennek a rádiónak a kalibrálása
 This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	Ennek a rádiónak a frekvenciakorrekciója, I/Q-egyensúlya, vivőszivárgása és mért kimeneti teljesítménye. Rádiónként mentve, és minden rajta történő adásra alkalmazva.
-Quit OnAir?##exitask	Kilép az OnAirből?##exitask
-A recording is running: it ends when OnAir quits.	Felvétel fut: az OnAir kilépésekor véget ér.
+Quit OnAir SDR?##exitask	Kilép az OnAirből?##exitask
+A recording is running: it ends when OnAir SDR quits.	Felvétel fut: az OnAir SDR kilépésekor véget ér.
 The receiver is running.	A vevő fut.
-Quit OnAir?	Kilép az OnAirből?
+Quit OnAir SDR?	Kilép az OnAirből?
 Settings > General > Confirm before quitting	Beállítások > Általános > Megerősítés kilépés előtt
 Quit	Kilépés
 IQ recording stopped: the disk is almost full	IQ-felvétel leállt: majdnem tele a lemez
@@ -3882,19 +3882,19 @@ Profiles	Profilok
 The interface language. Same as the system follows the computer.	A felület nyelve. Alapértelmezésben a számítógép nyelvét követi.
 Choose which modes the mode lists, picker and keys 1-9 show.	Válassza ki, mely üzemmódokat mutassa az üzemmódlisták, a választó és az 1–9 billentyűk.
 Start-up mode	Indítási üzemmód
-The mode OnAir opens with: the one you had last (default) or always the same one.	Az üzemmód, amellyel az OnAir indul: az utoljára használt (alapértelmezett) vagy mindig ugyanaz.
+The mode OnAir SDR opens with: the one you had last (default) or always the same one.	Az üzemmód, amellyel az OnAir SDR indul: az utoljára használt (alapértelmezett) vagy mindig ugyanaz.
 Open in	Megnyitás itt
-The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	Az a képernyő, amellyel az OnAir indul: az utolsó futás üzemmódja (alapértelmezett), a Figyelés (Általános), vagy a dekóder (az utolsó futás üzemmódja, soha nem Általános). Új profil a Figyelés (Általános) módban nyílik az FM-sávon.
+The screen OnAir SDR opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	Az a képernyő, amellyel az OnAir SDR indul: az utolsó futás üzemmódja (alapértelmezett), a Figyelés (Általános), vagy a dekóder (az utolsó futás üzemmódja, soha nem Általános). Új profil a Figyelés (Általános) módban nyílik az FM-sávon.
 The mode of the last run|Listen (General)|The decoder	Az utolsó futás üzemmódja|Figyelés (Általános)|A dekóder
 Start-up frequency	Indítási frekvencia
-The frequency OnAir starts on: the last one (default) or a fixed frequency below.	Az a frekvencia, amelyen az OnAir indul: az utolsó (alapértelmezett) vagy lent megadott rögzített frekvencia.
+The frequency OnAir SDR starts on: the last one (default) or a fixed frequency below.	Az a frekvencia, amelyen az OnAir SDR indul: az utolsó (alapértelmezett) vagy lent megadott rögzített frekvencia.
 The last frequency|A fixed frequency	Az utolsó frekvencia|Rögzített frekvencia
 Fixed start-up frequency (MHz)	Rögzített indítási frekvencia (MHz)
 Used when Start-up frequency is A fixed frequency.	Akkor használatos, ha az Indítási frekvencia értéke Rögzített frekvencia.
-Start the receiver when OnAir starts	Vevő indítása, amikor az OnAir elindul
+Start the receiver when OnAir SDR starts	Vevő indítása, amikor az OnAir SDR elindul
 Opens the radio you used last and starts receiving at once. Off (default): press Start.	Megnyitja az utoljára használt rádiót, és azonnal fogadni kezd. Ki (alapértelmezett): nyomja meg az Indítást.
 After a crash, restore the last session	Összeomlás után az utolsó munkamenet visszaállítása
-When OnAir did not end normally: ask (default), restore it at once, or never offer it.	Ha az OnAir nem rendesen zárt le: kérdezzen (alapértelmezett), állítsa vissza azonnal, vagy soha ne ajánlja fel.
+When OnAir SDR did not end normally: ask (default), restore it at once, or never offer it.	Ha az OnAir SDR nem rendesen zárt le: kérdezzen (alapértelmezett), állítsa vissza azonnal, vagy soha ne ajánlja fel.
 Ask|Always restore|Never offer	Kérdés|Mindig állítsa vissza|Soha ne ajánlja fel
 Keep the frequency when changing mode	Frekvencia megtartása üzemmódváltáskor
 Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	Az üzemmódváltás megtartja a rádió frekvenciáját ahelyett, hogy az új üzemmód alapértékére ugrana (az Üzemmódböngészőben ugyanez a jelölőnégyzet van; a Shift+kattintás egyszer megteszi).
@@ -4136,8 +4136,8 @@ Mouse wheel changes sliders	Az egérgörgő módosítja a csúszkákat
 On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	Be (alapértelmezett): a csúszka fölötti görgő megváltoztatja az értékét. Ki: a görgő a panelt görgeti, a csúszkák csak húzással, kattintással vagy billentyűzettel változnak.
 System notifications	Rendszerértesítések
 Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	A riasztások (figyelőlisták, automatizmusok, átvonulás-emlékeztetők) a rendszer értesítési központjába is kerülnek.
-Banner in OnAir	Szalag az OnAirben
-Alerts show a banner at the top of the OnAir window.	A riasztások szalagot mutatnak az OnAir ablak tetején.
+Banner in OnAir SDR	Szalag az OnAirben
+Alerts show a banner at the top of the OnAir SDR window.	A riasztások szalagot mutatnak az OnAir SDR ablak tetején.
 Banner time (seconds)	Szalag ideje (másodperc)
 How long the banner stays.	Meddig marad a szalag.
 Alert sounds	Riasztási hangok
@@ -4170,7 +4170,7 @@ When the tiles take more room, the ones used longest ago are deleted.	Ha a csemp
 Map badges	Térképjelvények
 Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	Jelentkezzen be GitHubbal, és szerezzen jelvényeket a megosztásáért az élő térképen (Szerver > Jelvények). Addig ki van kapcsolva, amíg be nem jelentkezik és be nem kapcsolja a Jelvények szerzését; a profilja és a ranglista a map.on-air.dev oldalon van.
 Keep map tiles between runs	Térképcsempék megtartása a futások között
-Off: the tiles of a session are deleted when OnAir ends.	Ki: egy munkamenet csempéi törlődnek, amikor az OnAir véget ér.
+Off: the tiles of a session are deleted when OnAir SDR ends.	Ki: egy munkamenet csempéi törlődnek, amikor az OnAir SDR véget ér.
 Streamer mode	Streamer-mód
 Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	Magánadatokat rejt el a képernyőről, amíg streamel vagy megoszt. Az alábbi kapcsolók mondják meg, melyeket. Ugyanez a Fájl > Streamer-mód; értesítés marad az állapotsorban, amíg be van kapcsolva.
 Hide my location	Helyem elrejtése
@@ -4208,9 +4208,9 @@ Verbose logging	Részletes naplózás
 USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	USB-átviteli számok, adatsebességek, leállás-újraindítások és keretidők a naplóban. Hibajelentéshez.
 FFmpeg libraries	FFmpeg-könyvtárak
 Optional libraries and codecs	Opcionális könyvtárak és kodekek
-Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	Minden könyvtár, amelyet az OnAir futás közben tölt be és nem szállít (MP3, AAC, hangkodekek, rádióillesztők), megtalált vagy hiányzó állapottal, a mappával, ahová tenni kell, és a hivatalos forrással.
+Every library OnAir SDR loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	Minden könyvtár, amelyet az OnAir SDR futás közben tölt be és nem szállít (MP3, AAC, hangkodekek, rádióillesztők), megtalált vagy hiányzó állapottal, a mappával, ahová tenni kell, és a hivatalos forrással.
 Log SDRconnect websocket traffic	SDRconnect websocket-forgalom naplózása
-Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	Minden üzenetet, amelyet az OnAir az SDRconnectnek (nRSP-ST) küld és onnan kap, időbélyeggel ír az adatmappában lévő sdrconnect-ws.log fájlba. Hibajelentéshez. Az IQ-adatok nincsenek naplózva.
+Write every message OnAir SDR sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	Minden üzenetet, amelyet az OnAir SDR az SDRconnectnek (nRSP-ST) küld és onnan kap, időbélyeggel ír az adatmappában lévő sdrconnect-ws.log fájlba. Hibajelentéshez. Az IQ-adatok nincsenek naplózva.
 Receiver on its own thread	A vevő saját szálon
 Decoding threads (-1 = automatic)	Dekódoló-szálak (-1 = automatikus)
 MIDI controller	MIDI-vezérlő
@@ -4335,29 +4335,29 @@ No movements yet.	Még nincs mozgás.
 A sounding from the aircraft: wind and temperature per 1000 ft layer from the last 30 minutes (Comm-B 4,4 / 5,0 / 6,0, within 80 nm).	Egy légköri szondázás a repülőgéptől: szél és hőmérséklet 1000 lábanként, az elmúlt 30 percből (Comm-B 4,4 / 5,0 / 6,0, 80 tengeri mérföldön belül).
 About this stream	Erről a folyamról
 KiwiSDR, Web-888 and UberSDR all speak the KiwiSDR protocol (UberSDR through its KiwiSDR-compatible endpoint), so they all connect here.	A KiwiSDR, a Web-888 és az UberSDR mind a KiwiSDR-protokollt beszéli (az UberSDR a KiwiSDR-kompatibilis végpontján át), így mind ide csatlakozik.
-A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	CAT-on vezérelt rádió (egy Icom IC-R8600, egy IC-7300, vagy egy hálózati rigctld): az OnAir és a készülék követik egymás frekvenciáját és módját. Az IQ vagy a hang hangkártyáról érkezik. Az OnAir ezen keresztül soha nem ad le jelet.
-The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	A rádió %s sebességgel fut; %s volt kérve. Az illesztőprogram kerekített a sebességen, vagy az OnAir szándékosan gyorsabban futtatja a rádiót (eltolt hangolás a DC-csúcstól, Decimate in OnAir), és maga állítja vissza a kért sebességre.
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir SDR and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir SDR never transmits through this.	CAT-on vezérelt rádió (egy Icom IC-R8600, egy IC-7300, vagy egy hálózati rigctld): az OnAir SDR és a készülék követik egymás frekvenciáját és módját. Az IQ vagy a hang hangkártyáról érkezik. Az OnAir SDR ezen keresztül soha nem ad le jelet.
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir SDR runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir SDR) and brings it back to the asked rate itself.	A rádió %s sebességgel fut; %s volt kérve. Az illesztőprogram kerekített a sebességen, vagy az OnAir SDR szándékosan gyorsabban futtatja a rádiót (eltolt hangolás a DC-csúcstól, Decimate in OnAir SDR), és maga állítja vissza a kért sebességre.
 The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	A rádió mintavételi sebessége ehhez a módhoz, ezen rádióhoz megjegyezve. A szabványos sebesség a mód sajátja; jelölje be az Egyéni opciót bármely sebesség kiválasztásához: a rádió által kínáltak, vagy egy beírt, amely változatlanul kerül az illesztőprogramnak. A rádió által nem kínált, vagy a dekóder igényénél alacsonyabb sebesség csak figyelmeztetést ad.
 Amateur voice by the IARU band plan of your region: lower sideband below 10 MHz, upper sideband above (60 m upper), FM for the 10 m, 6 m, 2 m and 70 cm segments. A click tunes the segment's calling or middle frequency and sets the demodulator and filter. The segments are the IARU plans; your country's plan can be narrower. 30 m has no voice; 11 m is CB, not amateur. The region follows your locator (Ham setup, receiver position or setup location); choose it by hand under Advanced. See docs/ham-voice.md.	Amatőr beszéd az IARU-sávterv szerint a régiójában: alsó oldalsáv 10 MHz alatt, felső oldalsáv felette (60 m felső), FM a 10 m, 6 m, 2 m és 70 cm szegmensekre. Kattintásra a szegmens hívó vagy középfrekvenciája hangolódik, és a demodulátor és a szűrő beáll. A szegmensek az IARU-tervek; az Ön országának terve szűkebb lehet. 30 m-en nincs beszéd; 11 m a CB, nem amatőr. A régiót a lokátora határozza meg (Amatőr beállítás, vevő helye vagy beállítási hely); kézzel a Speciálisban választható. Lásd docs/ham-voice.md.
 For an amplifier, transverter or sequencer behind the SDR: the rig's PTT (CAT, RTS, DTR or VOX, as set up for the rig in the Ham view) is keyed just before the RF starts and released right after it stops. If the rig does not answer, the transmission goes on and a note says so.	Erősítőhöz, transzverterhez vagy szekvenszerhez az SDR mögött: a készülék PTT-je (CAT, RTS, DTR vagy VOX, a Ham nézetben beállítva) az RF indulása előtt bekapcsol, és közvetlenül a leállása után kikapcsol. Ha a készülék nem válaszol, az adás folytatódik, és erről megjegyzés szól.
 The speed in the rig's own menu must match (Icom: CI-V baud rate). Data bits 	A sebességnek meg kell egyeznie a rig saját menüjében beállítottal (Icom: CI-V baud). Az adatbitek
 stop bits 	stopbitek
  are set from the model.	 a modellből vannak beállítva.
-Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	Hangolás: nyomja meg a spektrumon vagy a vízesésen, hogy oda hangoljon, húzással tartsa a hangolást; Shift vagy Ctrl a finom lépésekhez. Húzza a frekvenciaskálát, jobb- vagy középső gombbal húzza, vagy a görgővel a skála fölött a nézet mozgatásához. Eltolás: húzással mozgatja a nézetet, kattintással hangol (a régi OnAir).
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir SDR).	Hangolás: nyomja meg a spektrumon vagy a vízesésen, hogy oda hangoljon, húzással tartsa a hangolást; Shift vagy Ctrl a finom lépésekhez. Húzza a frekvenciaskálát, jobb- vagy középső gombbal húzza, vagy a görgővel a skála fölött a nézet mozgatásához. Eltolás: húzással mozgatja a nézetet, kattintással hangol (a régi OnAir SDR).
 Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	Az automatikus az 5.1 vagy 7.1 TV-hangot (Dolby Digital, Dolby Digital Plus, a Dolby Atmos alapsáv) annyi hangszórón játssza, amennyi a kimeneti eszközön van, egyébként sztereóra keveri. Vagy mindig sztereó, sztereó Dolby Surround (Lt/Rt) mátrixszal surround-dekóderhez, 5.1 vagy 7.1.
-Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	A Dolby Digital és a Dolby Digital Plus (a Dolby Atmosszal együtt) változatlanul küldi HDMI-n vagy optikai kimeneten egy AV-vevőnek vagy hangsávnak, amely dekódolja: az OnAir nem dekódol semmit. Csak a bitfolyamot elfogadó eszközökkel működik; a laptop saját hangszórói nem tudják fogadni. Valódi hardveren még nem tesztelt. A hangerőt ilyenkor a vevőn kell beállítani.
-Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	Jelölők: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Üresen: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Tartsa meg a {freq}MHz és a {rate}Msps részt, hogy az OnAir vissza tudja olvasni a fájlt.
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir SDR decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	A Dolby Digital és a Dolby Digital Plus (a Dolby Atmosszal együtt) változatlanul küldi HDMI-n vagy optikai kimeneten egy AV-vevőnek vagy hangsávnak, amely dekódolja: az OnAir SDR nem dekódol semmit. Csak a bitfolyamot elfogadó eszközökkel működik; a laptop saját hangszórói nem tudják fogadni. Valódi hardveren még nem tesztelt. A hangerőt ilyenkor a vevőn kell beállítani.
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir SDR can read the file back.	Jelölők: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Üresen: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Tartsa meg a {freq}MHz és a {rate}Msps részt, hogy az OnAir SDR vissza tudja olvasni a fájlt.
 The Maidenhead locator of the position above. Type a locator or coordinates here and the latitude and longitude follow. The FT8, WSPR, PSK Reporter and Winlink locators use it unless you choose another there.	A fenti pozíció Maidenhead-lokátora. Írjon ide lokátort vagy koordinátákat, és a szélesség és hosszúság követi. Az FT8, WSPR, PSK Reporter és Winlink lokátorok ezt használják, hacsak máshol nem választ másikat.
 Address of the map tiles with {z} {x} {y}. Empty: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Tiles of another server are cached apart. The server sees which map area you look at.	Térképcsempék címe {z} {x} {y} helyettesítőkkel. Üresen: OpenStreetMap (https://tile.openstreetmap.org/{z}/{x}/{y}.png). Más kiszolgáló csempéi külön gyorsítótárba kerülnek. A kiszolgáló látja, melyik térképrészletet néz.
 The station position, locator, name and height are not shown; maps, markers, range rings, distance and bearing from home and the region guess treat the position as not set. The stored position is not changed.	Az állomás helyzetét, lokátorát, nevét és magasságát nem mutatjuk; a térkép, a jelölők, a távolsági körök, a távolság és irány a saját helyről, valamint a régió becslése a helyzetet beállítatlannak kezeli. A tárolt helyzet nem változik.
 The callsigns you entered for the ham uploads and services (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) and the rotator serial read as empty while Streamer mode is on, so nothing that needs them uploads or sends. Off by default. Typing in those fields while it is on does nothing; your saved values return when you turn it off.	A rádióamatőr-feltöltésekhez és szolgáltatásokhoz (PSKReporter, WSPRnet, SondeHub, Winlink, EchoLink, APRS, packet) megadott hívójelek és a forgató sorozatszáma üresnek látszanak, amíg a Streamer mód be van kapcsolva, így semmi, ami ezeket igényli, nem tölt fel és nem küld. Alapértelmezésben ki. Ha be van kapcsolva, a mezőkbe írás nincs hatással; a mentett értékek kikapcsoláskor visszatérnek.
 The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	A frissítés-ellenőrzés (ha be van kapcsolva) egyetlen HTTPS kérést küld az api.github.com címre vagy a tükrözőjére, a User-Agent: OnAir/<version> fejléccel. Így a GitHub az IP-címét és az alkalmazás verzióját látja, mást nem. A bővítménytár (Nézet > Bővítmények > Tár) csak akkor kapcsolódik a nyilvántartásához, ha a Frissítés gombot nyomja, egy bővítmény oldalát nyitja meg vagy telepít egyet: HTTPS kérések a nyilvántartás címére, a User-Agent: OnAir-Store/<version> fejléccel; a szerver az IP-címét és az alkalmazás verzióját látja, mást nem. A térképszervernek küldött állomásadatok és a Discord-állapot opt-in, és addig ki vannak kapcsolva, amíg be nem kapcsolja. A HFDL élő földi állomás-lista (lent) addig ki van kapcsolva, amíg be nem kapcsolja.
-OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	Az OnAir TV-ket, hangszórókat és Chromecast-eszközöket csak akkor keres a hálózatán, ha a Cast listában megnyomja az Eszközök keresése gombot: egyetlen keresőcsomag (SSDP vagy mDNS) megy a helyi hálózatra, soha nem az internetre. A castolás a lejátszott szolgáltatást ebből a számítógépből küldi a készülékre a saját hálózatán, titkos kulccsal ellátott címmel; semmi nem töltődik fel.
+OnAir SDR looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	Az OnAir SDR TV-ket, hangszórókat és Chromecast-eszközöket csak akkor keres a hálózatán, ha a Cast listában megnyomja az Eszközök keresése gombot: egyetlen keresőcsomag (SSDP vagy mDNS) megy a helyi hálózatra, soha nem az internetre. A castolás a lejátszott szolgáltatást ebből a számítógépből küldi a készülékre a saját hálózatán, titkos kulccsal ellátott címmel; semmi nem töltődik fel.
 The HFDL Nearby view and the automatic band choice ask hfdl.observer which frequencies the ground stations use now: one HTTPS request to hfdl.observer/active.json at most every few minutes, only while the view is open or a band choice is automatic, with the header User-Agent: OnAir/<version>. The site sees your IP address and the app version; your position is never sent. Off: the squitters this receiver hears only. Never in Offline mode.	A HFDL Közeli nézet és az automatikus sávválasztás megkérdezi a hfdl.observer oldalt, hogy a földi állomások most mely frekvenciákat használják: legfeljebb néhány percenként egy HTTPS kérés a hfdl.observer/active.json címre, csak amíg a nézet nyitva van vagy az automatikus sávválasztás be van kapcsolva, a User-Agent: OnAir/<version> fejléccel. Az oldal az IP-címét és az alkalmazás verzióját látja; a helyzetét soha nem küldjük. Ki: csak a vevő által hallott squitterek. Offline módban soha.
 Add your own decoders as plug-ins (a native library plus a manifest). Plug-ins are listed in the mode list under PLUGINS. They run native code with this program's rights: install only ones you trust. The Store tab installs signed plug-ins from a registry when you ask (nothing is fetched by itself).	Saját dekódereket adhat hozzá bővítményként (natív könyvtár és jegyzék). A bővítmények a módlistában a BŐVÍTMÉNYEK alatt jelennek meg. Natív kódot futtatnak ennek a programnak a jogaival: csak megbízható bővítményt telepítsen. A Tár fül aláírt bővítményeket telepít egy nyilvántartásból, ha kéri (magától semmi nem töltődik le).
-Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Beépített (alapértelmezett): az OnAir-ba épített FFmpeg. Külső mappa: saját FFmpeg-build (megosztott libavcodec, libavutil, például hivatalos build szoftveres kodekekkel), amelyet a futás közben FFmpeget betöltő kiegészítők használnak (AC-4, AVS+). Az OnAir nem szállít és nem tölt le extra kodekeket; a TV-, DAB- és DRM-dekóderek továbbra is a beépített FFmpeget használják.
+Bundled (default): the FFmpeg inside OnAir SDR. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir SDR ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	Beépített (alapértelmezett): az OnAir-ba épített FFmpeg. Külső mappa: saját FFmpeg-build (megosztott libavcodec, libavutil, például hivatalos build szoftveres kodekekkel), amelyet a futás közben FFmpeget betöltő kiegészítők használnak (AC-4, AVS+). Az OnAir SDR nem szállít és nem tölt le extra kodekeket; a TV-, DAB- és DRM-dekóderek továbbra is a beépített FFmpeget használják.
 At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	Nagy mintavételi frekvencián a vevő a front end mögött egy második CPU-magon fut, így egy gyors számítógép többet bír. Automatikus: 4 Msps-tól, legalább 4 maggal rendelkező számítógépen, az alacsony fogyasztású mód kivételével. Az eredmény ugyanaz; a következő indításkor lép életbe.
-How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	A dekóderek munkaszálainak száma, 0 és 64 között. A -1 az OnAir-ra bízza a választást a CPU-magok száma alapján. Kisebb szám több magat szabadít fel más programoknak; a következő indításkor lép életbe. A DECT2_THREADS környezeti változó továbbra is elsőbbséget élvez.
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir SDR choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	A dekóderek munkaszálainak száma, 0 és 64 között. A -1 az OnAir-ra bízza a választást a CPU-magok száma alapján. Kisebb szám több magat szabadít fel más programoknak; a következő indításkor lép életbe. A DECT2_THREADS környezeti változó továbbra is elsőbbséget élvez.
 A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	Egy MIDI-kar a vevő erősítését állítja: a HackRF LNA és VGA, vagy egy erősítésű rádió teljes erősítése. Állítsa be lent a vezérlőszámokat. A lámpás gombok (antennatáp) lámpáját az alkalmazás kapcsolja be és ki.
 The controller or note number that switches the bias-tee (antenna power) of a radio that has it. A controller number turns it on at 64 or more and off below; a note toggles it on each press. The button's light follows the setting.	A vezérlő- vagy hangjegyszám, amely a bias-tee-t (antennatápot) kapcsolja, ha a rádiónak van ilyen. Vezérlőszám 64-től bekapcsol, alatta kikapcsol; a hangjegy minden nyomásra vált. A gomb lámpája a beállítást követi.
 Imported as profile 	Profilként importálva: 
@@ -4380,7 +4380,7 @@ no elevation files (add them in Propagation, Terrain): worked out over sea level
 Theoretical range (terrain horizon)	Elméleti hatótávolság (terephorizont)
 Show on the map##hz	Megjelenítés a térképen##hz
 Import upintheair.json...##hz	upintheair.json importálása...##hz
-The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.	A heywhatsthat.com által készített fájl a panorámájához (a tar1090 hatótávolság-körvonala). Töltse le a böngészőjében; az OnAir csak olvassa.
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir SDR only reads it.	A heywhatsthat.com által készített fájl a panorámájához (a tar1090 hatótávolság-körvonala). Töltse le a böngészőjében; az OnAir SDR csak olvassa.
 Work out from elevation files##hz	Számítás magassági fájlokból##hz
 From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.	A terjedési eszközben hozzáadott SRTM / GeoTIFF fájlokból, az antenna helyzetében, 10 000, 20 000 és 40 000 láb magasságra.
 Antenna above ground (m)##hz	Antenna a talaj felett (m)##hz
@@ -4792,20 +4792,20 @@ Could not reach the map server	A térképszerverrel nem sikerült kapcsolatot te
 Sign in with GitHub first.	Először jelentkezzen be GitHubbal.
 The map server did not save it	A térképszerver nem mentette el
 Saved.	Mentve.
-GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	A GitHub-bejelentkezés az OnAir bővítménypiacon keresztül megy, amely ebben az építésben még nincs beállítva.
+GitHub sign-in goes through the OnAir SDR plugin marketplace, which is not set up in this build yet.	A GitHub-bejelentkezés az OnAir SDR bővítménypiacon keresztül megy, amely ebben az építésben még nincs beállítva.
 Sign-in cancelled.	A bejelentkezés megszakítva.
 The code expired. Press Sign in with GitHub again.	A kód lejárt. Nyomja meg újra a Bejelentkezés GitHubbal gombot.
 Signed in as	Bejelentkezve mint
 The sign-in was refused on GitHub.	A bejelentkezést a GitHub elutasította.
 Signed in with GitHub as	Bejelentkezve GitHubbal mint
 Sign out##badges	Kijelentkezés##badges
-Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Kijelentkezteti az OnAir-t a GitHubról a térképes jelvényekhez és a bővítménypiachoz (egy bejelentkezés mindkettőhöz elég).
+Signs OnAir SDR out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	Kijelentkezteti az OnAir-t a GitHubról a térképes jelvényekhez és a bővítménypiachoz (egy bejelentkezés mindkettőhöz elég).
 Asking GitHub for a code...	Kód kérése a GitHubtól...
 Open GitHub, sign in there and enter this code:	Nyissa meg a GitHubot, jelentkezzen be ott, és írja be ezt a kódot:
 Open GitHub##badges	GitHub megnyitása##badges
 Copy code##badges	Kód másolása##badges
 Cancel##badgesignin	Mégse##badgesignin
-Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Jelentkezzen be GitHubbal, hogy jelvényeket kapjon azért, amit az élő térképen megoszt, és ha szeretné, nyilvános profilon is megjelenítse őket. Az OnAir egy kódot mutat, amelyet a github.com oldalon ír be; az OnAir sosem látja a jelszavát, és nem tárol GitHub-tokent.
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir SDR shows a code that you enter on github.com; OnAir SDR never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	Jelentkezzen be GitHubbal, hogy jelvényeket kapjon azért, amit az élő térképen megoszt, és ha szeretné, nyilvános profilon is megjelenítse őket. Az OnAir SDR egy kódot mutat, amelyet a github.com oldalon ír be; az OnAir SDR sosem látja a jelszavát, és nem tárol GitHub-tokent.
 Sign in with GitHub##badges	Bejelentkezés GitHubbal##badges
 Badge earned	Jelvény megszerezve
 View##badgetoast	Megnézem##badgetoast
@@ -4813,7 +4813,7 @@ Badges...##mapbadges	Jelvények...##mapbadges
 Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	Jelentkezzen be GitHubbal, és szerezzen jelvényeket az élő térképre megosztottakért; a profilja és a ranglista a map.on-air.dev oldalon van.
 Badges	Jelvények
 Earn badges	Jelvények szerzése
-Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	A térképes bejegyzései az OnAir-bejelentkezését viselik, a térkép pedig a megosztottakat statisztikához és jelvényekhez számolja. Kikapcsolva: a bejegyzések névtelenek, mint eddig.
+Your map posts carry your OnAir SDR sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	A térképes bejegyzései az OnAir-bejelentkezését viselik, a térkép pedig a megosztottakat statisztikához és jelvényekhez számolja. Kikapcsolva: a bejegyzések névtelenek, mint eddig.
 Public profile and leaderboard	Nyilvános profil és ranglista
 Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	A jelvényeit és statisztikáit a map.on-air.dev/u/<az Ön GitHub-neve> címen mutatja, a ranglistára felveszi, és a legjobb jelvényét a térképes neve mellé teszi. Kikapcsolva: csak Ön láthatja őket.
 Use my area for range badges	A területem használata a hatótávolság-jelvényekhez
@@ -4898,7 +4898,7 @@ Only one receiver plays its sound at a time	Egyszerre csak egy vevő szól
 Demodulator blocks mixed in	Bekevert demodulátor-blokkok
 local	helyi
 Local time	Helyi idő
-No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Nincs vevő ehhez a blokkhoz: az OnAir legfeljebb négyet futtat. Távolítson el egy másik Rádióforrás-blokkot, vagy zárjon be egy vevőt.
+No receiver for this block: OnAir SDR runs four at most. Remove another Radio source block, or close a receiver.	Nincs vevő ehhez a blokkhoz: az OnAir SDR legfeljebb négyet futtat. Távolítson el egy másik Rádióforrás-blokkot, vagy zárjon be egy vevőt.
 Resume	Folytatás
 Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	Szüneteltetve: a forrás dekódere leáll (ugyanazon a frekvencián az Általános vevőt futtatja), a többi blokk működik tovább
 Paused.	Szüneteltetve.
@@ -5033,7 +5033,7 @@ Shift (Hz, 0 = automatic)	Eltolás (Hz, 0 = automatikus)
 The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	A kész kodek-fájlokat tartalmazó Dropbox-hivatkozás a Discordon van közzétéve: töltse le a fájlokat a rendszeréhez, tegye a kodekek mappájába, és nyomja meg az Újra keresés gombot.
 Look again##wizcodecs	Újra keresés##wizcodecs
 Copy build command##wizcodecs	Build-parancs másolása##wizcodecs
-Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Könyvtárak, amelyeket az OnAir hozzáadáskor használhat. A fájlt a kodekek mappájába tegye; frissítéseknél megmarad. Mindegyiket csak az alábbi hivatalos oldalról töltse le: egy nem hivatalos oldalról származó DLL rosszindulatú program lehet.
+Libraries OnAir SDR can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Könyvtárak, amelyeket az OnAir SDR hozzáadáskor használhat. A fájlt a kodekek mappájába tegye; frissítéseknél megmarad. Mindegyiket csak az alábbi hivatalos oldalról töltse le: egy nem hivatalos oldalról származó DLL rosszindulatú program lehet.
 File names	Fájlnevek
 Put it in	Ide tegye
 Official source	Hivatalos forrás
@@ -5281,7 +5281,7 @@ no position known yet for the transmitters heard: the reasons are below the map	
 What you can do:	Mit tehet:
 qt-dab's transmitter list was found on this computer:	A qt-dab adólistája megvan ezen a számítógépen:
 use it	használja
-FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	Az FMLIST adatai személyes használatra: az OnAir ott olvassa, ahol vannak, és soha nem másolja, nem exportálja és nem osztja meg.
+FMLIST's data, for personal use: OnAir SDR reads it where it is and never copies, exports or shares it.	Az FMLIST adatai személyes használatra: az OnAir SDR ott olvassa, ahol vannak, és soha nem másolja, nem exportálja és nem osztja meg.
 Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	Van adólistája (qt-dab .txdata.tii vagy CSV)? Lent: „lista importálása...”.
 Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	Tudja, hol áll egy adó? Tegye a saját listájába („hallottak exportálása”, töltse ki, „lista importálása...”), vagy ossza meg mindenkivel: a során lévő „megosztás...” (opcionális).
 from your own file	a saját fájlomból
@@ -5446,7 +5446,7 @@ no file yet	még nincs fájl
 Files	Fájlok
 Announcement channel	Bejelentési csatorna
 no session yet	még nincs munkamenet
-Some sessions use ROUTE. OnAir lists them but does not receive them yet.	Néhány munkamenet ROUTE-ot használ. Az OnAir kilistázza őket, de még nem veszi őket.
+Some sessions use ROUTE. OnAir SDR lists them but does not receive them yet.	Néhány munkamenet ROUTE-ot használ. Az OnAir SDR kilistázza őket, de még nem veszi őket.
 DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: internetes adat DVB-S2 műholdas vivőn küldve. A vivőt a hangolósávban állítsa be.
 no services yet	még nincs szolgáltatás
 symbol rate	szimbólumsebesség
@@ -5509,7 +5509,7 @@ Download from Open Repeater	Letöltés az Open Repeaterről
 Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	A helyzetétől 300 km-en belüli ismétlőket letölti az openrepeater.org oldalról (CC0 adat) a saját API-kulcsával (ingyenes fiók, napi 30 kérés), és másolatot tart erről a számítógépről. Szüksége van a helyzetére (Nézet > Térkép) és az alábbi kulcsra.
 Open Repeater API key	Open Repeater API-kulcs
 Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	Ismétlőadatok: Open Repeater (openrepeater.org), CC0. A kulcsa és a lista ezen a számítógépen marad; nincs mellékelve semmi.
-OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	Az OnAir nem tartalmaz ismétlőlistát. Töltsön le egyet az Open Repeatertől a saját ingyenes API-kulcsával, vagy exportáljon CSV-t egy használt ismétlőkönyvtárból (a kimeneti frekvencia és a helyzet oszlopaival), és importálja ide. Ez a számítógépen marad.
+OnAir SDR ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	Az OnAir SDR nem tartalmaz ismétlőlistát. Töltsön le egyet az Open Repeatertől a saját ingyenes API-kulcsával, vagy exportáljon CSV-t egy használt ismétlőkönyvtárból (a kimeneti frekvencia és a helyzet oszlopaival), és importálja ide. Ez a számítógépen marad.
 Set your position (View > Map) to see the ones near you.	Állítsa be a helyzetét (Nézet > Térkép), hogy lássa a közelieket.
 None within 300 km in this list.	Ebben a listában nincs 300 km-en belül.
 Call	Hívójel
@@ -5644,7 +5644,7 @@ Retries (0-15)	Újrapróbálkozások (0-15)
 Payload length (0 = dynamic, 1-32)	Hasznos adat hossza (0 = dinamikus, 1-32)
 Power	Teljesítmény
 Promiscuous (find unknown addresses)	Mindenevő mód (ismeretlen címek keresése)
-The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	A chip 2 bájtos címre van állítva CRC nélkül, az OnAir a nyers bájtokban keres kereteket. Sokkal kevesebbet lát, mint az SDR-mód: csak azokat a kereteket, amelyeket a chip illesztője átenged.
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir SDR. Sees much less than the SDR mode: only frames the chip's matcher lets through.	A chip 2 bájtos címre van állítva CRC nélkül, az OnAir SDR a nyers bájtokban keres kereteket. Sokkal kevesebbet lát, mint az SDR-mód: csak azokat a kereteket, amelyeket a chip illesztője átenged.
 Channel (0 = hop)	Csatorna (0 = ugrálás)
 Hop time (ms)	Ugrási idő (ms)
 Channels (bit mask 37/38/39)	Csatornák (bitmaszk 37/38/39)
@@ -5964,7 +5964,7 @@ How long each blank lasts after a click: as short as removes the click	Minden ti
 Drag on spectrum	Húzás a spektrumon
 Tune (like SDR++)	Hangolás (mint az SDR++)
 Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	Kattintson a hangoláshoz, és húzással tartsa a hangolást (Shift vagy Ctrl: finom lépések). A frekvenciaskálát húzva, jobb- vagy középső gombbal húzva, vagy a skála fölött görgetve pásztázhat.
-Pan (old OnAir)	Pásztázás (régi OnAir)
+Pan (old OnAir SDR)	Pásztázás (régi OnAir SDR)
 A drag moves the view, a click tunes	Húzással mozog a nézet, kattintással hangol
 Spectrum click (a pan past the band retunes the radio)	Spektrum-kattintás (a sávon túli pásztázás átállítja a rádiót)
 Retune radio	Rádió újrahangolása
@@ -6113,7 +6113,7 @@ Focus RX here	Vétel fókusza itt
 Set RX here	Vétel beállítása ide
 ARMED: click to disarm	ÉLES: kattintson a letiltáshoz
 Arm TX	Adás élesítése
-Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	Semmi sem megy ki, ha nincs élesítve. Engedély nélkül vagy az amatőr sávokon kívül az OnAir figyelmeztet, de még küld: a felelősség a tiéd.
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir SDR warns you and still sends: you are responsible.	Semmi sem megy ki, ha nincs élesítve. Engedély nélkül vagy az amatőr sávokon kívül az OnAir SDR figyelmeztet, de még küld: a felelősség a tiéd.
 Halt TX	Adás leállítása
 Hellschreiber is a picture: see the Hellschreiber view of the receiver.	A Hellschreiber kép: lásd a vevő Hellschreiber nézetét.
 Callsigns heard (click to work):	Hallott hívójelek (kattintson a munkához):
@@ -6193,19 +6193,19 @@ call or country	hívójel vagy ország
 Stations heard in the last hour (from your own decodes). Double click: call the station.	Az utolsó órában hallott állomások (a saját dekódolásaidból). Dupla kattintás: hívja az állomást.
 Your callsign and your grid locator go into every message and every log entry.	A hívójeled és a négyzeted minden üzenetbe és naplóbejegyzésbe bekerül.
 From my position: 	A pozícióm szerint: 
-4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 vagy 6 karakter, pl. KO24 vagy KO24pq. Az OnAir térképnézete bármely hely négyzetét megmutatja.
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir SDR shows the locator of any place.	4 vagy 6 karakter, pl. KO24 vagy KO24pq. Az OnAir SDR térképnézete bármely hely négyzetét megmutatja.
 That does not look like a callsign.	Ez nem tűnik hívójelnek.
 A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	A négyzet 2 betű, 2 szám és opcionálisan 2 betű (KO24 / KO24pq).
 Callsign of	Hívójele:
-OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	Az OnAir csak az Élesítés gomb megnyomása után ad. Figyelmeztet, ha nincs engedély megadva, vagy a jel az amatőr sávon vagy az országa sávtervén kívül esik, a döntés utána is Önnél marad: Ön felel azért, hogy adhat. Az Ön engedélyosztályát és sávtervét Önnek kell követnie.
-You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	A hardverért is Ön felel: a kimenet túlvezérlése vagy a hosszú kitöltési tényező károsíthatja a rádiót. Adás közben, és utána 10 percig, semmi sem töltődik fel az OnAir térképszerverre.
+OnAir SDR transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	Az OnAir SDR csak az Élesítés gomb megnyomása után ad. Figyelmeztet, ha nincs engedély megadva, vagy a jel az amatőr sávon vagy az országa sávtervén kívül esik, a döntés utána is Önnél marad: Ön felel azért, hogy adhat. Az Ön engedélyosztályát és sávtervét Önnek kell követnie.
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir SDR map server.	A hardverért is Ön felel: a kimenet túlvezérlése vagy a hosszú kitöltési tényező károsíthatja a rádiót. Adás közben, és utána 10 percig, semmi sem töltődik fel az OnAir SDR térképszerverre.
 Licence class	Engedélyosztály
 choose or type	válasszon vagy írjon
 Use the region of my grid	A négyzetem régiójának használata
 The band bar warns when the dial is outside your region's band.	A sávsor figyelmeztet, ha a hangolás a régiója sávján kívülre esik.
 I hold an amateur licence for this callsign and will follow its rules	Ehhez a hívójelhez amatőr engedélyem van, és követem a szabályait
-Without it OnAir warns you when you transmit: you are responsible for being allowed to.	Nélküle az OnAir adáskor figyelmeztet: Ön felel azért, hogy adhat.
-Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	A naplóba (TX_PWR) íródik és megjelenik Önnek; az OnAir nem állítja be a berendezés teljesítményét.
+Without it OnAir SDR warns you when you transmit: you are responsible for being allowed to.	Nélküle az OnAir SDR adáskor figyelmeztet: Ön felel azért, hogy adhat.
+Written into the log (TX_PWR) and shown to you; OnAir SDR does not set the rig's power.	A naplóba (TX_PWR) íródik és megjelenik Önnek; az OnAir SDR nem állítja be a berendezés teljesítményét.
 Callsign lookup (optional)	Hívójel-keresés (nem kötelező)
 PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: a Hamlib-berendezés CAT-on keresztül kapcsolja az adót; a „nincs” VOX-ot jelent (a berendezés a hangról kapcsol). A hangkimenet az a hangkártya, amely a berendezést táplálja. A vételi hang a eszköztáron kiválasztott rádióforrásból jön (SDR, vagy a berendezés hangkártyája hangforrásként).
 Start with a low level and raise it until the rig shows a little power and no ALC.	Alacsony szinttel kezdjen, és emelje, amíg a berendezés kevés teljesítményt és nulla ALC-t nem mutat.
@@ -6222,9 +6222,9 @@ dBm = dBFS +	dBm = dBFS +
 Usual	Szokásos
 Back to the usual frequency of this mode on this band (forgets the remembered one).	Vissza a mód szokásos frekvenciájára ezen a sávon (elfelejti a megjegyzettet).
 More modes	További módok
-Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	Minden más amatőr mód, amit az OnAir dekódol (JS8Call, SSTV, digitális hang, csomagrádió, SSB / AM / FM): a saját képernyőjén nyílik meg. A naplója, a hívójel-jegyzéke és az észlelései a Ham nézetben maradnak.
+Every other amateur mode OnAir SDR decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	Minden más amatőr mód, amit az OnAir SDR dekódol (JS8Call, SSTV, digitális hang, csomagrádió, SSB / AM / FM): a saját képernyőjén nyílik meg. A naplója, a hívójel-jegyzéke és az észlelései a Ham nézetben maradnak.
 Spot sources (off by default)	Észlelési források (alapból ki)
-Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Adatvédelem: a DX-klaszter és a Reverse Beacon Network olyan telnet-szerverek, amelyek a hívójelét kérik; az OnAir csak azt küldi el. A POTA- és SOTA-észleléseket nyilvános oldalukról olvassa; rólad semmi nem megy ki. A PSK Reportertől azt kérdezzük meg, mely állomások hallották a hívójelét (a hívójel benne van a kérésben). Kikapcsolt állapotban semmi sem fut.
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir SDR sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	Adatvédelem: a DX-klaszter és a Reverse Beacon Network olyan telnet-szerverek, amelyek a hívójelét kérik; az OnAir SDR csak azt küldi el. A POTA- és SOTA-észleléseket nyilvános oldalukról olvassa; rólad semmi nem megy ki. A PSK Reportertől azt kérdezzük meg, mely állomások hallották a hívójelét (a hívójel benne van a kérésben). Kikapcsolt állapotban semmi sem fut.
 DX cluster	DX-klaszter
 cluster host	klaszter-kiszolgáló
 RBN (CW, RTTY)	RBN (CW, RTTY)
@@ -6257,12 +6257,12 @@ Start the activation	Aktiváció indítása
 activated	aktiválva
 QSOs still needed today	Ma még szükséges QSO-k
 Export the POTA file for 	POTA-fájl exportálása ehhez: 
-Upload the file at pota.app yourself; OnAir does not send it.	A fájlt a pota.app oldalon töltsd fel magad; az OnAir nem küldi el.
+Upload the file at pota.app yourself; OnAir SDR does not send it.	A fájlt a pota.app oldalon töltsd fel magad; az OnAir SDR nem küldi el.
 Export the SOTA CSV	SOTA CSV exportálása
 Hunting	Vadászat
 Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	A POTA / SOTA spotokból kiválasztott állomások; hivatkozásuk a QSO-val együtt kerül a naplóba.
 Clear the list	Lista törlése
-Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	Opcionális. QRZ.com-fiókkal (XML-előfizetéssel) vagy HamQTH-val az OnAir megkeresi a munkatárs nevét, QTH-ját és lokátorát. A felhasználóneved és a jelszavad az OnAir beállításai között marad ezen a gépen, és csak ehhez a szolgáltatáshoz küldjük el, HTTPS-en, a kérés törzsében. Kikapcsolva: csak a gyorsítótár és a saját naplód használatos.
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir SDR looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir SDR's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	Opcionális. QRZ.com-fiókkal (XML-előfizetéssel) vagy HamQTH-val az OnAir SDR megkeresi a munkatárs nevét, QTH-ját és lokátorát. A felhasználóneved és a jelszavad az OnAir SDR beállításai között marad ezen a gépen, és csak ehhez a szolgáltatáshoz küldjük el, HTTPS-en, a kérés törzsében. Kikapcsolva: csak a gyorsítótár és a saját naplód használatos.
 Online lookup	Online keresés
 User	Felhasználó
 Calls in the cache:	Hívójelek a gyorsítótárban:
@@ -6284,7 +6284,7 @@ Import Cabrillo	Cabrillo importálása
 QSL confirmations from a downloaded ADIF file:	QSL-visszaigazolások letöltött ADIF-fájlból:
 Back up the log now	Napló mentése most
 backups (one a day, the last 30 kept) in	mentések (naponta egy, az utolsó 30 marad) ebben:
-OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	Az OnAir nem tárolja a LoTW-tanúsítványodat. Ha a TQSL telepítve van, az OnAir a még el nem küldött QSO-kat fájlba írja, és megkéri a TQSL-t, hogy írja alá és töltse fel; a TQSL a saját tanúsítványodat és állomáshelyedet használja.
+OnAir SDR does not hold your LoTW certificate. With TQSL installed, OnAir SDR writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	Az OnAir SDR nem tárolja a LoTW-tanúsítványodat. Ha a TQSL telepítve van, az OnAir SDR a még el nem küldött QSO-kat fájlba írja, és megkéri a TQSL-t, hogy írja alá és töltse fel; a TQSL a saját tanúsítványodat és állomáshelyedet használja.
 TQSL program	TQSL program
 Station location	Állomás helye
 Sign and upload with TQSL	Aláírás és feltöltés TQSL-lel
@@ -6313,7 +6313,7 @@ Audio level into the rig. Set it so the rig shows no ALC action and the power st
 Split (fake it)	Split (szimulált)
 Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	Időrés-módok CAT-berendezéssel: minden adáshoz a berendezés hangolója 500 Hz-es lépésekben mozog, hogy a hangod 1500 és 2000 Hz között maradjon (tisztább, nincsenek felharmonikusok a sávban), utána visszaáll. Az RF-frekvencia ugyanaz marad.
 Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	Azonnal leáll: a kiadás megszakad, a PTT felengedésre kerül, a QSO és a jeladó leáll, az adó lefegyverzésre kerül (Esc)
-Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Semmi sem kerül adásra, hacsak nincs élesítve. Engedély nélkül, az amatőrsávokon vagy az országod sávtervén kívül az OnAir figyelmeztet, de akkor is küld: te felelsz érte. Ha megállítod, vagy a figyelőkutya aktiválódik, újra lefegyverzésre kerül.
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir SDR warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	Semmi sem kerül adásra, hacsak nincs élesítve. Engedély nélkül, az amatőrsávokon vagy az országod sávtervén kívül az OnAir SDR figyelmeztet, de akkor is küld: te felelsz érte. Ha megállítod, vagy a figyelőkutya aktiválódik, újra lefegyverzésre kerül.
 Hold TX frequency: calling a station does not move your TX frequency to theirs.	Adási frekvencia tartása: egy állomás hívása nem viszi át az adási frekvenciádat az övékére.
 Auto-seq	Automata sorozat
 Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	Automatikusan válaszol a CQ-dra vagy hívásodra érkező válaszokra: jelentés, R-jelentés, RR73, 73.
@@ -6454,7 +6454,7 @@ no band on this hour	ebben az órában nincs sáv
 now 	most 
 Band hopping##hfhop	Sávugrás##hfhop
 Hop bands every 2 minutes	Sávváltás 2 percenként
-For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	Egy szűk sávú berendezésnél minden 2 perces időrés elején a hangoló a következő sávra ugrik, amely ebben az UTC-órában be van kapcsolva. A berendezés követi, ha az OnAir irányítja.
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir SDR's control.	Egy szűk sávú berendezésnél minden 2 perces időrés elején a hangoló a következő sávra ugrik, amely ebben az UTC-órában be van kapcsolva. A berendezés követi, ha az OnAir SDR irányítja.
 Coordinated (the same band as other stations)	Koordinált (ugyanaz a sáv, mint más állomásoknál)
 The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	A 20 perces ciklus: 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, sávonként egy 2 perces időrés az óra kezdetétől, a WSJT-X koordinált sávugrásához hasonlóan. A kikapcsolt sáv időrését a következő sáv kapja. A saját frekvenciáid nem részei ennek a ciklusnak: ha ez be van kapcsolva, csak olyan órában használjuk őket, amelyben nincs bejelölt szabványos sáv; kikapcsolva felváltva ugranak rájuk.
 copy down	lemásolás
@@ -6581,7 +6581,7 @@ Satellite passes	Műholdas átvonulások
 Time signals	Időjelek
 Receiver status	Vevő állapota
 Publish to an MQTT broker	Közzététel MQTT-szerverre
-OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	Az OnAir csak az itt megadott szerverhez kapcsolódik, és csak amíg ez be van jelölve. Nincs alapértelmezett szerver.
+OnAir SDR connects only to the broker you type here, and only while this is ticked. There is no default server.	Az OnAir SDR csak az itt megadott szerverhez kapcsolódik, és csak amíg ez be van jelölve. Nincs alapértelmezett szerver.
 Broker address	Szerver címe
 e.g. 192.168.1.20 or broker.example.org	pl. 192.168.1.20 vagy broker.example.org
 Port##mqtt	Port##mqtt
@@ -6606,7 +6606,7 @@ a path in a folder you can write to	olyan útvonal, amelyhez írhatsz
 Rotate at (MB, 0 = never)	Forgatás ennyinél (MB, 0 = soha)
 Send a test message##web	Tesztüzenet küldése##web
 Save decoded messages to files	Dekódolt üzenetek mentése fájlba
-Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Minden üzenet, amelyet az OnAir bármely módban dekódol, hozzáfűződik az alábbi mappában lévő fájlhoz: naponta és módonként egy fájl (például onair-Inmarsat-C-2026-10-31.jsonl). Minden rekord tartalmazza az UTC-időt, a módot, a feladót / azonosítót, a frekvenciát, a jelminőséget és az üzenetszöveget minden dekódolt mezővel.
+Every message OnAir SDR decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	Minden üzenet, amelyet az OnAir SDR bármely módban dekódol, hozzáfűződik az alábbi mappában lévő fájlhoz: naponta és módonként egy fájl (például onair-Inmarsat-C-2026-10-31.jsonl). Minden rekord tartalmazza az UTC-időt, a módot, a feladót / azonosítót, a frekvenciát, a jelminőséget és az üzenetszöveget minden dekódolt mezővel.
 a folder you can write to	olyan mappa, amelyhez írhatsz
 Use the default	Alapértelmezett használata
 This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	Ez független az üzenetadatbázistól és az UDP-kimenettől (Beállítások > Szerver), amely hálózaton küld, és fájlt nem ír.
@@ -6615,9 +6615,9 @@ At most this many events per second (0 = no limit)	Legfeljebb ennyi esemény má
 Saved messages	Mentett üzenetek
 Dropped (queue full):	Eldobva (sor tele):
 over the rate limit:	a sebességkorlát fölött:
-The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	A jelszó és a tokenek az adatmappád integrációs mappájában tárolódnak (csak te olvashatod). Soha nem kerülnek naplóba, üzenetbe vagy ebbe az ablakba. Ez az ablak semmit sem küld az OnAir térképnek.
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir SDR map by this window.	A jelszó és a tokenek az adatmappád integrációs mappájában tárolódnak (csak te olvashatod). Soha nem kerülnek naplóba, üzenetbe vagy ebbe az ablakba. Ez az ablak semmit sem küld az OnAir SDR térképnek.
 Integrations	Integrációk
-Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Küldd az OnAir dekódolt adatait más programoknak: MQTT (Home Assistant, Node-RED ...), webhook vagy fájl. Minden ki van kapcsolva, amíg be nem jelölöd és be nem gépeled a címet.
+Send what OnAir SDR decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	Küldd az OnAir SDR dekódolt adatait más programoknak: MQTT (Home Assistant, Node-RED ...), webhook vagy fájl. Minden ki van kapcsolva, amíg be nem jelölöd és be nem gépeled a címet.
 Save messages	Üzenetek mentése
 MQTT	MQTT
 Webhook and file	Webhook és fájl
@@ -6625,17 +6625,17 @@ NOW	MOST
 %d min left	%d perc van hátra
 NEXT	KÖVETKEZŐ
 no programme information for this channel in the guide	ehhez a csatornához nincs műsorinformáció az útmutatóban
-OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	Az OnAir az interneten streamelt televíziót játssza le. Csatornák nélkül érkezik: adj hozzá lejátszólistát (M3U / M3U8) a szolgáltatódtól vagy más, használható forrásból, vagy illessz be egy stream címét. Te felelsz azért, amit megnyitsz.
+OnAir SDR plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	Az OnAir SDR az interneten streamelt televíziót játssza le. Csatornák nélkül érkezik: adj hozzá lejátszólistát (M3U / M3U8) a szolgáltatódtól vagy más, használható forrásból, vagy illessz be egy stream címét. Te felelsz azért, amit megnyitsz.
 Internet TV	Internetes TV
 Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	Megnyitja: lejátszólistákat (M3U / M3U8, címet vagy fájlt); HLS-streamet (.m3u8, élő vagy igény szerinti, több bitráta, AES-128); MPEG-TS http vagy https felett; udp:// és rtp:// (multicast is).
-Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	Még nem: RTSP, DASH, darabolt MP4 (CMAF) HLS. Soha: DRM-védett streamek (Widevine, PlayReady, FairPlay); az OnAir ezt jelzi, és megáll.
-OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	Az OnAir csatornák nélkül érkezik. Te felelsz azért, amit megnyitsz; csak olyan forrásokat használj, amelyeket nézhetsz.
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir SDR tells you and stops.	Még nem: RTSP, DASH, darabolt MP4 (CMAF) HLS. Soha: DRM-védett streamek (Widevine, PlayReady, FairPlay); az OnAir SDR ezt jelzi, és megáll.
+OnAir SDR comes with no channels. You are responsible for what you open; use sources you may watch.	Az OnAir SDR csatornák nélkül érkezik. Te felelsz azért, amit megnyitsz; csak olyan forrásokat használj, amelyeket nézhetsz.
 Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	Ingyenes nyilvános csatornák: az iptv-org közösségi projekt (github.com/iptv-org/iptv) nyilvánosan elérhető streamek lejátszólistáit tartja fenn. Ez csak szöveges hivatkozás, onnan semmi sem töltődik le.
 If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	Ha egy stream 403-at ad, vagy nem hajlandó lejátszani, a Speciális részben van User-Agent, Referer és fejlécek. Részletek: docs/IPTV.md.
 A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	A lejátszólista címe a listáidhoz kerül, és csatornái jobb oldalt látszanak. Egyetlen stream (HLS .m3u8, MPEG-TS http felett, udp:// vagy rtp://, multicast is) lejátszása azonnal indul.
 Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	A csatornákhoz a tvg-id alapján párosítjuk. A lejátszólista gyakran megad saját útmutatót; ezt automatikusan kitöltjük.
 One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	Soronként egy, Név: érték formában. Például Authorization vagy Cookie, ha a szolgáltatód ad ilyet.
-By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Alapértelmezés szerint az OnAir elutasít egy https-szervert, amelynek tanúsítványa nem ellenőrizhető (öntanúsított, lejárt, rossz név), és megmutatja az okot. Jelöld be, ha mégis meg akarod nyitni.
+By default OnAir SDR refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	Alapértelmezés szerint az OnAir SDR elutasít egy https-szervert, amelynek tanúsítványa nem ellenőrizhető (öntanúsított, lejárt, rossz név), és megmutatja az okot. Jelöld be, ha mégis meg akarod nyitni.
 Pick a channel in the list on the right, or add a playlist or a stream address above.	Válassz csatornát a jobb oldali listából, vagy adj hozzá fent lejátszólistát vagy stream-címet.
 Press the ? button for what is supported and where to find free public channels.	A ? gombbal megtudhatod, mi támogatott, és hol találsz ingyenes nyilvános csatornákat.
 No channels yet. Add a playlist on the left.	Még nincsenek csatornák. Adj hozzá bal oldalon lejátszólistát.
@@ -6694,7 +6694,7 @@ This cannot be undone.	Ez nem vonható vissza.
 Delete ALL voice keys?	Minden hangkulcs törlése?
 Every key is removed from this computer. Export them first if you want a copy.	Minden kulcs törlődik erről a gépről. Ha másolatot szeretnél, előbb exportáld őket.
 Delete all keys	Összes kulcs törlése
-This is an OnAir export locked with a passphrase. Type it to see what is inside.	Ez jelmondattal zárolt OnAir-export. Gépeld be, hogy lásd a tartalmát.
+This is an OnAir SDR export locked with a passphrase. Type it to see what is inside.	Ez jelmondattal zárolt OnAir-export. Gépeld be, hogy lásd a tartalmát.
 to import	importálandó
 already there	már megvan
 problems	problémák
@@ -6716,9 +6716,9 @@ protected by a passphrase	jelmondattal védve
 protected by the 	a(z)  védi
 If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	Ha visszaállítottad vagy törölted a kulcstárolót, a régi kulcsfájl többé nem nyitható meg. Félre helyezheted (megőrzi a keys.oavk.discarded néven), és új tárolót kezdhetsz.
 Move the old key file aside	A régi kulcsfájl félretétele
-OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	Az OnAir csak az itt hozzáadott kulccsal fejt vissza hívást. Ha a hívás kulcsazonosítót nevez meg, csak az azonos azonosítójú kulcsokat használja; ha nem, a protokollhoz engedélyezett kulcsokat próbálja ebben a sorrendben. Az OnAir soha nem keres kulcsot.
+OnAir SDR decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir SDR never searches for a key.	Az OnAir SDR csak az itt hozzáadott kulccsal fejt vissza hívást. Ha a hívás kulcsazonosítót nevez meg, csak az azonos azonosítójú kulcsokat használja; ha nem, a protokollhoz engedélyezett kulcsokat próbálja ebben a sorrendben. Az OnAir SDR soha nem keres kulcsot.
 Choose a passphrase	Válassz jelmondatot
-This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	Ez a rendszer nem rendelkezik olyan kulcstárolóval, amelyet az OnAir használhat, ezért a kulcsaid olyan jelmondattal vannak zárolva, amelyet minden indításkor be kell gépelned. Ha elfelejted, a kulcsok nem állíthatók helyre.
+This system has no keychain OnAir SDR can use, so your keys are locked with a passphrase you type each time OnAir SDR starts. If you forget it the keys cannot be recovered.	Ez a rendszer nem rendelkezik olyan kulcstárolóval, amelyet az OnAir SDR használhat, ezért a kulcsaid olyan jelmondattal vannak zárolva, amelyet minden indításkor be kell gépelned. Ha elfelejted, a kulcsok nem állíthatók helyre.
 Set passphrase	Jelmondat beállítása
 Add key...	Kulcs hozzáadása...
 Lock now	Zárolás most
@@ -6864,9 +6864,9 @@ Skip the ones I have	Azok kihagyása, amelyek már megvannak
 Replace mine with the file's	Sajátjaim cseréje a fájlban lévőkre
 Fill in what mine is missing	Ami hiányzik a sajátjaimból, azt kitöltöm
 Could not read 	Nem sikerült olvasni 
-Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	Beolvassa az OnAir-memóriákat (JSON vagy CSV), az SDR++ Frequency Managert, az SDR# frekvencialistákat, a CHIRP CSV-t, a sima frekvencia-CSV-fájlokat vagy a „frequency,name” sorokat. Mielőtt bármi hozzáadódik, látod, mi az új és mi van már meg.
+Reads OnAir SDR memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	Beolvassa az OnAir-memóriákat (JSON vagy CSV), az SDR++ Frequency Managert, az SDR# frekvencialistákat, a CHIRP CSV-t, a sima frekvencia-CSV-fájlokat vagy a „frequency,name” sorokat. Mielőtt bármi hozzáadódik, látod, mi az új és mi van már meg.
 Export as...	Exportálás...
-Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	A bekapcsolt listák memóriáit írja ki. A CHIRP- és SDR#-fájlok megőrzik az ismétlő-eltolásokat, a hangokat és a demodulátort; az OnAir-fájlok mindent megőrznek.
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir SDR files keep everything.	A bekapcsolt listák memóriáit írja ki. A CHIRP- és SDR#-fájlok megőrzik az ismétlő-eltolásokat, a hangokat és a demodulátort; az OnAir-fájlok mindent megőrznek.
 lines had no frequency and are left out	sorban nem volt frekvencia, ezeket kihagyjuk
 Same frequency and mode	Azonos frekvencia és mód
 Tick all	Mind bejelölése
@@ -6901,7 +6901,7 @@ new node within (km, 0 off)##mw	új csomópont ennyi km-en belül (km, 0 ki)##mw
 %zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	%zu csomópont figyelve. A riasztásokat a következő automatizálások adják: Mesh node silent, Mesh node battery low és New mesh node near me (amíg be nem kapcsolod, ki vannak kapcsolva).
 LoRaWAN packet forwarder (receive only)	LoRaWAN csomagtovábbító (csak vétel)
 Forward LoRaWAN uplinks to my network server##lwf	LoRaWAN-feltöltések továbbítása a saját hálózati szerveremnek##lwf
-Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech UDP csomagtovábbító: az OnAir által hallott feltöltések a saját átjáró-bejegyzésedhez mennek a ChirpStacken vagy a The Things Networkön (regisztrálj egy átjárót az alábbi EUI-val). Letöltések soha nem kerülnek adásra.
+Semtech UDP packet forwarder: the uplinks OnAir SDR hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech UDP csomagtovábbító: az OnAir SDR által hallott feltöltések a saját átjáró-bejegyzésedhez mennek a ChirpStacken vagy a The Things Networkön (regisztrálj egy átjárót az alábbi EUI-val). Letöltések soha nem kerülnek adásra.
 gateway EUI, 16 hex digits	átjáró EUI, 16 hexa számjegy
 %llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	%llu elküldve, %llu nyugtázva, életjel %llu / %llu%s%s
 queued	sorban
@@ -6914,15 +6914,15 @@ The name in your adverts and in front of your channel messages	A neved a hirdet�
 key	kulcs
 Your public key (the first byte is your path hash):	A nyilvános kulcsod (az első bájt az útvonal-hashed):
 Arm transmit	Adás élesítése
-Nothing goes on the air until this is on. It is off at every start of OnAir.	Semmi sem kerül adásba, amíg ez be nincs kapcsolva. Az OnAir minden indításakor ki van kapcsolva.
+Nothing goes on the air until this is on. It is off at every start of OnAir SDR.	Semmi sem kerül adásba, amíg ez be nincs kapcsolva. Az OnAir SDR minden indításakor ki van kapcsolva.
 with	ezzel
 half duplex: the receiver pauses while it sends	félduplex: a vevő szünetel, amíg ad
 the receiver keeps listening	a vevő továbbra is hallgat
 Airtime, last hour	Adásidő, az elmúlt óra
-Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	Az OnAir az indítása óta számolja; a korlát a sávé, nem az OnAir-é. Semmi sem blokkolódik.
+Counted by OnAir SDR since it started; the limit is the band's, not OnAir SDR's. Nothing is blocked.	Az OnAir SDR az indítása óta számolja; a korlát a sávé, nem az OnAir-é. Semmi sem blokkolódik.
 over the duty-cycle limit of this band: stop sending	a sáv kitöltési tényező korlátján felül: hagyd abba az adást
 Airtime, last hour:	Adásidő, az elmúlt óra:
- (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	(ehhez a frekvenciához nincs kitöltési korlát az OnAir táblázatában: ellenőrizd a helyi szabályokat)
+ (no duty-cycle limit for this frequency in OnAir SDR's table: check your local rules)	(ehhez a frekvenciához nincs kitöltési korlát az OnAir SDR táblázatában: ellenőrizd a helyi szabályokat)
 , receiver paused	, a vevő szünetel
 frames waiting: arm transmit to send them	keretek várnak: élesítsd az adást a küldésükhöz
 Advanced##mcadv	Speciális##mcadv
@@ -7100,7 +7100,7 @@ Really reset	Valóban visszaállítod
 Back to the bundled data: 	Visszaállítás a beépített adatokra: 
 Reset to bundled	Visszaállítás a beépítettre
 Updates (off by default)	Frissítések (alapértelmezésben ki)
-OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	Az OnAir sosem tölt le adatkészleteket magától. Bekapcsolva az alábbi gombok egy kis manifestet (manifest.json) kérnek le a megadott forrásokból, és csak onnan. Minden fájl telepítés előtt a manifestben lévő sha256-tal és mérettel ellenőrződik. A saját importált adatot a kattintásod nélkül nem cseréli le.
+OnAir SDR never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	Az OnAir SDR sosem tölt le adatkészleteket magától. Bekapcsolva az alábbi gombok egy kis manifestet (manifest.json) kérnek le a megadott forrásokból, és csak onnan. Minden fájl telepítés előtt a manifestben lévő sha256-tal és mérettel ellenőrződik. A saját importált adatot a kattintásod nélkül nem cseréli le.
 Allow update checks (my click only)	Frissítésellenőrzés engedélyezése (csak kattintásra)
 Offline mode	Offline mód
 No network access from this window while on	Bekapcsolt állapotban ez az ablak nem fér hozzá a hálózathoz
@@ -7113,7 +7113,7 @@ offline mode is on	offline mód be van kapcsolva
 Install	Telepítés
 Ignored (address outside your sources):	Figyelmen kívül hagyva (a cím nincs a forrásaid között):
 Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	Manifest formátum (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
-The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	Az OnAir által használt referenciaadatok. A saját fájlod egy adatkészleten felülírja a beépítettet (listáknál kulcs szerint), a Visszaállítás a beépítettre pedig eltávolítja. A letöltött térképcsempék, műholdpályák és állomáslisták a Nézet > Adatcsomagok alatt vannak.
+The reference data OnAir SDR uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	Az OnAir SDR által használt referenciaadatok. A saját fájlod egy adatkészleten felülírja a beépítettet (listáknál kulcs szerint), a Visszaállítás a beépítettre pedig eltávolítja. A letöltött térképcsempék, műholdpályák és állomáslisták a Nézet > Adatcsomagok alatt vannak.
 Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	Minden adatkészlet forrásmegjelölése és licence: Súgó > Forrásmegjelölés (THIRD_PARTY.md). Az importált adatok a számítógépeden maradnak.
 Datasets	Adatkészletek
 Huffman table loaded	Huffman-tábla betöltve
@@ -7349,7 +7349,7 @@ Auto gain: %s	Automatikus erősítés: %s
 About rules	Szabályokról
 That file could not be read (or it is too large).	Ezt a fájlt nem sikerült beolvasni (vagy túl nagy).
 Not a usable backup: 	Nem használható mentés: 
-Not an OnAir backup (no readable manifest).	Nem OnAir-mentés (nincs olvasható manifest).
+Not an OnAir SDR backup (no readable manifest).	Nem OnAir-mentés (nincs olvasható manifest).
 The backup does not match its manifest: 	A mentés nem egyezik a manifestjével: 
 Secrets: 	Titkok: 
 The secrets block is damaged.	A titkok blokkja sérült.
@@ -7361,12 +7361,12 @@ settings would be set	beállítás lenne beállítva
 Could not make the safety backup, so nothing was restored: 	A biztonsági mentést nem sikerült elkészíteni, ezért semmi nem lett visszaállítva: 
 files restored	fájl visszaállítva
 settings set	beállítás beállítva
-Close OnAir and start it again now, without changing anything first: a running OnAir would write its old settings over the restored ones.	Zárd be az OnAirt, és indítsd újra most, anélkül hogy előtte bármit módosítanál: a futó OnAir a régi beállításait írná a visszaállítottak fölé.
+Close OnAir SDR and start it again now, without changing anything first: a running OnAir SDR would write its old settings over the restored ones.	Zárd be az OnAirt, és indítsd újra most, anélkül hogy előtte bármit módosítanál: a futó OnAir SDR a régi beállításait írná a visszaállítottak fölé.
 Backup and restore	Mentés és visszaállítás
 Make a backup	Mentés készítése
 One .onairbackup file (a plain zip) with what you tick below. Recordings, models and the codec files are not included.	Egy .onairbackup fájl (sima zip) az alábbi jelöléseiddel. A felvételeket, modelleket és a kodekfájlokat nem tartalmazza.
 Include secrets (voice keys, QRZ / Club Log / eQSL and other credentials)	Titkok mellékelése (hangkulcsok, QRZ / Club Log / eQSL és más hitelesítő adatok)
-Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Figyelem: a titkok a jelmondatoddal vannak titkosítva (PBKDF2, AES-256, HMAC). A jelmondat nélkül nem állíthatók vissza, és az OnAir sem tudja visszaállítani. Tartsd privátban a fájlt. Az ezen számítógép kulcstartójával védett hangkulcsok másik számítógépen nem nyílnak meg.
+Warning: secrets are encrypted with your passphrase (PBKDF2, AES-256, HMAC). Without the passphrase they cannot be recovered, and OnAir SDR cannot reset it. Keep the file private. Voice keys that are protected by this computer's keychain will not open on another computer.	Figyelem: a titkok a jelmondatoddal vannak titkosítva (PBKDF2, AES-256, HMAC). A jelmondat nélkül nem állíthatók vissza, és az OnAir SDR sem tudja visszaállítani. Tartsd privátban a fájlt. Az ezen számítógép kulcstartójával védett hangkulcsok másik számítógépen nem nyílnak meg.
 Passphrase again	Jelmondat újra
 The two passphrases differ.	A két jelmondat nem egyezik.
 The passphrase needs at least 8 characters.	A jelmondathoz legalább 8 karakter kell.
@@ -7381,7 +7381,7 @@ Back up once a week (without secrets)	Mentés hetente egyszer (titkok nélkül)
 Folder:	Mappa:
 Restore from a backup	Visszaállítás mentésből
 Open backup ...	Mentés megnyitása...
-Made by OnAir	OnAir készítette
+Made by OnAir SDR	OnAir SDR készítette
 Tick what to restore:	Jelöld meg, mit állíts vissza:
 files	fájlok
 This backup holds encrypted secrets (voice keys, credentials). Enter its passphrase to restore them; leave it empty to restore everything else.	Ez a mentés titkosított titkokat (hangkulcsok, hitelesítő adatok) tartalmaz. Add meg a jelmondatát a visszaállításhoz; üresen hagyva mindent mást visszaállít.
@@ -7421,17 +7421,17 @@ Personal information	Személyes adatok
 The debug dump and the screenshot contain personal information.	A hibakeresési kimenet és a képernyőkép személyes adatokat tartalmaz.
 The debug dump contains personal information.	A hibakeresési kimenet személyes adatokat tartalmaz.
 The screenshot contains personal information.	A képernyőkép személyes adatokat tartalmaz.
-They can hold what you entered in OnAir (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	Tartalmazhatják azt, amit az OnAirban megadtál (kulcsok, jelszavak, hívójelek, pozíciók, üzenetek), és információt erről a számítógépről. Akinek elküldöd a zip-et, vagy aki láthatja a GitHub-hibajegyet, az elolvashatja.
+They can hold what you entered in OnAir SDR (keys, passwords, callsigns, positions, messages) and information about this computer. Anyone you send the zip to, or who can see the GitHub issue, can read it.	Tartalmazhatják azt, amit az OnAirban megadtál (kulcsok, jelszavak, hívójelek, pozíciók, üzenetek), és információt erről a számítógépről. Akinek elküldöd a zip-et, vagy aki láthatja a GitHub-hibajegyet, az elolvashatja.
 You can leave them out: press Abort and untick them. The report is then much less useful to find the problem.	Kihagyhatod őket: nyomd meg a Megszakítás gombot és vedd ki a jelölést. Ekkor a jelentés sokkal kevésbé segít a hiba megtalálásában.
 By pressing "I agree, continue" you confirm that you were told this personal information is saved in the zip and is sent along when you share it.	Az „Egyetértek, folytatom” gombra kattintva megerősíted, hogy tudomásul vetted: ez a személyes adat a zip-ben van, és megosztáskor együtt küldődik.
 I agree, continue	Egyetértek, folytatom
 Abort	Megszakítás
 Report a problem	Hiba jelentése
-OnAir saved its current state.	Az OnAir elmentette a jelenlegi állapotát.
-OnAir crashed the last time it ran. Its state at the crash was saved.	Az OnAir legutóbb összeomlott. Az összeomláskor lévő állapota elmentésre került.
-OnAir did not respond for a while. Its state at that moment was saved.	Az OnAir egy ideig nem válaszolt. Az akkori állapota elmentésre került.
-OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.	Az OnAir legutóbb nem válaszolt, és bezárult. Az akkori állapota elmentésre került.
-Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.	Válaszolj a három kérdésre, és nyomd meg a Mentés gombot. Csatold a zip-et egy új GitHub-hibajegyhez (github.com/adswill/OnAir/issues). Az OnAir semmit nem tölt fel.
+OnAir SDR saved its current state.	Az OnAir SDR elmentette a jelenlegi állapotát.
+OnAir SDR crashed the last time it ran. Its state at the crash was saved.	Az OnAir SDR legutóbb összeomlott. Az összeomláskor lévő állapota elmentésre került.
+OnAir SDR did not respond for a while. Its state at that moment was saved.	Az OnAir SDR egy ideig nem válaszolt. Az akkori állapota elmentésre került.
+OnAir SDR did not respond the last time it ran, and was closed. Its state at that moment was saved.	Az OnAir SDR legutóbb nem válaszolt, és bezárult. Az akkori állapota elmentésre került.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir-SDR/issues). Nothing is uploaded by OnAir SDR.	Válaszolj a három kérdésre, és nyomd meg a Mentés gombot. Csatold a zip-et egy új GitHub-hibajegyhez (github.com/adswill/OnAir-SDR/issues). Az OnAir SDR semmit nem tölt fel.
 No stack dump	Nincs veremkiírás
 What were you doing?	Mit csináltál?
 How can you reproduce it?	Hogyan reprodukálható?
@@ -7787,7 +7787,7 @@ From the signal time	A jel idejéből
 HF data modem, 8-PSK	HF adatmodem, 8-PSK
 India and South Asia	India és Dél-Ázsia
 Network radio: check	Hálózati rádió: ellenőrzés
-OnAir will start in:	Az OnAir ennyi idő múlva indul:
+OnAir SDR will start in:	Az OnAir SDR ennyi idő múlva indul:
 Scatter, 144.140 MHz	Scatter, 144,140 MHz
 Switch to AIS for me	Váltás AIS-re helyettem
 Switch to FT8 for me	Váltás FT8-ra helyettem
@@ -7913,7 +7913,7 @@ Listen to aircraft (airband)	Repülőgépek hallgatása (légisáv)
 Meteosat SEVIRI raw, 1.7 GHz	Meteosat SEVIRI nyers, 1,7 GHz
 Moved: use the Sweep scanner	Áthelyezve: használja a Söprő pásztázót
 No antenna, or I do not know	Nincs antenna, vagy nem tudom
-OnAir keeps the mode it has.	Az OnAir megtartja a jelenlegi módját.
+OnAir SDR keeps the mode it has.	Az OnAir SDR megtartja a jelenlegi módját.
 Place: %s, ITU region %d, %s	Hely: %s, ITU-régió %d, %s
 Platform messages, 402.3 MHz	Platformüzenetek, 402,3 MHz
 Selection (the better radio)	Kijelölés (a jobb rádió)
@@ -7984,7 +7984,7 @@ Radios, lowest slice first (2 to 5):	Rádiók, a legalacsonyabb szelet elöl (2�
 a 1090 MHz collinear or ground plane	egy 1090 MHz-es kollineáris vagy földsík
 a 60 cm dish or larger with a Ku LNB	egy legalább 60 cm-es parabola Ku LNB-vel
 a 978 MHz vertical, outside and high	egy 978 MHz-es függőleges, kint és magasan
-All set. This is what OnAir will use:	Minden készen áll. Ezt fogja használni az OnAir:
+All set. This is what OnAir SDR will use:	Minden készen áll. Ezt fogja használni az OnAir SDR:
 Below your horizon from your location	A horizonton a helyéről nézve alul
 Make a diversity pair from two radios	Diverzitáspár készítése két rádióból
 No station within 500 km in the list.	A listában nincs 500 km-en belüli állomás.
@@ -8091,7 +8091,7 @@ Record IQ saves the raw signal to a file for later playback.	Az IQ-rögzítés a
 Set your location to list the nearest stations (View > Map).	Adja meg a helyét a legközelebbi állomások listázásához (Nézet > Térkép).
 Intermod finder: products of strong signals and their verdict	Intermodulációs kereső: erős jelek szorzatai és azok megítélése
 Leave this step as it is and go on. Nothing is changed for it.	Hagyja így ezt a lépést, és folytassa. Nem változik semmi.
-A software-defined radio. OnAir talks to it through its driver.	Szoftveresen definiált rádió. Az OnAir az illesztőprogramján keresztül kommunikál vele.
+A software-defined radio. OnAir SDR talks to it through its driver.	Szoftveresen definiált rádió. Az OnAir SDR az illesztőprogramján keresztül kommunikál vele.
 FT8 and other amateur radio data modes on the short-wave bands.	FT8 és más amatőr rádiós adatmódok a rövidhullámú sávokon.
 KAAL: digital voice with a station beacon, receive and transmit	KAAL: digitális hang állomásjeladóval, vétel és adás
 SpyServer: a radio shared by another computer over the network.	SpyServer: egy másik számítógép által hálózaton megosztott rádió.
@@ -8119,7 +8119,7 @@ Listen plays the demodulated sound. Volume and mute are on this strip.	A Hallgat
 Planes (ADS-B) and ships (AIS) on a map, from the positions they send.	Repülőgépek (ADS-B) és hajók (AIS) a térképen, az általuk küldött helyzetekből.
 No FM stations found. Check the antenna and press Scan on the Scan tab.	Nincs FM-állomás. Ellenőrizze az antennát, és nyomja meg a Keresés gombot a Keresés fülön.
 Nothing more to turn down. Try a narrower mode or close other programs.	Már nem lehet tovább csökkenteni. Próbáljon keskenyebb módot, vagy zárjon be más programokat.
-OnAir now uses the new Dev A look. You can switch back in View > Theme.	Az OnAir most az új Dev A megjelenést használja. Visszaválthat a Nézet > Téma menüben.
+OnAir SDR now uses the new Dev A look. You can switch back in View > Theme.	Az OnAir SDR most az új Dev A megjelenést használja. Visszaválthat a Nézet > Téma menüben.
 Satellite positions are the published slots; operators move satellites.	A műholdhelyzetek a közzétett pályák; az üzemeltetők mozgatják a műholdakat.
 A short telescopic or magnet whip. Fine for FM and strong local signals.	Rövid teleszkópos vagy mágneses ostor. FM-hez és erős helyi jelekhez megfelel.
 HydraSDR RFOne: a sensitive receive-only radio with three antenna inputs.	HydraSDR RFOne: érzékeny, csak vételre képes rádió három antennabemenettel.
@@ -8158,7 +8158,7 @@ Record audio saves the sound you hear to a file. Volume and mute are on the same
 SDRplay RSP: covers long wave to 2 GHz, very good on short wave. Needs the SDRplay API.	SDRplay RSP: hosszúhullámtól 2 GHz-ig, rövidhullámon nagyon jó. SDRplay API szükséges.
 The sample rate sets how wide the spectrum is. A wider view shows more signals at once.	A mintavételezési sebesség határozza meg, milyen széles a spektrum. A szélesebb nézet több jelet mutat egyszerre.
 A network radio is limited by its link: keep the sample rate low if the sound breaks up.	A hálózati rádiót a kapcsolata korlátozza: ha szakad a hang, tartsa alacsonyan a mintavételezést.
-Skipped: nothing is changed. OnAir keeps its automatic choices from the system language.	Kihagyva: semmi sem változik. Az OnAir megtartja a rendszernyelvből adódó automatikus beállításait.
+Skipped: nothing is changed. OnAir SDR keeps its automatic choices from the system language.	Kihagyva: semmi sem változik. Az OnAir SDR megtartja a rendszernyelvből adódó automatikus beállításait.
 Digital voice and the control channels of radio systems (listening to open traffic only).	Digitális hang és rádiórendszerek vezérlőcsatornái (csak nyílt forgalom hallgatása).
 Lighter or darker picture on the screen. The decoding and saved pictures are not changed.	Világosabb vagy sötétebb kép a képernyőn. A dekódolás és a mentett képek nem változnak.
 Where are you? This picks the band plan: the TV channels, FM and airband of that country.	Hol van? Ez választja ki a sávtervet: az adott ország TV-csatornáit, FM-jét és légisávját.
@@ -8195,7 +8195,7 @@ View switches the layout and the text size. Each layout arranges the spectrum an
 Add your location in Setup: the map centres on it and satellite passes need it. It stays on this computer.	Adja meg a helyét a Beállításban: a térkép erre központosít, a műholdas átvonulásokhoz szükséges. Ez a számítógépen marad.
 A dipole works well when its rods match the band: about 75 cm each for FM, 53 cm for satellites at 137 MHz.	A dipól jól működik, ha a rúdjai illeszkednek a sávhoz: FM-hez kb. 75 cm-esek, 137 MHz-es műholdakhoz 53 cm.
 IQ stream: the samples another program sends over the network. Receive only; the sender tunes its receiver.	IQ-folyam: a minták, amiket egy másik program küld a hálózaton. Csak vétel; a küldő hangolja a vevőjét.
-OnAir did not read the input ring fast enough, so samples the radio had already delivered were thrown away.	Az OnAir nem olvasta elég gyorsan a bemeneti gyűrűt, így a rádió már leadott mintái eldobódtak.
+OnAir SDR did not read the input ring fast enough, so samples the radio had already delivered were thrown away.	Az OnAir SDR nem olvasta elég gyorsan a bemeneti gyűrűt, így a rádió már leadott mintái eldobódtak.
 Tektronix RSA306: a USB real-time spectrum analyser, 9 kHz to 6.2 GHz, with up to 40 MHz of live bandwidth.	Tektronix RSA306: USB-s valós idejű spektrumanalizátor, 9 kHz–6,2 GHz, legfeljebb 40 MHz élő sávszélességgel.
 The signal is too strong for the radio. Try a smaller antenna or move the antenna away from the transmitter.	A jel túl erős a rádiónak. Próbáljon kisebb antennát, vagy vigye távolabb az antennát az adótól.
 For airband, put the whip near a window, pull it out to about 60 cm, or try a discone or a vertical outdoors.	Légisávhoz tegye az ostort ablak közelébe, húzza ki kb. 60 cm-re, vagy próbáljon discone-t vagy függőlegest kint.
@@ -8204,10 +8204,10 @@ Click a bright stripe in the spectrum or the waterfall to tune to it. Scroll on 
 Without an antenna only very strong signals come through. Even a short piece of wire in the antenna socket helps.	Antenna nélkül csak nagyon erős jelek jutnak át. Már az antennacsatlakozóba dugott rövid drótdarab is segít.
 Automatic gain is off. If signals look weak or the spectrum is full of copies, turn it on (the AGC switch in Gain).	Az automatikus erősítés ki van kapcsolva. Ha a jelek gyengének látszanak, vagy a spektrum tele van másolatokkal, kapcsolja be (az Erősítésnél az AGC kapcsoló).
 Nothing is docked. Drag a window by its title onto a target here, or bring the panels back: View > Docking > Panels.	Nincs dokkolva semmi. Húzza az ablakot a címsorától fogva ide, vagy hozza vissza a paneleket: Nézet > Dokkolás > Panelek.
-The network radio's stream was down (a reconnect): those samples never reached OnAir. This is the link, not the CPU.	A hálózati rádió folyama megszakadt (újracsatlakozás): ezek a minták nem jutottak el az OnAir-hoz. Ez a kapcsolat hibája, nem a CPU-é.
+The network radio's stream was down (a reconnect): those samples never reached OnAir SDR. This is the link, not the CPU.	A hálózati rádió folyama megszakadt (újracsatlakozás): ezek a minták nem jutottak el az OnAir-hoz. Ez a kapcsolat hibája, nem a CPU-é.
 The last one: while the receiver was starting or retuning (it builds its tables on the first blocks). Once is normal.	Az utolsó: a vevő indulása vagy átrakása közben (az első blokkoknál építi a táblázatait). Egyszeri esetben ez normális.
 less than asked: the network or the server is the limit (8-bit IQ needs 16 Mbit/s per Msps; Wi-Fi often gives 100-300)	kevesebb a kértnél: a hálózat vagy a szerver a korlát (8 bites IQ-hoz Msps-enként 16 Mbit/s kell; a Wi-Fi gyakran 100–300-at ad)
-Samples received against the radio's rate. Below 100 %% the USB link (or the hub) loses samples. Thrown away by OnAir: %llu	A vett minták a rádió sebességéhez képest. 100 %% alatt az USB-kapcsolat (vagy a hub) mintákat veszít. Az OnAir által eldobva: %llu
+Samples received against the radio's rate. Below 100 %% the USB link (or the hub) loses samples. Thrown away by OnAir SDR: %llu	A vett minták a rádió sebességéhez képest. 100 %% alatt az USB-kapcsolat (vagy a hub) mintákat veszít. Az OnAir SDR által eldobva: %llu
 Tektronix RSA306: a real-time spectrum analyser on USB 3, 9 kHz to 6.2 GHz. Needs Tektronix's RSA API library. Receive only.	Tektronix RSA306: valós idejű spektrumanalizátor USB 3-on, 9 kHz–6,2 GHz. A Tektronix RSA API könyvtár szükséges. Csak vétel.
 The last one: the sample thread was held up for a moment while the receiver itself keeps up easily. The CPU is not the limit.	Az utolsó: a mintaszál egy pillanatra megakadt, miközben maga a vevő könnyedén követi. Nem a CPU a korlát.
 Ships send their position on 161.975 and 162.025 MHz. Near the sea or a big river you will see them on the map within minutes.	A hajók a 161,975 és 162,025 MHz-en küldik a helyzetüket. Tenger vagy nagy folyó közelében perceken belül látja őket a térképen.
@@ -8219,31 +8219,31 @@ Starts the receiver by itself at the rise, follows the Doppler and puts the rece
 The whip hears almost nothing on short wave. FT8 needs a long wire or a loop, and an upconverter for radios that start at 24 MHz.	Az ostor szinte semmit sem hall rövidhullámon. Az FT8-hoz hosszú drót vagy hurok kell, és 24 MHz-en induló rádióknál konverter.
 The signal is too strong for the radio. Auto gain is working on it; a strong station nearby may need a filter or a smaller antenna.	A jel túl erős a rádiónak. Az automatikus erősítés dolgozik rajta; a közeli erős állomáshoz szűrő vagy kisebb antenna kellhet.
 Arrange the panels and tool windows into a docked layout: drag a window by its title onto a target. Off: everything floats as before.	Rendezze a paneleket és eszközablakokat dokkolt elrendezésbe: húzza az ablakot a címsorától egy célhoz. Ki: minden lebeg, mint korábban.
-Gaps between the library's callbacks: the radio or its driver delivered less than the set rate, so those samples never entered OnAir.	Rések a könyvtár visszahívásai között: a rádió vagy illesztőprogramja a beállítottnál kevesebbet adott le, így ezek a minták nem jutottak az OnAir-ba.
-A test signal made inside OnAir (a TV programme, FM and more). You can try everything with it; recordings (IQ files) open from Source.	Az OnAir-ban készült tesztjel (TV-műsor, FM és más). Mindent kipróbálhat vele; a felvételek (IQ-fájlok) a Forrásból nyithatók.
+Gaps between the library's callbacks: the radio or its driver delivered less than the set rate, so those samples never entered OnAir SDR.	Rések a könyvtár visszahívásai között: a rádió vagy illesztőprogramja a beállítottnál kevesebbet adott le, így ezek a minták nem jutottak az OnAir-ba.
+A test signal made inside OnAir SDR (a TV programme, FM and more). You can try everything with it; recordings (IQ files) open from Source.	Az OnAir-ban készült tesztjel (TV-műsor, FM és más). Mindent kipróbálhat vele; a felvételek (IQ-fájlok) a Forrásból nyithatók.
 Aaronia Spectran V6: a real-time spectrum analyser radio, up to 6 GHz or more with the wide models, with a very wide view. Receive only.	Aaronia Spectran V6: valós idejű spektrumanalizátor-rádió, 6 GHz-ig vagy a széles modelleknél tovább, nagyon széles nézettel. Csak vétel.
 Icom IC-R8600: the I/Q OUT port of the receiver, 10 kHz to 3 GHz. Needs Icom's firmware file, see the ? in Radio settings. Receive only.	Icom IC-R8600: a vevő I/Q OUT portja, 10 kHz–3 GHz. Az Icom firmware-fájl szükséges, lásd a Rádióbeállítások ? gombját. Csak vétel.
 Some samples were lost while the receiver was held up for a moment. The CPU is not the limit; close busy programs if it keeps happening.	Néhány minta elveszett, amíg a vevő egy pillanatra megakadt. A CPU nem a korlát; ha ismétlődik, zárja be a terhelt programokat.
 The sweep scanner steps the radio across a wide band and draws everything it finds in one picture. Strong peaks are worth a closer look.	A söprő pásztázó széles sávon lépteti a rádiót, és mindent egy képen mutat. Az erős csúcsok érdemesek a közelebbi vizsgálatra.
 View opens the Sweep scanner for a fast wideband sweep, and the Scanner, which is experimental, that steps through a list of frequencies.	A Nézet megnyitja a gyors széles sávú söprést végző Söprő pásztázót, és a kísérleti Pásztázót, amely frekvenciák listáján lépked.
-What interests you? Tick what you like, or nothing. This sets which modes are listed first, where OnAir starts and a few starter presets.	Mi érdekli? Jelölje be, amit szeret, vagy semmit. Ez határozza meg, mely módok szerepelnek elöl, hol indul az OnAir és néhány kezdő beállítás.
+What interests you? Tick what you like, or nothing. This sets which modes are listed first, where OnAir SDR starts and a few starter presets.	Mi érdekli? Jelölje be, amit szeret, vagy semmit. Ez határozza meg, mely módok szerepelnek elöl, hol indul az OnAir SDR és néhány kezdő beállítás.
 Save the messages in the list to a text file (.txt or .log): time, mode, frequency, address and text. The time follows View > Time display.	A lista üzeneteit mentse szövegfájlba (.txt vagy .log): idő, mód, frekvencia, cím és szöveg. Az idő a Nézet > Időkijelzés szerint jelenik meg.
 Short hands-on lessons on the real controls. Each one lights up the part to use and notices when you have done it. Skip any you know already.	Rövid, gyakorlati leckék a valódi kezelőszerveken. Mindegyik megvilágítja a használandó részt, és észreveszi, ha elvégezte. Kihagyhatja, amit már tud.
 The last one: the receiver needed more than real time on the CPU (its thread fills one core). Pick a lower sample rate or a narrower channel.	Az utolsó: a vevőnek valós időnél többre volt szüksége a CPU-n (a szála egy magot tölt ki). Válasszon alacsonyabb mintavételezést vagy keskenyebb csatornát.
 Measure frequency, delay, drift, gain and phase of every radio again from nothing (after moving a radio or a cable, or when a seam stays poor).	Mérje újra minden rádió frekvenciáját, késleltetését, eltolódását, erősítését és fázisát a nulláról (rádió vagy kábel áthelyezése után, vagy ha a varrat gyenge marad).
-Your radio. OnAir looks for radios on USB and picks one for you; a radio on the network is added by its address. You can also go on without one.	Az Ön rádiója. Az OnAir USB-n keres rádiót, és választ egyet; a hálózati rádiót a címével adja hozzá. Rádió nélkül is folytathatja.
+Your radio. OnAir SDR looks for radios on USB and picks one for you; a radio on the network is added by its address. You can also go on without one.	Az Ön rádiója. Az OnAir SDR USB-n keres rádiót, és választ egyet; a hálózati rádiót a címével adja hozzá. Rádió nélkül is folytathatja.
 A satellite is only heard while it passes overhead, a few minutes at a time. The Passes window lists when the next ones come, from your location.	Egy műhold csak a feje felett haladva hallható, egyszerre néhány percig. Az Átvonulások ablak listázza, mikor jönnek a következők az Ön helyéről.
-SDRplay RSP1 or a Mirics MSi2500 stick on OnAir's own driver, 10 kHz to 2 GHz, no SDRplay API needed. Untested on hardware: please report how it works.	SDRplay RSP1 vagy Mirics MSi2500 stick az OnAir saját illesztőprogramján, 10 kHz–2 GHz, SDRplay API nélkül. Hardveresen nincs tesztelve: kérjük, jelezze, hogyan működik.
+SDRplay RSP1 or a Mirics MSi2500 stick on OnAir SDR's own driver, 10 kHz to 2 GHz, no SDRplay API needed. Untested on hardware: please report how it works.	SDRplay RSP1 vagy Mirics MSi2500 stick az OnAir SDR saját illesztőprogramján, 10 kHz–2 GHz, SDRplay API nélkül. Hardveresen nincs tesztelve: kérjük, jelezze, hogyan működik.
 FM stations are between 87.5 and 108 MHz in most places. In FM mode, tune to a strong stripe; the station name and song appear when the station sends RDS.	Az FM-állomások a legtöbb helyen 87,5–108 MHz között vannak. FM módban hangoljon egy erős csíkra; az állomás neve és a dal akkor jelenik meg, ha az állomás RDS-t küld.
 Squelch keeps the sound muted until a signal is there, so you do not listen to hiss between transmissions. Switch it on or move its level in the mode panel.	A zajzár addig némítja a hangot, amíg nincs jel, így nem hallja a sziszegést az adások között. Kapcsolja be, vagy állítsa a szintjét a mód panelen.
 WiNRADiO G33DDC: a direct-sampling receiver on USB 3 for long, medium and short wave up to 50 MHz, through the maker's library (Windows only). Receive only.	WiNRADiO G33DDC: közvetlen mintavételezésű vevő USB 3-on, hosszú-, közép- és rövidhullámra 50 MHz-ig, a gyártó könyvtárán keresztül (csak Windows). Csak vétel.
-The mode decides what OnAir decodes: FM sound, TV pictures, aircraft positions and more. Pick another one in the Mode list, or type a name in its search box.	A mód dönti el, mit dekódol az OnAir: FM-hangot, TV-képeket, repülőgép-pozíciókat és mást. Válasszon másikat a Módok listában, vagy írjon nevet a keresőmezőbe.
+The mode decides what OnAir SDR decodes: FM sound, TV pictures, aircraft positions and more. Pick another one in the Mode list, or type a name in its search box.	A mód dönti el, mit dekódol az OnAir SDR: FM-hangot, TV-képeket, repülőgép-pozíciókat és mást. Válasszon másikat a Módok listában, vagy írjon nevet a keresőmezőbe.
 Application key	Application key
 Brings in the frequencies of a US county (with your own RadioReference account) or a UK list from a CSV file. You see them in a list first and pick what to keep.	Brings in the frequencies of a US county (with your own RadioReference account) or a UK list from a CSV file. You see them in a list first and pick what to keep.
 Fetching...	Fetching...
 Get the county's frequencies	Get the county's frequencies
 Load CSV...	Load CSV...
-Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.	Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.
+Needs your own RadioReference premium account and your own application key from RadioReference. OnAir SDR does not include a key. They stay in OnAir SDR's settings on this computer and are sent only to RadioReference.	Needs your own RadioReference premium account and your own application key from RadioReference. OnAir SDR does not include a key. They stay in OnAir SDR's settings on this computer and are sent only to RadioReference.
 No frequencies found in that file.	No frequencies found in that file.
 Nothing found for that ZIP code.	Nothing found for that ZIP code.
 RadioReference...	RadioReference...

@@ -163,11 +163,11 @@ std::pair<bool, std::string> doOnUi(App& a, const Pending& p) {
     auto get = [&](const char* k) { auto it = p.p.find(k); return it == p.p.end() ? std::string() : it->second; };
     const double now = nowS();
     if (p.kind == "notify") {
-        const std::string title = get("title").empty() ? "OnAir" : get("title"), body = get("body");
+        const std::string title = get("title").empty() ? "OnAir SDR" : get("title"), body = get("body");
         showBanner(title, body, now);
-        if (!systemNotifyOn()) return {true, "shown in OnAir (system notifications are off or in quiet hours: Settings > Notifications)"};
+        if (!systemNotifyOn()) return {true, "shown in OnAir SDR (system notifications are off or in quiet hours: Settings > Notifications)"};
         const bool ok = plat::notify(title, body);
-        return {true, ok ? "shown" : "shown in OnAir (the system could not show it)"};
+        return {true, ok ? "shown" : "shown in OnAir SDR (the system could not show it)"};
     }
     if (p.kind == "sound") {
         if (!soundsOn()) return {true, "not played (alert sounds are off or in quiet hours: Settings > Notifications)"};

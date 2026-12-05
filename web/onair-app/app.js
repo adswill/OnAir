@@ -36,7 +36,7 @@
     S.info = await api("info");
     S.perms = { role: s.role, owner: s.role === "owner", control: s.role === "owner" || (s.role === "viewer" && S.info.publicTune) };
     $("srvname").textContent = S.info.name || "OnAir";
-    document.title = (S.info.name || "OnAir") + " - OnAir";
+    document.title = (S.info.name || "OnAir") + " - OnAir SDR";
     $("loginbtn").textContent = s.loggedIn ? "Log out" : s.role === "owner" ? "Owner (LAN)" : "Log in";
     $("loginbtn").disabled = s.role === "owner" && !s.loggedIn && S.info.hasPassword;
     $("settingsbtn").hidden = !S.perms.owner;

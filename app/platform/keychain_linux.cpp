@@ -89,7 +89,7 @@ bool secSet(const std::string& account, const std::vector<uint8_t>& data) {
     if (!load()) return false;
     std::string hex = toHex(data);
     void* err = nullptr;
-    const int ok = L.store(&gSchema, "default", "OnAir voice keys", hex.c_str(), nullptr, &err, "account", account.c_str(), nullptr);
+    const int ok = L.store(&gSchema, "default", "OnAir SDR voice keys", hex.c_str(), nullptr, &err, "account", account.c_str(), nullptr);
     freeErr(err);
     std::fill(hex.begin(), hex.end(), '\0');
     return ok != 0;

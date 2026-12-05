@@ -28,7 +28,7 @@ enum class NetRadioType(
     HERMES_LITE2(4, "hl2", "Hermes Lite 2", 1024, help = "A Hermes Lite 2 on the network (HPSDR Protocol 1, UDP port 1024; not rtl_tcp). Enter its IP address."),
     SDRPP(6, "sdrpp", "SDR++ server", 5259, help = "An SDR++ server (sdrpp --server)."),
     SOAPY_REMOTE(2, "soapyremote", "SoapyRemote", 55132, hasRemote = true, availableOnAndroid = false,
-        help = "Needs SoapySDR, which OnAir for Android does not include: run rtl_tcp or SpyServer on the server instead."),
+        help = "Needs SoapySDR, which OnAir SDR for Android does not include: run rtl_tcp or SpyServer on the server instead."),
     ;
 
     companion object {

@@ -111,7 +111,7 @@ bool Engine::start(const DeviceInfo& dev, const TuneSettings& tune, const FileOp
         char b[200];
         if (std::fabs(srcRate_ - tune.sampleRate) > tune.sampleRate * 1e-3 || std::fabs(asked - srcRate_) > srcRate_ * 1e-3) {
             snprintf(b, sizeof b, "sample rate: the mode asks %.3f Msps, the radio was set to %.3f and confirmed %.3f Msps%s", tune.sampleRate / 1e6, asked / 1e6, srcRate_ / 1e6,
-                     offHz_ > 0 ? " (offset tuning)" : radioDecimation(tune) > 1 ? " (decimation in OnAir)" : std::fabs(asked - srcRate_) > srcRate_ * 1e-3 ? " (the driver rounded it)" : "");
+                     offHz_ > 0 ? " (offset tuning)" : radioDecimation(tune) > 1 ? " (decimation in OnAir SDR)" : std::fabs(asked - srcRate_) > srcRate_ * 1e-3 ? " (the driver rounded it)" : "");
         } else snprintf(b, sizeof b, "sample rate: the radio runs at %.3f Msps as asked", srcRate_ / 1e6);
         log(b);
     }
@@ -133,7 +133,7 @@ bool Engine::start(const DeviceInfo& dev, const TuneSettings& tune, const FileOp
         // "Decimate in OnAir" (#233): the radio was asked for a multiple of the mode's rate (radioTune); the receivers get the mode's rate
         offRs_.reset(); offResample_ = true; rate_ = tune.sampleRate;
         char b[160];
-        snprintf(b, sizeof b, "decimation in OnAir: the radio runs at %.3f Msps, the receiver gets %.3f Msps", srcRate_ / 1e6, rate_.load() / 1e6);
+        snprintf(b, sizeof b, "decimation in OnAir SDR: the radio runs at %.3f Msps, the receiver gets %.3f Msps", srcRate_ / 1e6, rate_.load() / 1e6);
         log(b);
     }
     if (dev.kind == DeviceInfo::File) {   // a recording: the spectrum stays on its centre, the tune frequency is the VFO (a decode shift)

@@ -1,4 +1,4 @@
-# OnAir 3.6
+# OnAir SDR 3.6
 
 New modes, a lot of work on how well the decoders hear weak signals, and an easier way in.
 

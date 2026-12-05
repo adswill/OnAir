@@ -158,7 +158,7 @@ void sessionsView(App& a) {
     if (t.sessions.empty()) ImGui::TextDisabled("%s", tr("no session yet"));
     if (t.haveGateway) {
         for (const auto& g : t.gateway.sessions)
-            if (g.protocol == "ROUTE") { ImGui::TextDisabled("%s", tr("Some sessions use ROUTE. OnAir lists them but does not receive them yet.")); break; }
+            if (g.protocol == "ROUTE") { ImGui::TextDisabled("%s", tr("Some sessions use ROUTE. OnAir SDR lists them but does not receive them yet.")); break; }
     }
 }
 

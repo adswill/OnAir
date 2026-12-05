@@ -9,7 +9,7 @@ GitHub's 10 GB and the newest caches were the ones evicted. A family is the key 
 branch; the most recently used entry of each family stays. Only keys starting with "ccache-" are touched (the apt, MSYS2 and FFmpeg
 caches are keyed by their contents). Every cache of a branch that no longer exists goes too, whatever its key: nothing can restore it
 (a worker's quick.yml cache and MSYS2 packages, 0.2-0.5 GB a branch). Needs gh with a token that has actions: write.
-  tools/ci_cache_prune.py --repo adswill/OnAir [--dry-run]
+  tools/ci_cache_prune.py --repo adswill/OnAir-SDR [--dry-run]
 """
 import argparse, json, re, subprocess, sys
 

@@ -40,7 +40,7 @@ learner (`HfdlFreqLearner::announced`), so a station whose system table changed 
 ## Data source and terms
 
 - **Squitters (always, offline):** every HFDL ground station broadcasts an SPDU every 32 s on each of its frequencies, listing its active
-  frequencies. OnAir already decoded these (`HfdlGroundStation::activeKhz`, `hfdl_learn.h`); the Nearby view and the band choice now use
+  frequencies. OnAir SDR already decoded these (`HfdlGroundStation::activeKhz`, `hfdl_learn.h`); the Nearby view and the band choice now use
   them.
 - **hfdl.observer (opt-in):** `https://hfdl.observer/active.json` is the page's own "Source Data" link: JSON with `ground_stations[]`
   (`id`, `name`, `last_updated` UNIX s, `frequencies.active` in kHz, `stratum`, `update_source`). It is the Airframes ground-station API
@@ -52,7 +52,7 @@ learner (`HfdlFreqLearner::announced`), so a station whose system table changed 
   - never in Offline mode (`offlineMode`),
   - only while the Nearby view is open or an automatic band choice runs,
   - at most once every 2 min (5 min by default, `hfdlLiveMin`), and 10 min after a failure,
-  - in the background with User-Agent `OnAir/<version> (HFDL ground-station list; +https://github.com/adswill/OnAir)`; the position is never
+  - in the background with User-Agent `OnAir/<version> (HFDL ground-station list; +https://github.com/adswill/OnAir-SDR)`; the position is never
     sent,
   - cached in the data folder (`hfdl-live.json`).
 

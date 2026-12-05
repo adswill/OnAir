@@ -138,12 +138,12 @@ std::string relayAdvice(const std::string& code) {
     if (code == "dns") return "The relay's name cannot be looked up. Check that this computer is online, then it retries by itself.";
     if (code == "unreachable") return "The relay service does not answer. Check the internet connection and that no firewall blocks outgoing connections on port 443; it retries by itself.";
     if (code == "tls") return "The secure connection to the relay failed. A wrong date or time on this computer is the usual cause; so is a network that inspects traffic.";
-    if (code == "no_tls") return "This build of OnAir has no TLS library, so it cannot reach the relay. Use the Cloudflare tunnel option instead, or a build with TLS.";
+    if (code == "no_tls") return "This build of OnAir SDR has no TLS library, so it cannot reach the relay. Use the Cloudflare tunnel option instead, or a build with TLS.";
     if (code == "clock") return "The relay says this computer's clock is off by too much. Set the date and time to automatic.";
     if (code == "rejected") return "The relay refused this server. See the message; if it keeps happening the key file may need to be made again.";
     if (code == "busy") return "The relay is full right now. It retries by itself.";
     if (code == "banned") return "The relay has blocked this server's key. Contact the relay's operator.";
-    if (code == "version") return "The relay needs a newer OnAir. Update the program.";
+    if (code == "version") return "The relay needs a newer OnAir SDR. Update the program.";
     if (code == "local") return "The web server on this computer does not answer. Check that OnAir Web is running and its port is not used by another program.";
     return "";
 }

@@ -2,7 +2,7 @@
 
 Tools > EchoLink... opens the window. It is a network client, not a radio mode, so it has no mode number and no mode-list entry.
 
-**Validation status: mock-tested only.** Every test talks to a mock directory server, a mock proxy, a simulated network or other OnAir clients on 127.0.0.1. Nothing here has contacted the real EchoLink servers, a real proxy or a real EchoLink station. The first real log-in is the user's.
+**Validation status: mock-tested only.** Every test talks to a mock directory server, a mock proxy, a simulated network or other OnAir SDR clients on 127.0.0.1. Nothing here has contacted the real EchoLink servers, a real proxy or a real EchoLink station. The first real log-in is the user's.
 
 ## What it does
 

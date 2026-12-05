@@ -5,7 +5,7 @@ This guide is for people who have never done anything like this. You do not need
 At the end, anybody with a web browser can open a web page, tune your radio, and listen. Your radio can also appear in the public list at https://web.on-air.dev.
 
 
-From OnAir 3.7 the quickest way is inside the app: **Server > Share this radio**, one button, a link and a QR code; no port forwarding and no files to edit. The options below are for running a standalone server. Until the OnAir relay is hosted, that button gives a temporary Cloudflare link that changes each time you share; for a link that stays the same use Way A, B or C below.
+From OnAir SDR 3.7 the quickest way is inside the app: **Server > Share this radio**, one button, a link and a QR code; no port forwarding and no files to edit. The options below are for running a standalone server. Until the OnAir relay is hosted, that button gives a temporary Cloudflare link that changes each time you share; for a link that stays the same use Way A, B or C below.
 
 ## Read this first: what is tested and what is not
 
@@ -58,9 +58,9 @@ Be honest with yourself about the state of this feature before you start.
 
 ---
 
-## Step 1. Install OnAir
+## Step 1. Install OnAir SDR
 
-Get the installer from https://github.com/adswill/OnAir/releases (the newest release at the top; click "Assets" if the list is folded).
+Get the installer from https://github.com/adswill/OnAir-SDR/releases (the newest release at the top; click "Assets" if the list is folded).
 
 **Windows**
 
@@ -170,7 +170,7 @@ With no password, **anybody who finds the address can listen, and they use your 
 5. Open `http://127.0.0.1:8073/` again. You should now be asked for the password. Enter it; the page opens.
 6. If the server starts with the line `web_password must have 8 characters or more`, the password is too short.
 
-**Using your real radio.** Plug it in and, in the settings file, replace the line `device=test` with nothing (delete the line) to use the first radio found, or set `device=HackRF` (a part of the radio's name). Also set where the radio listens: `freq_mhz=145.0` and `rate_msps=2.4` (the middle frequency in MHz and the width of the piece of spectrum in millions of samples a second; visitors can tune anywhere inside that piece). More settings: https://github.com/adswill/OnAir/blob/main/docs/ONAIR-WEB.md
+**Using your real radio.** Plug it in and, in the settings file, replace the line `device=test` with nothing (delete the line) to use the first radio found, or set `device=HackRF` (a part of the radio's name). Also set where the radio listens: `freq_mhz=145.0` and `rate_msps=2.4` (the middle frequency in MHz and the width of the piece of spectrum in millions of samples a second; visitors can tune anywhere inside that piece). More settings: https://github.com/adswill/OnAir-SDR/blob/main/docs/ONAIR-WEB.md
 
 Other ways to control who listens (all in the same document): invitation links for individual people (`web_auth=invite`), limits per listener, and frequency ranges that visitors may not tune.
 
@@ -283,7 +283,7 @@ Until now you started the server by hand. The server and the helper (Tailscale, 
 
 1. Press Windows+R, type `shell:startup`, press Enter. A folder opens.
 2. Right-click in the folder, **New, Shortcut**. For the location paste: `"C:\Program Files\OnAir\onair-server.exe" --web` . Click Next, name it `OnAir Web`, Finish.
-3. Restart the computer and sign in. A black window should open by itself and show the OnAir lines. Do not close it (minimise it). Starting without signing in needs Task Scheduler; see https://github.com/adswill/OnAir/blob/main/docs/headless-server.md .
+3. Restart the computer and sign in. A black window should open by itself and show the OnAir lines. Do not close it (minimise it). Starting without signing in needs Task Scheduler; see https://github.com/adswill/OnAir-SDR/blob/main/docs/headless-server.md .
 
 **Mac (starts when you sign in)**
 
@@ -334,13 +334,13 @@ The .deb already contains a service file, switched off. Switch it on:
 * **Password or invitations first.** Open access means anyone on Earth. Start with `web_auth=password`, and think before you remove it.
 * **Your upload.** Every listener is a stream of data from your home. Keep `web_max_users` low (see the checklist). If your video calls start to stutter, lower it. There are also caps `web_max_kbps` (all listeners together) and `web_user_kbps` (each).
 * **Keep the control page private.** Port 8765 can change your radio. Never forward it, and never put it behind the helper. This guide does not.
-* **The law is yours to check.** By running this you make what your radio hears available to other people. In many countries, receiving some things is allowed but passing them on is not (private messages, police and military radio, mobile phones, in some countries air traffic). Check the rules where you live. By default OnAir Web switches digital voice and pager decoders off for listeners for this reason. Read "Host responsibility": https://github.com/adswill/OnAir/blob/main/docs/ONAIR-WEB.md#host-responsibility
+* **The law is yours to check.** By running this you make what your radio hears available to other people. In many countries, receiving some things is allowed but passing them on is not (private messages, police and military radio, mobile phones, in some countries air traffic). Check the rules where you live. By default OnAir Web switches digital voice and pager decoders off for listeners for this reason. Read "Host responsibility": https://github.com/adswill/OnAir-SDR/blob/main/docs/ONAIR-WEB.md#host-responsibility
 * **Updates.** Update OnAir when new versions come out, and keep Tailscale, Caddy or cloudflared updated.
 * Listeners' addresses are not written to the log unless you set `web_log_ip=1`.
 
 ---
 
-## Step 7. List your receiver on web.on-air.dev (OnAir 3.2 or newer)
+## Step 7. List your receiver on web.on-air.dev (OnAir SDR 3.2 or newer)
 
 > **OnAir 3.1 only.** The OnAir 3.1 download cannot talk to the directory (it has no HTTPS support built in), so listing does not work there. If you have 3.1, update to 3.2 or newer first. Please do not build from source for this.
 
@@ -408,10 +408,10 @@ If something does not appear, read the troubleshooting table below.
 | Radio not found on Linux | USB permission | Install from the .deb, replug the radio, make sure the `onair` user is in `plugdev` (step 5) |
 | Radio not found on Windows | The driver is missing | See the README in the install folder (Zadig, WinUSB) |
 
-If you are stuck, open an issue at https://github.com/adswill/OnAir/issues and include: your OnAir version, your system, which way in step 4 you used, and the terminal lines (**remove** `web_password`, `web_admin_token` and any key before you post).
+If you are stuck, open an issue at https://github.com/adswill/OnAir-SDR/issues and include: your OnAir version, your system, which way in step 4 you used, and the terminal lines (**remove** `web_password`, `web_admin_token` and any key before you post).
 
 ## More reading
 
-* All settings and the admin API: https://github.com/adswill/OnAir/blob/main/docs/ONAIR-WEB.md
-* The headless server: https://github.com/adswill/OnAir/blob/main/docs/headless-server.md
-* How the public list works and what it stores: https://github.com/adswill/OnAir/blob/main/docs/ONAIR-DIRECTORY.md
+* All settings and the admin API: https://github.com/adswill/OnAir-SDR/blob/main/docs/ONAIR-WEB.md
+* The headless server: https://github.com/adswill/OnAir-SDR/blob/main/docs/headless-server.md
+* How the public list works and what it stores: https://github.com/adswill/OnAir-SDR/blob/main/docs/ONAIR-DIRECTORY.md

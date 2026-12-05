@@ -472,7 +472,7 @@ std::string toJson(const Layout& l) {
 bool fromJson(const std::string& json, Layout& out, std::string& err) {
     J::Value r;
     if (!J::parse(json, r, err)) return false;
-    if (r.type != J::Value::Obj || r.str("format") != "onair-sstv-layout") { err = "not an OnAir SSTV layout"; return false; }
+    if (r.type != J::Value::Obj || r.str("format") != "onair-sstv-layout") { err = "not an OnAir SDR SSTV layout"; return false; }
     auto c = [](const J::Value& v, const char* k, uint32_t d) { return (uint32_t)((long long)v.num(k, d) & 0xFFFFFF); };
     auto ci = [](const J::Value& v, const char* k, int d, int lo, int hi) { return std::clamp((int)v.num(k, d), lo, hi); };
     Layout l;

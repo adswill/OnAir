@@ -1,6 +1,6 @@
 # OnAir Web 3.9: the whole receiver in a browser
 
-OnAir Web is OnAir itself, used from a browser: every mode of the mode list (290 of the 295 rows have a live panel, the rest are explained
+OnAir Web is OnAir SDR itself, used from a browser: every mode of the mode list (290 of the 295 rows have a live panel, the rest are explained
 below), the spectrum and waterfall with drag-to-tune, the mode picker with search, the radio controls, recording, audio, and a settings page
 in plain words. It runs on the headless server (`onair-server`, docs/headless-server.md) and is reachable on your own network, from
 anywhere with a login, or publicly if you choose, through the relay or a forwarded port. docs/WEB-SCHEMA-3.9.md is the developer side.

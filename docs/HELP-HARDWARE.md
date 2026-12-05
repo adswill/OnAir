@@ -1,6 +1,6 @@
 # Help > Hardware
 
-The window shows this computer, OnAir's minimum requirements and how the computer measures up, and every media codec, container and capture
+The window shows this computer, OnAir SDR's minimum requirements and how the computer measures up, and every media codec, container and capture
 input OnAir uses, each with a green tick (works) or a red cross (missing). **Copy to clipboard** copies the whole page as plain text, for a
 bug report or a forum post. Code: `app/panels/hardware_ui.cpp` (window), `app/panels/hardware_logic.h` (lists, rules, text; tested in
 `tests/app/test_hardware_logic.cpp`), `core/src/tv/media_probe.cpp` (FFmpeg lookups).

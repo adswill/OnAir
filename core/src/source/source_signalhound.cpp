@@ -60,7 +60,7 @@ constexpr double kRefHoldDb = 8;       // ... and stays on one while the level a
 constexpr double kLteBaseHz = 61.44e6; // the SM200's other base rate
 constexpr const char* kMissingMsg =
     "Signal Hound API is not installed: the BB60, SP145 and SM200 need Signal Hound's API library (bb_api, sp_api or sm_api), which "
-    "comes with Spike and with Signal Hound's SDK, from signalhound.com. Install Spike, then restart OnAir. docs/SIGNAL-HOUND.md";
+    "comes with Spike and with Signal Hound's SDK, from signalhound.com. Install Spike, then restart OnAir SDR. docs/SIGNAL-HOUND.md";
 
 std::string mhz(double hz) { char b[40]; snprintf(b, sizeof b, "%.6g MHz", hz / 1e6); return b; }
 
@@ -716,7 +716,7 @@ void listFamily(ShApi& api, std::vector<DeviceInfo>& out) {
 constexpr double kVsgLeadSec = 0.15;   // silence sent ahead of a transmission, to fill the generator's queue (see open)
 constexpr const char* kVsgMissingMsg =
     "Signal Hound API is not installed: the VSG60A and VSG200 need Signal Hound's vsg_api library, which comes with Signal Hound's SDK from "
-    "signalhound.com. Put it next to OnAir, then restart OnAir. docs/SIGNAL-HOUND.md";
+    "signalhound.com. Put it next to OnAir SDR, then restart OnAir SDR. docs/SIGNAL-HOUND.md";
 
 struct VsgApi {
     sh::SmListFn List = nullptr;                                   // vsgGetDeviceList2

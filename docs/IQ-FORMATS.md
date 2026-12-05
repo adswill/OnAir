@@ -2,7 +2,7 @@
 
 ## X-Midas BLUE (.tmp, .prm, .blue, .bluefile)
 
-OnAir reads and writes X-Midas BLUE files (also called Bluefiles): a 512-byte header, the samples, and an optional extended header of
+OnAir SDR reads and writes X-Midas BLUE files (also called Bluefiles): a 512-byte header, the samples, and an optional extended header of
 keywords. Code: `core/src/source/bluefile.cpp`, `core/include/dect2/source/bluefile.h` (namespace `dect2::blue`).
 
 Written from the public format description (the SigPlot "bluefile" page and the sigfile `bluefile.js` documentation page, read as

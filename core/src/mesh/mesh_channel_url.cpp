@@ -203,9 +203,9 @@ std::string meshtasticUrlChannelKey(const MeshtasticUrlChannel& c) {
 
 bool meshtasticUrlLora(const MeshtasticChannelSet& s, MeshLoraSettings& out, std::string& err) {
     const std::string region = meshtasticRegionFromEnum(s.region);
-    if (region.empty()) { err = s.region == 0 ? "the link does not set a region" : "OnAir has no band for this region"; return false; }
+    if (region.empty()) { err = s.region == 0 ? "the link does not set a region" : "OnAir SDR has no band for this region"; return false; }
     const std::string preset = meshtasticPresetFromEnum(s.usePreset ? s.modemPreset : 0);
-    if (preset.empty()) { err = "OnAir does not know this modem preset"; return false; }
+    if (preset.empty()) { err = "OnAir SDR does not know this modem preset"; return false; }
     MeshLoraSettings l;
     if (!meshtasticRegionPreset(region, preset, l)) { err = "the region has no slot for this preset"; return false; }
     if (!s.usePreset) {

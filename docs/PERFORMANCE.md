@@ -56,7 +56,7 @@ the frame instead of encoding into a nil texture.
 
 ### 3. App Nap only when idle (app/platform/power_cocoa.mm)
 
-There was no App Nap handling. A covered OnAir with a receiver running could be napped by macOS (timers coalesced, threads throttled)
+There was no App Nap handling. A covered OnAir SDR with a receiver running could be napped by macOS (timers coalesced, threads throttled)
 and drop samples. While any receiver runs the app now holds an `NSActivityUserInitiatedAllowingIdleSystemSleep` activity (the screen
 and the computer may still sleep when idle); with no receiver it may nap as before.
 

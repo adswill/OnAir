@@ -198,7 +198,7 @@ must give the text back each time (the HF sideband path is the one all the WSJT 
 ### Known and left as they are
 
 - **UAT** writes dump978-style phase steps (two samples a bit at any rate: 1.0 Mbit/s and +-12 kHz at 2 Msps instead of 1.041667 Mbit/s and
-  +-312.5 kHz). It decodes in OnAir's own receiver but is not the standard waveform; fixing it needs the receiver changed with it. Far limit -30 dBc.
+  +-312.5 kHz). It decodes in OnAir SDR's own receiver but is not the standard waveform; fixing it needs the receiver changed with it. Far limit -30 dBc.
 - **KAAL** (DC -4 dB of the rms) is the owner's own waveform; not changed. **TETRAPOL** sends one test frame over and over: its line spectrum has a
   line at the centre (DC -10 dB). Both are excepted from the DC limit.
 - **Wi-Fi DSSS** chips are rectangular (sample and hold) with no pulse shaping; at 20 Msps the main lobe is wider than the span, so it cannot be

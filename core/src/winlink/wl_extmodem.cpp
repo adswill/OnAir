@@ -100,14 +100,14 @@ std::string modemBwCommand(ModemType t, const std::string& bw) {
 ModemHelp modemHelp(ModemType t) {
     ModemHelp h;
     const std::string common =
-        "OnAir does not include, start or bundle this modem: it is a separate program that OnAir connects to over TCP.\n"
-        "The modem program owns the sound card and the radio's PTT. Set the audio device and PTT in the modem program, not in OnAir.\n"
+        "OnAir SDR does not include, start or bundle this modem: it is a separate program that OnAir SDR connects to over TCP.\n"
+        "The modem program owns the sound card and the radio's PTT. Set the audio device and PTT in the modem program, not in OnAir SDR.\n"
         "Use Test connection: it opens the two ports and asks for the version; nothing is sent over the air.\n";
     switch (t) {
     case ModemType::Ardop:
         h.steps = common +
             "1. Install ardopcf (open source) and start it: ardopcf 8515 <capture device> <playback device> (see its USAGE files).\n"
-            "2. In OnAir add an ARDOP profile: host 127.0.0.1, command port 8515, data port 8516.\n"
+            "2. In OnAir SDR add an ARDOP profile: host 127.0.0.1, command port 8515, data port 8516.\n"
             "3. Choose the BW (ARQBW), for example 500MAX, or leave it empty for the modem's own setting.\n"
             "4. Add a gateway with link type External modem, pick the profile, enter the gateway's call sign.\n"
             "ardopcf listens on all network interfaces by default: keep the ports behind a firewall.";
@@ -118,29 +118,29 @@ ModemHelp modemHelp(ModemType t) {
     case ModemType::VaraHF:
         h.steps = common +
             "1. Install VARA HF from its author's site (EA5HVK) and start it. It is Windows software.\n"
-            "2. Linux and macOS: people run it under Wine in its own prefix (see the Pat wiki page on VARA and the DF3FY guide, linked in docs/HFMODEMS-3.9.md). OnAir cannot check that setup.\n"
-            "3. In OnAir add a VARA HF profile: host 127.0.0.1, command port 8300, data port 8301 (the defaults; check VARA's Settings > TCP ports).\n"
+            "2. Linux and macOS: people run it under Wine in its own prefix (see the Pat wiki page on VARA and the DF3FY guide, linked in docs/HFMODEMS-3.9.md). OnAir SDR cannot check that setup.\n"
+            "3. In OnAir SDR add a VARA HF profile: host 127.0.0.1, command port 8300, data port 8301 (the defaults; check VARA's Settings > TCP ports).\n"
             "4. BW: 500, 2300 (the default) or 2750. Add a gateway with link type External modem and pick the profile.\n"
-            "5. For a peer-to-peer session mark the gateway entry as another station: OnAir then sends P2P SESSION.\n"
-            "VARA's free version is speed limited; a licence key (bought from the author) removes the limit. OnAir does not read or change it.";
+            "5. For a peer-to-peer session mark the gateway entry as another station: OnAir SDR then sends P2P SESSION.\n"
+            "VARA's free version is speed limited; a licence key (bought from the author) removes the limit. OnAir SDR does not read or change it.";
         h.installUrl = "https://rosmodem.wordpress.com/";
-        h.licence = "VARA is closed, proprietary, Windows-only software by EA5HVK. Its licence and any registration are between you and its author. OnAir does not contain or decode VARA.";
+        h.licence = "VARA is closed, proprietary, Windows-only software by EA5HVK. Its licence and any registration are between you and its author. OnAir SDR does not contain or decode VARA.";
         h.source = "VARA Protocol Native TNC Commands (EA5HVK, 13 Feb 2022, as published with Pat-Vara, MIT); Pat-Vara (MIT)";
         break;
     case ModemType::VaraFM:
         h.steps = common +
             "1. Install VARA FM from its author's site and start it. It is Windows software.\n"
-            "2. In OnAir add a VARA FM profile: host 127.0.0.1, command port 8300, data port 8301 (VARA FM and HF both default to these, so run one at a time or change one program's ports).\n"
+            "2. In OnAir SDR add a VARA FM profile: host 127.0.0.1, command port 8300, data port 8301 (VARA FM and HF both default to these, so run one at a time or change one program's ports).\n"
             "3. VARA FM has no BW command. Digipeaters go in the gateway's Via field and are sent as: CONNECT <mycall> <call> via <digi1> <digi2>.\n"
             "4. Add a gateway with link type External modem and pick the profile.";
         h.installUrl = "https://rosmodem.wordpress.com/";
-        h.licence = "VARA FM is closed, proprietary, Windows-only software by EA5HVK. OnAir does not contain or decode it.";
+        h.licence = "VARA FM is closed, proprietary, Windows-only software by EA5HVK. OnAir SDR does not contain or decode it.";
         h.source = "VARA Protocol Native TNC Commands (EA5HVK, 2022)";
         break;
     case ModemType::Mercury:
         h.steps = common +
             "1. Install Mercury (Rhizomatica, open source) and start it; it exposes a VARA-style TCP interface.\n"
-            "2. In OnAir add a Mercury profile: host 127.0.0.1, command port 8300, data port 8301 (Mercury: -p <base_port>, data = base + 1).\n"
+            "2. In OnAir SDR add a Mercury profile: host 127.0.0.1, command port 8300, data port 8301 (Mercury: -p <base_port>, data = base + 1).\n"
             "3. BW: 500, 2300 or 2750 (2750 behaves as 2300 today). Add a gateway with link type External modem and pick the profile.\n"
             "A Mercury call can last up to 300 s before it gives up: the connect timeout of the profile is 330 s unless you set one.";
         h.installUrl = "https://github.com/Rhizomatica/mercury";

@@ -4,7 +4,7 @@
 !endif
 !include "MUI2.nsh"
 !include "x64.nsh"
-Name "OnAir"
+Name "OnAir SDR"
 OutFile "${OUTFILE}"
 InstallDir "$PROGRAMFILES64\OnAir"
 InstallDirRegKey HKLM "Software\OnAir" "Install_Dir"
@@ -89,12 +89,12 @@ Section "OnAir"
   onair_fresh:
   File /r "${SRC}${SEP}*.*"
   WriteRegStr HKLM "Software\OnAir" "Install_Dir" "$INSTDIR"
-  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OnAir" "DisplayName" "OnAir"
+  WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OnAir" "DisplayName" "OnAir SDR"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OnAir" "DisplayVersion" "${VERSION}"
   WriteRegStr HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\OnAir" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegStr HKLM "${UNINST}" "Publisher" "OnAir project"
   WriteRegStr HKLM "${UNINST}" "DisplayIcon" "$INSTDIR\OnAir.exe"
-  WriteRegStr HKLM "${UNINST}" "URLInfoAbout" "https://github.com/adswill/OnAir"
+  WriteRegStr HKLM "${UNINST}" "URLInfoAbout" "https://github.com/adswill/OnAir-SDR"
   WriteRegDWORD HKLM "${UNINST}" "NoModify" 1
   WriteRegDWORD HKLM "${UNINST}" "NoRepair" 1
   SectionGetSize 0 $0

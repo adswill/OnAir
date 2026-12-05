@@ -20,7 +20,7 @@
 
 static void licencesTab() {
     ImGui::PushTextWrapPos(0);
-    ImGui::TextUnformatted(tr("OnAir is free software under the GNU General Public License v3 or later. It is built on the work of the people and projects below; thank you."));
+    ImGui::TextUnformatted(tr("OnAir SDR is free software under the GNU General Public License v3 or later. It is built on the work of the people and projects below; thank you."));
     ImGui::TextDisabled("%s", tr("Click a link to open it in your browser. The full notices and open licence points are in THIRD_PARTY.md."));
     ImGui::PopTextWrapPos();
     static char filter[64] = "";
@@ -195,7 +195,7 @@ void creditsWindow(App& a) {
         ImGui::PushTextWrapPos(0);
         ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.3f, 1), "%s", dect2::codec::rosettaNotice().c_str());
         ImGui::PopTextWrapPos();
-        if (ImGui::SmallButton(tr("Open download page"))) dect2::openUrl("https://github.com/adswill/OnAir/releases/latest");
+        if (ImGui::SmallButton(tr("Open download page"))) dect2::openUrl("https://github.com/adswill/OnAir-SDR/releases/latest");
         ImGui::Separator();
     }
     if (ImGui::BeginTabBar("##credtabs")) {

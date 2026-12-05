@@ -2,7 +2,7 @@
 
 Round-4 item 38 (scratchpad r4-per-mode list; VOACAP-style charts from your own spots). Branch feat39-r4.
 
-- **FT8 / WSPR tab > When is the band open**: a table of bands by UTC hour over the last **7** or **30** days, from the stations OnAir heard on FT8, FT4, FT2, WSPR and the other WSJT modes.
+- **FT8 / WSPR tab > When is the band open**: a table of bands by UTC hour over the last **7** or **30** days, from the stations OnAir SDR heard on FT8, FT4, FT2, WSPR and the other WSJT modes.
   - The number in a cell is the number of days with spots in that hour.
   - The cell colour grows with that share.
   - The tooltip has the spots and the farthest one (from the locator, needs the receiver position).

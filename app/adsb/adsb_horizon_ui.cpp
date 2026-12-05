@@ -68,7 +68,7 @@ void horizonControls() {
         const std::string p = openFileDialog();
         if (!p.empty() && loadFile(p)) { H.source = 1; H.file = p; plat::prefs().setI("adsbHorizonSrc", 1); plat::prefs().setS("adsbHorizonFile", p); }
     }
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir SDR only reads it."));
     ImGui::SameLine();
     if (ImGui::Button(tr("Work out from elevation files##hz"))) { workOut(); H.source = 2; plat::prefs().setI("adsbHorizonSrc", 2); }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft."));

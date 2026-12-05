@@ -1,6 +1,6 @@
 # Provenance: who wrote what, under which licence
 
-This page explains how OnAir's authorship and licensing can be shown, what the licence situation is, and how contributions are handled. It is the companion of `REUSE.toml` (the licence and holder of every file), `THIRD_PARTY.md` (every third-party project and what OnAir took from it) and `LICENSES/` (the licence texts).
+This page explains how OnAir SDR's authorship and licensing can be shown, what the licence situation is, and how contributions are handled. It is the companion of `REUSE.toml` (the licence and holder of every file), `THIRD_PARTY.md` (every third-party project and what OnAir took from it) and `LICENSES/` (the licence texts).
 
 ## 1. Licence summary
 
@@ -25,7 +25,7 @@ OnAir ships no patented speech codec. Codec plug-ins (`onair-codec-<id>`) are in
 
 ## 2. How authorship can be shown
 
-1. **Git history.** The history starts on 2026-10-03 with the commit "OnAir 0.1.0" and every commit is by the author or a contributor under their own name. The public repository (adswill/OnAir) has its own history, made from this one by rebase, so commit hashes differ between the two; the commit messages, dates and authors are the same. Contributors' pull requests are merged with their authorship (see CONTRIBUTORS.md and the merge commits "Merge pull request #n from ...").
+1. **Git history.** The history starts on 2026-10-03 with the commit "OnAir 0.1.0" and every commit is by the author or a contributor under their own name. The public repository (adswill/OnAir-SDR) has its own history, made from this one by rebase, so commit hashes differ between the two; the commit messages, dates and authors are the same. Contributors' pull requests are merged with their authorship (see CONTRIBUTORS.md and the merge commits "Merge pull request #n from ...").
 2. **Co-authors.** Work written with an AI assistant carries a `Co-Authored-By: Claude ... <noreply@anthropic.com>` line in the commit message. Third-party authors are credited in THIRD_PARTY.md, the in-app credits, CONTRIBUTORS.md and the notices in the files, not in commit trailers.
 3. **Signed tags.** The existing release tags (for example `v0.2.9`) are lightweight, not signed. To make a release provable, create the release tag as a signed annotated tag with the owner's key (`git tag -s v3.0.0`), publish the public key in the repository and on the website, and verify with `git tag -v`. This is a decision for the owner; nothing was signed here.
 4. **Release checksums.** Every release lists SHA-256 sums (`SHA256SUMS`); the updater verifies against GitHub's own digest (docs/UPDATE-MIRROR.md).

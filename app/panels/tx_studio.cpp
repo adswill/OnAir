@@ -441,7 +441,7 @@ void measureTab(Studio& s) {
 }
 
 void checkTab(Studio& s) {
-    ImGui::TextWrapped("%s", tr("Runs OnAir's own receiver on the signal above (with the impairments set here) and reports whether it decodes. The signal is played from a temporary file; no radio is used."));
+    ImGui::TextWrapped("%s", tr("Runs OnAir SDR's own receiver on the signal above (with the impairments set here) and reports whether it decodes. The signal is played from a temporary file; no radio is used."));
     ImGui::Checkbox(tr("Noise"), &s.useSnr);
     ImGui::SameLine();
     ImGui::BeginDisabled(!s.useSnr);

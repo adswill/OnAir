@@ -49,7 +49,7 @@ Method and honesty notes:
 ### DVB-T / T2 / DVB-C / DTMB / ISDB-T
 - Folders: `dvbc, dtmb, isdbt, general`
 - Rivals: TSReader, DVBinspector, SDRangel DVB-T, TVHeadend+dongle, Chinese DTMB boxes
-- Rival has, OnAir lacks: Per-service bitrate/PID analyser; EPG grabber to XMLTV; ISDB-T one-seg alone
+- Rival has, OnAir SDR lacks: Per-service bitrate/PID analyser; EPG grabber to XMLTV; ISDB-T one-seg alone
 - OnAir has, rivals lack: Soft IQ source for any SDR, PLP list/select, per-carrier CSI, impulse response, T2-MI out (t2mi_out.h), no tuner card
 - Checklist (grep in app/<folder>, heuristic): map:Y export:N record:Y replay:N alerts:Y why-not/hint:N help ?:N bandwidth:Y(all modes, rx_width.h)
 - Improvements: Narrowband interferer erasure (LLR=0 on out-of-family carriers) [M]; ISDB-T one-seg-only narrow FFT lock + missing-PAT fallback (#313) [M, needs real signal]; Per-PID bitrate table + CSV export [S]

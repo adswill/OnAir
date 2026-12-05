@@ -147,7 +147,7 @@ inline std::string busyHint(const std::string& what) {
     std::string l = what;
     for (auto& c : l) c = (char)tolower((unsigned char)c);
     for (const char* k : {"busy", "in use", "claim", "resource temporarily", "already open", "access denied"})
-        if (l.find(k) != std::string::npos) return "the radio is in use by another program (or another OnAir window): close it and start again";
+        if (l.find(k) != std::string::npos) return "the radio is in use by another program (or another OnAir SDR window): close it and start again";
     return {};
 }
 
@@ -160,7 +160,7 @@ inline bool moduleAllowed(const std::string& path, std::string* reason = nullptr
     if (cut != std::string::npos) base = base.substr(cut + 1);
     for (auto& c : base) c = (char)tolower((unsigned char)c);
     if (base.empty()) { if (reason) *reason = "no file name"; return false; }
-    if (base.find("sdrplaysupport") != std::string::npos) { if (reason) *reason = "SDRplay radios are opened by OnAir's own driver (this module crashes when the SDRplay API is missing)"; return false; }
+    if (base.find("sdrplaysupport") != std::string::npos) { if (reason) *reason = "SDRplay radios are opened by OnAir SDR's own driver (this module crashes when the SDRplay API is missing)"; return false; }
     if (base.find(".dSYM") != std::string::npos || base.find(".dsym") != std::string::npos) { if (reason) *reason = "debug symbols"; return false; }
     return true;
 }

@@ -237,7 +237,7 @@ void draw(App& a) {
     ImGui::SetNextItemWidth(w);
     ImGui::InputTextWithHint("##snapplace", tr("Place (optional, shown in the caption)"), D.place, sizeof D.place);
     if (ImGui::Button(tr("Save snapshot..."))) { const std::string r = saveSnapshot(a, now); if (!r.empty()) D.status = r; }
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir version in a caption."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir SDR version in a caption."));
     ImGui::SameLine();
     if (ImGui::Button(tr("Copy caption"))) { ImGui::SetClipboardText(snapCaption(snapCaptionNow(a, now)).c_str()); D.status = tr("Copied: paste it with the picture"); }
     if (!D.status.empty()) ImGui::TextWrapped("%s", D.status.c_str());

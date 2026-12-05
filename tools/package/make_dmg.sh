@@ -33,8 +33,8 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleName</key><string>OnAir</string>
-  <key>CFBundleDisplayName</key><string>OnAir</string>
+  <key>CFBundleName</key><string>OnAir SDR</string>
+  <key>CFBundleDisplayName</key><string>OnAir SDR</string>
   <key>CFBundleIdentifier</key><string>io.github.adswill.onair</string>
   <key>CFBundleExecutable</key><string>OnAir</string>
   <key>CFBundleIconFile</key><string>OnAir</string>
@@ -135,7 +135,7 @@ cp -R "$APP" $STAGE/
 ln -s /Applications $STAGE/Applications
 DMG="$BUILD/OnAir-$VERSION-macos-$ARCH.dmg"
 rm -f "$DMG"
-hdiutil create -volname "OnAir $VERSION" -srcfolder $STAGE -ov -format UDZO "$DMG" >/dev/null
+hdiutil create -volname "OnAir SDR $VERSION" -srcfolder $STAGE -ov -format UDZO "$DMG" >/dev/null
 if [ "$SIGN_ID" != "-" ]; then
   codesign --force --timestamp -s "$SIGN_ID" "$DMG" || { echo "Signing the disk image failed"; exit 1; }
   if [ -n "${ONAIR_NOTARY_KEY_FILE:-}" ] && [ -n "${ONAIR_NOTARY_KEY_ID:-}" ] && [ -n "${ONAIR_NOTARY_ISSUER:-}" ]; then

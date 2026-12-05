@@ -1,6 +1,6 @@
 # Issues triage for 3.5 (2026-10-31)
 
-Open issues on adswill/OnAir: 136. Read: every issue updated in the last 3 days with its comments, then the rest by last comment. Branch names are on `pub/`. Effort: S small, M medium, L large.
+Open issues on adswill/OnAir-SDR: 136. Read: every issue updated in the last 3 days with its comments, then the rest by last comment. Branch names are on `pub/`. Effort: S small, M medium, L large.
 
 Summary: already fixed on a branch or in 3.4.0: see rows marked *already fixed*; fixed now on `fix35-issues2`: #393, #408/#371/#333, #389, #390, #372, #357, #405 (docs); needs hardware data: #398 #397 #367 #358 #340 #337 #339 #331 #332 #328 #249 #148; declined with reason: #384 (covered by Multi-VFO), #255 (no time code to decode).
 
@@ -67,7 +67,7 @@ Summary: already fixed on a branch or in 3.4.0: see rows marked *already fixed*;
 | #296 | feature | reporter replied; not changed in this pass (older item, answered earlier, see the thread) | - | waterfall |
 | #291 | bug | answered by the owner, waiting for the reporter | - | Issue with 'setvbuf()' |
 | #284 | bug | reporter replied; not changed in this pass (older item, answered earlier, see the thread) | - | No waterfall under Debian Trixie on raspberry CM5 |
-| #283 | bug | reporter replied; not changed in this pass (older item, answered earlier, see the thread) | - | OnAir silently exiting on lauch under Debian Trixie on Raspberry CM5 |
+| #283 | bug | reporter replied; not changed in this pass (older item, answered earlier, see the thread) | - | OnAir SDR silently exiting on lauch under Debian Trixie on Raspberry CM5 |
 | #281 | feature | answered by the owner, waiting for the reporter | - | Additional functionality for Iridium |
 | #279 | bug | answered by the owner, waiting for the reporter | - | some codecs cannot be found when the app is installed in a non default location |
 | #277 | bug | answered by the owner, waiting for the reporter | - | BUG:Analog TV transmission is slow |

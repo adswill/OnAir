@@ -1,4 +1,4 @@
-# OnAir in Docker, in a browser
+# OnAir SDR in Docker, in a browser
 
 The image in `packaging/docker` runs the whole OnAir desktop app on a server without a screen (a NAS, a home server)
 and shows it in any browser: picture, sound, mouse and keyboard. It is the same program as the desktop download, nothing is cut

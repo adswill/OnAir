@@ -53,7 +53,7 @@ std::string settingsText(const std::vector<bk::PrefItem>& prefs) {
 
 static std::string radioText(const Input& in) {
     char b[160];
-    std::string o = "OnAir " + in.version + "\n";
+    std::string o = "OnAir SDR " + in.version + "\n";
     o += "mode: " + in.mode + "\n";
     snprintf(b, sizeof b, "frequency_mhz: %s\n", resexp::num(in.freqHz / 1e6, 6).c_str()); o += b;
     snprintf(b, sizeof b, "sample_rate_msps: %s\n", resexp::num(in.sampleRateHz / 1e6, 6).c_str()); o += b;
@@ -70,7 +70,7 @@ static std::string locationText(const Input& in) {
 }
 
 std::string summaryText(const Input& in) {
-    std::string o = "OnAir session export\n";
+    std::string o = "OnAir SDR session export\n";
     o += "version: " + in.version + "\n";
     if (in.t0 > 0) o += "from: " + utc((int64_t)in.t0, false) + "\n";
     if (in.t1 > 0) o += "to: " + utc((int64_t)in.t1, false) + "\n";

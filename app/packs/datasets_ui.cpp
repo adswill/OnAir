@@ -317,7 +317,7 @@ void table(float h) {
 void updatesPanel() {
     if (!ImGui::CollapsingHeader(trw("Updates (off by default)"))) return;
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click."));
+    ImGui::TextDisabled("%s", tr("OnAir SDR never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click."));
     ImGui::PopTextWrapPos();
     if (ImGui::Checkbox(tr("Allow update checks (my click only)"), &u.updatesOn)) { plat::prefs().setB("datasetUpdatesOn", u.updatesOn); plat::prefs().flush(); }
     ImGui::SameLine(0, 16 * gUi);
@@ -392,7 +392,7 @@ void body() {
     load();
     reap();
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs."));
+    ImGui::TextDisabled("%s", tr("The reference data OnAir SDR uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs."));
     ImGui::PopTextWrapPos();
     ImGui::SetNextItemWidth(180 * gUi);
     char fb[64];

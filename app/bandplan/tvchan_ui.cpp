@@ -160,7 +160,7 @@ bool tvChannelCombo(App& a) {
         ImGui::BeginTooltip();
         ImGui::PushTextWrapPos(420 * gUi);
         ImGui::TextWrapped("%s", tr("TV channel. A channel number belongs to a standard and a country: channel 2 is 57 MHz in the US, 47-54 MHz is E2 in Europe. "
-                                    "Pick the region in the list (it starts from your location), then a channel; OnAir tunes its centre and sets its width. "
+                                    "Pick the region in the list (it starts from your location), then a channel; OnAir SDR tunes its centre and sets its width. "
                                     "The frequency box, the width and the sample rate can still be set to anything. Details: docs/TV-CHANNELS.md."));
         ImGui::PopTextWrapPos();
         ImGui::EndTooltip();

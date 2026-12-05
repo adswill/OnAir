@@ -24,8 +24,8 @@ data class ReleaseInfo(
  * setting with {url} / {urlenc} or a base address, https only, and the package is accepted only with a matching SHA-256.
  */
 object UpdateLogic {
-    const val API_LATEST = "https://api.github.com/repos/adswill/OnAir/releases/latest"
-    const val DOWNLOAD_BASE = "https://github.com/adswill/OnAir/releases/download/"
+    const val API_LATEST = "https://api.github.com/repos/adswill/OnAir-SDR/releases/latest"
+    const val DOWNLOAD_BASE = "https://github.com/adswill/OnAir-SDR/releases/download/"
     const val DEFAULT_MIRROR = "https://mirror.on-air.dev/{url}"
 
     /** Where to ask: 0 automatic (GitHub, then the mirror when [mirrorFallback]), 1 GitHub only, 2 mirror only. */
@@ -33,7 +33,7 @@ object UpdateLogic {
         template.isNotBlank() && (source == 2 || (source == 0 && mirrorFallback))
 
     fun isOfficialUrl(u: String): Boolean =
-        u.startsWith("https://api.github.com/repos/adswill/OnAir/r") || u.startsWith("https://github.com/adswill/OnAir/releases/")
+        u.startsWith("https://api.github.com/repos/adswill/OnAir-SDR/r") || u.startsWith("https://github.com/adswill/OnAir-SDR/releases/")
 
     private fun percentEncode(s: String): String {
         val sb = StringBuilder()
@@ -173,7 +173,7 @@ object UpdateLogic {
             val name = m["name"] as? String ?: ""
             if (!name.endsWith(".apk") || name.contains("unsigned", true) || !name.contains("android", true)) continue
             val url = m["browser_download_url"] as? String ?: ""
-            if (!url.startsWith("https://github.com/adswill/OnAir/releases/download/")) continue   // only the project's own files
+            if (!url.startsWith("https://github.com/adswill/OnAir-SDR/releases/download/")) continue   // only the project's own files
             val d = m["digest"] as? String ?: ""
             return ReleaseInfo(
                 tag = tag, version = tag.removePrefix("v"), notes = o["body"] as? String ?: "", pageUrl = o["html_url"] as? String ?: "",

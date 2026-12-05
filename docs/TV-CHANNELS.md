@@ -1,6 +1,6 @@
 # TV channels
 
-Every TV mode (DVB-T/T2, ATSC 1.0 and 3.0, ISDB-T, DTMB, DVB-C and Analog TV) has a **Channel** selector next to the frequency. Pick a channel and OnAir
+Every TV mode (DVB-T/T2, ATSC 1.0 and 3.0, ISDB-T, DTMB, DVB-C and Analog TV) has a **Channel** selector next to the frequency. Pick a channel and OnAir SDR
 tunes its centre frequency and, where the mode has a width setting, sets the plan's channel width. The channel plan is data in
 `core/src/channels/tvplan.cpp` (API: `core/include/dect2/channels/tvplan.h`); the selector is `app/bandplan/tvchan_ui.cpp`.
 

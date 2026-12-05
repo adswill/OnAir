@@ -88,7 +88,7 @@ struct TxService {
     int uepIndex = -1;                  // 0..63: UEP (short form, table 6 of EN 300 401) instead of EEP; bitrate must be the table's
 };
 struct TxConfig {
-    std::string ensembleLabel = "OnAir DAB";
+    std::string ensembleLabel = "OnAir SDR DAB";
     uint16_t eid = 0xCE15;
     std::vector<TxService> services;    // empty: defaultServices()
     double snrDb = 200, cfoHz = 0, sroPpm = 0;

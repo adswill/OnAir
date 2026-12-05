@@ -1,12 +1,12 @@
 # External HF / VHF modems for Winlink and peer to peer (3.9)
 
-OnAir can carry a Winlink session, or a peer-to-peer session with another station, through a modem program that runs next to it: **ARDOP** (ardopcf), **VARA HF**, **VARA FM** and **Mercury**. OnAir connects to the program over TCP, the way Winlink Express and Pat do. It sends the B2F session through the program's data port.
+OnAir SDR can carry a Winlink session, or a peer-to-peer session with another station, through a modem program that runs next to it: **ARDOP** (ardopcf), **VARA HF**, **VARA FM** and **Mercury**. OnAir connects to the program over TCP, the way Winlink Express and Pat do. It sends the B2F session through the program's data port.
 
 **OnAir does not include, start, bundle, decode or reimplement ARDOP, VARA or Mercury.** The modem program owns the sound card and the radio's PTT. VARA is closed, proprietary, Windows-only software by EA5HVK. Its licence and any registration are between you and its author. A native ARDOP or Mercury decoder inside OnAir is not part of this work.
 
 **Everything below was tested only against mock modems** (local TCP listeners in `tests/winlink/test_winlink_extmodem.cpp`) written from the published command descriptions listed under Sources. **No real ARDOP, VARA or Mercury program, no real gateway and no radio was used.** Differences between a real modem's behaviour and its documentation are possible and would only show up in real use.
 
-## What OnAir already had (and where)
+## What OnAir SDR already had (and where)
 
 | Part | Where |
 |---|---|

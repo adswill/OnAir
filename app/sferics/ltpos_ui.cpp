@@ -267,7 +267,7 @@ void strikesList(App& a) {
 
 void intro() {
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("Several OnAir stations with radios time the same lightning crackle; one of them, the server, finds the strike from the differences in arrival time. "
+    ImGui::TextDisabled("%s", tr("Several OnAir SDR stations with radios time the same lightning crackle; one of them, the server, finds the strike from the differences in arrival time. "
                                  "It needs timing to a microsecond at each station: a GPS-disciplined radio, or a VLF / LF time reference all stations can receive. Tune the band with the reference in it (around 20 to 60 kHz) and pick a role under the decoder options. Receive only."));
     ImGui::PopTextWrapPos();
 }

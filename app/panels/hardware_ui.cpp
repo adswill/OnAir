@@ -349,7 +349,7 @@ void mediaSection(const State& s) {
     int works = 0;
     for (const auto& l : s.media) works += l.s.ok ? 1 : 0;
     ImGui::Text("%d / %d %s", works, (int)s.media.size(), tr("work on this computer"));
-    ImGui::TextDisabled("%s", tr("A red cross on an optional line is not a problem: OnAir uses another encoder, or the add-on is only for some countries."));
+    ImGui::TextDisabled("%s", tr("A red cross on an optional line is not a problem: OnAir SDR uses another encoder, or the add-on is only for some countries."));
     if (!ImGui::BeginTable("##hwmedia", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_Resizable)) return;
     ImGui::TableSetupColumn("##st", ImGuiTableColumnFlags_WidthFixed, ImGui::GetTextLineHeight() + 4 * gUi);
     ImGui::TableSetupColumn(tr("Media"));
@@ -420,7 +420,7 @@ void usbSection(State& s) {
         if (!any && g == UsbGroup::Radio) {
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
-            ImGui::TableNextColumn(); ImGui::TextDisabled("%s", tr("No radio OnAir knows is plugged in."));
+            ImGui::TableNextColumn(); ImGui::TextDisabled("%s", tr("No radio OnAir SDR knows is plugged in."));
         }
     }
     ImGui::EndTable();

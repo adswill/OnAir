@@ -1,6 +1,6 @@
 # Ettus USRP B210 (and B200 / B200mini / B205mini) on Windows
 
-The OnAir Windows package does **not** carry UHD, the USRP firmware images or the Ettus USB driver. A B210 needs three things
+The OnAir SDR Windows package does **not** carry UHD, the USRP firmware images or the Ettus USB driver. A B210 needs three things
 installed once by the user. OnAir then talks to UHD through its C API (`uhd_usrp_*`), loaded at run time like the other radio libraries
 (`core/src/source/source_usrp.cpp`).
 
@@ -24,7 +24,7 @@ installed once by the user. OnAir then talks to UHD through its C API (`uhd_usrp
 3. **Check with Ettus' own tool first:** open a command prompt and run `uhd_find_devices` and then `uhd_usrp_probe`. If those do not show
    the B210, OnAir will not either; fix that first (driver, images, USB port).
 
-## What OnAir does
+## What OnAir SDR does
 
 - OnAir looks for `uhd.dll` (the Ettus install, on the `PATH`) first and for a `libuhd.dll` next to the program only after that. The
   package does not ship a `libuhd.dll`, so the radio shows up only when UHD is installed. The UHD DLLs are loaded with their own folder in

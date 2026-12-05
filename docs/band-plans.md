@@ -1,6 +1,6 @@
 # Band plans
 
-A band plan is the channel raster and the allocations of a country: the TV channels, FM, DAB, AM, airband, PMR, marine VHF, amateur and ISM bands. OnAir ships plans for 27 countries and a generic European one, and lets you import your own.
+A band plan is the channel raster and the allocations of a country: the TV channels, FM, DAB, AM, airband, PMR, marine VHF, amateur and ISM bands. OnAir SDR ships plans for 27 countries and a generic European one, and lets you import your own.
 
 Where it shows:
 

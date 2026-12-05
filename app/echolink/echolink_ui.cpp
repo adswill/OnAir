@@ -144,7 +144,7 @@ ClientConfig config() {
     c.proxyHost = e.proxyHost;
     c.proxyPort = e.proxyPort;
     c.proxyPassword = e.proxyPass;
-    c.info = std::string("OnAir ") + (e.name[0] ? std::string("- ") + e.name : std::string()) + (e.location[0] ? std::string("\n") + e.location : std::string());
+    c.info = std::string("OnAir SDR ") + (e.name[0] ? std::string("- ") + e.name : std::string()) + (e.location[0] ? std::string("\n") + e.location : std::string());
     return c;
 }
 

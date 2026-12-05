@@ -331,7 +331,7 @@ protected:
             else ds = canDirect && f < dsBelow ? 2 : 0;
         }
         if (v4_ && !rtl().blogLib && f < kDirectBelowHz)
-            addNote(err, "this dongle is an RTL-SDR Blog V4: HF needs librtlsdr from rtl-sdr-blog (the stock osmocom library does not switch the upconverter). Install the Blog driver or use an OnAir build that bundles it");
+            addNote(err, "this dongle is an RTL-SDR Blog V4: HF needs librtlsdr from rtl-sdr-blog (the stock osmocom library does not switch the upconverter). Install the Blog driver or use an OnAir SDR build that bundles it");
         // nothing here refuses a frequency: the driver is asked as is. Outside what the dongle is specified for it gets a note.
         const bool r82 = tuner_ == kR820T || tuner_ == kR828D;
         const double specLo = ds ? dsLo : v4_ ? lo_ : r82 ? ((model_ == kBlogV3 || model_ == kDxPatrol) && canDirect && mode != "off" ? dsLo : kDirectBelowHz) : lo_;

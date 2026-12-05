@@ -27,8 +27,8 @@ struct Slot {
 };
 
 Slot gSlots[2] = {
-    {"memWin", "OnAir - Memory", "##memown", 720, 460, &App::memoryOpen, memoryPanelBody},
-    {"freqWin", "OnAir - Frequencies", "##freqown", 820, 480, &App::freqOpen, freqdbPanelBody},
+    {"memWin", "OnAir SDR - Memory", "##memown", 720, 460, &App::memoryOpen, memoryPanelBody},
+    {"freqWin", "OnAir SDR - Frequencies", "##freqown", 820, 480, &App::freqOpen, freqdbPanelBody},
 };
 
 void load(Slot& s) {

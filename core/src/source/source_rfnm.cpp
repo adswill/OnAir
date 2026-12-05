@@ -135,8 +135,8 @@ protected:
                 info_.data_type == RFNM_CH_DATA_TYPE_REAL ? "real" : "complex");
         fflush(stderr);
         if (info_.data_type == RFNM_CH_DATA_TYPE_REAL) {
-             DIAG_ERROR(716445, "RFNM channel %u carries a real, directly sampled signal that OnAir does not support yet, so the radio is not started.", (unsigned)ch_);
-             err = "RFNM: channel " + std::to_string(ch_) + " carries a real signal (a directly sampled input), which OnAir does not support yet";
+             DIAG_ERROR(716445, "RFNM channel %u carries a real, directly sampled signal that OnAir SDR does not support yet, so the radio is not started.", (unsigned)ch_);
+             err = "RFNM: channel " + std::to_string(ch_) + " carries a real signal (a directly sampled input), which OnAir SDR does not support yet";
             openFailure_ = OpenFailure::Final;
             return false;
         }

@@ -12,6 +12,6 @@ Already fixed earlier: #243 (aligned waterfall in 3.0, FFT up to 262144 in 3.7),
 
 Feature requests, not built: separate OS windows for undocked panes (#242), brightness and contrast sliders for analog TV, analog TV on RTL-SDR (#239), and a UDP feed of FT8 decodes (#432).
 
-Needs info: #422 (OnAir web greyed out; asked for a 3.8 check and a screenshot).
+Needs info: #422 (OnAir SDR web greyed out; asked for a 3.8 check and a screenshot).
 
 Validation: logic tests only. Nothing was checked against a live QO-100 signal or in the running GUI.

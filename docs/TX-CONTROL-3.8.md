@@ -2,7 +2,7 @@
 
 The owner asked for full control over transmitting: every parameter a user can set, under Advanced, with one-click defaults on top; a per-radio TX
 calibration; a live meter and spectrum of what is sent. No new transmit modes were added (MeshCore and DMR transmit are other workers' branches).
-The owner's TX rules hold throughout: OnAir warns and never blocks, the user's Start (Arm) is the decision, there is no band, licence, frequency
+The owner's TX rules hold throughout: OnAir SDR warns and never blocks, the user's Start (Arm) is the decision, there is no band, licence, frequency
 or power refusal. A value is clamped only to the scale the radio itself reports.
 
 ## The audit: what could be set before this branch

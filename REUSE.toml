@@ -1,7 +1,7 @@
 version = 1
 SPDX-PackageName = "OnAir"
 SPDX-PackageSupplier = "Kristijonas Adomaitis"
-SPDX-PackageDownloadLocation = "https://github.com/adswill/OnAir"
+SPDX-PackageDownloadLocation = "https://github.com/adswill/OnAir-SDR"
 
 # Licence and copyright for every file in this repository, kept in one place so that no source file has to be edited
 # (see docs/PROVENANCE.md). Rules:

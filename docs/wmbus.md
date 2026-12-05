@@ -31,7 +31,7 @@ EN 13757 CRC-16 (polynomial 0x3D65, inverted result). A frame with a failed CRC 
 ## Encrypted meters
 
 A frame whose configuration word has an encryption mode other than 0 (or an extended link layer frame with encryption) is listed as **encrypted payload**. The link layer
-fields (manufacturer, ID, type) are in the clear and are shown; the payload is never decoded and OnAir has no key input.
+fields (manufacturer, ID, type) are in the clear and are shown; the payload is never decoded and OnAir SDR has no key input.
 
 ## Not verified
 

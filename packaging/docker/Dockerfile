@@ -18,7 +18,7 @@ RUN --mount=type=bind,source=.,target=/ctx set -eux; \
     arch="${TARGETARCH:-$(dpkg --print-architecture)}"; \
     if ls /ctx/debs/onair_*_"$arch".deb >/dev/null 2>&1; then cp /ctx/debs/onair_*_"$arch".deb /tmp/onair.deb; else \
     curl -fsSL --retry 8 --retry-all-errors --retry-delay 30 -o /tmp/onair.deb \
-      "https://github.com/adswill/OnAir/releases/download/v${ONAIR_VERSION}/onair_${ONAIR_VERSION}_${arch}.deb"; fi; \
+      "https://github.com/adswill/OnAir-SDR/releases/download/v${ONAIR_VERSION}/onair_${ONAIR_VERSION}_${arch}.deb"; fi; \
     apt-get install -y --no-install-recommends /tmp/onair.deb zenity soapysdr-module-all libfaad2 fonts-dejavu-core fonts-wqy-microhei; \
     # Docker Engine (the base image can run Docker inside), the compiler tool chain, every locale at once (the one LANG names is
     # made at the start instead, init-onair) and Noto CJK. Matched by name so that the same list works on x86-64 and arm64.
@@ -33,9 +33,9 @@ COPY root/ /
 FROM scratch
 COPY --from=full / /
 
-LABEL org.opencontainers.image.title="OnAir" \
-      org.opencontainers.image.description="OnAir software-defined radio receiver, its full GUI in the browser" \
-      org.opencontainers.image.source="https://github.com/adswill/OnAir" \
+LABEL org.opencontainers.image.title="OnAir SDR" \
+      org.opencontainers.image.description="OnAir SDR software-defined radio receiver, its full GUI in the browser" \
+      org.opencontainers.image.source="https://github.com/adswill/OnAir-SDR" \
       org.opencontainers.image.licenses="GPL-3.0-or-later"
 
 # The settings of the base image (docker image inspect ghcr.io/linuxserver/baseimage-selkies:ubuntunoble): a single-layer image does
@@ -58,8 +58,8 @@ ENV PATH=/lsiopy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bi
     DISABLE_ZINK=false \
     DISABLE_DRI3=false \
     SELKIES_ENCODER=x264enc,jpeg \
-    TITLE=OnAir \
-    SELKIES_UI_TITLE=OnAir \
+    TITLE="OnAir SDR" \
+    SELKIES_UI_TITLE="OnAir SDR" \
     MAX_RES=3840x2160 \
     ONAIR_NO_UPDATE_CHECK=1
 

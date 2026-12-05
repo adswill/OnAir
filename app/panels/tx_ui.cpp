@@ -48,7 +48,7 @@ namespace {
     N_("libcodec2 is not loaded: live encode is off. Destination callsigns still go on the air; voice bits are the known test pattern. A 1 kHz tone, silence or a WAV/MP3 can still be sent as analog NFM."),
     N_("Live voice is encoded with Codec 2 (FreeDV)."),
     N_("libcodec2 is not loaded: live encode is off. A 1 kHz tone, silence or a WAV/MP3 can still be sent."),
-    N_("This vocoder cannot encode: OnAir loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead."),
+    N_("This vocoder cannot encode: OnAir SDR loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead."),
     N_("TETRA ACELP is not encoded here. Colour code and IDs are shown; the downlink test pattern is sent. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead."),
 };
 }
@@ -299,7 +299,7 @@ TxRequest makeReq(const TxUi& s, const TxModeSpec& mode, bool carrier) {
     r.videoDevice = s.videoDevice;
     for (int i = 0; i < std::max(1, std::min(4, s.nsvc)); i++) {
         DemoTsService p;
-        p.name = s.svc[i][0] ? s.svc[i] : (s.name[0] && i == 0 ? s.name : std::string("OnAir ") + std::to_string(i + 1));
+        p.name = s.svc[i][0] ? s.svc[i] : (s.name[0] && i == 0 ? s.name : std::string("OnAir SDR ") + std::to_string(i + 1));
         p.picture = i % 3;
         p.enc.res = s.svcRes[i]; p.enc.codec = s.svcCodec[i]; p.enc.videoKbps = s.svcVKbps[i]; p.enc.audioKbps = s.svcAKbps[i];
         if (s.svcSrc[i] == 1) p.file = s.svcFile[i];
@@ -365,7 +365,7 @@ bool startTx(App& a, TxUi& s, const DeviceInfo* radio, const TxModeSpec* mode, b
         if (!txClaimRadio(*radio, err)) { DIAG(505722, "The transmit radio could not be claimed (%s), so transmitting did not start.", err.c_str()); s.error = err; return false; }
         s.claimed = true;
         sink = makeTxSink(*radio);
-        if (!sink) { DIAG(971405, "This radio has no transmit driver in OnAir, so transmitting did not start."); s.error = txUnavailableReason(*radio); if (s.error.empty()) s.error = tr("This radio has no transmit driver in OnAir."); release(s); return false; }
+        if (!sink) { DIAG(971405, "This radio has no transmit driver in OnAir SDR, so transmitting did not start."); s.error = txUnavailableReason(*radio); if (s.error.empty()) s.error = tr("This radio has no transmit driver in OnAir SDR."); release(s); return false; }
         lim = TxRateLimits{radio->txMinRateHz, radio->txMaxRateHz};
         mapPauseForTransmit(a);   // before the radio is keyed, so this frame cannot post what the receiver hears from it
     }
@@ -476,11 +476,11 @@ void txNoticePopup(TxUi& s) {
         ImGui::Spacing();
         ImGui::TextUnformatted(tr("Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others "
                                   "(including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. "
-                                  "OnAir does not limit the frequency or the power: the radio's own limits are the only ones."));
+                                  "OnAir SDR does not limit the frequency or the power: the radio's own limits are the only ones."));
         ImGui::Spacing();
         ImGui::TextUnformatted(tr("You are also responsible for your hardware: overdriving the output, an amplifier left on or a long duty cycle can damage the radio."));
         ImGui::Spacing();
-        ImGui::TextUnformatted(tr("One rule: while you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server, and nothing you transmitted in the last 24 hours (callsign, MMSI, ICAO address) is uploaded. Decoding on your screen goes on."));
+        ImGui::TextUnformatted(tr("One rule: while you transmit, and for 10 minutes after, nothing is uploaded to the OnAir SDR map server, and nothing you transmitted in the last 24 hours (callsign, MMSI, ICAO address) is uploaded. Decoding on your screen goes on."));
         ImGui::PopTextWrapPos();
         ImGui::Spacing();
         if (ImGui::Button(tr("I understand"), ImVec2(-1, 0))) { plat::basePrefs().setB("txNoticeAccepted", true); plat::basePrefs().flush(); ImGui::CloseCurrentPopup(); }

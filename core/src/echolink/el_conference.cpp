@@ -33,7 +33,7 @@ int Conference::connectedCount() const {
 }
 
 std::string Conference::infoText() const {
-    std::string t = info_.empty() ? std::string("OnAir conference") : info_;
+    std::string t = info_.empty() ? std::string("OnAir SDR conference") : info_;
     t += "\nConference " + call_ + "\n";
     std::vector<std::string> rows;
     for (const auto& m : m_) {

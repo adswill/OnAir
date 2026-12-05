@@ -326,11 +326,11 @@ bool Market::setLike(const std::string& id, bool on, int64_t& likes) {
 std::string Market::incompatibility(const MarketItem& it) const {
     if (it.status != "live") return "withdrawn by the moderators" + (it.pulledReason.empty() ? std::string() : ": " + it.pulledReason);
     if (!it.platforms.empty() && std::find(it.platforms.begin(), it.platforms.end(), platform()) == it.platforms.end()) return "not available for " + platform();
-    if (it.permissions & kUnknownPerm) return "asks for a permission this OnAir does not know";
+    if (it.permissions & kUnknownPerm) return "asks for a permission this OnAir SDR does not know";
     if (it.haveDetail) {
         const MarketVersion* v = p_->current(it);
         if (!v) return "the marketplace lists no file for this version";
-        if (!v->minOnAir.empty() && !p_->cfg.hostVersion.empty() && plugin::compareVersions(p_->cfg.hostVersion, v->minOnAir) < 0) return "needs OnAir " + v->minOnAir + " or newer";
+        if (!v->minOnAir.empty() && !p_->cfg.hostVersion.empty() && plugin::compareVersions(p_->cfg.hostVersion, v->minOnAir) < 0) return "needs OnAir SDR " + v->minOnAir + " or newer";
     }
     return {};
 }
@@ -347,7 +347,7 @@ std::vector<Revocation> Market::pulled() const { std::lock_guard<std::mutex> lk(
 std::vector<Revocation> Market::pulledInstalled() const {
     std::lock_guard<std::mutex> lk(p_->mu);
     std::vector<Revocation> o;
-    for (const auto& r : p_->pulled) if (p_->installed.count(r.id)) o.push_back({r.id, "*", "withdrawn by the OnAir marketplace moderators" + (r.reason.empty() ? std::string() : ": " + r.reason)});
+    for (const auto& r : p_->pulled) if (p_->installed.count(r.id)) o.push_back({r.id, "*", "withdrawn by the OnAir SDR marketplace moderators" + (r.reason.empty() ? std::string() : ": " + r.reason)});
     return o;
 }
 

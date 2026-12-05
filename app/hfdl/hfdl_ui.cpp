@@ -753,7 +753,7 @@ void tuner(App& a, bool&) {
         ImGui::SetNextItemWidth(std::min(200 * gUi, ImGui::GetContentRegionAvail().x));
         if (ImGui::Combo("##hfhop", &S.hopMode, kHop, 3)) { plat::prefs().setI("hfdlHopMode", S.hopMode); resetHop(); }
         if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("How OnAir chooses the HFDL band (it retunes the radio by itself in the two automatic choices, also with Whole span on):\n"
+            ImGui::SetTooltip("How OnAir SDR chooses the HFDL band (it retunes the radio by itself in the two automatic choices, also with Whole span on):\n"
                               "Stay on this band: never retunes.\n"
                               "Find a working band: leaves a silent band and stays on the first band where it decodes something, even if another band is busier.\n"
                               "Busiest band: listens to each band for about a minute and a quarter, scores it (messages per minute, aircraft and ground stations heard,\n"

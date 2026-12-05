@@ -77,7 +77,7 @@ void voiceLine() {
     ImGui::SameLine(0, 10 * gUi);
     ImGui::TextDisabled("(?)");
     if (ImGui::IsItemHovered())
-        ImGui::SetTooltip("OnAir only receives. It shows what P25 Phase 2 radios send in the clear: talkgroups, unit IDs, the trunking system and,\n"
+        ImGui::SetTooltip("OnAir SDR only receives. It shows what P25 Phase 2 radios send in the clear: talkgroups, unit IDs, the trunking system and,\n"
                           "with your own AMBE+2 codec plug-in, clear voice. Encrypted calls are only reported as encrypted (from the encryption sync);\n"
                           "nothing is decrypted. A Phase 2 channel is scrambled with its site's WACN, system and NAC: enter them (the Phase 1 control\n"
                           "channel shows them), or let the P25 trunking follower open the channel.\n"
