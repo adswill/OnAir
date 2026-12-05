@@ -490,6 +490,19 @@ FN(jstring, nativeDrmJournaline)(JNIEnv* e, jobject, jint objectId) {
     for (const auto& it : o.items) s += "\nT\t" + clean(it);
     return mk(e, s);
 }
+// DRM services of the multiplex (#795 #516): one line per service "shortId\taudio(1/0)\tlabel\tcodec", and the one that plays is chosen with nativeDrmSelect.
+FN(jstring, nativeDrmServices)(JNIEnv* e, jobject) {
+    dect2::DrmTelemetry t;
+    std::string s;
+    if (gB->eng.drm().telemetry(t, 0))
+        for (const auto& v : t.services) {
+            auto clean = [](std::string x) { for (char& c : x) if (c == '\t' || c == '\n' || c == '\r') c = ' '; return x; };
+            if (!s.empty()) s += "\n";
+            s += std::to_string(v.shortId) + "\t" + (v.audio ? "1" : "0") + "\t" + clean(v.label) + "\t" + clean(v.codecText);
+        }
+    return mk(e, s);
+}
+FN(void, nativeDrmSelect)(JNIEnv*, jobject, jint shortId) { gB->eng.drm().selectService(shortId); }
 // The app's codecs folder (files/codecs: the add-ons the user imported, docs/CODECS.md) and a new look for the DRA+ add-on.
 // Returns "found\tpath\tproblem" (found 1 or 0; problem empty when no library was found at all).
 FN(jstring, nativeCodecs)(JNIEnv* e, jobject, jstring dir) {

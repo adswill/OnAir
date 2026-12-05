@@ -310,4 +310,5 @@
     <string name="drm_no_slide">尚未收到图片。电台发送幻灯片后会显示在这里。</string>
     <string name="drm_no_journaline">尚未收到 Journaline 页面，可能需要一两分钟。</string>
     <string name="drm_back">返回</string>
+    <string name="drm_services">服务</string>
 </resources>

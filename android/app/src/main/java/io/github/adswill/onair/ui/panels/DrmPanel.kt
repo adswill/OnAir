@@ -21,6 +21,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
@@ -35,9 +36,11 @@ import io.github.adswill.onair.PanelButton
 import io.github.adswill.onair.R
 import io.github.adswill.onair.SectionLabel
 import io.github.adswill.onair.engine.DrmSlide
+import io.github.adswill.onair.engine.DrmSvc
 import io.github.adswill.onair.engine.JlPage
 import io.github.adswill.onair.ui.ReceiverViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /**
  * DRM data services (#645), as the desktop shows them: the MOT slide show picture (an image card that follows the newest picture) and
@@ -52,11 +55,37 @@ object DrmPanel : ModePanel {
     @Composable
     override fun Content(vm: ReceiverViewModel, ctx: PanelContext, modifier: Modifier) {
         Column(modifier.verticalScroll(rememberScrollState()).padding(12.dp)) {
+            ServiceList(vm)
+            Spacer(Modifier.height(12.dp))
             SectionLabel(stringResource(R.string.drm_slideshow))
             SlideCard(vm)
             Spacer(Modifier.height(12.dp))
             SectionLabel(stringResource(R.string.drm_journaline))
             JournalineView(vm)
+        }
+    }
+}
+
+/** The services of the multiplex as chips (#795 #516): audio services only, tap one to play it. Hidden while the multiplex lists fewer than two. */
+@Composable
+private fun ServiceList(vm: ReceiverViewModel) {
+    val p = LocalPalette.current
+    var list by remember { mutableStateOf<List<DrmSvc>>(emptyList()) }
+    var chosen by remember { mutableStateOf(-1) }
+    LaunchedEffect(vm) {
+        while (true) { list = runCatching { vm.drmServices() }.getOrNull().orEmpty().filter { it.audio }; delay(2000) }
+    }
+    if (list.size < 2) return
+    SectionLabel(stringResource(R.string.drm_services))
+    Column(Modifier.fillMaxWidth().background(p.panel).padding(10.dp)) {
+        val scope = rememberCoroutineScope()
+        for (s in list) {
+            val on = s.id == chosen || (chosen < 0 && s.id == list.first().id)
+            Text(
+                (if (on) "> " else "  ") + s.label.ifEmpty { "#" + s.id } + (if (s.codec.isEmpty()) "" else "  " + s.codec),
+                Modifier.fillMaxWidth().clickable { chosen = s.id; scope.launch { vm.drmSelect(s.id) } }.heightIn(min = 44.dp).padding(vertical = 10.dp),
+                color = if (on) p.accent else p.text, fontFamily = Mono, fontSize = 14.sp,
+            )
         }
     }
 }

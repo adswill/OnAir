@@ -342,6 +342,7 @@
     <string name="drm_no_slide">No picture received yet. Slide show pictures appear here when the station sends them.</string>
     <string name="drm_no_journaline">No Journaline page received yet. It can take a minute or two.</string>
     <string name="drm_back">Back</string>
+    <string name="drm_services">Services</string>
     <string name="fox_title">Fox hunt</string>
     <string name="fox_why">Fox hunt finds a hidden transmitter. Walk or drive with the phone and the radio: the signal strength is shown big and a beep gets higher and faster as you get closer. To place the readings on a map it needs your phone location while this screen is open. The location stays on the phone and nothing is uploaded.</string>
     <string name="fox_allow">Allow location</string>

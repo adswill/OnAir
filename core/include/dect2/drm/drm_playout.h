@@ -34,6 +34,10 @@ public:
     Playout();
     ~Playout();
     void reset();                                        // a retune: forget everything, play nothing until the next super frame
+    // Extra latency in seconds (0 .. 2) on top of the defaults, for a platform whose decoder call can stall the receiver thread (the phone's
+    // MediaCodec xHE-AAC decoder, #795 #516): the queue, the device start level and the device target all grow by it. Call before the first super frame.
+    void setSlackSecs(double s);
+    int deviceStartFrames() const;                       // the start level of the sound device with the slack
     void setSuperFrameSecs(double s);                    // 0.4 (DRM30), 0.2 (DRM+)
 
     // One decoded audio super frame: interleaved stereo, `frames` frames; gaps are spans (first frame, frames) of placeholders for lost audio
