@@ -310,7 +310,10 @@ struct DrmTransmitter::Impl {
             text.next(four);
             lf.insert(lf.end(), four, four + 4);
         }
-        if (hasData()) dataFrame(lf);
+        if (hasData()) {
+            if (cfg.dataFirst) { std::vector<uint8_t> d; dataFrame(d); lf.insert(lf.begin(), d.begin(), d.end()); }   // stream 0 is the data service
+            else dataFrame(lf);
+        }
         const int Lbits = mscCode->infoBits();
         std::vector<uint8_t> u((size_t)Lbits, 0), pr((size_t)Lbits);
         for (size_t i = 0; i < lf.size() && i * 8 < (size_t)Lbits; i++)
@@ -344,8 +347,10 @@ struct DrmTransmitter::Impl {
         mx.present = true; mx.nStreams = hasData() ? 2 : 1; mx.protA = cfg.partABytes > 0 ? cfg.protA : 0; mx.protB = cfg.protB;
         mx.stream[0].lenA = lenA; mx.stream[0].lenB = lenB;
         if (hasData()) { mx.stream[1].lenA = 0; mx.stream[1].lenB = dataLen; }
+        const bool df = cfg.dataFirst && hasData();   // the data service is short id 0 on stream 0, the audio service short id 1 on stream 1
+        if (df) { mx.stream[0].lenA = 0; mx.stream[0].lenB = dataLen; mx.stream[1].lenA = lenA; mx.stream[1].lenB = lenB; }
         SdcAudio a;
-        a.shortId = 0; a.streamId = 0; a.coding = cfg.audioCoding; a.sbr = cfg.audioSbr; a.mode = cfg.audioMode;
+        a.shortId = df ? 1 : 0; a.streamId = df ? 1 : 0; a.coding = cfg.audioCoding; a.sbr = cfg.audioSbr; a.mode = cfg.audioMode;
         a.rateCode = cfg.audioRateHz == 12000 ? 1 : cfg.audioRateHz == 24000 ? 3 : cfg.audioRateHz == 48000 ? 5 : 3; a.text = cfg.textMessage;
         if (xhe) {
             static const int rates[6] = {16000, 19200, 24000, 32000, 38400, 48000};
@@ -358,7 +363,7 @@ struct DrmTransmitter::Impl {
         sdcPutEntity(field, 9, 0, sdcEntityAudio(a));
         if (hasData()) {
             SdcApp ap;
-            ap.present = true; ap.shortId = 1; ap.streamId = 1; ap.packet = true; ap.domain = 0; ap.dataUnit = cfg.dataUnitMode;
+            ap.present = true; ap.shortId = df ? 0 : 1; ap.streamId = df ? 0 : 1; ap.packet = true; ap.domain = 0; ap.dataUnit = cfg.dataUnitMode;
             ap.packetId = cfg.dataPacketId; ap.packetLen = cfg.dataPacketLen;
             ap.appData = {(uint8_t)((cfg.dataApp >> 8) & 7), (uint8_t)(cfg.dataApp & 0xFF)};
             sdcPutEntity(field, 5, 0, sdcEntityApp(ap));
@@ -366,10 +371,10 @@ struct DrmTransmitter::Impl {
         std::vector<std::vector<uint8_t>> opt;       // optional entities, each is a complete entity
         {
             std::vector<uint8_t> e;
-            sdcPutEntity(e, 1, 0, sdcEntityLabel(0, cfg.label.substr(0, 16)));
+            sdcPutEntity(e, 1, 0, sdcEntityLabel(df ? 1 : 0, cfg.label.substr(0, 16)));
             opt.push_back(e);
         }
-        if (hasData()) { std::vector<uint8_t> e; sdcPutEntity(e, 1, 0, sdcEntityLabel(1, cfg.dataLabel.substr(0, 16))); opt.push_back(e); }
+        if (hasData()) { std::vector<uint8_t> e; sdcPutEntity(e, 1, 0, sdcEntityLabel(df ? 0 : 1, cfg.dataLabel.substr(0, 16))); opt.push_back(e); }
         if (cfg.sendLanguage) { std::vector<uint8_t> e; sdcPutEntity(e, 12, 0, sdcEntityLang(0, cfg.language3, cfg.country2)); opt.push_back(e); }
         if (cfg.sendTime) {
             SdcTime t;
@@ -404,9 +409,10 @@ struct DrmTransmitter::Impl {
             fi.sdcMode = cfg.sdcMode;
             fi.numServicesCode = hasData() ? 5 : 4;      // one audio service (and one data service)
             fi.svc[0].id = cfg.serviceId; fi.svc[0].shortId = 0; fi.svc[0].language = cfg.language; fi.svc[0].descriptor = cfg.programmeType;
+            if (cfg.dataFirst && hasData()) fi.svc[0].shortId = 1;
             fi.svc[1] = fi.svc[0];                       // mode E carries two sets of service parameters: with one service both describe it
             if (hasData() && f % 2 == 1) {               // the blocks of a super frame describe the services in turn
-                fi.svc[0].id = cfg.serviceId + 1; fi.svc[0].shortId = 1; fi.svc[0].data = true; fi.svc[0].descriptor = 0; fi.svc[0].language = 0;
+                fi.svc[0].id = cfg.serviceId + 1; fi.svc[0].shortId = cfg.dataFirst ? 0 : 1; fi.svc[0].data = true; fi.svc[0].descriptor = 0; fi.svc[0].language = 0;
             }
             std::vector<uint8_t> bits((size_t)facInfoBits(modeE)), pr(bits.size());
             facBuild(fi, bits.data());
