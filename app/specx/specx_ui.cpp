@@ -716,7 +716,7 @@ void uplinkPanel(App& a) {
         ImGui::Text(tr("%.0f bursts/s   duty %.1f %%"), b.burstsPerSec, b.dutyPct);
         if (b.peakDb > -199) ImGui::Text(tr("peak %.1f dBFS   average %.1f dBFS   floor %.1f dBFS"), b.peakDb, b.avgDb, b.floorDb);
         else ImGui::TextDisabled(tr("quiet, floor %.1f dBFS"), b.floorDb);
-        ImGui::ProgressBar(std::min(1.f, b.dutyPct / 100.f), ImVec2(-1, 8 * gUi), "");
+        ImGui::ProgressBar(std::min(1.f, (float)b.dutyPct / 100.f), ImVec2(-1, 8 * gUi), "");
         const ImVec2 p0 = ImGui::GetCursorScreenPos();
         const float w = ImGui::GetContentRegionAvail().x, h = 26 * gUi;
         ImDrawList* dl = ImGui::GetWindowDrawList();
