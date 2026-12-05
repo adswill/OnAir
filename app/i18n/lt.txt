@@ -9285,3 +9285,15 @@ No channels. Catches appear here.	Kanalų nėra. Čia rodomi užfiksuoti signala
 HackRF firmware sweep (receive only).	HackRF programinės įrangos skenavimas (tik priėmimas).
 Recording is not possible at this sample rate and channel width.	Įrašyti šiuo imties dažniu ir kanalo pločiu negalima.
 Pick a radio first (the test signal and files cannot scan).	Pirmiausia pasirinkite radiją (bandymo signalas ir failai neskenuojami).
+# spectrum explorer: cellular uplink activity
+Watch cellular uplink activity	Stebėti korinio ryšio aukštyn krypties aktyvumą
+Counts bursts and duty cycle in the phone uplink bands inside the span. Radio activity only: nothing is decoded, no identities.	Skaičiuoja impulsus ir veikimo ciklą telefonų aukštyn krypties juostose pasirinktoje juostoje. Tik radijo aktyvumas: nieko neiššifruojama, jokių tapatybių.
+Uplink activity	Aukštyn krypties aktyvumas
+Shows radio activity only, not who or what.	Rodo tik radijo aktyvumą, o ne kas ar kuo.
+Not available with a converter in front of the radio.	Nepasiekiama su keitikliu prieš radijo imtuvą.
+No cellular uplink band inside the tuned span. Tune to GSM 900 (880 - 915 MHz), GSM 1800, or an LTE uplink.	Nustatytoje juostoje nėra korinio ryšio aukštyn krypties juostos. Nustatykite GSM 900 (880 - 915 MHz), GSM 1800 arba LTE aukštyn kryptį.
+Measuring...	Matuojama...
+%.0f bursts/s   duty %.1f %%	%.0f impulsų/s   ciklas %.1f %%
+peak %.1f dBFS   average %.1f dBFS   floor %.1f dBFS	pikas %.1f dBFS   vidurkis %.1f dBFS   triukšmo lygis %.1f dBFS
+quiet, floor %.1f dBFS	tylu, triukšmo lygis %.1f dBFS
+Duty cycle per second over the last minute	Veikimo ciklas per sekundę per paskutinę minutę

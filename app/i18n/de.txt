@@ -8502,3 +8502,15 @@ Set your antenna height above sea level, in metres. It goes into the station pos
 Height is 0 m: set your antenna height above sea level.	Höhe ist 0 m: Stellen Sie Ihre Antennenhöhe über dem Meeresspiegel ein.
 For a map or navigation program that takes a GPS: the sonde chosen in the radiosonde list is sent as GPS sentences.	Für ein Karten- oder Navigationsprogramm, das ein GPS verlangt: Die in der Radiosondenliste gewählte Sonde wird als GPS-Sätze gesendet.
 Selected sonde in Google Earth	Gewählte Sonde in Google Earth
+# spectrum explorer: cellular uplink activity
+Watch cellular uplink activity	Mobilfunk-Uplink-Aktivität beobachten
+Counts bursts and duty cycle in the phone uplink bands inside the span. Radio activity only: nothing is decoded, no identities.	Zählt Bursts und Sendeanteil in den Handy-Uplink-Bändern innerhalb der Spanne. Nur Funkaktivität: nichts wird dekodiert, keine Identitäten.
+Uplink activity	Uplink-Aktivität
+Shows radio activity only, not who or what.	Zeigt nur Funkaktivität, nicht wer oder was.
+Not available with a converter in front of the radio.	Nicht verfügbar mit einem Konverter vor dem Funkgerät.
+No cellular uplink band inside the tuned span. Tune to GSM 900 (880 - 915 MHz), GSM 1800, or an LTE uplink.	Kein Mobilfunk-Uplink-Band in der eingestellten Spanne. Auf GSM 900 (880 - 915 MHz), GSM 1800 oder einen LTE-Uplink abstimmen.
+Measuring...	Messung läuft...
+%.0f bursts/s   duty %.1f %%	%.0f Bursts/s   Sendeanteil %.1f %%
+peak %.1f dBFS   average %.1f dBFS   floor %.1f dBFS	Spitze %.1f dBFS   Mittel %.1f dBFS   Grundrauschen %.1f dBFS
+quiet, floor %.1f dBFS	ruhig, Grundrauschen %.1f dBFS
+Duty cycle per second over the last minute	Sendeanteil pro Sekunde in der letzten Minute
