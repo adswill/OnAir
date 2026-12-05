@@ -62,7 +62,7 @@ void sync(const App& a) {
             added = true;
         }
         const RateLimits L = rateLimitsOf(d);
-        it->name = d.name; it->minHz = d.minFreqHz; it->maxHz = d.maxFreqHz; it->maxRateHz = L.maxHz; it->biasTee = d.hasBiasTee; it->present = true;
+        it->name = d.name; it->minHz = d.minFreqHz; it->maxHz = d.maxFreqHz; it->maxRateHz = L.maxHz; it->biasTee = d.hasBiasTee; it->present = true; it->autoPick = !d.tunesAtDial();   // #798: an IQ stream says 0 to 281e12 MHz, so it "covered" a 5.8 GHz mode, was picked and saved as the radio, and no later start opened the RSP
     }
     if (added) save();
 }
