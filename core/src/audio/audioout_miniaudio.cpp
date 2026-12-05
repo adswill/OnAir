@@ -39,6 +39,14 @@ bool open(Backend* b, AudioOut::Impl* I, int rate, const ma_backend* backends, m
     dc.playback.format = ma_format_f32;
     dc.playback.channels = (ma_uint32)I->channels;   // miniaudio's default map for 6 / 8 is the WAVE order AudioOut uses
     dc.sampleRate = (ma_uint32)rate;
+#ifdef __ANDROID__
+    // Android (AAudio): the default asks for a low-latency stream with ~10 ms periods, which a phone under DSP load cannot keep filled (crackling).
+    // A radio does not need low latency: big periods, and the media usage so that the system does not treat it as a game or a call.
+    dc.performanceProfile = ma_performance_profile_conservative;
+    dc.aaudio.usage = ma_aaudio_usage_media;
+    dc.aaudio.contentType = ma_aaudio_content_type_music;
+    dc.aaudio.noAutoStartAfterReroute = MA_FALSE;
+#endif
     ma_device_id chosen{};
     if (!I->device.empty()) {   // a named output device; not found: the default
         ma_device_info* pb = nullptr; ma_uint32 npb = 0;
