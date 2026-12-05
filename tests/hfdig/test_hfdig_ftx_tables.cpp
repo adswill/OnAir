@@ -157,6 +157,13 @@ int main() {
         CHECK(osdDecode(llr, 40, got, &st) && !memcmp(got, cw, kN), "OSD did not recover the codeword (hard errors %d)", st.hardErrors);
         CHECK(st.hardErrors == 14, "OSD hard errors %d, wanted 14", st.hardErrors);
     }
+    {   // #776: the false mirrored decode of the generator test is rejected, real calls (also with /R, a prefix, hashes) are not
+        CHECK(!messageCallsPlausible("AX7YEE F08DCQ/R R GP56"), "AX7YEE F08DCQ/R R GP56 must not be plausible");
+        CHECK(!messageCallsPlausible("F08DCQ K1ABC RR73"), "F08DCQ first call");
+        for (const char* m : {"CQ K1ABC FN42", "K1ABC W9XYZ -12", "W9XYZ K1ABC R-05", "CQ PJ4/K1ABC", "G4ABC DL1XYZ RR73", "CQ JA1XYZ PM95",
+                              "CQ A61AB LL75", "V51AB K1ABC R-10", "<...> K1ABC -05", "CQ DX 3D2AB RF98", "TNX BOB 73 GL", "7123456789ABCDEF01"})
+            CHECK(messageCallsPlausible(m), "%s must stay plausible", m);
+    }
     printf("%s\n", fails ? "FAILED" : "all passed");
     return fails ? 1 : 0;
 }

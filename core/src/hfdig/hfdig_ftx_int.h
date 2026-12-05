@@ -64,6 +64,10 @@ private:
 bool pack77(const std::string& text, uint8_t* bits77);
 // 77 bits -> text; empty when the bits are not a valid message. Learns the calls it sees (when hash is given).
 std::string unpack77(const uint8_t* bits77, CallHash* hash);
+// Whether the calls of a decoded message look like real ones: a call of the form letter, digit, digit (F08DCQ) needs a letter that
+// starts a two-character ITU prefix with a digit (A6, E5, J2, V5 ...). The 28-bit packing allows many calls no administration issues;
+// a noise codeword on the mirrored spectrum is made of such (#776: "AX7YEE F08DCQ/R R GP56" at -23 dB).
+bool messageCallsPlausible(const std::string& msg);
 // The calling station and its grid of a decoded message ("CQ K1ABC FN42" -> K1ABC, FN42; "K1ABC W9XYZ EN37" -> W9XYZ, EN37)
 void callAndGrid(const std::string& msg, std::string& call, std::string& grid);
 bool gridToLatLon(const std::string& grid, double& lat, double& lon);

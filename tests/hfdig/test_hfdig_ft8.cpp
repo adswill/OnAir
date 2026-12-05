@@ -40,10 +40,10 @@ static int count(const std::vector<FtxDecode>& d, const std::vector<Station>& st
 
 int main() {
     const int M = 0;   // FT8
-    // a stuck decoder must fail this test, not hold a machine for hours (#776): the run takes about a minute, so after 15 minutes it ends here
+    // a stuck decoder must fail this test, not hold a machine for hours (#776): the run takes about 30 s, so after 3 minutes it ends here
     std::thread([] {
-        std::this_thread::sleep_for(std::chrono::minutes(15));
-        fprintf(stderr, "test_hfdig_ft8: still running after 15 minutes, giving up\n");
+        std::this_thread::sleep_for(std::chrono::minutes(3));
+        fprintf(stderr, "test_hfdig_ft8: still running after 3 minutes, giving up\n");
         std::_Exit(3);
     }).detach();
     const auto t0 = std::chrono::steady_clock::now();
