@@ -21,6 +21,7 @@
 #include "touch_logic.h"   // the touch control sizes (View > Touch control size)
 #include "status_strip.h"
 #include "row_tint.h"
+#include "title_text_logic.h"
 #include "dect2/common/time_fmt.h"
 #include "../platform/proc_cpu.h"
 #include <thread>
@@ -204,18 +205,35 @@ void modeList(App& a) {
             const bool hid = searching && modeHiddenNow(a, m);   // found by the search only: tagged
             const std::string name = hid ? std::string(m.name) + " (" + tr("hidden") + ")" : std::string(m.name);
             const ImVec2 np(p0.x + 28 * gUi, p0.y + (h - ImGui::GetTextLineHeight()) * 0.5f);
-            if (sel) {
-                const ImU32 nc = textOn(fill, T.bright);
-                if (semi) dl->AddText(semi, ImGui::GetFontSize(), np, nc, name.c_str());
-                else { dl->AddText(np, nc, name.c_str()); dl->AddText(ImVec2(np.x + 0.6f * gUi, np.y), nc, name.c_str()); }   // semibold by drawing twice
-            } else dl->AddText(np, textOn(fill, running || hid ? T.dim : T.text), name.c_str());
-            const char* sub = hid ? "" : tr(m.sub);
-            const ImVec2 ss = ImGui::CalcTextSize(sub);
-            const float nameW = sel && semi ? semi->CalcTextSizeA(ImGui::GetFontSize(), FLT_MAX, 0, name.c_str()).x : ImGui::CalcTextSize(name.c_str()).x + (sel ? 0.6f * gUi : 0.f);
-            if (np.x + nameW + 10 * gUi < p0.x + w - ss.x - 6 * gUi)   // no room: the name alone, not both on top of each other
-                dl->AddText(ImVec2(p0.x + w - ss.x - 6 * gUi, p0.y + (h - ss.y) * 0.5f), textOn(fill, sel ? T.text : T.dim), sub);
+            const int parts = titletext::clampParts(plat::prefs().getI(titletext::kPrefKey, titletext::Both));   // Settings > Appearance > Mode list: title and subtitle (#744)
+            const titletext::Measure meas = [](const std::string& t) { return ImGui::CalcTextSize(t.c_str()).x; };
+            const std::string subFull = hid ? std::string() : std::string(tr(m.sub));
+            const float rowRight = p0.x + w - 6 * gUi, nameRoom = rowRight - np.x;
+            bool cut = false;
+            auto drawName = [&](const std::string& txt) {
+                const std::string shown = titletext::ellipsize(txt, nameRoom, meas);
+                cut = cut || shown != txt;
+                if (sel) {
+                    const ImU32 nc = textOn(fill, T.bright);
+                    if (semi) dl->AddText(semi, ImGui::GetFontSize(), np, nc, shown.c_str());
+                    else { dl->AddText(np, nc, shown.c_str()); dl->AddText(ImVec2(np.x + 0.6f * gUi, np.y), nc, shown.c_str()); }   // semibold by drawing twice
+                } else dl->AddText(np, textOn(fill, running || hid ? T.dim : T.text), shown.c_str());
+                return shown;
+            };
+            if (parts == titletext::SubOnly && !subFull.empty()) drawName(subFull);
+            else {
+                const std::string shown = drawName(name);
+                if (parts == titletext::Both && !subFull.empty()) {
+                    const float nameW = meas(shown) + (sel && !semi ? 0.6f * gUi : 0.f);
+                    const float subRoom = rowRight - (np.x + nameW + 10 * gUi);   // what is left of the row for the subtitle: it is cut, not dropped
+                    const std::string sh = titletext::ellipsize(subFull, subRoom, meas);
+                    if (sh != subFull) cut = true;
+                    if (!sh.empty()) dl->AddText(ImVec2(rowRight - ImGui::CalcTextSize(sh.c_str()).x, p0.y + (h - ImGui::GetTextLineHeight()) * 0.5f), textOn(fill, sel ? T.text : T.dim), sh.c_str());
+                }
+            }
             if (clicked) selectMode(a, m.family, m.subId);
-            if (hov && running && !sel) ImGui::SetTooltip("%s", tr("Click to switch mode and restart receiver automatically"));
+            if (hov && cut) ImGui::SetTooltip("%s%s%s", name.c_str(), subFull.empty() ? "" : "\n", subFull.c_str());   // all of the text, when the row cut it
+            else if (hov && running && !sel) ImGui::SetTooltip("%s", tr("Click to switch mode and restart receiver automatically"));
         }
     }
     if (!shown) ImGui::TextDisabled(tr("no mode matches \"%s\""), q);
