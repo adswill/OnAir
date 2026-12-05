@@ -105,6 +105,22 @@ int main(int argc, char** argv) {
         CHECK(r.wrong == 0 && r.lastGoodSec > 2.3, "recovery after 100 ms of zeros");
         CHECK(r.missing < 16000 * 0.5, "100 ms of zeros cost %llu packets (the stream is about 14400 packets per second)", (unsigned long long)r.missing);
     }
+    CASE("long PN595 gap") {
+        Scenario o = base(Header::Pn595, 10e6, 30, 3.5);
+        o.sc = makeSignal(Header::Pn595, Mapping::Qam32, Rate::R08, true, 10e6, 30);
+        o.sc.tx.carriers = 1;
+        o.gapAt = 0.8;
+        o.gapSec = 0.741;
+        o.gapRemove = true;
+        const Result r = run(o);
+        printf("  PN595 32QAM after a 741 ms gap: %llu good, %llu wrong, last packet %.2f s\n",
+               (unsigned long long)r.good, (unsigned long long)r.wrong, r.lastGoodSec);
+        if (getenv("DTMB_LOG")) for (const std::string& line : r.log) printf("      %s\n", line.c_str());
+        CHECK(r.firstGoodSec >= 0 && r.firstGoodSec < o.gapAt, "32QAM locked before the gap");
+        CHECK(r.wrong == 0 && r.backwards == 0 && r.seqBack == 0, "32QAM packet and telemetry order");
+        CHECK(r.lastGoodSec > o.seconds - 0.1, "32QAM recovered after the gap");
+        CHECK(r.good > 20000, "32QAM kept decoding after the gap");
+    }
     // ---- a radio whose buffers overflow now and then (USB, Ethernet): runs of samples lost at random times, as many as 40 a second. The lock must
     // hold (the frame grid found again at once, lost frames counted from the PN phase), and what the gaps did not take must decode.
     CASE("random drops") {
