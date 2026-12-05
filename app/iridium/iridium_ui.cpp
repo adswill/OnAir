@@ -5,6 +5,7 @@
 // counters and burst rates, the ring alert list, the pager messages with a text panel, the Iridium time, and a burst scatter
 // (time against frequency) of the last 2 s.
 #include "app.h"
+#include "ui/ui_common.h"
 #include "iridium_sky.h"
 #include "ui/kit/mode_panel.h"
 #include "ui/kit/mode_frame.h"
