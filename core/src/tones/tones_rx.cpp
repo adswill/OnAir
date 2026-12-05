@@ -577,12 +577,12 @@ struct TonesReceiver::Impl {
 
     // ---- SELCAL (16 tones and SELCAL 32)
     // Best pair among the first `nTones` tones of the plan in the windowed block; returns i1 * 32 + i2 (i1 < i2) or -1
-    int selcalPair(const float* x, int n, double ew, int nTones, int maxShift) const {
+    int selcalPair(const float* x, int n, double ew, int nTones, double maxShift, double stepHz) const {
         const double nf = 3.0 / n;
         double f[tones::kSelcal32N] = {};
         double bestTop = -1;
-        for (int step = 0; step <= 2 * maxShift / 5; step++) {
-            const int d = step == 0 ? 0 : (step % 2 ? 1 : -1) * ((step + 1) / 2) * 5;   // 0, +5, -5, +10, -10 ...
+        for (int step = 0; step <= (int)(2 * maxShift / stepHz + 0.5); step++) {
+            const double d = step == 0 ? 0 : (step % 2 ? 1 : -1) * ((step + 1) / 2) * stepHz;   // 0, +s, -s, +2s, -2s ...
             double g[tones::kSelcal32N], t1 = 0, t2 = 0;
             for (int k = 0; k < nTones; k++) {
                 g[k] = nf * goertzel(x, n, tones::selcalHz(k) + d, kRate) / ew;
@@ -615,9 +615,11 @@ struct TonesReceiver::Impl {
                 tail(ring, n8, kSel32N, win32.data());
                 double ew32 = 0;
                 for (int i = 0; i < kSel32N; i++) { tmp32[(size_t)i] = (float)(win32[(size_t)i] * (0.5 - 0.5 * std::cos(2 * kPi * (i + 0.5) / kSel32N))); ew32 += (double)tmp32[(size_t)i] * tmp32[(size_t)i]; }
-                if (ew32 > 0) pair = selcalPair(tmp32.data(), kSel32N, ew32, tones::kSelcal32N, maxShift);
+                // 5 Hz bins: a tone 3 Hz off the plan loses a lot of its energy between two Goertzel points, so search in 2.5 Hz steps, at least +-5 Hz
+                // (under half the 16 Hz gap between neighbouring tones, so no tone reads as another)
+                if (ew32 > 0) pair = selcalPair(tmp32.data(), kSel32N, ew32, tones::kSelcal32N, std::max(maxShift, 5), 2.5);
             }
-            if (pair < 0) pair = selcalPair(tmp.data(), kSelN, ew, tones::kSelcalN, maxShift);
+            if (pair < 0) pair = selcalPair(tmp.data(), kSelN, ew, tones::kSelcalN, maxShift, 5.0);
         }
         if (pair == slCur) { slRun++; slPend = -2; slPendRun = 0; }
         else if (pair == slPend) {

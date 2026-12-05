@@ -192,7 +192,7 @@ int main() {
     }
     // ---- SELCAL 32 (added tones T .. 9), mixed codes, and detuned tones; the 16-tone set stays "16-tone"
     {
-        const char* codes[] = {"TUVW", "XYZ1", "2345", "6789", "AT1K", "EV39", "HJ48", "BU5S"};
+        const char* codes[] = {"TUVW", "XYZ1", "2345", "6789", "ATK1", "EV39", "HJ48", "BUS5"};
         for (const char* c : codes) {
             ToneScene s(48000, 31);
             s.selcal(c, 0.4, 0.5);
@@ -205,7 +205,8 @@ int main() {
         }
         ToneScene s16(48000, 32);
         s16.selcal("AMCP", 0.4, 0.5); addNoise(s16, 0.03);
-        const ToneEvent* e16 = find(runAudio(s16), TkSelcal, "AM-CP");
+        const TonesTelemetry t16 = runAudio(s16);   // the event is a pointer into this
+        const ToneEvent* e16 = find(t16, TkSelcal, "AM-CP");
         CHECK(e16 && e16->detail.find("16-tone") == 0, "16-tone code keeps its set: %s", e16 ? e16->detail.c_str() : "nothing");
         // off-tone tolerance: every tone 3 Hz off the plan, both sets
         for (const char* c : {"TUVW", "AMCP", "EV39", "HKMS"}) {
