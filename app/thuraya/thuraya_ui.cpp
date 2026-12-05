@@ -610,7 +610,7 @@ void synth(App& a, bool& changed) {
     ImGui::SetNextItemWidth(200 * gUi);
     if (ImGui::Combo("##thsyn", &v, items, 3)) { sc.modeOpt[0] = v; changed = true; }
     // the other systems the Investigate page looks for, each beside the beam
-    bool nb = sc.modeOpt[4] != 0, nr = sc.modeOpt[5] != 0, unk = sc.modeOpt[6] != 0, bach = sc.modeOpt[7] != 0;
+    bool nb = sc.modeOpt[4] != 0, nr = sc.modeOpt[5] != 0, unk = sc.modeOpt[6] != 0, bach = sc.modeOpt[7] != 0, pkt = sc.modeOpt[8] != 0;
     if (ImGui::Checkbox(tr("an NB-NTN cell"), &nb)) { sc.modeOpt[4] = nb ? 1 : 0; changed = true; }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A 3GPP narrowband cell (as Skylo uses on Thuraya-4) 625 kHz above 1540 MHz; needs 2 Msps or more."));
     flowNext();
@@ -622,6 +622,9 @@ void synth(App& a, bool& changed) {
     flowNext();
     if (ImGui::Checkbox(tr("alert bursts"), &bach)) { sc.modeOpt[7] = bach ? 1 : 0; changed = true; }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("BACH alert bursts on the broadcast carrier: one alert (15 bursts) every 5 s."));
+    flowNext();
+    if (ImGui::Checkbox(tr("a packet carrier"), &pkt)) { sc.modeOpt[8] = pkt ? 1 : 0; changed = true; }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("16APSK packet bursts on a carrier of the grid at 1539.5625 MHz (as GMR-1 3G sends), for the blind measurement."));
 }
 
 void status(App& a) {

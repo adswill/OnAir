@@ -90,6 +90,14 @@ every carrier of the spot beam you are in, and the receiver works on all of them
     modulation is then not read (the test signal's own GMR-1 broadcast carrier showed such a comb in x^2 and read as BPSK before). Tested
     down to 0 dB in the carrier's band; noise alone shows no line. The GMR-1 rate (23.4 ksymbol/s) and the Inmarsat-C form (BPSK,
     1200 symbol/s) are named.
+    With no line in x^2, x^4 or x^8, x^12 is tried: the 12 outer points of 16APSK and 32APSK (GMR-1 3G 45.004 table 5.1c) all go to
+    one phase there, so a line means APSK (needs about 10 dB). Bursts make that line a comb, which here still means APSK.
+  - Carriers on the channel grid with nothing decoded (no block, under 20 traffic bursts) are measured the same way over 24 stretches
+    of about 90 ms each (their spectra averaged, empty timeslots zeroed). GMR-1 3G and GmPRS packet bursts share the grid and can be
+    16APSK or 32APSK, which circuit bursts never are: a carrier at 23.4 ksymbol/s with no pi/4-QPSK line (nor the unique words' comb)
+    is listed under "not known to the decoder" as likely packet bursts. Quiet circuit carriers (pi/4-QPSK, or the comb) are not
+    listed. In the receiver's own channel samples the x^12 line stayed buried even at 30 dB, so on air the hint comes from the missing
+    pi/4-QPSK line; it is found from about 8 dB.
   - GMR-1 3G broadcast carriers: a carrier on the grid with nothing decoded is searched for the GMR-1 3G frequency correction burst
     (FCCH3: the same chirp, twelve timeslots long; TS 101 376-5-4 V3.2.1 clause 8.2.1) every 10 s. One that has it is listed under "not
     known to the decoder" (found down to about 0.5 dB over the floor).
@@ -182,6 +190,7 @@ The synthetic source plays one made-up spot beam:
 - two voice carriers: calls with setup and release in the clear, then ciphered
 - a signalling carrier: SDCCH and data bursts
 - with "alert bursts" ticked: one BACH alert (15 bursts with random sequences) every 5.12 s on the broadcast carrier
+- with "a packet carrier" ticked: two 6-slot 16APSK packet bursts per frame (GMR-1 3G PNB(1,6), random data) at 1539.5625 MHz
 
 Scenarios: the whole beam, broadcast carrier only, noise only. Simulated signals only: no real Thuraya recording has been tested yet. The
 specification leaves open where layer 1 puts the GPS broadcast channel's last half octet. The decoder learns it from the signal: satellites 5

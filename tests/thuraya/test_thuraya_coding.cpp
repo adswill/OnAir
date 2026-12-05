@@ -323,7 +323,9 @@ int main() {
             for (size_t k = 0; k < ns; k++) {
                 const int v = (int)(g() & 7);
                 rot += M_PI / 4;
-                sy[k] = kind == 5   ? std::polar(1.0, (v % 4) * M_PI / 2 + rot)
+                const int q = kind == 17 ? (int)(g() & 15) : 0;   // 16APSK (GMR-1 3G 45.004 table 5.1c: 4 + 12 rings)
+                sy[k] = kind == 17  ? (q < 4 ? std::polar(0.4182, q * M_PI / 2 + M_PI / 4) : std::polar(1.1292, (q - 4) * M_PI / 6 + M_PI / 12))
+                        : kind == 5 ? std::polar(1.0, (v % 4) * M_PI / 2 + rot)
                         : kind == 3 ? std::polar(1.0, (v % 2) * M_PI + (double)(k % 2) * M_PI / 2)
                                     : std::polar(1.0, kind > 1 ? (v % kind) * 2 * M_PI / kind : 0.0);
             }
@@ -352,6 +354,12 @@ int main() {
             const auto r = make(c.kind, 3, 11 + (unsigned)c.kind);
             const std::string t = dect2::blind::text(r);
             CHECK(t.find(c.want) != std::string::npos && std::fabs(r.offHz - 700) < 30, "blind: kind %d -> %s (offset %.0f Hz)", c.kind, t.c_str(), r.offHz);
+        }
+        {   // 16APSK (GMR-1 3G packet bursts): no line in x^2, x^4, x^8; the outer ring's x^12 line (needs a good signal: 12 dB here)
+            const auto r = make(17, 12, 40);
+            const std::string t = dect2::blind::text(r);
+            CHECK(r.apsk && t.find("16APSK or 32APSK (a 4 + 12 ring constellation) at 10.50 ksymbol/s") != std::string::npos && std::fabs(r.offHz - 700) < 30,
+                  "blind: 16APSK -> %s (offset %.0f Hz)", t.c_str(), r.offHz);
         }
         {   // a TDMA carrier (BPSK bursts of 10 ms every 40 ms): the bursts turn every line into a comb; its spacing is the frame
             auto x0 = [&] {

@@ -21,7 +21,8 @@
 // ID kThurayaGenNbCellId + 1; modeOpt[5] = 1: a 5G NR cell (15 kHz subcarriers, 3.84 MHz) with its SS_REF at kThurayaGenNrSsRefHz, PCI
 // kThurayaGenNrPci (needs 10 Msps); modeOpt[6] = 1: an unknown QPSK carrier (kThurayaGenUnkRate symbols/s, root raised cosine 0.35) at
 // kThurayaGenUnkHz, off the GMR-1 grid, about 12 dB over the noise; modeOpt[7] = 1: BACH alert bursts on the broadcast carrier (three in
-// frame 7 of every 8-frame cycle for 5 cycles in 16: one 15-burst alert every 5.12 s, random sequences).
+// frame 7 of every 8-frame cycle for 5 cycles in 16: one 15-burst alert every 5.12 s, random sequences); modeOpt[8] = 1: a packet
+// data carrier on the grid at kThurayaGenPacketArfcn, two 6-slot 16APSK bursts per frame (GMR-1 3G PNB(1,6), random data).
 #pragma once
 #include "dect2/engine/mode_synth.h"
 #include <memory>
@@ -41,6 +42,7 @@ constexpr int kThurayaGenBcchArfcn = 478;
 // the system information the generator broadcasts (the tests compare with these)
 constexpr int kThurayaGenMcc = 901, kThurayaGenMnc = 5, kThurayaGenLac = 4321;
 constexpr int kThurayaGenBcchArfcn2 = 500, kThurayaGenLac2 = 4322;   // scenario 3: the second beam
+constexpr int kThurayaGenPacketArfcn = 466;                              // modeOpt[8]: the packet data carrier (1539.5625 MHz)
 constexpr double kThurayaGenSatLonEast = 44.0, kThurayaGenBeamLat = 25.1, kThurayaGenBeamLonEast = 55.3;
 // the GPS broadcast channel: eight GPS satellites in view, GPS time of week at frame 0, satellite i at latitude -50 + 14 i and longitude
 // 20 + 40 i (degrees east, geocentric) at the curve fit time, Doppler (7 i - 20) x 40 Hz

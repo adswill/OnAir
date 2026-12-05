@@ -2712,3 +2712,10 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   0 false in 6000 paging and noise frames (one burst alone was too close: noise reached 0.72). Shown in all and per minute, never
   read (a handset address). Checked before the paging repeats are combined, so alert samples stay out of that history. Test signal
   option, engine test (0 counted without the fix).
+- Packet carriers on the grid: GMR-1 3G / GmPRS packet bursts (45.004 clause 5.3) share the 31.25 kHz grid and can be 16APSK or
+  32APSK. Blind measurement gained an x^12 stage (4 + 12 rings) and a several-stretch form (spectra averaged). A grid carrier with no
+  block and under 20 traffic bursts (16APSK passed as voice 5 times in 30 s at 20 dB) is measured over 24 stretches with empty slots
+  zeroed; GMR-1 rate with no pi/4-QPSK line and no unique-word comb is noted as likely packet bursts. Found: in the receiver's own
+  channel samples the x^12 line stayed at 4.7 (floor ratio) even at 30 dB, while a synthetic RRC signal gives it at 10 dB; not chased
+  (likely the channel filter's ISI, which x^12 magnifies). The note is found from 8 dB. A voice carrier read as rate plus comb with no
+  phase line, so a comb at the GMR-1 rate counts as GMR-1. Tests: packet carrier noted, whole beam alone not; 16APSK unit case.

@@ -317,12 +317,14 @@ public:
         nr_ = cfg.modeOpt[5] != 0;
         unk_ = cfg.modeOpt[6] != 0;
         bach_ = cfg.modeOpt[7] != 0;
+        packet_ = cfg.modeOpt[8] != 0;
         const int bOff = cfg.modeOpt[1] ? cfg.modeOpt[1] : -2;
         const int base = 480;
         struct Plan { int off; int role; };
         std::vector<Plan> plan = {{bOff, 0}};
         if (scenario_ == 0) { plan.push_back({5, 1}); plan.push_back({12, 2}); plan.push_back({-9, 3}); }
         if (scenario_ == 3) plan.push_back({kThurayaGenBcchArfcn2 - base, 4});   // a second spot beam
+        if (packet_) plan.push_back({kThurayaGenPacketArfcn - base, 5});        // a packet data carrier (16APSK bursts)
         const double lim = rate / 2 - 45e3;
         for (auto& p : plan) {
             const double off = p.off * kChanSpacing;
@@ -555,6 +557,24 @@ private:
         return true;
     }
 
+    // a GMR-1 3G packet normal burst PNB(1,6) as 16APSK (45.004 clause 5.3, table 5.1c: 4 points at 0.4182, 12 at 1.1292), random data,
+    // symbols 3 .. 231 of the 6-slot window (2.5 symbols of guard at each end), RRC shaped
+    std::vector<cf> packetBurst() {
+        const int nOut = 6 * kSlotSamples;
+        const auto& h = rrcTaps();
+        const int half = (int)h.size() / 2;
+        std::vector<cf> out((size_t)nOut);
+        for (int k = 3; k <= 231; k++) {
+            const int q = (int)(rng_() % 16);
+            const cf a = q < 4 ? std::polar(0.4182f, (float)(q * kPi / 2 + kPi / 4)) : std::polar(1.1292f, (float)((q - 4) * kPi / 6 + kPi / 12));
+            for (int j = 0; j < (int)h.size(); j++) {
+                const int n = k * kSps + j - half;
+                if (n >= 0 && n < nOut) out[(size_t)n] += a * (h[(size_t)j] * (float)std::sqrt((double)kSps));
+            }
+        }
+        return out;
+    }
+
     void put(Carrier& c, int tn, const std::vector<cf>& b) {
         const size_t at = (size_t)tn * kSlotSamples;
         for (size_t i = 0; i < b.size() && at + i < c.frame.size(); i++) c.frame[at + i] += b[i];
@@ -573,6 +593,7 @@ private:
             case 1: voice(c, F, 6, 0); voice(c, F, 15, 152); break;
             case 2: signalling(c, F); break;
             case 3: voice(c, F, 9, 76); break;
+            case 5: put(c, 0, packetBurst()); put(c, 12, packetBurst()); break;
             }
             std::vector<cf32> a(c.frame.begin(), c.frame.end()), b;
             for (auto& s : c.stages) { b.clear(); s.process(a.data(), a.size(), b); a.swap(b); }
@@ -688,6 +709,7 @@ private:
     bool nr_ = false;
     bool unk_ = false;
     bool bach_ = false;
+    bool packet_ = false;
     std::unique_ptr<ExactResampler> unkRs_;
     std::vector<cf32> unkBuf_, unkSym_;
     int unkSps_ = 4;

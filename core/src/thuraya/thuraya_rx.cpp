@@ -290,6 +290,9 @@ struct Chan {
     int64_t nextFrame = 0;       // next frame (relative to frameRef) to work on
     int fcchMiss = 0, acqTries = 0;
     bool fcch3 = false;
+    bool blindDone = false;       // measured blind once (nothing decoded on it)
+    std::vector<std::vector<cf32>> blindBlocks;   // stretches collected for it (empty timeslots zeroed)
+    int64_t blindNext = 0;
     double next3Sec = 0;          // a GMR-1 3G frequency correction burst (FCCH3) was found on it
     double lastGoodSec = 0;      // the last block that passed its CRC
     int leader = -1;             // traffic carriers: the broadcast carrier (grid index) whose timing, frame number and frequency error they follow
@@ -1153,6 +1156,46 @@ struct ThurayaReceiver::Impl {
                 }
             }
         }
+        // nothing decoded on it (no block, under 20 traffic bursts: APSK bursts now and then pass as voice): measure what it is (symbol
+        // rate, modulation; nothing of its content). GMR-1 3G and GmPRS packet bursts share the channel grid and can be 16APSK or 32APSK,
+        // which GMR-1 circuit bursts never are. 24 stretches of 8192 samples (about 2 s of signal) are collected, spectra averaged
+        const uint64_t trafficSeen = c.tel.voiceBursts + c.tel.keepAlive + c.tel.facchClear + c.tel.facchCiphered + c.tel.sdcch + c.tel.data6 + c.tel.data9;
+        if (c.role != 1 && !c.fcch3 && !c.blindDone && c.lastGoodSec == 0 && trafficSeen < 20 && now - c.addedSec > 2) {
+            const int64_t endAt = c.base + (int64_t)c.buf.size();
+            constexpr size_t kLen = 8192;
+            if (c.buf.size() >= kLen && endAt >= c.blindNext) {
+                c.blindNext = endAt + (int64_t)kLen;
+                // TDMA: the empty timeslots hold only noise, which x^12 raises far above the line; they are set to zero (slots under a
+                // third of the busy ones' typical power)
+                std::vector<cf32> x(c.buf.end() - (long)kLen, c.buf.end());
+                std::vector<double> sp;
+                for (size_t i = 0; i + kSlotSamples <= x.size(); i += kSlotSamples) {
+                    double e = 0;
+                    for (size_t j = i; j < i + kSlotSamples; j++) e += std::norm(x[j]);
+                    sp.push_back(e);
+                }
+                std::vector<double> v = sp;
+                std::nth_element(v.begin(), v.begin() + (long)(v.size() * 8 / 10), v.end());
+                const double bar = v[v.size() * 8 / 10] / 3;
+                for (size_t q = 0; q < sp.size(); q++)
+                    if (sp[q] < bar) std::fill(x.begin() + (long)(q * kSlotSamples), x.begin() + (long)((q + 1) * kSlotSamples), cf32());
+                c.blindBlocks.push_back(std::move(x));
+            }
+            if (c.blindBlocks.size() >= 24) {
+                c.blindDone = true;
+                const blind::Result r = blind::measure(c.blindBlocks, kSymRate * kSps, kSymRate);
+                c.blindBlocks.clear(); c.blindBlocks.shrink_to_fit();
+                // reported unless it looks like GMR-1's own bursts (pi/4-QPSK at 23.4 ksymbol/s, or its unique words' comb: a quiet traffic carrier)
+                const bool gmrRate = r.rateFound && std::fabs(r.symRate / kSymRate - 1) < 0.015;
+                const bool gmrLike = gmrRate && (r.pi4 || r.order == 8 || r.order == 4 || r.frameHz > 0);   // a comb: unique words
+                if ((r.rateFound || r.order) && !gmrLike) {
+                    std::string w = "a carrier on the grid with no GMR-1 bursts, " + blind::text(r);
+                    if (r.apsk || (gmrRate && r.order == 0))
+                        w += " (GMR-1 bursts would show a pi/4-QPSK line: likely packet bursts in 16APSK or 32APSK, GMR-1 3G or GmPRS)";
+                    noteUnknown(c.arfcn, w, "");
+                }
+            }
+        } else if (!c.blindBlocks.empty()) { c.blindBlocks.clear(); c.blindBlocks.shrink_to_fit(); }
         if (c.locked && c.leader >= 0) {
             // follow the broadcast carrier: its timing (the sample clock drifts), its frame number and its frequency error
             const Chan* L = find(c.leader);

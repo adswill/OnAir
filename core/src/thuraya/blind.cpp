@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstdint>
 #include <cstdlib>
 
 namespace dect2::blind {
@@ -91,27 +92,44 @@ std::vector<cf32> power(const std::vector<cf32>& x, int k) {
 
 }  // namespace
 
-Result measure(const std::vector<cf32>& xin, double rate, double widthHz) {
+Result measure(const std::vector<cf32>& xin, double rate, double widthHz) { return measure(std::vector<std::vector<cf32>>{xin}, rate, widthHz); }
+
+Result measure(const std::vector<std::vector<cf32>>& blocks, double rate, double widthHz) {
     Result r;
-    size_t n = 1;
-    while (n * 2 <= xin.size()) n *= 2;
+    size_t n = 1, shortest = SIZE_MAX;
+    for (const auto& b : blocks) shortest = std::min(shortest, b.size());
+    if (blocks.empty()) return r;
+    while (n * 2 <= shortest) n *= 2;
     if (n < 4096) return r;
-    std::vector<cf32> x(xin.begin(), xin.begin() + (long)n);
-    {   // unit power, so the powers of x stay in range
-        double pw = 0;
+    std::vector<std::vector<cf32>> xs;
+    for (const auto& b : blocks) {
+        std::vector<cf32> x(b.begin(), b.begin() + (long)n);
+        double pw = 0;   // unit power, so the powers of x stay in range
         for (auto v : x) pw += std::norm(v);
         const float g = (float)(1.0 / std::sqrt(std::max(pw / (double)n, 1e-30)));
         for (auto& v : x) v *= g;
+        xs.push_back(std::move(x));
     }
+    // the spectrum of f(block), averaged over the blocks (lines add, the noise floor only smooths)
+    auto avgSpectrum = [&](auto f) {
+        std::vector<double> acc;
+        for (const auto& b : xs) {
+            const auto p = powerSpectrum(f(b));
+            if (acc.empty()) acc = p; else for (size_t i = 0; i < n; i++) acc[i] += p[i];
+        }
+        return acc;
+    };
     const double nyq = rate / 2;
     // 1) the symbol rate: a line in the spectrum of |x|^2 between 0.4 and 1.8 times the width
     {
-        std::vector<cf32> e(n);
-        double m = 0;
-        for (size_t i = 0; i < n; i++) m += std::norm(x[i]);
-        m /= (double)n;
-        for (size_t i = 0; i < n; i++) e[i] = cf32((float)(std::norm(x[i]) - m), 0.f);
-        const auto p = powerSpectrum(e);
+        const auto p = avgSpectrum([&](const std::vector<cf32>& b) {
+            std::vector<cf32> e(n);
+            double m = 0;
+            for (size_t i = 0; i < n; i++) m += std::norm(b[i]);
+            m /= (double)n;
+            for (size_t i = 0; i < n; i++) e[i] = cf32((float)(std::norm(b[i]) - m), 0.f);
+            return e;
+        });
         const double lo = 0.4 * widthHz, hi = std::min(1.8 * widthHz, 0.95 * nyq);
         const Peak pk = peak(p, rate, lo, hi, 0.1 * widthHz);
         r.rateDb = (float)(10 * std::log10(std::max(pk.ratio, 1e-9)));
@@ -120,7 +138,7 @@ Result measure(const std::vector<cf32>& xin, double rate, double widthHz) {
     // 2) the order: the lowest power with a line (search where k x a carrier offset of up to 0.15 x the width can put it)
     const double offMax = std::max(0.15 * widthHz, 200.0);
     for (int k : {2, 4, 8}) {
-        const auto p = powerSpectrum(power(x, k));
+        const auto p = avgSpectrum([&](const std::vector<cf32>& b) { return power(b, k); });
         const double span = std::min(k * offMax, 0.95 * nyq);
         const Peak pk = peak(p, rate, -span, span, 0.1 * widthHz);
         double sp = 0;
@@ -164,6 +182,21 @@ Result measure(const std::vector<cf32>& xin, double rate, double widthHz) {
             }
         }
     }
+    // 3) APSK (4 + 12 rings, as GMR-1 3G packet bursts use): the outer ring's 12 points at pi/12 + k pi/6 all go to pi in x^12, while
+    // x^4 and x^8 hold only the weak inner ring's line
+    if (r.order == 0 && r.rateFound) {
+        const auto p = avgSpectrum([&](const std::vector<cf32>& b) { return power(b, 12); });
+        const double span = std::min(12 * offMax, 0.95 * nyq);
+        const Peak pk = peak(p, rate, -span, span, 0.1 * widthHz);
+        // bursts (TDMA) split the line into a comb at the frame rate: here that still means APSK, as long as no lower power showed a comb
+        // (known symbols repeated in every burst would have)
+        double sp = 0;
+        const double nb = pk.ratio > 100 ? neighbour(p, rate, pk.hz, 2000, &sp) : 1;
+        if (pk.ratio > 100 && (nb < 0.25 || r.frameHz == 0)) {
+            r.order = 12; r.apsk = true; r.offHz = pk.hz / 12; r.orderDb = (float)(10 * std::log10(pk.ratio));
+            if (nb >= 0.25 && sp > 0) r.frameHz = sp;
+        }
+    }
     return r;
 }
 
@@ -181,6 +214,7 @@ std::string text(const Result& r) {
     else if (r.order == 2) mod = "BPSK";
     else if (r.order == 4) mod = "QPSK (or square QAM)";
     else if (r.order == 8) mod = "8PSK (or pi/4-QPSK)";
+    else if (r.apsk) mod = "16APSK or 32APSK (a 4 + 12 ring constellation)";
     std::string t = "measured from the signal: ";
     char fr[96] = "";
     if (r.frameHz > 0) snprintf(fr, sizeof fr, "; framed: a pattern repeats every %.1f ms (TDMA bursts, or a broadcast schedule)", 1000.0 / r.frameHz);

@@ -178,6 +178,27 @@ int main() {
             CHECK(t.pages > 30, "paging decoded beside the alert bursts (%llu)", (unsigned long long)t.pages);
         }
     }
+    {   // a packet data carrier on the grid (16APSK bursts, as GMR-1 3G / GmPRS can send): nothing decodes on it, the blind measurement
+        // finds the GMR-1 symbol rate but no pi/4-QPSK line and says what it likely is; the whole beam alone gives no such note
+        for (int pkt = 0; pkt < 2; pkt++) {
+            SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 0; c.modeOpt[8] = pkt;
+            const double rate = 1e6;
+            auto syn = makeThurayaSynth(c, rate);
+            ThurayaReceiver rx; rx.configure(rate); rx.setDialFreqHz(kThurayaGenDialHz);
+            std::vector<cf32> b(32768);
+            for (size_t n = 0; n < (size_t)(15 * rate); n += b.size()) { syn->generate(b.data(), b.size()); rx.feed(b.data(), b.size()); }
+            ThurayaTelemetry t; rx.telemetry(t, 0);
+            int notes = 0, packet = 0;
+            for (const auto& u : t.unknowns) {
+                if (u.what.find("a carrier on the grid with no GMR-1 bursts") == std::string::npos) continue;
+                notes++;
+                if (u.arfcn == kThurayaGenPacketArfcn && u.what.find("23.40 ksymbol/s") != std::string::npos && u.what.find("likely packet bursts") != std::string::npos) packet++;
+            }
+            if (pkt) CHECK(packet == 1 && notes == 1, "packet carrier on the grid measured (%d notes, %d right)", notes, packet);
+            else CHECK(notes == 0, "no grid carrier noted in the whole beam alone (%d)", notes);
+            CHECK(t.state == 3, "beam decoded beside a packet carrier (state %d)", t.state);
+        }
+    }
     {   // a retune starts the spectrum and the probes afresh: the same NB-NTN cell, seen again after the dial moved 5 MHz, is read again at
         // its new frequency (before, the probe list kept its offset as tried and the old spectrum stayed in the average)
         SynthConfig c; c.snrDb = 12; c.modeOpt[0] = 1; c.modeOpt[4] = 1;
