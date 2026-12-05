@@ -31,6 +31,7 @@ static void expected(int c, int r, int k, uint8_t out[8][112]) {
 struct Result { MeteorTelemetry t; int rowsChecked = 0, rowsWrong = 0, offsets = 0; };
 
 // fadeAt / fadeSec: noise only for a while, as when the antenna loses the satellite
+static double cwAmp = 0, cwHz = 0;   // an unmodulated carrier inside the passband (amplitude as a multiple of the signal's, offset from the centre)
 static Result run(const char* name, MeteorGenConfig g, double seconds, int modSetting, double offsetHz = 0, double fadeAt = 0, double fadeSec = 0) {
     MeteorGenerator gen(g);
     MeteorReceiver rx;
@@ -45,6 +46,10 @@ static Result run(const char* name, MeteorGenConfig g, double seconds, int modSe
     for (double done = 0; done < seconds; done += (double)buf.size() / g.rate) {
         gen.generate(buf.data(), buf.size());
         if (fadeSec > 0 && done >= fadeAt && done < fadeAt + fadeSec) for (auto& v : buf) v = cf32{fnd(frng), fnd(frng)};
+        if (cwAmp > 0) {
+            static double cp = 0;
+            for (auto& v : buf) { v += cf32((float)(cwAmp * g.amp * std::cos(cp)), (float)(cwAmp * g.amp * std::sin(cp))); cp += 2 * 3.14159265358979 * cwHz / g.rate; if (cp > 3.14159265358979) cp -= 2 * 3.14159265358979; }
+        }
         if (offsetHz != 0) {   // the signal sits offsetHz from the centre
             static double ph = 0;
             for (auto& v : buf) { v *= cf32((float)std::cos(ph), (float)std::sin(ph)); ph += 2 * 3.14159265358979 * offsetHz / g.rate; if (ph > 3.14159265358979) ph -= 2 * 3.14159265358979; }
@@ -176,6 +181,18 @@ int main(int argc, char** argv) {
         MeteorGenConfig o; o.modulation = 1; o.snrDb = 4; o.rate = 250e3;
         const Result r2 = run("OQPSK 72k at 4 dB", o, 12, 1);
         CHECK(r2.t.blocksOk > 80 && r2.rowsWrong == 0, "OQPSK 72k at 4 dB: %llu frames", (unsigned long long)r2.t.blocksOk);
+    }
+    if (want()) {   // a carrier inside the passband (a spur, a pager) as strong as the signal: it used to stop the lock; now it is cancelled
+        for (double a : {1.0}) {
+            cwAmp = a; cwHz = 40e3;
+            MeteorGenConfig q; q.modulation = 2; q.snrDb = 8; q.rate = 1e6; q.cfoHz = 800;
+            const Result r = run("QPSK 72k, in-band carrier", q, 12, 2, -200e3);
+            MeteorGenConfig o; o.modulation = 1; o.snrDb = 8; o.rate = 1e6; o.cfoHz = -800;
+            const Result r2 = run("OQPSK 72k, in-band carrier", o, 12, 1, -200e3);
+            cwAmp = 0;
+            CHECK(r.t.blocksOk > 70 && r.rowsWrong == 0, "QPSK 72k with a carrier at %.1fx: %llu frames", a, (unsigned long long)r.t.blocksOk);
+            CHECK(r2.t.blocksOk > 70 && r2.rowsWrong == 0, "OQPSK 72k with a carrier at %.1fx: %llu frames", a, (unsigned long long)r2.t.blocksOk);
+        }
     }
     if (want()) {
         MeteorGenConfig g; g.amp = 0.0; g.snrDb = 99; g.modulation = 1;

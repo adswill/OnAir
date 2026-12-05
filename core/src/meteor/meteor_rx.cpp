@@ -33,6 +33,9 @@ constexpr double kLineHold = 300, kLineHoldSec = 1;   // Hz, s: until frames dec
 constexpr int kAsmErr = 10;          // hard errors allowed in each of the two sync words of the ambiguity search (of 52)
 constexpr double kLineBn = 0.002, kLineKp = 0.25;   // loops after the line acquisition: carrier Bn T, timing gains as after 0.5 s
 constexpr double kNarrowBn = 0.002, kNarrowKp = 0.25; // and once frames decode (other acquisitions)
+constexpr int kNotchLog2 = 12, kNotchN = 1 << kNotchLog2, kNotchBlocks = 8, kNotchMax = 4;   // narrowband interference excision
+constexpr double kNotchRatio = 100.0;     // a spectral line this far over the local median of the averaged spectrum (15 dB) is cancelled
+constexpr double kNotchBw = 0.002;       // one-pole bandwidth of the line estimate, cycles/sample: ~0.2 % of the signal band lost per line
 constexpr int kLineLog2 = 15, kLineN = 1 << kLineLog2;   // OQPSK line acquisition: about 0.1 s
 
 double rrcTap(double t, double a) {     // t in symbols, unit energy-ish
@@ -226,6 +229,7 @@ struct MeteorReceiver::Impl {
         amp = 0; prevI = prevQ = 0; nSym = 0; lockAvg = 0; varAvg = 1; m2Avg = 1; m4Avg = 2;
         loopGains(0.02);
         kp = 0.02 * sps; ki = 2e-5 * sps;
+        tones.clear(); nFill = nBlocks = nSince = 0; nReady = false; std::fill(nPsd.begin(), nPsd.end(), 0.0);
         coarseDone = false; acqFill = 0; acqBlocks = 0; lnFill = 0; lnTries = 0; holdSym = 0; lineHold = false; narrowed = false;
         acqRe.assign(kAcqN, 0); acqIm.assign(kAcqN, 0); psd.assign(kAcqN, 0);
         step = std::polar(1.0, -2 * kPi * (offset + coarseHz) / rate);
@@ -399,7 +403,75 @@ struct MeteorReceiver::Impl {
         lineHz = coarseHz; lineHold = true;
     }
 
+    // --- narrowband interference (a CW carrier, a spur or a pager inside the passband) ---
+    // The averaged spectrum of the decimated input is searched for lines standing well over its local median (the signal's own
+    // spectrum is smooth, with no lines). Each line is estimated coherently (mix down, one-pole low pass, mix up) and subtracted; the
+    // estimate follows the line's amplitude and phase, the detector follows its frequency. The spectrum is taken before the
+    // cancellers so a cancelled line keeps being seen.
+    struct Tone { double w = 0; cd osc{1, 0}, step{1, 0}, c{0, 0}; int miss = 0; void set(double ww) { w = ww; step = std::polar(1.0, ww); } };
+    std::vector<Tone> tones;
+    std::vector<float> nRe, nIm;
+    std::vector<double> nPsd;
+    int nFill = 0, nBlocks = 0, nSince = 0;
+    bool nReady = false;
+
+    void notchAnalyse() {
+        const double bin = 2 * kPi / kNotchN;
+        const int N = kNotchN, W = 32;
+        std::vector<double> flo((size_t)N), win((size_t)(2 * W + 1));
+        for (int k = 0; k < N; k++) {
+            for (int j = -W; j <= W; j++) win[(size_t)(j + W)] = nPsd[(size_t)((k + j + N) % N)];
+            std::nth_element(win.begin(), win.begin() + W, win.end());
+            flo[(size_t)k] = win[(size_t)W];
+        }
+        std::vector<bool> seen(tones.size(), false);
+        for (int k = 0; k < N; k++) {
+            const int f = k < N / 2 ? k : k - N;
+            if (std::abs(f) > (int)(0.45 * N)) continue;
+            const double pk = nPsd[(size_t)k];
+            const double pl = nPsd[(size_t)((k + N - 1) % N)], pr = nPsd[(size_t)((k + 1) % N)];
+            if (flo[(size_t)k] <= 0 || pk < kNotchRatio * flo[(size_t)k] || pk < pl || pk < pr) continue;
+            const double a = std::log(pl + 1e-30), b = std::log(pk), d = std::log(pr + 1e-30), den = a - 2 * b + d;
+            const double w = (f + (den < 0 ? std::clamp(0.5 * (a - d) / den, -0.5, 0.5) : 0.0)) * bin;
+            int hit = -1;
+            for (size_t i = 0; i < tones.size(); i++) if (std::fabs(tones[i].w - w) < 3 * bin) hit = (int)i;
+            if (hit >= 0) { tones[(size_t)hit].set(w); tones[(size_t)hit].miss = 0; seen[(size_t)hit] = true; }
+            else if ((int)tones.size() < kNotchMax) { Tone t; t.set(w); tones.push_back(t); seen.push_back(true); }
+        }
+        for (size_t i = tones.size(); i-- > 0;) if (!seen[i] && ++tones[i].miss > 4) tones.erase(tones.begin() + (std::ptrdiff_t)i);
+    }
+
+    cf32 notch(cf32 y) {
+        if (nRe.empty()) { nRe.resize(kNotchN); nIm.resize(kNotchN); nPsd.assign(kNotchN, 0.0); }
+        const float wn = (float)(0.5 - 0.5 * std::cos(2 * kPi * nFill / kNotchN));
+        nRe[(size_t)nFill] = y.real() * wn;
+        nIm[(size_t)nFill] = y.imag() * wn;
+        if (++nFill == kNotchN) {
+            nFill = 0;
+            fftSplit(nRe.data(), nIm.data(), kNotchLog2, false);
+            for (int i = 0; i < kNotchN; i++) nPsd[(size_t)i] += (double)nRe[(size_t)i] * nRe[(size_t)i] + (double)nIm[(size_t)i] * nIm[(size_t)i];
+            if (++nBlocks == kNotchBlocks) {
+                nBlocks = 0;
+                notchAnalyse();
+                std::fill(nPsd.begin(), nPsd.end(), 0.0);
+                nReady = true;
+            }
+        }
+        if (tones.empty()) return y;
+        cd v(y.real(), y.imag());
+        const bool renorm = (++nSince & 1023) == 0;
+        for (auto& t : tones) {
+            t.c += kNotchBw * (v * std::conj(t.osc) - t.c);
+            v -= t.c * t.osc;
+            t.osc *= t.step;
+            if (renorm) t.osc /= std::abs(t.osc);
+        }
+        return cf32((float)v.real(), (float)v.imag());
+    }
+
     void decimated(cf32 y) {
+        y = notch(y);
+        if (!nReady) return;   // the first look at the spectrum (0.1 s) comes before any acquisition
         if (!coarseDone && (!oqpsk || lnTries >= 2)) { coarseSample(y); return; }
         cf32 z;
         rrc.push(y, z);
