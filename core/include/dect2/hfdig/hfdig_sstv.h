@@ -11,7 +11,7 @@
 //
 // Test audio (hfdig_gen.h; modeOpt[0] = 1 picks SSTV):
 //   modeOpt[1]  mode, index into the table (sstvModeInfo(): 0 Robot 36, 1 Robot 72, 2 Martin M1, 3 Martin M2, 4 Scottie S1, 5 Scottie S2,
-//               6 Scottie DX, 7 PD50, 8 PD90, 9 PD120, 10 PD180, 11 Wraase SC2-180, 12 Robot 24 B&W, 13 Robot 36 B&W, 14 Robot 8 B&W, 15 Robot 12 B&W)
+//               6 Scottie DX, 7 PD50, 8 PD90, 9 PD120, 10 PD180, 11 Wraase SC2-180, 12 Robot 24 B&W, 13 Robot 36 B&W, 14 Robot 8 B&W, 15 Robot 12 B&W, 16 Robot 12, 17 Robot 24)
 //   modeOpt[2]  1: leave out the VIS header (the decoder then picks the mode from the line period)
 //   modeVal[0]  tuning error of the audio in Hz (all tones move up by it); cfg.sroPpm: error of the sample clock in ppm
 // The picture is sstvTestPicture(): colour bars, a grey gradient and "OnAir" in blocks; it is sent once with a pause before and after, over

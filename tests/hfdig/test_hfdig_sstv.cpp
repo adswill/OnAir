@@ -263,10 +263,27 @@ int main() {
     }
     {   // the table index is the modeOpt / modes number documented in hfdig_sstv.h, and the pulse log takes the first entry with a matching line period
         const auto& tab = sstv::table();
-        const char* want[] = {"Robot 36", "Robot 72", "Martin M1", "Martin M2", "Scottie S1", "Scottie S2", "Scottie DX", "PD50", "PD90", "PD120", "PD180", "Wraase SC2-180", "Robot 24 B&W", "Robot 36 B&W", "Robot 8 B&W", "Robot 12 B&W"};
-        CHECK(tab.size() >= 16, "table has %zu entries", tab.size());
-        for (size_t k = 0; k < 16 && k < tab.size(); k++) CHECK(std::string(tab[k].info.name) == want[k], "table[%zu] is %s, want %s", k, tab[k].info.name, want[k]);
+        const char* want[] = {"Robot 36", "Robot 72", "Martin M1", "Martin M2", "Scottie S1", "Scottie S2", "Scottie DX", "PD50", "PD90", "PD120", "PD180", "Wraase SC2-180", "Robot 24 B&W", "Robot 36 B&W", "Robot 8 B&W", "Robot 12 B&W", "Robot 12", "Robot 24"};
+        CHECK(tab.size() >= 18, "table has %zu entries", tab.size());
+        for (size_t k = 0; k < 18 && k < tab.size(); k++) CHECK(std::string(tab[k].info.name) == want[k], "table[%zu] is %s, want %s", k, tab[k].info.name, want[k]);
         for (const sstv::Spec& s : tab) if (std::fabs(s.info.lineMs - 100.0) < 1e-9) { CHECK(std::string(s.info.name) == "Robot 24 B&W", "first 100 ms mode is %s", s.info.name); break; }
+    }
+    {   // Robot Color 12 / 24 timing: line = 60000 / lpm, the scans and separators fill the line, VIS 0 and 4 are in the table
+        struct C { const char* name; int vis; double lpm, sync, y, c; int nc; } const col[2] = {
+            {"Robot 12", 0, 600, 7.0, 56.0, 28.0, 1}, {"Robot 24", 4, 300, 9.0, 88.0, 44.0, 2}};
+        for (const C& b : col) {
+            const sstv::Spec* sp = nullptr;
+            for (const sstv::Spec& s : sstv::table()) if (std::string(s.info.name) == b.name) sp = &s;
+            CHECK(sp != nullptr, "%s missing from the table", b.name);
+            if (!sp) continue;
+            CHECK(sp->info.vis == b.vis && sp->info.width == 160 && sp->info.height == 120, "%s: vis %d %dx%d", b.name, sp->info.vis, sp->info.width, sp->info.height);
+            CHECK(std::fabs(sp->info.lineMs - 60000.0 / b.lpm) < 1e-6, "%s: line %.3f ms", b.name, sp->info.lineMs);
+            CHECK(std::fabs(sp->info.syncMs - b.sync) < 1e-9 && std::fabs(sp->scans[0].lenMs - b.y) < 1e-9, "%s: sync %.3f Y %.3f", b.name, sp->info.syncMs, sp->scans[0].lenMs);
+            const double sum = b.sync + 3.0 + b.y + b.nc * (6.0 + b.c);
+            CHECK(std::fabs(sum - sp->info.lineMs) < 1e-6, "%s: parts sum to %.3f, line %.3f", b.name, sum, sp->info.lineMs);
+            const sstv::Scan& last = sp->scans.back();
+            CHECK(std::fabs(last.startMs + last.lenMs - sp->info.lineMs) < 1e-6, "%s: last scan ends at %.3f", b.name, last.startMs + last.lenMs);
+        }
     }
     printf("%s\n", fails ? "FAILED" : "ok");
     return fails ? 1 : 0;
