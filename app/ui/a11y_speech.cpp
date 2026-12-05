@@ -4,6 +4,7 @@
 // Speech for screen reader users (#667), Windows and Linux. Windows: SAPI through COM late binding ("SAPI.SpVoice", no SAPI headers needed).
 // Linux: speech-dispatcher (libspeechd.so.2) opened at run time, nothing to link; silent when it is not installed.
 #include "a11y_speech.h"
+#include "a11y_options.h"
 #ifdef _WIN32
 #include <windows.h>
 #include <objbase.h>
@@ -28,6 +29,19 @@ bool speak(const std::string& text, bool interrupt) {
         } else voice = nullptr;
     }
     if (!voice || text.empty()) return voice != nullptr;
+    static float lastSpeed = -1, lastVol = -1;   // Settings > Accessibility: the SpVoice Rate (-10..10) and Volume (0..100) properties, set when they change
+    if (speechParams().speed != lastSpeed || speechParams().volume != lastVol) {
+        lastSpeed = speechParams().speed; lastVol = speechParams().volume;
+        const struct { const wchar_t* name; int v; } props[2] = {{L"Rate", sapiRate(lastSpeed)}, {L"Volume", clampVolume(lastVol)}};
+        for (const auto& pr : props) {
+            DISPID id = 0, put = DISPID_PROPERTYPUT;
+            OLECHAR* nm = const_cast<OLECHAR*>(pr.name);
+            if (FAILED(voice->GetIDsOfNames(IID_NULL, &nm, 1, LOCALE_USER_DEFAULT, &id))) continue;
+            VARIANT arg; VariantInit(&arg); arg.vt = VT_I4; arg.lVal = pr.v;
+            DISPPARAMS pp = {&arg, &put, 1, 1};
+            voice->Invoke(id, IID_NULL, LOCALE_USER_DEFAULT, DISPATCH_PROPERTYPUT, &pp, nullptr, nullptr, nullptr);
+        }
+    }
     const int n = MultiByteToWideChar(CP_UTF8, 0, text.c_str(), -1, nullptr, 0);
     if (n <= 0) return true;
     BSTR b = SysAllocStringLen(nullptr, static_cast<UINT>(n - 1));
@@ -46,11 +60,13 @@ namespace {
 typedef void* (*OpenFn)(const char*, const char*, const char*, int, int*);
 typedef int (*SayFn)(void*, int, const char*);
 typedef int (*CancelFn)(void*);
+typedef int (*SetIntFn)(void*, int);
 }
 bool speak(const std::string& text, bool interrupt) {
     static void* conn = nullptr;
     static SayFn say = nullptr;
     static CancelFn cancel = nullptr;
+    static SetIntFn setRate = nullptr, setVol = nullptr;
     static bool tried = false;
     if (!tried) {
         tried = true;
@@ -59,10 +75,18 @@ bool speak(const std::string& text, bool interrupt) {
             OpenFn open = reinterpret_cast<OpenFn>(dlsym(lib, "spd_open"));
             say = reinterpret_cast<SayFn>(dlsym(lib, "spd_say"));
             cancel = reinterpret_cast<CancelFn>(dlsym(lib, "spd_cancel"));
+            setRate = reinterpret_cast<SetIntFn>(dlsym(lib, "spd_set_voice_rate"));
+            setVol = reinterpret_cast<SetIntFn>(dlsym(lib, "spd_set_volume"));
             if (open && say) conn = open("onair", "main", nullptr, 0 /* SPD_MODE_SINGLE */, nullptr);
         }
     }
     if (!conn || !say || text.empty()) return conn != nullptr && say != nullptr;
+    static float lastSpeed = -1, lastVol = -1;   // Settings > Accessibility: speech speed and volume
+    if (speechParams().speed != lastSpeed || speechParams().volume != lastVol) {
+        lastSpeed = speechParams().speed; lastVol = speechParams().volume;
+        if (setRate) setRate(conn, spdRate(lastSpeed));
+        if (setVol) setVol(conn, spdVolume(lastVol));
+    }
     if (interrupt && cancel) cancel(conn);
     say(conn, 2 /* SPD_MESSAGE */, text.c_str());
     return true;

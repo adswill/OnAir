@@ -8526,3 +8526,32 @@ Measuring...	Messung läuft...
 peak %.1f dBFS   average %.1f dBFS   floor %.1f dBFS	Spitze %.1f dBFS   Mittel %.1f dBFS   Grundrauschen %.1f dBFS
 quiet, floor %.1f dBFS	ruhig, Grundrauschen %.1f dBFS
 Duty cycle per second over the last minute	Sendeanteil pro Sekunde in der letzten Minute
+Keyboard control	Tastatursteuerung
+Move through every control with Tab, Shift+Tab, the arrow keys, Space and Enter; Esc closes a pop-up. Automatic: on while Speak the interface is on. Always on, or off.	Alle Bedienelemente mit Tab, Umschalt+Tab, Pfeiltasten, Leertaste und Eingabe erreichen; Esc schließt ein Fenster. Automatisch: an, solange die Sprachausgabe der Oberfläche läuft. Immer an oder aus.
+Automatic|Always on|Off	Automatisch|Immer an|Aus
+Focus ring	Fokusrahmen
+The frame around the control the keyboard is on. Thick and bright is 4 pixels wide and easy to see.	Der Rahmen um das Bedienelement, auf dem die Tastatur steht. Dick und hell ist 4 Pixel breit und gut zu sehen.
+Standard|Thick and bright	Standard|Dick und hell
+Say each control as I reach it	Jedes Bedienelement vorlesen, wenn ich es erreiche
+With Speak the interface on, the name and state of the control the keyboard moves to is read out. Off: only the frequency, the mode and decoded messages.	Bei eingeschalteter Sprachausgabe werden Name und Zustand des Bedienelements vorgelesen, zu dem die Tastatur wechselt. Aus: nur Frequenz, Modus und dekodierte Meldungen.
+Say new decoded messages	Neue dekodierte Meldungen vorlesen
+With Speak the interface on, a new decoded message is read out, at most one every 3 seconds. Ctrl+Alt+R always reads the last one.	Bei eingeschalteter Sprachausgabe wird eine neue dekodierte Meldung vorgelesen, höchstens eine alle 3 Sekunden. Strg+Alt+R liest immer die letzte.
+Speech speed	Sprechgeschwindigkeit
+How fast OnAir speaks. 1 is the voice's normal speed.	Wie schnell OnAir spricht. 1 ist die normale Geschwindigkeit der Stimme.
+Speech volume (%)	Sprachlautstärke (%)
+How loud OnAir speaks, as a share of the system voice volume.	Wie laut OnAir spricht, als Anteil der Systemlautstärke der Stimme.
+The read-out keys and the main keys for use without a mouse.	Die Vorlese-Tasten und die wichtigsten Tasten für die Bedienung ohne Maus.
+Help for screen reader and keyboard users	Hilfe für Screenreader- und Tastaturnutzer
+What works with VoiceOver, NVDA, Narrator and Orca, and how to report a problem.	Was mit VoiceOver, NVDA, Narrator und Orca funktioniert und wie man ein Problem meldet.
+Open the accessibility guide	Barrierefreiheits-Anleitung öffnen
+Say the frequency	Frequenz ansagen
+Say the mode	Modus ansagen
+Say the last decoded message	Letzte dekodierte Meldung ansagen
+Next / previous control	Nächstes / vorheriges Bedienelement
+Move between controls, change a slider or a list	Zwischen Bedienelementen wechseln, Regler oder Liste ändern
+Press a button or switch a checkbox	Schaltfläche drücken oder Kontrollkästchen umschalten
+Close a pop-up or a window	Pop-up oder Fenster schließen
+Open Settings	Einstellungen öffnen
+Bigger / smaller text	Größerer / kleinerer Text
+Next window	Nächstes Fenster
+Accessibility	Barrierefreiheit

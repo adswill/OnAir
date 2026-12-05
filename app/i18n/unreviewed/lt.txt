@@ -5229,3 +5229,32 @@ No channels. Catches appear here.
 HackRF firmware sweep (receive only).
 Recording is not possible at this sample rate and channel width.
 Pick a radio first (the test signal and files cannot scan).
+Keyboard control
+Move through every control with Tab, Shift+Tab, the arrow keys, Space and Enter; Esc closes a pop-up. Automatic: on while Speak the interface is on. Always on, or off.
+Automatic|Always on|Off
+Focus ring
+The frame around the control the keyboard is on. Thick and bright is 4 pixels wide and easy to see.
+Standard|Thick and bright
+Say each control as I reach it
+With Speak the interface on, the name and state of the control the keyboard moves to is read out. Off: only the frequency, the mode and decoded messages.
+Say new decoded messages
+With Speak the interface on, a new decoded message is read out, at most one every 3 seconds. Ctrl+Alt+R always reads the last one.
+Speech speed
+How fast OnAir speaks. 1 is the voice's normal speed.
+Speech volume (%)
+How loud OnAir speaks, as a share of the system voice volume.
+The read-out keys and the main keys for use without a mouse.
+Help for screen reader and keyboard users
+What works with VoiceOver, NVDA, Narrator and Orca, and how to report a problem.
+Open the accessibility guide
+Say the frequency
+Say the mode
+Say the last decoded message
+Next / previous control
+Move between controls, change a slider or a list
+Press a button or switch a checkbox
+Close a pop-up or a window
+Open Settings
+Bigger / smaller text
+Next window
+Accessibility

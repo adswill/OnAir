@@ -5,6 +5,7 @@
 // setting and per category, a marker for what differs from the default, and an Advanced foldout per category. The rows are in
 // settings_table.h; here each row is bound to the field that holds its value (the same fields the old menus use, saved by
 // app/state/prefs.cpp), so a row without a field is not shown. Docs: docs/SETTINGS.md.
+#include "a11y_options.h"
 #include "dect2/audio/dolby_audio.h"
 #include "../app.h"
 #include "../i18n/i18n.h"
@@ -120,7 +121,7 @@ const std::map<std::string, Bind>& binds() {
         PS("staleVdl2", -1); PS("staleAcars", -1); PS("staleHfdl", -1); PS("staleAdsb", -1); PS("staleAis", -1); PS("staleUat", -1); PS("staleInmsat", -1); PS("staleCustomMin", 120);
         SB("udpHost", std::string(a.udpHost)); NB("udpPort", a.out.port); NB("udpRtp", a.out.rtp);
         // ---- 4.0
-        SW_PI("openIn", 0); SW_PI("startFreqMode", 0); SW_PF("startFreqMhz", 100); SW_PB("autoStartRx", false); SW_PB("reduceMotion", false); SW_PI("meterStyle", 0); SW_PB("screenReader", false); SW_PB("uiSimpleMenus", false); SW_PB("sliderWheel", true); SW_PF("viewSwitchScale", 1.0); SW_PB("streamerMode", false); SW_PB("streamerHideLocation", true); SW_PB("streamerHideCallsign", false); SW_PB("streamerHideNetwork", true); SW_PB("streamerHidePaths", true); SW_PI("sessionRestore", 0); SW_PI("confirmExit", 0);
+        SW_PI("openIn", 0); SW_PI("startFreqMode", 0); SW_PF("startFreqMhz", 100); SW_PB("autoStartRx", false); SW_PB("reduceMotion", false); SW_PI("meterStyle", 0); SW_PB("screenReader", false); SW_PI("a11yKeyboard", 0); SW_PI("a11yFocusRing", 0); SW_PB("a11ySpeakFocus", true); SW_PB("a11ySpeakDecodes", true); SW_PF("a11ySpeechSpeed", 1.0); SW_PF("a11ySpeechVolume", 100); SW_PB("uiSimpleMenus", false); SW_PB("sliderWheel", true); SW_PF("viewSwitchScale", 1.0); SW_PB("streamerMode", false); SW_PB("streamerHideLocation", true); SW_PB("streamerHideCallsign", false); SW_PB("streamerHideNetwork", true); SW_PB("streamerHidePaths", true); SW_PI("sessionRestore", 0); SW_PI("confirmExit", 0);
         SW_PIA("adsbUnits", 0, adsbui::unitsFromPrefs()); SW_PIA("adsbSpeedUnit", 0, adsbui::unitsFromPrefs());
         NB("specFft", a.specFft);
         m["wfRate"] = Bind{[](App& a) -> double { return a.wf.rowsPerSec; }, [](App& a, double v) { a.wf.setRate((float)v); }, nullptr, nullptr};
@@ -428,6 +429,12 @@ void customRow(App& a, const Info& i) {
     }
     else if (k == "gpuModes") gpuSettingsRow(a);
     else if (k == "modeVisLink") { if (ImGui::Button(tr("Open Modes shown..."))) a.modeVisOpen = true; }
+    else if (k == "a11yShortcuts") {   // 5.1 (#667)
+        int n = 0;
+        const a11y::Shortcut* sc = a11y::shortcuts(n);
+        for (int j = 0; j < n; j++) { ImGui::TextDisabled("%s", sc[j].keys); ImGui::SameLine(190 * gUi); ImGui::TextUnformatted(tr(sc[j].what)); }
+    }
+    else if (k == "a11yHelp") { if (ImGui::Button(tr("Open the accessibility guide"))) plat::openUrlInBrowser("https://on-air.dev/docs/ACCESSIBILITY"); }
     else if (k == "themeMode") ui2::themeChoice(a, false);
     else if (k == "accent") ui2::accentMenu();
     else if (k == "restoreView") { if (ImGui::Button(tr("Restore the default view"))) ui2::restoreDefaultView(a); }

@@ -384,6 +384,7 @@ struct ImGuiWindow;
 extern float ImGuiTouchRowMin;
 // OnAir: false = the mouse wheel does not change a hovered slider / drag (it scrolls the panel). Set from the "sliderWheel" pref.
 extern bool ImGuiSliderWheel;
+extern float ImGuiNavCursorThickness;   // OnAir (#667): the keyboard focus ring, 2 px by default, thicker in Settings > Accessibility
 // OnAir (#667): called for the keyboard-focused item (NavId) with its label and status flags while it is submitted; the screen reader support speaks it. NULL = off.
 extern void (*ImGuiA11yHook)(ImGuiID id, const char* label, int status_flags);
 extern bool (*ImGuiTouchTooltipGate)();

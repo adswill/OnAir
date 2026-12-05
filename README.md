@@ -692,6 +692,7 @@ The full list: [docs/FEATURES.md](docs/FEATURES.md) and [docs/TOOLS-AND-NOTES.md
 
 - [Transmit](docs/TRANSMIT.md) and the [remote-control API](docs/REMOTE-API.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md) and [good to know](docs/GOOD-TO-KNOW.md)
+- [Accessibility](docs/ACCESSIBILITY.md): screen readers, keyboard, large text and high contrast
 - [Build from source](docs/BUILD.md) and [ARCHITECTURE.md](ARCHITECTURE.md)
 - [Codecs](docs/CODECS.md) (voice and audio codecs you install yourself) and [optional libraries](docs/OPTIONAL-LIBRARIES.md)
 - [Plugins](docs/plugins.md) and the [plugin SDK](docs/PLUGIN-SDK.md)
