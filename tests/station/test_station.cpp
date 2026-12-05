@@ -82,6 +82,18 @@ static void testBusyAndUnplugged() {
     v = assess(s, need(100e6, 2e6)); CHECK(v.radio == -1);
 }
 
+static void testNeverPickSetupSource() {   // #798: an IQ stream (range unbounded) must never win the automatic choice
+    Station s;
+    s.radios.push_back(radio("rsp", 1e3, 2000e6, 10e6));
+    s.radios.push_back(radio("iqstream", 0, 281e12, 100e6));
+    s.radios[1].autoPick = false;
+    CHECK(pickRadio(s, need(5800e6, 2e6), 0) == 0);   // nobody else reaches it: stays on the RSP
+    CHECK(assess(s, need(5800e6, 2e6)).radio != 1);
+    CHECK(assignRadios(s, {need(5800e6, 2e6)}, {})[0] != 1);
+    s.radios[1].autoPick = true;
+    CHECK(pickRadio(s, need(5800e6, 2e6), 0) == 1);   // without the flag it would have been taken
+}
+
 static void testPick() {
     Station s = base();
     // the current one does the job: never moved, even with a "better" one around
@@ -192,7 +204,7 @@ static void testPlan() {
 }
 
 int main() {
-    testVerdicts(); testBusyAndUnplugged(); testPick(); testAssign(); testText(); testPlan();
+    testVerdicts(); testBusyAndUnplugged(); testPick(); testNeverPickSetupSource(); testAssign(); testText(); testPlan();
     if (fails) { printf("%d failures\n", fails); return 1; }
     printf("station ok\n");
     return 0;

@@ -25,6 +25,7 @@ struct Radio {
     double maxRateHz = 0;          // fastest sample rate, 0 = not known
     bool biasTee = false;          // can power an active antenna
     bool present = true;           // plugged in now (a saved radio that is not connected stays in the list and is never picked)
+    bool autoPick = true;          // false for a source the user sets up and the sender tunes (an IQ stream, #798): its range is no promise, so the automatic choice never moves to it
 };
 
 struct Antenna {

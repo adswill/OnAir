@@ -187,7 +187,7 @@ Verdict assess(const Station& s, const ModeNeed& n, const std::vector<bool>& bus
     for (int ri = 0; ri < (int)s.radios.size(); ri++) {
         const PairEval e = bestForRadio(s, n, ri);
         if (!haveFallback || better(e, fallback)) { fallback = e; haveFallback = true; }
-        if (isBusy(busy, ri) || !s.radios[(size_t)ri].present) continue;
+        if (isBusy(busy, ri) || !s.radios[(size_t)ri].present || !s.radios[(size_t)ri].autoPick) continue;
         if (!haveBest || better(e, best)) { best = e; haveBest = true; }
     }
     if (haveBest) return toVerdict(best);
@@ -217,7 +217,7 @@ std::vector<int> assignRadios(const Station& s, const std::vector<ModeNeed>& wan
     std::vector<std::vector<double>> val((size_t)M, std::vector<double>((size_t)R, -1));
     for (int m = 0; m < M; m++)
         for (int r = 0; r < R; r++) {
-            if (isBusy(busy, r) || !s.radios[(size_t)r].present) continue;
+            if (isBusy(busy, r) || !s.radios[(size_t)r].present || !s.radios[(size_t)r].autoPick) continue;
             const PairEval e = bestForRadio(s, wanted[(size_t)m], r);
             if (e.level == Level::Cannot) continue;
             const double priority = (double)(M - m) * 1e3;   // beats any score difference
