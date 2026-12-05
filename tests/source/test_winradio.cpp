@@ -95,7 +95,7 @@ static void helpers() {
         for (size_t i = 100; i < y1.size(); i++) { s += std::complex<double>(y1[i]) * std::conj(std::complex<double>(y1[i - 1])); m += std::abs(y1[i]); }
         m /= (double)(y1.size() - 100);
         CHECK(approx(std::arg(s), 2 * kPi * 1000 / fs, 0.03));
-        CHECK(m > 0.35 && m < 0.55);
+        CHECK(m > 0.2 && m < 0.3);   // half the input amplitude: the mix keeps one of the two sidebands
     }
 }
 
@@ -205,11 +205,11 @@ static void withFakes(char** argv) {
             CHECK(rx->start(t, ring, err));
             CHECK(rx->sampleRate() == 48000);
             CHECK(N("power") == 1 && N("freq") == 7100000 && N("ifgain") == 50 && N("agc") == 3 && N("atten") == 1 && N("rfamp") == 0);
-            checkStream(ring, 2 * kPi * 1000 / 48000, 0.35, 0.55, 0.03);   // a tone 1 kHz above the second IF arrives at +1 kHz
+            checkStream(ring, 2 * kPi * 1000 / 48000, 0.2, 0.3, 0.03);   // a tone 1 kHz above the second IF arrives at +1 kHz
             t.centerHz = 7.2e6; t.gainDb = 20; t.radio = {{"agc", "off"}, {"preamp", "on"}};
             CHECK(rx->retune(t, err));
             CHECK(N("freq") == 7200000 && N("ifgain") == 20 && N("agc") == 0 && N("atten") == 0 && N("rfamp") == 1);
-            checkStream(ring, 2 * kPi * 1000 / 48000, 0.35, 0.55, 0.03);
+            checkStream(ring, 2 * kPi * 1000 / 48000, 0.2, 0.3, 0.03);
             rx->stop();
             CHECK(N("power") == 0 && N("stop") >= 1 && N("start") >= 1);
             S("fail_open", 1);
