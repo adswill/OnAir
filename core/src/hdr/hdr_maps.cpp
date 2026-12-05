@@ -4,6 +4,13 @@
 #include <cstring>
 #include <sstream>
 
+#include "dect2/common/png.h"
+#define STBI_ONLY_JPEG
+#define STBI_ONLY_GIF
+#define STBI_NO_STDIO
+#define STBI_NO_LINEAR
+#define STBI_NO_HDR
+#include "../../../third_party/stb/stb_image.h"   // declarations only: the implementation is compiled once, in core/src/ssdv/ssdv_proto.cpp
 namespace dect2 {
 namespace hdr {
 
@@ -86,6 +93,25 @@ void radarComposite(const uint8_t* rgba, int w, int h, MapImage& out) {
         for (int c = 0; c < 3; c++) o[c] = (uint8_t)(p[c] + (40u * (255u - p[3])) / 255u);   // colour is premultiplied by alpha: over a dark grey
         o[3] = 255;
     }
+}
+
+bool decodePicture(const uint8_t* data, size_t size, int& w, int& h, std::vector<uint8_t>& rgba) {
+    w = h = 0; rgba.clear();
+    if (!data || size < 4) return false;
+    if (size > 8 && data[0] == 0x89 && data[1] == 'P' && data[2] == 'N' && data[3] == 'G') return decodePng(data, size, w, h, rgba) && w > 0 && h > 0;
+    const bool jpeg = data[0] == 0xFF && data[1] == 0xD8, gif = size > 6 && memcmp(data, "GIF8", 4) == 0;
+    if (!jpeg && !gif) return false;
+    int n = 0;
+    unsigned char* px = stbi_load_from_memory(data, (int)size, &w, &h, &n, 4);
+    if (!px) { w = h = 0; return false; }
+    rgba.assign(px, px + (size_t)w * h * 4);
+    stbi_image_free(px);
+    for (size_t i = 0; i + 3 < rgba.size(); i += 4) {   // premultiply (GIF transparency is on or off)
+        const unsigned a = rgba[i + 3];
+        if (a == 255) continue;
+        rgba[i] = (uint8_t)(rgba[i] * a / 255); rgba[i + 1] = (uint8_t)(rgba[i + 1] * a / 255); rgba[i + 2] = (uint8_t)(rgba[i + 2] * a / 255);
+    }
+    return w > 0 && h > 0;
 }
 
 }  // namespace hdr

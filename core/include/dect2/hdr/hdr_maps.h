@@ -38,5 +38,9 @@ struct RadarInfo { bool valid = false; std::string id; double corners[4] = {}; }
 // The radar overlay on a neutral background, sized as the overlay. Pixels with alpha 0 show the background.
 void radarComposite(const uint8_t* rgba, int w, int h, MapImage& out);
 
+// A LOT picture of any of the formats HD Radio sends: PNG (own decoder), JPEG and GIF (stb_image). The format comes from the first bytes, not from a file
+// name or MIME. rgba gets w*h pixels (R, G, B, A, colour premultiplied by alpha like decodePng); GIF shows its first frame. False for anything else.
+bool decodePicture(const uint8_t* data, size_t size, int& w, int& h, std::vector<uint8_t>& rgba);
+
 }  // namespace hdr
 }  // namespace dect2
