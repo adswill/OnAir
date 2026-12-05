@@ -139,6 +139,23 @@ struct NbiotReceiver::Impl {
             std::vector<nbiot::CellResult> r = nbiot::searchDecode(x.data(), x.size(), fs, c.off, o);
             for (auto& cr : r) found.push_back({c, std::move(cr)});
         }
+        if (ntn && found.size() > 1) {
+            // a strong NTN cell leaks into the 240 kHz window of the next raster point and can show a false NSSS there: keep the stronger of two
+            // sync-only/decoded results closer than a cell width (180 kHz); a decoded MIB always wins
+            auto actualOf = [&](const std::pair<Cand, nbiot::CellResult>& f) { return center + f.first.off + f.second.found.cfoHz; };
+            std::vector<std::pair<Cand, nbiot::CellResult>> kept;
+            for (size_t i = 0; i < found.size(); i++) {
+                bool lose = false;
+                for (size_t j = 0; j < found.size() && !lose; j++) {
+                    if (i == j || std::fabs(actualOf(found[i]) - actualOf(found[j])) >= 180e3) continue;
+                    const bool mi = found[i].second.mib.ok, mj = found[j].second.mib.ok;
+                    if (mi != mj) lose = mj;
+                    else lose = found[j].second.found.npssScore > found[i].second.found.npssScore || (found[j].second.found.npssScore == found[i].second.found.npssScore && j < i);
+                }
+                if (!lose) kept.push_back(std::move(found[i]));
+            }
+            found = std::move(kept);
+        }
         std::lock_guard<std::mutex> lk(mu);
         if (gen.load() != g) return;
         if (clearReq.exchange(false)) { tel.cells.clear(); tel.events.clear(); tel.blocksOk = tel.blocksBad = 0; }
