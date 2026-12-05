@@ -24,6 +24,9 @@ std::unique_ptr<IqSource> makePerseus(const DeviceInfo& d);
 // ---- g33ddc
 void listG33ddc(std::vector<DeviceInfo>& out);
 std::unique_ptr<IqSource> makeG33ddc(const DeviceInfo& d);
+// ---- winradio (G39DDCe, G69DDCe, G305e)
+void listWinradio(std::vector<DeviceInfo>& out);
+std::unique_ptr<IqSource> makeWinradio(const DeviceInfo& d);
 // ---- rx888
 void listRx888(std::vector<DeviceInfo>& out);
 std::unique_ptr<IqSource> makeRx888(const DeviceInfo& d);
@@ -67,6 +70,7 @@ std::vector<DeviceInfo> listNativeDevices(std::string& err) {
         native::listFobos(out);      // ---- fobos
         native::listPerseus(out);    // ---- perseus
         native::listG33ddc(out);     // ---- g33ddc
+        native::listWinradio(out);   // ---- winradio
         native::listRx888(out);      // ---- rx888
         native::listIcom(out);       // ---- icom
         native::listSpectran(out);   // ---- spectran
@@ -141,6 +145,7 @@ std::unique_ptr<IqSource> makeNativeSource(const DeviceInfo& d) {
     if (d.board == "fobos") return native::makeFobos(d);         // ---- fobos
     if (d.board == "perseus") return native::makePerseus(d);     // ---- perseus
     if (d.board == "g33ddc") return native::makeG33ddc(d);       // ---- g33ddc
+    if (d.board == "g39ddc" || d.board == "g69ddc" || d.board == "g305") return native::makeWinradio(d);   // ---- winradio
     if (d.board == "rx888") return native::makeRx888(d);         // ---- rx888
     if (d.board == "icr8600") return native::makeIcom(d);        // ---- icom
     if (d.board == "spectran") return native::makeSpectran(d);   // ---- spectran
