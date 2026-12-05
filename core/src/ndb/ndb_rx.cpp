@@ -380,7 +380,7 @@ struct NdbReceiver::Impl {
     void choosePath() {
         const int force = forcedPath();
         if (force >= 0) { path = force; return; }
-        float best = 0, cur = 0;
+        float best = 0, cur = 0, c2 = 0;
         int bi = -1;
         for (int i = 0; i < 3; i++) {
             const auto& h = depthHist[i];
@@ -390,9 +390,12 @@ struct NdbReceiver::Impl {
             const float p10 = s[s.size() / 10], p90 = s[s.size() * 95 / 100];
             const float contrast = p90 - p10;
             if (i == path) cur = contrast;
+            if (i == 2) c2 = contrast;
             if (contrast > best) { best = contrast; bi = i; }
         }
         if (bi < 0 || best < 0.06f) return;
+        // a keyed carrier with no tone shows a strong carrier contrast; an AM tone beacon's carrier shows only about 0.1 against its tone's 0.4-0.5 (ratio 0.25); a keyed carrier at 22 dB measures 0.64-0.77
+        if (bi != 2 && c2 > 0.4f && c2 >= 0.55f * best) { path = 2; return; }
         // 4.0: the synchronous tone depths of a keyed-carrier station flicker; leaving the keyed carrier for a tone needs a clear margin
         // an AM tone also lifts the carrier envelope by about a sixth of its depth, so the keyed-carrier path shows contrast on a tone beacon as well:
         // a tone path that clearly shows its own keying (0.25 of the carrier and more) takes over from it with a smaller margin
