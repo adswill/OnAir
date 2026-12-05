@@ -322,6 +322,7 @@ public:
         if (cut != std::string::npos) port_ = atoi(args.c_str() + cut + 1);
     }
     ~SdrplaySource() override { stop(); }
+    uint64_t adcOverloadSamples() const override { return overSamples_.load(std::memory_order_relaxed); }
 
 protected:
     bool openDevice(const TuneSettings& s, std::string& err) override {
@@ -386,6 +387,7 @@ protected:
         ch_ = chan;
         conv_.assign(8192, cf32(0, 0));   // the stream callback converts into this; no allocation there
         overloads_ = 0;
+        overloaded_ = false;
         removed_ = false;
         return configure(s, err, false);
     }
@@ -642,6 +644,9 @@ private:
         auto* self = static_cast<SdrplaySource*>(ctx);
         if (!self || !self->run_ || !xi || !xq || self->conv_.empty()) return;
         const float k = 1.0f / 32768.0f;
+        // samples taken while the API says the converter is overloaded: after the radio's own filter and decimation a strong signal outside
+        // the stream clips the ADC and leaves no sample near full scale, so only this report lets the gain meter / Auto Gain see it
+        if (self->overloaded_.load(std::memory_order_relaxed)) self->overSamples_.fetch_add(numSamples, std::memory_order_relaxed);
         while (numSamples) {
             const unsigned int m = std::min<unsigned int>(numSamples, (unsigned int)self->conv_.size());
             cf32* o = self->conv_.data();
@@ -656,6 +661,7 @@ private:
         auto* self = static_cast<SdrplaySource*>(ctx);
         if (!self) return;
         if (id == sp::PowerOverloadChange) {
+            if (p) self->overloaded_.store(p->powerOverloadParams.powerOverloadChangeType == sp::Overload_Detected, std::memory_order_relaxed);
             if (p && p->powerOverloadParams.powerOverloadChangeType == sp::Overload_Detected) {
                 const unsigned n = ++self->overloads_;
                 if (n <= 5 || n % 100 == 0) {
@@ -683,6 +689,8 @@ private:
     std::atomic<int> initState_{0};   // 0 waiting for Init(), 1 streaming, -1 refused
     std::string initErr_;
     std::atomic<unsigned> overloads_{0};
+    std::atomic<bool> overloaded_{false};        // the API reported an overload that it has not yet reported as corrected
+    std::atomic<uint64_t> overSamples_{0};       // samples delivered while overloaded_ (IqSource::adcOverloadSamples)
     std::atomic<bool> removed_{false};
     std::atomic<bool> uninitStuck_{false};
 };

@@ -475,6 +475,11 @@ EXPORT sp::ErrT sdrplay_api_Init(void* dev, sp::CallbackFnsT* cb, void* ctx) {
                 fns.EventCbFn(sp::DeviceRemoved, selectedTuner, &ev, ctx);
                 break;
             }
+            if (fake_state("sdrplay.overloadEnd") == 1) {   // the API reports that the overload is over
+                rec("sdrplay.overloadEnd", 0);
+                ev.powerOverloadParams.powerOverloadChangeType = sp::Overload_Corrected;
+                fns.EventCbFn(sp::PowerOverloadChange, selectedTuner, &ev, ctx);
+            }
             const auto stream = selectedTuner == sp::Tuner_B ? fns.StreamBCbFn : fns.StreamACbFn;
             for (int k = 0; k < 8 && run; k++) { p.numSamples = 2016; stream(xi.data(), xq.data(), &p, 2016, reset, ctx); reset = 0; p.firstSampleNum += 2016; }
             pace();
