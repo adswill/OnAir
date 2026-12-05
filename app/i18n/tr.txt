@@ -7452,8 +7452,6 @@ repeats	tekrarlar
 memory ARQ saves	bellek ARQ kurtarmaları
 changeovers	yön değiştirmeler
 connect packets	bağlantı paketleri
-Physical layer only	Yalnızca fiziksel katman
-The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	PACTOR-II, -III ve -IV kanal kodlaması tescillidir (SCS) ve yayımlanmamıştır. Bu mod taşıyıcıları, sembol saatini ve tekrarlayan çerçeve yapısını bulur ve sembolleri gösterir; metin üretmez.
 The signal on the channel looks like	Kanaldaki sinyal şuna benziyor
 occupies about	yaklaşık yer kaplar
 clock line	saat hattı

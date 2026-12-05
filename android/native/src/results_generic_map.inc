@@ -2308,7 +2308,7 @@ case 481: {
     cardIf(o, "Blocks Bad", t.blocksBad);
     cardIf(o, "Scans", t.scans);
     cardIf(o, "Last Scan Ms", t.lastScanMs);
-    { Table tb({"Mcc", "Mnc", "Mnc Digits", "Cell Identity", "Core Network", "Bch Blocks", "Psc", "Group"}); int n = 0; for (auto it = t.cells.rbegin(); it != t.cells.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.mcc), cell(e.mnc), cell(e.mncDigits), cell(e.cellIdentity), cell(e.coreNetwork), cell(e.bchBlocks), cell(e.psc), cell(e.group)}); } if (n) addTable(o, "Cells", tb); }
+    { Table tb({"Mcc", "Mnc", "Mnc Digits", "Cell Identity", "Core Network", "Details", "Neighbours", "Bch Blocks"}); int n = 0; for (auto it = t.cells.rbegin(); it != t.cells.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.mcc), cell(e.mnc), cell(e.mncDigits), cell(e.cellIdentity), cell(e.coreNetwork), cell(e.details), cell(e.neighbours), cell(e.bchBlocks)}); } if (n) addTable(o, "Cells", tb); }
     break;
 }
 case 551: {

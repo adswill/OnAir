@@ -7156,8 +7156,6 @@ repeats	herhalingen
 memory ARQ saves	geheugen-ARQ-besparingen
 changeovers	omschakelingen
 connect packets	verbindingspakketten
-Physical layer only	Alleen fysieke laag
-The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	De kanaalcodering van PACTOR-II, -III en -IV is eigendom (SCS) en niet gepubliceerd. Deze modus vindt de draaggolven, de symboolklok en de herhalende frame-structuur en toont de symbolen; hij levert geen tekst.
 The signal on the channel looks like	Het signaal op het kanaal lijkt op
 occupies about	beslaat ongeveer
 clock line	kloklijn

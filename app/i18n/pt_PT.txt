@@ -7091,8 +7091,6 @@ repeats	repetições
 memory ARQ saves	poupanças de ARQ de memória
 changeovers	inversões de sentido
 connect packets	pacotes de ligação
-Physical layer only	Apenas camada física
-The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	A codificação de canal do PACTOR-II, -III e -IV é proprietária (SCS) e não é publicada. Este modo encontra as portadoras, o relógio de símbolos e a estrutura de tramas repetida e mostra os símbolos; não produz texto.
 The signal on the channel looks like	O sinal no canal parece-se com
 occupies about	ocupa cerca de
 clock line	linha de relógio

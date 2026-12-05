@@ -7810,7 +7810,6 @@ Phase track	相位跟踪
 Philippines	菲律宾
 Photo	照片
 Photos and slides: specks removed, gentle edge-preserving denoise, auto levels, sharpening	照片和幻灯片：去除斑点、轻微保边降噪、自动电平、锐化
-Physical layer only	仅物理层
 Physical layer only, needs a recording	仅物理层，需要录音
 Pick a channel in the list on the right, or add a playlist or a stream address above.	在右侧列表中选一个频道，或在上方添加播放列表或串流地址。
 Pick a channel. With a wide radio every channel of the span is followed at once and this chooses the one you hear.	选一个信道。电台够宽时频段内每个信道会被同时跟踪，此项选择你收听的那一个。
@@ -9079,7 +9078,6 @@ The camera starts only when you press TRANSMIT.	摄像头只在你按「发射�
 The cameras and capture cards found when this window opened. Press Refresh after plugging one in.	此窗口打开时找到的摄像头和采集卡。插入后按「刷新」。
 The carrier offset includes your radio's own error: compare signatures from the same radio.	载波偏移包含你电台自身的误差：请用同一台电台比较签名。
 The centre frequency and the rate of the recording. The spectrum stays on the centre; the tune box moves across the recorded band.	录音的中心频率和速率。频谱停留在中心；调谐框在录音频段内移动。
-The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text.	PACTOR-II、-III 和 -IV 的信道编码是 SCS 的专有技术，未公开。此模式找出载波、符号时钟和重复的帧结构并显示符号；不产生文本。
 The channel name a receiver shows in its list (from the SDT).	接收机列表中显示的频道名（来自 SDT）。
 The channel plan of the service for your region. Automatic takes it from the country or position set in the setup; the channel numbers and frequencies differ between regions.	该业务在你所在地区的信道规划。自动从设置中填写的国家或位置获取；各地区的频道编号和频率不同。
 The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	芯片设为 2 字节地址、无 CRC，由 OnAir 在原始字节中搜索帧。看到的比 SDR 模式少得多：只有芯片匹配器放行的帧。
