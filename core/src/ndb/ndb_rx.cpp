@@ -95,6 +95,11 @@ struct NdbReceiver::Impl {
     bool carrierOk() const { return !weak || carrPwr > kCarrierRatio * 0.0033 * pwr; }   // the carrier line must stand out of the noise in the 3 Hz estimate
     static constexpr double kCarrierRatio = 5.0;
     static constexpr float kMinKeySnrDb = 5.0f;
+    // the carrier estimate, the AGC and the 20 s depth history settle in the first seconds after a tune or a reset: their ripple reads as keying
+    // (junk marks that pull the dot length down), so nothing is keyed until they have
+    static constexpr double kIdentWordDots = 6.5;  // a gap this long (1.3 s at 11 WPM, 2 s at 7) separates two idents; shorter gaps lie inside one ident
+    static constexpr double kWarmupSec = 3.0;
+    static constexpr double kYoungSec = 8.0;   // until then the history is short and its ripple is still 0.08 of the carrier: keying must be deeper than that
     Smooth cSlow;
     cd cLp{0, 0}, cPrev{0, 0};
     double cfo = 0;
@@ -117,7 +122,10 @@ struct NdbReceiver::Impl {
     std::deque<std::string> hist;
     uint64_t okCount = 0, badCount = 0;
 
-    std::vector<float> depthHist[3];       // recent depth of each path, 50 Hz
+    // recent depth of each path, 50 Hz, 20 s: beacons key their ident for a second or two and then stay silent for 5 to 10 s, so the path choice
+    // and the key-down level must remember the last ident; a 2 s window forgets it in the silence and the next ident then starts against a floor
+    static constexpr size_t kDepthMax = 1000;
+    std::vector<float> depthHist[3];
     // 4.0 ident folding: depth of each path at 50 Hz for up to 3 minutes, evaluated every 5 s
     std::atomic<bool> foldOn{true};
     static constexpr size_t kFoldMax = 9000;
@@ -153,7 +161,7 @@ struct NdbReceiver::Impl {
         armFilters();
         pwr = 0; cfo = 0; cLp = 0; cPrev = 0;
         path = -1; key = false; downMs = upMs = 0; swallow = false; longDash = false; longDashHold = 0; sub = 0;
-        timing.reset(); keyer.reset();
+        timing.reset(); timing.seedExtremes = true; timing.minWordDots = kIdentWordDots; keyer.reset();
         text.clear(); partial.clear(); lastWord.clear(); streak = 0;
         depth = 0; snr = 0; tNow = 0; nextReport = 0.25;
         aud.clear();
@@ -245,6 +253,8 @@ struct NdbReceiver::Impl {
         if (bestRun == 0 || bestRun >= len) return "";
         cw::Timing tm;
         tm.reset();
+        tm.seedExtremes = true;
+        tm.minWordDots = kIdentWordDots;
         for (int rep = 0; rep < 3; rep++) {
             int j = 0;
             while (j < len) {
@@ -315,7 +325,8 @@ struct NdbReceiver::Impl {
         if (!lettersOnly(w)) { lastWord.clear(); streak = 0; return; }
         if (w == lastWord) {
             streak++;
-            const int needN = w.size() == 1 ? (weak ? 5 : 3) : (weak && w.size() == 2) ? 3 : 2;
+            const bool noiseLetter = w == "E" || w == "T";   // what noise keys out; any other single letter repeated three times is a beacon
+            const int needN = w.size() == 1 ? (weak && noiseLetter ? 5 : 3) : (weak && w.size() == 2 && snr < 12.0f) ? 3 : 2;   // a clear key (12 dB and more) does not read noise, two copies are enough
             if (streak >= needN) confirm(w);
         } else {
             lastWord = w;
@@ -337,9 +348,14 @@ struct NdbReceiver::Impl {
         }
         partial = word;
         if (partial.size() > 8) partial.clear();
-        // no word space yet (the gap has not closed): a doubled ident "NDBNDB" still counts
+        // no word space yet (the gap has not closed): a doubled ident "NDBNDB" still counts. Only the letters since the last word space are looked at:
+        // across a word space the letters belong to different idents (QQ sent twice is not Q)
         std::string letters;
-        for (char c : text) if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) letters.push_back(c);
+        for (size_t i = text.size(); i-- > 0;) {
+            const char c = text[i];
+            if (c == ' ') break;
+            if ((c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) letters.insert(letters.begin(), c);
+        }
         if (letters.size() > 24) letters.erase(0, letters.size() - 24);
         for (int n = 2; n <= 4; n++) {
             if ((int)letters.size() < 2 * n) continue;
@@ -369,16 +385,19 @@ struct NdbReceiver::Impl {
         for (int i = 0; i < 3; i++) {
             const auto& h = depthHist[i];
             if (h.size() < 20) continue;
-            std::vector<float> s(h.begin(), h.end());   // 2 s: a 0.4 s window inside a dash shows no contrast
+            std::vector<float> s(h.begin(), h.end());   // 20 s: a 0.4 s window inside a dash shows no contrast, and a 2 s one forgets the ident in the silence
             std::sort(s.begin(), s.end());
-            const float p10 = s[s.size() / 10], p90 = s[s.size() * 9 / 10];
+            const float p10 = s[s.size() / 10], p90 = s[s.size() * 95 / 100];
             const float contrast = p90 - p10;
             if (i == path) cur = contrast;
             if (contrast > best) { best = contrast; bi = i; }
         }
         if (bi < 0 || best < 0.06f) return;
         // 4.0: the synchronous tone depths of a keyed-carrier station flicker; leaving the keyed carrier for a tone needs a clear margin
-        if (path < 0 || best > cur * (weak && path == 2 && bi != 2 ? 2.5f : 1.3f)) path = bi;
+        // an AM tone also lifts the carrier envelope by about a sixth of its depth, so the keyed-carrier path shows contrast on a tone beacon as well:
+        // a tone path that clearly shows its own keying (0.25 of the carrier and more) takes over from it with a smaller margin
+        const float leaveCarrier = best >= 0.25f ? 1.2f : 2.5f;
+        if (path < 0 || best > cur * (weak && path == 2 && bi != 2 ? leaveCarrier : 1.3f)) path = bi;
     }
 
     void atMilli(bool raw) {
@@ -463,10 +482,12 @@ struct NdbReceiver::Impl {
 
         if (++histTick >= 160) {               // 50 Hz
             histTick = 0;
-            for (int i = 0; i < 3; i++) {
-                depthHist[i].push_back((float)depths[i]);
-                if (depthHist[i].size() > 100) depthHist[i].erase(depthHist[i].begin());
-            }
+            // the settling transient is not kept: in a 20 s history it would outweigh the real keying for as long as it stays in
+            if (tNow >= kWarmupSec)
+                for (int i = 0; i < 3; i++) {
+                    depthHist[i].push_back((float)depths[i]);
+                    if (depthHist[i].size() > kDepthMax) depthHist[i].erase(depthHist[i].begin());
+                }
             choosePath();
             if (weak && foldOn) {
                 for (int i = 0; i < 3; i++) {
@@ -481,13 +502,13 @@ struct NdbReceiver::Impl {
         double metric = use >= 0 && use < 3 ? depths[use] : 0;
         bool present = false;
         float p10 = 0, p90 = 0;
-        if (use >= 0 && depthHist[use].size() >= 20) {
+        if (use >= 0 && depthHist[use].size() >= 20 && tNow >= kWarmupSec) {
             // the whole 2 s history: a window of 0.4 s holds only key-down inside a dash (about 0.5 s at 7 WPM), p10 meets p90 and the
             // dash is cut short, so it reads as a dot
             std::vector<float> s(depthHist[use].begin(), depthHist[use].end());
             std::sort(s.begin(), s.end());
-            p10 = s[s.size() / 10]; p90 = s[s.size() * 9 / 10];
-            present = p90 > 0.05f && p90 > 1.8f * std::max(p10, 1e-4f) && carrierOk();
+            p10 = s[s.size() / 10]; p90 = s[s.size() * 95 / 100];
+            present = p90 > (tNow < kYoungSec ? 0.12f : 0.05f) && p90 > 1.8f * std::max(p10, 1e-4f) && carrierOk();
             const float thr = 0.5f * (p10 + p90);
             if (!present) key = false;
             else if (key) key = metric > thr * 0.85;

@@ -45,6 +45,12 @@ public:
     double wordThresholdMs() const;      // a key-up at least this long is a word space
     uint64_t chars() const { return chars_; }
     uint64_t unknown() const { return unknown_; }
+    // the 2-means starts from the shortest and the longest mark instead of the 25 % and 90 % points: a one-letter ident such as G (dash dash dot) has
+    // a dash at the 25 % point, which merges the dots into the dashes. Off for CW, whose texts have both kinds of mark in the usual ratio.
+    bool seedExtremes = false;
+    // > 0: a key-up is a word space only from this many dots on, whatever the character gap looks like. A beacon ident such as QQ is sent with
+    // loose letter spacing (six dots), which the adaptive threshold takes for a word space; between idents the gap is many seconds. 0 for CW.
+    double minWordDots = 0;
 private:
     struct Ev { bool on; double ms; };
     void push(bool on, double ms);

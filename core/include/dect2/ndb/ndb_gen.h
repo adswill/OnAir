@@ -25,6 +25,8 @@ struct NdbGenConfig {
     double toneHz = 400;          // 0: keyed carrier, no modulating tone
     double mod = 0.8;              // AM depth of the tone (kept below 1 so the envelope does not fold)
     double wpm = 7;
+    double gapSec = 0;             // silence after each ident, on top of the 4 dots (real beacons: 5 to 10 s; 0 repeats the ident back to back)
+    double letterGapDots = 3;      // the gap between the letters of one ident, in dots (3 is Morse; some beacons send 6)
     std::string ident = "NDB";
     float amp = 0.25f;
     uint32_t seed = 1;
