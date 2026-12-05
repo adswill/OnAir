@@ -192,7 +192,7 @@ public:
                         if (!u.product.empty()) known_[key] = u;
                     }
                 }
-                if (u.nameError == 0 && !rx888ProductIsMk2(u.product)) continue;
+                if (u.nameError == 0 && !rx888ProductIsSupported(u.product)) continue;
             }
             out.push_back(u);
         }
@@ -367,9 +367,10 @@ double rx888HfIfGainDb(int index) {
     return index > kGainSweetPoint ? 20.0 * std::log10(0.409 * (index - kGainSweetPoint + 3)) : 20.0 * std::log10(0.059 * (index + 1));
 }
 
-Rx888Gains rx888Gains(double slider, double hfAtt) {
+Rx888Gains rx888Gains(double slider, double hfAtt, Rx888Model model) {
     Rx888Gains g;
     const double sliderIn = slider;
+    g.attStep = rx888ClassicAttStep(atten::rx888AttDb(sliderIn, hfAtt));   // (classic only)
     slider = std::clamp(atten::rx888IfSliderDb(slider), 0.0, kRx888GainMaxDb);
     g.dat31 = (int)std::clamp(std::lround(atten::rx888AttDb(sliderIn, hfAtt) * 2), 0L, 63L);   // below 0 dB the slider adds the attenuator
     // HF: the attenuator is a setting of its own; the slider is the AD8340 IF gain, from its lowest step upwards
@@ -386,6 +387,7 @@ Rx888Gains rx888Gains(double slider, double hfAtt) {
     g.vga = nearest(kVhfIfDb, 16, kVhfIfDb[0] + std::max(0.0, slider - kVhfRfDb[28]));
     g.vhfRfDb = kVhfRfDb[g.lna];
     g.vhfIfDb = kVhfIfDb[g.vga];
+    if (model == Rx888Model::Classic) { g.dat31 = 0; g.ad8340 = 0; g.ifIndex = 0; g.hfIfDb = 0; }   // not on the classic board
     return g;
 }
 
@@ -395,7 +397,7 @@ namespace {
 
 constexpr double kHfMinHz = 10e3, kVhfMaxHz = 1.75e9;
 constexpr double kAdcLowHz = 64e6, kAdcHighHz = 128e6;
-constexpr double kIfHz = 4.57e6, kR828dRefHz = 16e6;   // the IF carrier of the R828D path and its reference clock (R828D_IF_CARRIER, R828D_FREQ)
+constexpr double kIfHz = 4.57e6;   // the IF carrier of the R82xx path (R828D_IF_CARRIER); the reference clock depends on the model (rx888R82xxRefHz)
 constexpr double kVhfIfBwHz = 8e6;   // about what the R828D's IF filter passes at most: the VHF input gives no more than this whatever the rate
 constexpr int kMaxDecim = 4096;
 constexpr size_t kTransferBytes = 131072;   // a multiple of 16 bursts of 1 KiB, as SDDC (transferSize)
@@ -411,8 +413,8 @@ std::string mText(double v) {   // a rate in millions without the unit
     return b;
 }
 
-std::vector<RadioSetting> rx888Settings() {
-    return {
+std::vector<RadioSetting> rx888Settings(bool classic) {
+    std::vector<RadioSetting> v = {
         ppmSetting(0.1),
         choiceSetting("input", "Input",
                       "Auto: the HF input below half the ADC clock (32 MHz at 64 Msps), the VHF input (the R828D tuner, up to 1.75 GHz) above it.\n"
@@ -433,6 +435,15 @@ std::vector<RadioSetting> rx888Settings() {
         boolSetting("dither", "Dither", "The converter's dither noise: less distortion from weak signals, a little more noise.", false),
         boolSetting("rand", "Randomizer", "The converter's output randomiser: keeps its own clock out of the spectrum. OnAir undoes it.", false),
         boolSetting("pga", "PGA", "The converter's programmable gain stage (full-scale range).", false)};
+    if (classic) {   // the first-edition RX888: a 3-step attenuator (0 / 10 / 20 dB), no PGA control
+        for (auto& st : v) if (st.key == "hfatt") st = choiceSetting("hfatt", "HF attenuator",
+                      "The attenuator in front of the HF input: 0, 10 or 20 dB (the first-edition RX888 has these three steps). The gain slider\n"
+                      "below 0 dB adds attenuation up to 20 dB; on VHF it acts on the R828D. Raise it when the converter overloads on strong\n"
+                      "shortwave stations.",
+                      {"0", "10", "20"}, {"0 dB", "10 dB", "20 dB"}, "0");
+        v.erase(std::remove_if(v.begin(), v.end(), [](const RadioSetting& st) { return st.key == "pga"; }), v.end());
+    }
+    return v;
 }
 
 } // namespace
@@ -523,7 +534,7 @@ protected:
         std::lock_guard<std::mutex> lk(api_);
         if (link_) return false;
         Rx888UsbDevice dev;
-        if (!resolve(dev)) { err = "RX888 MkII" + (serial_.empty() ? std::string() : " " + serial_) + " not found (unplugged?)"; return false; }
+        if (!resolve(dev)) { err = "RX888" + (serial_.empty() ? std::string() : " " + serial_) + " not found (unplugged?)"; return false; }
         if (dev.bootloader() && !uploadFirmware(dev, err)) return false;
         int code = 0;
         link_ = rx888Usb().open(dev, code);
@@ -541,15 +552,15 @@ protected:
         uint8_t info[4] = {0};
         const int r = link_->control(true, kTestFx3, 0, 0, info, sizeof info);
         if (r != (int)sizeof info && r != LIBUSB_ERROR_PIPE) { err = "RX888 MkII: the radio did not answer (" + std::string(usbErrorName(r)) + ")"; link_.reset(); return false; }
-        if (info[0] != kModelRx888Mk2) {
-            err = "RX888: the radio reports SDDC model " + std::to_string(info[0]) + " (not an RX888 MkII, which is 4): OnAir drives the RX888 MkII only";
+        if (!rx888ModelFromInfo(info[0], model_)) {
+            err = "RX888: the radio reports SDDC model " + std::to_string(info[0]) + " (not an RX888 MkII, which is 4, or an RX888, which is 3): OnAir drives those two only";
             link_.reset();
             openFailure_ = OpenFailure::Final;
             return false;
         }
         fwMajor_ = info[1];
         fwMinor_ = info[2];
-        fprintf(stderr, "RX888 MkII: opened %s, SDDC firmware %d.%d\n", dev.serial.c_str(), fwMajor_, fwMinor_);
+        fprintf(stderr, "%s: opened %s, SDDC firmware %d.%d\n", rx888ModelName(model_), dev.serial.c_str(), fwMajor_, fwMinor_);
         fflush(stderr);
         gpios_ = 0; vhf_ = -1; adc_ = 0; dat31_ = ad8340_ = lna_ = vga_ = -1; tuneHz_ = 0;
         streamed_ = false;
@@ -841,32 +852,28 @@ private:
         return true;
     }
     uint32_t gpioWord(const TuneSettings& s, bool vhf) const {
-        uint32_t w = 0;
-        if (radioFlag(s, "dither")) w |= kGpioDither;
-        if (radioFlag(s, "rand")) w |= kGpioRand;
-        if (radioFlag(s, "pga")) w |= kGpioPgaEn;
-        if (s.biasTee) w |= vhf ? kGpioBiasVhf : kGpioBiasHf;
-        if (vhf) w |= kGpioVhfEn;
-        return w;
+        const int step = model_ == Rx888Model::Classic ? rx888Gains(s.gainDb, radioNumber(s, "hfatt", 0), model_).attStep : 0;
+        return rx888GpioWord(model_, vhf, radioFlag(s, "dither"), radioFlag(s, "rand"), radioFlag(s, "pga"), s.biasTee, step);
     }
 
     // (under api_) the HF <-> VHF switch, in the order of the SDDC driver (RX888R2Radio::SetRFMode)
     bool switchInput(const TuneSettings& s, bool vhf, std::string& err) {
         if (vhf) {
             // the HF path is shut (maximum attenuation, lowest gain), the VHF antenna switched in, the tuner started
-            if (!setArg(kArgDat31, 63)) { err = usbStepErr("the VHF input could not be switched on: HF attenuator"); return false; }
-            if (!setArg(kArgAd8340, 1)) { err = usbStepErr("the VHF input could not be switched on: HF IF gain"); return false; }
+            const bool mk2 = model_ == Rx888Model::Mk2;   // (the classic has neither the DAT-31 nor the AD8340: the antenna switch is the GPIO word)
+            if (mk2 && !setArg(kArgDat31, 63)) { err = usbStepErr("the VHF input could not be switched on: HF attenuator"); return false; }
+            if (mk2 && !setArg(kArgAd8340, 1)) { err = usbStepErr("the VHF input could not be switched on: HF IF gain"); return false; }
             if (!setGpios(gpioWord(s, true))) { err = usbStepErr("the VHF input could not be switched on: antenna switch"); return false; }
-            if (!setArg(kArgAd8340, 0x80 | 3)) { err = usbStepErr("the VHF input could not be switched on: HF VGA"); return false; }
-            if (!setU32(kTunerInit, (uint32_t)kR828dRefHz)) { err = usbStepErr("the VHF input could not be switched on: R828D reference clock"); return false; }
-            dat31_ = 63; ad8340_ = 0x83; lna_ = vga_ = -1; tuneHz_ = 0;
+            if (mk2 && !setArg(kArgAd8340, 0x80 | 3)) { err = usbStepErr("the VHF input could not be switched on: HF VGA"); return false; }
+            if (!setU32(kTunerInit, (uint32_t)rx888R82xxRefHz(model_))) { err = usbStepErr("the VHF input could not be switched on: R828D reference clock"); return false; }
+            dat31_ = mk2 ? 63 : -1; ad8340_ = mk2 ? 0x83 : -1; lna_ = vga_ = -1; tuneHz_ = 0;
         } else {
             if (!setTunerStandby()) { err = usbStepErr("the HF input could not be switched on: tuner standby"); return false; }
             if (!setGpios(gpioWord(s, false))) { err = usbStepErr("the HF input could not be switched on: antenna switch"); return false; }
             dat31_ = ad8340_ = -1;
         }
         vhf_ = vhf ? 1 : 0;
-        fprintf(stderr, "RX888 MkII: %s input\n", vhf ? "VHF (R828D tuner)" : "HF");
+        fprintf(stderr, "%s: %s input\n", rx888ModelName(model_), vhf ? "VHF (R828D tuner)" : "HF");
         fflush(stderr);
         return true;
     }
@@ -921,12 +928,12 @@ private:
             addNote(err, "the HF input of this RX888 MkII is specified for " + mhzText(kHfMinHz) + " to " + mhzText(adc_ / 2.0) + " (half the ADC clock), the VHF input starts there; the driver may not reach " +
                   mhzText(f) + " or the signal may be weak or absent");
         }
-        const Rx888Gains g = rx888Gains(s.gainDb, radioNumber(s, "hfatt", 0));
+        const Rx888Gains g = rx888Gains(s.gainDb, radioNumber(s, "hfatt", 0), model_);
         bool ok = true;
         if (vhf) {
             if (g.lna != lna_) { if (setArg(kArgR82xxLna, (uint16_t)g.lna)) lna_ = g.lna; else ok = false; }
             if (g.vga != vga_) { if (setArg(kArgR82xxVga, (uint16_t)g.vga)) vga_ = g.vga; else ok = false; }
-        } else {
+        } else if (model_ == Rx888Model::Mk2) {   // (the classic's HF attenuator is in the GPIO word, set above)
             if (g.dat31 != dat31_) { if (setArg(kArgDat31, (uint16_t)g.dat31)) dat31_ = g.dat31; else ok = false; }
             if (g.ad8340 != ad8340_) { if (setArg(kArgAd8340, (uint16_t)g.ad8340)) ad8340_ = g.ad8340; else ok = false; }
         }
@@ -950,6 +957,7 @@ private:
     int dat31_ = -1, ad8340_ = -1, lna_ = -1, vga_ = -1;   // what the radio is set to (-1: not yet)
     int lastUsbErr_ = 0;
     int fwMajor_ = -1, fwMinor_ = -1;
+    Rx888Model model_ = Rx888Model::Mk2;   // from TESTFX3 at open
     uint64_t tuneHz_ = 0;
     bool streamed_ = false;
     std::vector<int> set_before_;    // (uploadFirmware) the app-mode radios there were before it
@@ -973,18 +981,20 @@ void listRx888(std::vector<DeviceInfo>& out) {
         d.serial = u.serial;
         d.nativeArgs = std::to_string(u.bus) + ":" + std::to_string(u.address);
         const std::string tail = u.serial.size() > 8 ? u.serial.substr(u.serial.size() - 8) : u.serial;
-        d.name = "RX888 MkII" + (tail.empty() ? std::string() : " " + tail);
+        const bool classic = rx888ProductIsClassic(u.product);
+        d.name = std::string(u.bootloader() ? "RX888" : classic ? "RX888" : "RX888 MkII") + (tail.empty() ? std::string() : " " + tail);
         if (u.bootloader()) d.name += haveImage ? " (firmware is loaded on start, experimental)" : " (needs SDDC_FX3.img, experimental)";
         else d.name += " (experimental)";
 #ifdef _WIN32
         d.name += " — Zadig WinUSB 00F3+00F1, replug USB";
 #endif
         d.minRateHz = kRx888MinOutHz; d.maxRateHz = kRx888MaxOutHz;   // any rate in between (and custom ones above, up to the 140 MHz clock): the clock is divided by a whole number, never below what is asked
-        d.gainMinDb = atten::minDb(atten::Radio::Rx888); d.gainMaxDb = kRx888GainMaxDb;
-        d.gainNote = "Below 0 dB the HF attenuator (up to 31.5 dB) takes over; the Attenuator setting is the least it uses";
+        d.gainMinDb = classic ? -20.0 : atten::minDb(atten::Radio::Rx888); d.gainMaxDb = kRx888GainMaxDb;
+        d.gainNote = classic ? "Below 0 dB the HF attenuator (0, 10 or 20 dB) takes over; the Attenuator setting is the least it uses; the slider above 0 dB acts on the VHF tuner only"
+                             : "Below 0 dB the HF attenuator (up to 31.5 dB) takes over; the Attenuator setting is the least it uses";
         d.minFreqHz = kHfMinHz; d.maxFreqHz = kVhfMaxHz;
         d.hasBiasTee = true;
-        d.settings = rx888Settings();
+        d.settings = rx888Settings(classic);
         out.push_back(d);
     }
 }

@@ -252,7 +252,7 @@ std::vector<RadioProfile> buildProfiles() {
                  {stage("flna", "LNA", StageKind::Lna, {0, 16, 33}, 4, 8, -10, true, "0, 16 or 33 dB."),
                   stage("fvga", "VGA", StageKind::Vga, range(0, 62, 2), 15, 0, 10, false, "0-62 dB.")},
                  "14-bit ADC.");
-    overallRadio("rx888", "RX888 / RX888 MkII", 16, 0, 90, 1, 0.3, true, "HF: attenuator 0-31.5 dB + AD8370 VGA; VHF/UHF: R828D tuner gain, both as one gain.",
+    overallRadio("rx888", "RX888 / RX888 MkII", 16, 0, 90, 1, 0.3, true, "HF: attenuator (MkII 0-31.5 dB, first edition 0/10/20 dB) + VGA (MkII only); VHF/UHF: R828D tuner gain, both as one gain.",
                  {stage("ratt", "HF attenuator", StageKind::Atten, range(-31.5, 0, 0.5), 6, 0, 30, true, "Before the ADC on HF."),
                   stage("rvga", "VGA (AD8370)", StageKind::Vga, range(-11, 34, 1), 7, 0, 20, true, "HF IF gain.")},
                  "16-bit ADC at up to 64 Msps: the whole HF band at once wants headroom, not gain.");
