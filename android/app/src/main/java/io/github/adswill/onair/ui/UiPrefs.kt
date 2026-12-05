@@ -75,6 +75,10 @@ data class UiPrefs(
     val typeLook: TypeLook = TypeLook.CURRENT,
     /** Animations off, whatever the system says. The system's "remove animations" also turns them off. */
     val reduceMotion: Boolean = false,
+    /** TalkBack speaks each new decode (throttled). */
+    val speakDecodes: Boolean = false,
+    /** Pure black/white palette with stronger outlines. */
+    val highContrast: Boolean = false,
     /** Picking a mode starts receiving (one tap). */
     val autoStart: Boolean = true,
     /** The one-time hint about Android's battery optimisation was shown. */
@@ -109,6 +113,8 @@ class UiPrefsStore(ctx: Context, private val scope: CoroutineScope) {
         val discovery = booleanPreferencesKey("discovery")
         val look = intPreferencesKey("typeLook")
         val motion = booleanPreferencesKey("reduceMotion")
+        val speak = booleanPreferencesKey("speakDecodes")
+        val contrast = booleanPreferencesKey("highContrast")
         val autoStart = booleanPreferencesKey("autoStart")
         val batteryHint = booleanPreferencesKey("batteryHintShown")
         val system = booleanPreferencesKey("followSystemTheme")
@@ -140,6 +146,8 @@ class UiPrefsStore(ctx: Context, private val scope: CoroutineScope) {
         discoveryOptIn = p[K.discovery] ?: false,
         typeLook = TypeLook.entries.getOrElse(p[K.look] ?: 0) { TypeLook.CURRENT },
         reduceMotion = p[K.motion] ?: false,
+        speakDecodes = p[K.speak] ?: false,
+        highContrast = p[K.contrast] ?: false,
         autoStart = p[K.autoStart] ?: true,
         batteryHintShown = p[K.batteryHint] ?: false,
         followSystemTheme = p[K.system] ?: false,
@@ -167,6 +175,8 @@ class UiPrefsStore(ctx: Context, private val scope: CoroutineScope) {
                     e[K.discovery] = v.discoveryOptIn
                     e[K.look] = v.typeLook.ordinal
                     e[K.motion] = v.reduceMotion
+                    e[K.speak] = v.speakDecodes
+                    e[K.contrast] = v.highContrast
                     e[K.autoStart] = v.autoStart
                     e[K.batteryHint] = v.batteryHintShown
                     e[K.system] = v.followSystemTheme

@@ -90,6 +90,30 @@ val LightPalette = Palette(
     isDark = false,
 )
 
+/** The high-contrast variants: pure black or white page, text and borders at full contrast, brighter signal colours. */
+val HighContrastDark = Palette(
+    window = Color.Black, plate = Color.Black, panel = Color(0xFF0A0A0A), border = Color.White, field = Color.Black, button = Color(0xFF202020),
+    text = Color.White, muted = Color(0xFFE0E0E0), accent = Color(0xFF8FE3FF), ok = Color(0xFF7CFF9E), warn = Color(0xFFFFD84D), bad = Color(0xFFFF8A80),
+    trace = Color.White, grid = Color(0x66FFFFFF), rail = Color.Black, bright = Color.White, plotBorder = Color.White, plotText = Color.White,
+    selected = Color(0xFF005A75), series = DarkPalette.series, isDark = true,
+)
+val HighContrastLight = Palette(
+    window = Color.White, plate = Color(0xFF14171A), panel = Color.White, border = Color.Black, field = Color.White, button = Color(0xFFE6E6E6),
+    text = Color.Black, muted = Color(0xFF1F1F1F), accent = Color(0xFF004A66), ok = Color(0xFF005F2B), warn = Color(0xFF6B4A00), bad = Color(0xFF8F1D12),
+    trace = Color.White, grid = Color(0x66000000), rail = Color.White, bright = Color.Black, plotBorder = Color.Black, plotText = Color.White,
+    selected = Color(0xFF9FD8EE), series = LightPalette.series, isDark = false,
+)
+
+/** WCAG contrast ratio of two opaque colours (1 to 21). */
+fun contrastRatio(a: Color, b: Color): Double {
+    fun lum(c: Color): Double {
+        fun ch(v: Float): Double { val d = v.toDouble(); return if (d <= 0.03928) d / 12.92 else Math.pow((d + 0.055) / 1.055, 2.4) }
+        return 0.2126 * ch(c.red) + 0.7152 * ch(c.green) + 0.0722 * ch(c.blue)
+    }
+    val x = lum(a); val y = lum(b)
+    return (maxOf(x, y) + 0.05) / (minOf(x, y) + 0.05)
+}
+
 val LocalPalette = staticCompositionLocalOf { DarkPalette }
 
 /** The desktop's three font looks (View > Font look): Current (monospace everywhere, the default), Clean, Compact. */
@@ -181,8 +205,8 @@ fun onairTypography(p: Palette, look: TypeLook): Typography {
  * animations off everywhere that reads [LocalReducedMotion].
  */
 @Composable
-fun OnAirTheme(dark: Boolean = true, look: TypeLook = TypeLook.CURRENT, reducedMotion: Boolean = false, content: @Composable () -> Unit) {
-    val p = if (dark) DarkPalette else LightPalette
+fun OnAirTheme(dark: Boolean = true, look: TypeLook = TypeLook.CURRENT, reducedMotion: Boolean = false, highContrast: Boolean = false, content: @Composable () -> Unit) {
+    val p = if (highContrast) (if (dark) HighContrastDark else HighContrastLight) else if (dark) DarkPalette else LightPalette
     val type = remember(p, look) { onairTypography(p, look) }
     CompositionLocalProvider(
         LocalPalette provides p,

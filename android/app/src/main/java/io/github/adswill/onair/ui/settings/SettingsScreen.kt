@@ -94,6 +94,7 @@ interface SettingsActions {
     fun setDark(on: Boolean); fun setFollowSystemTheme(on: Boolean); fun setTypeLook(l: TypeLook); fun setColormap(i: Int)
     fun setRange(lo: Float, hi: Float); fun autoRange(); fun setPeakHold(on: Boolean); fun setCentreTuning(on: Boolean); fun setStepHz(hz: Double)
     fun setHideUnused(on: Boolean); fun setOnlyCapable(on: Boolean); fun setSound(volume: Float, muted: Boolean); fun setReduceMotion(on: Boolean)
+    fun setSpeakDecodes(on: Boolean); fun setHighContrast(on: Boolean)
     fun setDiscovery(on: Boolean); fun setMapConsent(v: Int); fun setVerbose(on: Boolean); fun setAutoStart(on: Boolean)
 }
 
@@ -111,6 +112,8 @@ private fun vmSettingsActions(vm: ReceiverViewModel) = object : SettingsActions 
     override fun setOnlyCapable(on: Boolean) = vm.setOnlyCapable(on)
     override fun setSound(volume: Float, muted: Boolean) = vm.setSound(volume, muted)
     override fun setReduceMotion(on: Boolean) = vm.setReduceMotion(on)
+    override fun setSpeakDecodes(on: Boolean) = vm.setSpeakDecodes(on)
+    override fun setHighContrast(on: Boolean) = vm.setHighContrast(on)
     override fun setDiscovery(on: Boolean) = vm.setDiscovery(on)
     override fun setAutoStart(on: Boolean) = vm.setAutoStart(on)
     override fun setMapConsent(v: Int) = vm.setMapConsent(v)
@@ -187,6 +190,15 @@ fun SettingsContent(
         },
         SettingItem(4, stringResource(R.string.reduce_motion), "motion animation accessibility") {
             SwitchRow(stringResource(R.string.reduce_motion), ui.reduceMotion, vm::setReduceMotion, help = stringResource(R.string.reduce_motion_help))
+        },
+        SettingItem(4, stringResource(R.string.speak_decodes), "talkback screen reader speak announce decodes messages accessibility") {
+            SwitchRow(stringResource(R.string.speak_decodes), ui.speakDecodes, vm::setSpeakDecodes, help = stringResource(R.string.speak_decodes_help))
+        },
+        SettingItem(4, stringResource(R.string.high_contrast), "high contrast black white theme accessibility") {
+            SwitchRow(stringResource(R.string.high_contrast), ui.highContrast, vm::setHighContrast, help = stringResource(R.string.high_contrast_help))
+        },
+        SettingItem(4, stringResource(R.string.font_scale_note), "text size font scale large accessibility") {
+            Text(stringResource(R.string.font_scale_note), Modifier.padding(vertical = 8.dp), color = p.muted, fontFamily = LocalTextFamily.current, fontSize = TypeScale.BODY.sp)
         },
         SettingItem(5, stringResource(R.string.discovery_title), "network discovery mdns privacy") {
             SwitchRow(stringResource(R.string.discovery_title), ui.discoveryOptIn, vm::setDiscovery, help = stringResource(R.string.discovery_help))

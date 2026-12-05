@@ -3,6 +3,8 @@
 
 package io.github.adswill.onair.ui.panels.walkdf
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import android.annotation.SuppressLint
 import android.content.Context
 import android.hardware.GeomagneticField
@@ -211,7 +213,9 @@ private fun WalkDfContent(vm: ReceiverViewModel, modifier: Modifier) {
         val trendColor = when (tr.trend) { Trend.HOT -> p.bad; Trend.COLD -> p.accent; else -> p.muted }
         Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             val rel = if (fit != null && head != null && !s.lastLat.isNaN()) arrowDeg(s.lastLat, s.lastLon, fit.lat, fit.lon, head) else null
-            Canvas(Modifier.height(64.dp).fillMaxWidth(0.25f)) {
+            val arrowDesc = if (rel == null) androidx.compose.ui.res.stringResource(R.string.a11y_fox_arrow_none)
+                else androidx.compose.ui.res.stringResource(R.string.a11y_fox_arrow, androidx.compose.ui.res.stringResource(R.string.a11y_fox_arrow_deg, Math.round(((rel % 360.0) + 360.0) % 360.0).toInt()))
+            Canvas(Modifier.height(64.dp).fillMaxWidth(0.25f).semantics { contentDescription = arrowDesc }) {
                 val c = Offset(size.width / 2, size.height / 2); val r = min(size.width, size.height) / 2 - 4f
                 drawCircle(p.border, r, c, style = Stroke(1.5f))
                 if (rel != null) {
@@ -314,7 +318,8 @@ internal fun startSensors(ctx: Context, report: (String) -> Unit): () -> Unit {
 @Composable
 private fun HeatMap(samples: List<Sample>, fit: FitResult?, bearings: List<BearingLine>, curLat: Double, curLon: Double, modifier: Modifier) {
     val pal = LocalPalette.current
-    Canvas(modifier) {
+    val mapDesc = androidx.compose.ui.res.stringResource(R.string.a11y_fox_map, samples.size)
+    Canvas(modifier.semantics { contentDescription = mapDesc }) {
         if (samples.isEmpty()) return@Canvas
         val lat0 = samples.sumOf { it.lat } / samples.size
         val lon0 = samples.sumOf { it.lon } / samples.size

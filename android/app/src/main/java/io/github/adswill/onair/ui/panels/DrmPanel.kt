@@ -3,6 +3,7 @@
 
 package io.github.adswill.onair.ui.panels
 
+import androidx.compose.ui.semantics.Role
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -83,7 +84,7 @@ private fun ServiceList(vm: ReceiverViewModel) {
             val on = s.id == chosen || (chosen < 0 && s.id == list.first().id)
             Text(
                 (if (on) "> " else "  ") + s.label.ifEmpty { "#" + s.id } + (if (s.codec.isEmpty()) "" else "  " + s.codec),
-                Modifier.fillMaxWidth().clickable { chosen = s.id; scope.launch { vm.drmSelect(s.id) } }.heightIn(min = 44.dp).padding(vertical = 10.dp),
+                Modifier.fillMaxWidth().clickable(role = Role.Button) { chosen = s.id; scope.launch { vm.drmSelect(s.id) } }.heightIn(min = 44.dp).padding(vertical = 10.dp),
                 color = if (on) p.accent else p.text, fontFamily = Mono, fontSize = 14.sp,
             )
         }
@@ -138,7 +139,7 @@ private fun JournalineView(vm: ReceiverViewModel) {
             if (pg.title.isNotEmpty()) Text(pg.title, Modifier.padding(vertical = 4.dp), color = p.accent, fontFamily = Mono, fontSize = 15.sp)
             for ((id, text) in pg.links) {
                 Text(
-                    text.ifEmpty { "#$id" }, Modifier.fillMaxWidth().clickable { path = path + id }.heightIn(min = 44.dp).padding(vertical = 10.dp),
+                    text.ifEmpty { "#$id" }, Modifier.fillMaxWidth().clickable(role = Role.Button) { path = path + id }.heightIn(min = 44.dp).padding(vertical = 10.dp),
                     color = p.text, fontFamily = Mono, fontSize = 14.sp,
                 )
             }
