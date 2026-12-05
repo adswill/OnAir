@@ -14,6 +14,7 @@
 #include "dect2/source/iq_record.h"
 #include "scale.h"
 #include "a11y_speech.h"
+#include "a11y_tree.h"
 #include "dect2/a11y/screen_reader.h"
 #include "kit/kit.h"
 #include <algorithm>
@@ -123,9 +124,9 @@ static void screenReaderFrame(App& a) {
     if (!userSet && sysOn) plat::prefs().setB("screenReader", true);
     const bool on = dect2::screen_reader::screenReaderOn(userSet, plat::prefs().getB("screenReader", false), sysOn);
     ImGuiA11yHook = on ? a11yHook : nullptr;
-    // keyboard navigation (Tab, arrows, Space, Enter) and a visible focus ring only while the screen reader support is on
+    // keyboard navigation (Tab, arrows, Space, Enter) and a visible focus ring only while the screen reader support is on, or a screen reader reads the tree (a11y_tree.h)
     ImGuiIO& io = ImGui::GetIO();
-    const bool nav = a11y::keyboardNav((int)plat::prefs().getI("a11yKeyboard", 0), on);   // Settings > Accessibility > Keyboard control
+    const bool nav = a11y::keyboardNav((int)plat::prefs().getI("a11yKeyboard", 0), on || a11y::treeActive());   // Settings > Accessibility > Keyboard control
     if (nav) io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard; else io.ConfigFlags &= ~ImGuiConfigFlags_NavEnableKeyboard;
     io.ConfigNavCursorVisibleAlways = nav;
     ImGuiNavCursorThickness = a11y::focusRingThickness((int)plat::prefs().getI("a11yFocusRing", 0), gUi);

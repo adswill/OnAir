@@ -387,6 +387,14 @@ extern bool ImGuiSliderWheel;
 extern float ImGuiNavCursorThickness;   // OnAir (#667): the keyboard focus ring, 2 px by default, thicker in Settings > Accessibility
 // OnAir (#667): called for the keyboard-focused item (NavId) with its label and status flags while it is submitted; the screen reader support speaks it. NULL = off.
 extern void (*ImGuiA11yHook)(ImGuiID id, const char* label, int status_flags);
+// OnAir (#667): the screen reader tree (app/ui/a11y_tree.cpp), all NULL = off. Item: every item with an id as ItemAdd() takes it (screen rectangle).
+// Info: every widget's label and status flags. Value: the text a widget shows as its value (kind: ImGuiA11yValue_*). Text: text drawn by Text() / TextEx().
+enum ImGuiA11yValueKind_ { ImGuiA11yValue_Slider = 1, ImGuiA11yValue_Drag = 2, ImGuiA11yValue_InputScalar = 3, ImGuiA11yValue_InputText = 4, ImGuiA11yValue_Password = 5,
+    ImGuiA11yValue_Combo = 6, ImGuiA11yValue_Radio = 7, ImGuiA11yValue_Selectable = 8, ImGuiA11yValue_Tab = 9, ImGuiA11yValue_Link = 10, ImGuiA11yValue_MenuItem = 11, ImGuiA11yValue_Menu = 12 };
+extern void (*ImGuiA11yItemHook)(ImGuiID id, float x0, float y0, float x1, float y1);
+extern void (*ImGuiA11yInfoHook)(ImGuiID id, const char* label, int status_flags);
+extern void (*ImGuiA11yValueHook)(ImGuiID id, int kind, const char* text, const char* text_end);
+extern void (*ImGuiA11yTextHook)(const char* text, const char* text_end, float x0, float y0, float x1, float y1);
 extern bool (*ImGuiTouchTooltipGate)();
 extern void (*ImGuiTouchPlaceWindow)(ImGuiWindow*);
 extern void (*ImGuiTouchEndChild)(ImGuiWindow*);   // called as a child window ends (still the current window): drag-scroll it

@@ -3877,6 +3877,10 @@ IMGUI_API bool      ImFontAtlasGetMouseCursorTexData(ImFontAtlas* atlas, ImGuiMo
 // [SECTION] Test Engine specific hooks (imgui_test_engine)
 //-----------------------------------------------------------------------------
 
+// OnAir (#667): the focused item's label for the spoken interface (ImGuiA11yHook), every item's label for the screen reader tree (ImGuiA11yInfoHook)
+#define IMGUI_ONAIR_A11Y_INFO(_ID,_LABEL,_FLAGS)            do { if (ImGuiA11yInfoHook) ImGuiA11yInfoHook(_ID, _LABEL, (int)(_FLAGS)); if (g.NavId == (_ID) && ImGuiA11yHook) ImGuiA11yHook(_ID, _LABEL, (int)(_FLAGS)); } while (0)
+#define IMGUI_ONAIR_A11Y_VALUE(_ID,_KIND,_TEXT,_END)        do { if (ImGuiA11yValueHook) ImGuiA11yValueHook(_ID, _KIND, _TEXT, _END); } while (0)
+
 #ifdef IMGUI_ENABLE_TEST_ENGINE
 extern void         ImGuiTestEngineHook_ItemAdd(ImGuiContext* ctx, ImGuiID id, const ImRect& bb, const ImGuiLastItemData* item_data);           // item_data may be NULL
 extern void         ImGuiTestEngineHook_ItemInfo(ImGuiContext* ctx, ImGuiID id, const char* label, ImGuiItemStatusFlags flags);
@@ -3885,11 +3889,11 @@ extern const char*  ImGuiTestEngine_FindItemDebugLabel(ImGuiContext* ctx, ImGuiI
 
 // In IMGUI_VERSION_NUM >= 18934: changed IMGUI_TEST_ENGINE_ITEM_ADD(bb,id) to IMGUI_TEST_ENGINE_ITEM_ADD(id,bb,item_data);
 #define IMGUI_TEST_ENGINE_ITEM_ADD(_ID,_BB,_ITEM_DATA)      if (g.TestEngineHookItems) ImGuiTestEngineHook_ItemAdd(&g, _ID, _BB, _ITEM_DATA)    // Register item bounding box
-#define IMGUI_TEST_ENGINE_ITEM_INFO(_ID,_LABEL,_FLAGS)      if (g.TestEngineHookItems) ImGuiTestEngineHook_ItemInfo(&g, _ID, _LABEL, _FLAGS)    // Register item label and status flags (optional)
+#define IMGUI_TEST_ENGINE_ITEM_INFO(_ID,_LABEL,_FLAGS)      do { if (g.TestEngineHookItems) ImGuiTestEngineHook_ItemInfo(&g, _ID, _LABEL, _FLAGS); IMGUI_ONAIR_A11Y_INFO(_ID,_LABEL,_FLAGS); } while (0)   // Register item label and status flags (optional); OnAir: also the screen reader support
 #define IMGUI_TEST_ENGINE_LOG(_FMT,...)                     ImGuiTestEngineHook_Log(&g, _FMT, __VA_ARGS__)                                      // Custom log entry from user land into test log
 #else
 #define IMGUI_TEST_ENGINE_ITEM_ADD(_BB,_ID)                 ((void)0)
-#define IMGUI_TEST_ENGINE_ITEM_INFO(_ID,_LABEL,_FLAGS)      if (g.NavId == (_ID) && ImGuiA11yHook) ImGuiA11yHook(_ID, _LABEL, (int)(_FLAGS))   // OnAir (#667): the focused item's label for the screen reader support
+#define IMGUI_TEST_ENGINE_ITEM_INFO(_ID,_LABEL,_FLAGS)      IMGUI_ONAIR_A11Y_INFO(_ID,_LABEL,_FLAGS)   // OnAir (#667): the screen reader support
 #endif
 
 //-----------------------------------------------------------------------------

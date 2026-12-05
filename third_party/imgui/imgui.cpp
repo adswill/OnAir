@@ -11092,6 +11092,8 @@ bool ImGui::ItemAdd(const ImRect& bb, ImGuiID id, const ImRect* nav_bb_arg, ImGu
     if (id != 0)
         IMGUI_TEST_ENGINE_ITEM_ADD(id, g.LastItemData.NavRect, &g.LastItemData);
 #endif
+    if (id != 0 && ImGuiA11yItemHook)   // OnAir (#667): the screen reader tree
+        ImGuiA11yItemHook(id, g.LastItemData.NavRect.Min.x, g.LastItemData.NavRect.Min.y, g.LastItemData.NavRect.Max.x, g.LastItemData.NavRect.Max.y);
 
     // Clipping test
     // (this is an inline copy of IsClippedEx() so we can reuse the is_rect_visible value, otherwise we'd do 'if (IsClippedEx(bb, id)) return false')
@@ -11835,6 +11837,10 @@ float ImGuiTouchRowMin = 0.0f;
 bool ImGuiSliderWheel = true;
 float ImGuiNavCursorThickness = 2.0f;
 void (*ImGuiA11yHook)(ImGuiID id, const char* label, int status_flags) = NULL;
+void (*ImGuiA11yItemHook)(ImGuiID, float, float, float, float) = NULL;
+void (*ImGuiA11yInfoHook)(ImGuiID, const char*, int) = NULL;
+void (*ImGuiA11yValueHook)(ImGuiID, int, const char*, const char*) = NULL;
+void (*ImGuiA11yTextHook)(const char*, const char*, float, float, float, float) = NULL;
 bool (*ImGuiTouchTooltipGate)() = NULL;
 void (*ImGuiTouchPlaceWindow)(ImGuiWindow*) = NULL;
 void (*ImGuiTouchEndChild)(ImGuiWindow*) = NULL;
