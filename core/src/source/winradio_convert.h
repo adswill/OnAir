@@ -4,6 +4,7 @@
 // Pure helpers of the WiNRADiO drivers (source_winradio.cpp), kept apart so a test can run them without a radio or a library.
 #pragma once
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <complex>
 #include <cstddef>
@@ -54,19 +55,24 @@ inline void splitFrequency(double hz, uint64_t hfMax, uint32_t step, uint64_t& f
     ddc = (int32_t)std::llround(hz - (double)frontEnd);
 }
 
-// G305: the 16-bit IF codec samples (real, at the radio's second IF) to complex baseband: a mix by -ifHz and a short moving average. `phase` runs on
-// between calls. A negative ifHz means an inverted spectrum.
-inline void ifToIq(const int16_t* x, size_t n, double ifHz, double fs, double& phase, std::vector<std::complex<float>>& out) {
-    out.resize(n);
+// G305: the 16-bit IF codec samples (real, at the radio's second IF) to complex baseband: a mix by -ifHz and a 4-tap moving average. `phase` and
+// `hist` (the last three mixed samples) run on between calls, so the output does not depend on how the stream is cut into blocks. A negative ifHz
+// means an inverted spectrum.
+using IfHist = std::array<std::complex<float>, 3>;
+inline void ifToIq(const int16_t* x, size_t n, double ifHz, double fs, double& phase, IfHist& hist, std::vector<std::complex<float>>& out) {
     const double w = 2.0 * kPi * std::fabs(ifHz) / fs;
     const float sgn = ifHz < 0 ? -1.f : 1.f;
+    std::vector<std::complex<float>> m(n + 3);
+    for (size_t i = 0; i < 3; i++) m[i] = hist[i];
     for (size_t i = 0; i < n; i++) {
         const float v = (float)x[i] * (1.f / 32768.f) * 2.f;
-        out[i] = std::complex<float>(v * (float)std::cos(phase), -sgn * v * (float)std::sin(phase));
+        m[i + 3] = std::complex<float>(v * (float)std::cos(phase), -sgn * v * (float)std::sin(phase));
         phase += w;
         if (phase > 2.0 * kPi) phase -= 2.0 * kPi;
     }
-    for (size_t i = n; i-- > 3;) out[i] = (out[i] + out[i - 1] + out[i - 2] + out[i - 3]) * 0.25f;
+    out.resize(n);
+    for (size_t i = 0; i < n; i++) out[i] = (m[i + 3] + m[i + 2] + m[i + 1] + m[i]) * 0.25f;
+    for (size_t i = 0; i < 3; i++) hist[i] = m[n + i];
 }
 
 } } }

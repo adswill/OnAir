@@ -351,7 +351,8 @@ protected:
             if (f == Fam::G69) return g69().SetCallbacks(h, &cb, reinterpret_cast<uintptr_t>(this)) && g69().StartDDC(h, id, kBufSamples);
             return g305().CodecStart(h, nullptr, nullptr) != 0;
         });
-        if (!started) { DIAG(417071, "The WiNRADiO %s refused to start the stream, so the source stops.", famName(f)); fprintf(stderr, "WiNRADiO %s: the stream did not start\n", famName(f)); fflush(stderr); return; }
+        if (started) { hist_ = {}; stream_ = 1; }
+        if (!started) { stream_ = 2; DIAG(417071, "The WiNRADiO %s refused to start the stream, so the source stops.", famName(f)); fprintf(stderr, "WiNRADiO %s: the stream did not start\n", famName(f)); fflush(stderr); return; }
         int idle = 0;
         std::vector<uint8_t> raw(8192 * 2 + 2), carry;
         std::vector<int16_t> pcm;
@@ -364,7 +365,7 @@ protected:
                     pcm.resize(n);
                     std::memcpy(pcm.data(), carry.data(), n * 2);
                     carry.erase(carry.begin(), carry.begin() + (long)(n * 2));
-                    winradio::ifToIq(pcm.data(), n, ifHz_, kIfRate, phase_, conv_);
+                    winradio::ifToIq(pcm.data(), n, ifHz_, kIfRate, phase_, hist_, conv_);
                     push(conv_.data(), conv_.size());
                 } else std::this_thread::sleep_for(std::chrono::milliseconds(10));
             } else std::this_thread::sleep_for(std::chrono::milliseconds(50));
@@ -384,6 +385,13 @@ protected:
             else g305().CodecStop(h);
             return true;
         });
+        stream_ = 0;
+    }
+    // startStream() only launches the stream thread: wait until it has called the radio's start, so a restart for a new rate is complete when retune() returns
+    bool waitForStreamStart(std::string& err) override {
+        for (int i = 0; i < 500 && stream_ == 0 && run_; i++) std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        if (stream_ == 2) { err = std::string("WiNRADiO ") + famName(f_) + ": the stream did not start"; return false; }
+        return true;
     }
 
 private:
@@ -396,7 +404,7 @@ private:
         const double fHz = std::clamp(ppmCorrectedHz(std::max(s.centerHz, 0.0), radioPpm(s)), 0.0, maxHz_);
         const int pre = radioOption(s, "preamp", "off") == "on" ? 1 : 0;
         if (f == Fam::G305) {
-            if (!live) { rate_ = kIfRate; requested_ = s.sampleRate; checkRate(s.sampleRate, err); }
+            if (!live) { stream_ = 0; rate_ = kIfRate; requested_ = s.sampleRate; checkRate(s.sampleRate, err); }
             const int atten = radioOption(s, "atten", "off") == "on" ? 1 : 0;
             const std::string a = radioOption(s, "agc", "medium");
             const int agc = a == "off" ? 0 : a == "slow" ? 1 : a == "fast" ? 3 : 2;
@@ -414,6 +422,7 @@ private:
             return true;
         }
         if (!live) {
+            stream_ = 0;
             const int pick = winradio::pickRate(rates_, s.sampleRate > 0 ? s.sampleRate : 0);
             if (pick < 0) { err = std::string("WiNRADiO ") + famName(f) + ": no DDC type to use"; return false; }
             if (pick != type_) {
@@ -469,6 +478,8 @@ private:
     std::vector<uint32_t> rates_;
     int type_ = -1, att_ = -1, pre_ = -1, agc_ = -1;
     double ifHz_ = 0, phase_ = 0;
+    winradio::IfHist hist_{};
+    std::atomic<int> stream_{0};   // 0 not yet, 1 running, 2 refused to start (read by waitForStreamStart)
     std::vector<cf32> conv_;
 };
 

@@ -86,11 +86,20 @@ static void helpers() {
         const double f = ifHz >= 0 ? ifHz + 1000 : -ifHz - 1000;
         std::vector<int16_t> x(4096);
         std::vector<std::complex<float>> y1, y2;
-        double ph = 0, mixPh = 0;
+        double ph = 0, mixPh = 0, mixPh1 = 0;
+        wr::IfHist h1{}, h2{}, h3{};
         for (size_t i = 0; i < x.size(); i++) { x[i] = (int16_t)std::lround(std::cos(ph) * 0.25 * 32767.0); ph += 2 * kPi * f / fs; }
-        wr::ifToIq(x.data(), 2048, ifHz, fs, mixPh, y1);
-        wr::ifToIq(x.data() + 2048, 2048, ifHz, fs, mixPh, y2);
+        wr::ifToIq(x.data(), 2048, ifHz, fs, mixPh, h1, y1);
+        wr::ifToIq(x.data() + 2048, 2048, ifHz, fs, mixPh, h1, y2);
         y1.insert(y1.end(), y2.begin(), y2.end());
+        // the same samples in one block, and in blocks of 7 (a size that cuts through the filter), must give the same output
+        std::vector<std::complex<float>> big, small, part;
+        wr::ifToIq(x.data(), x.size(), ifHz, fs, mixPh1, h2, big);
+        double mixPh7 = 0;
+        for (size_t at = 0; at < x.size(); at += 7) { const size_t k = std::min<size_t>(7, x.size() - at); wr::ifToIq(x.data() + at, k, ifHz, fs, mixPh7, h3, part); small.insert(small.end(), part.begin(), part.end()); }
+        bool same = big.size() == y1.size() && small.size() == big.size();
+        for (size_t i = 0; same && i < big.size(); i++) same = big[i] == y1[i] && big[i] == small[i];
+        CHECK(same);
         std::complex<double> s = 0; double m = 0;
         for (size_t i = 100; i < y1.size(); i++) { s += std::complex<double>(y1[i]) * std::conj(std::complex<double>(y1[i - 1])); m += std::abs(y1[i]); }
         m /= (double)(y1.size() - 100);
@@ -179,7 +188,10 @@ static void withFakes(char** argv) {
         // a new rate: restart on another DDC type
         t.sampleRate = 6e6; err.clear();
         CHECK(rx->retune(t, err));
-        CHECK(N("type") == 3 && rx->sampleRate() == 6144000 && N("start") == starts + 1);
+        std::cerr << "rate change: type " << N("type") << " rate " << rx->sampleRate() << " start " << N("start") << " (was " << starts << ")\n";
+        CHECK(N("type") == 3);
+        CHECK(rx->sampleRate() == 6144000);
+        CHECK(N("start") == starts + 1);
         checkStream(ring, kPi / 4, 0.45, 0.55, 1e-3);
         rx->stop();
         CHECK(N("power") == 0 && N("stop") >= 2);
