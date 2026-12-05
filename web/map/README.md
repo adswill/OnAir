@@ -1,4 +1,4 @@
-# OnAir live map (map.on-air.dev)
+# OnAir SDR live map (map.on-air.dev)
 
 Cloudflare Worker + static page. The Worker (`src/index.js`) holds the `MapHub` Durable Object (live tracks, WebSocket, `/live`, `/ingest`),
 proxies OSM tiles and serves `/meta` (aircraft type, airline and route from adsbdb, with airport coordinates). The page is in `public/`.

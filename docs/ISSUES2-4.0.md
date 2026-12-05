@@ -10,7 +10,7 @@ Nothing was run on a real phone or with a real CDR or DTMB signal.
 1. The phone never asked the CDR receiver to play anything. The desktop's CDR panel calls `CdrReceiver::setListen(id)` every frame
    (the selected service, else the first audio service); the Android app has no CDR screen and never called it, so `listenId` stayed 0
    and the DRA+ units were thrown away before any decoder.
-2. CDR sound is DRA+, which OnAir does not ship (docs/CODECS.md: user-installed add-on `libonair_dra`). On the desktop the add-on goes in
+2. CDR sound is DRA+, which OnAir SDR does not ship (docs/CODECS.md: user-installed add-on `libonair_dra`). On the desktop the add-on goes in
    a codecs folder; the phone had no codecs folder, no way to put a file there, and nothing on screen said why it was silent.
 
 **Fix.**

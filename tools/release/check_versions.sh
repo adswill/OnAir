@@ -28,7 +28,7 @@ grep -q "<key>CFBundleVersion</key><string>$V</string>" packaging/macos/Info.pli
 code=$(( (MA*10000 + MI*100) * 100 + 99 ))   # same as the old X.Y.0 code (4.7.0 -> 4070099 < 4.8 -> 4080099)
 grep -q 'major\*10000 + minor\*100' android/app/build.gradle.kts && grep -q 'project\\(\\s\*OnAir\\s+VERSION' android/app/build.gradle.kts \
   && ok "Android versionName comes from CMakeLists.txt; stable versionCode will be $code" || bad "android/app/build.gradle.kts no longer derives the version from CMakeLists.txt"
-grep -q 'api.github.com/repos/adswill/OnAir/releases' core/src/engine/updater.cpp && ok "update checker reads adswill/OnAir releases (drafts and prereleases are not offered as stable)" || bad "update checker feed URL changed"
+grep -q 'api.github.com/repos/adswill/OnAir-SDR/releases' core/src/engine/updater.cpp && ok "update checker reads adswill/OnAir-SDR releases (drafts and prereleases are not offered as stable)" || bad "update checker feed URL changed"
 grep -q 'ONAIR_VERSION' CMakeLists.txt && ok "program reports ONAIR_VERSION (defaults to the project version)" || bad "ONAIR_VERSION missing"
 stale=$(grep -rlE "(^|[^0-9.])([0-9]+\.[0-9]+\.0|0\.[0-9]+\.[0-9]+)([^0-9]|$)" packaging/windows packaging/macos packaging/linux 2>/dev/null | head)
 [ -z "$stale" ] && ok "no x.y.z version strings in packaging/{windows,macos,linux}" || warn "old version strings in: $stale"
@@ -65,6 +65,6 @@ for f in LICENSE LICENSES/GPL-2.0.txt LICENSES/OFL-1.1.txt LICENSES/MIT.txt; do 
 echo
 echo "website: version \"$V\", date \"$(date +%Y-%m-%d)\", changelog from $CL"
 echo "download files: OnAir-$V-macos-arm64.dmg OnAir-$V-macos-x86_64.dmg onair_${V}_amd64.deb onair_${V}_arm64.deb onair-$V-linux-x86_64-portable.tar.gz onair-$V-linux-aarch64-portable.tar.gz OnAir-$V-windows-x64.zip OnAir-$V-windows-x64-setup.exe OnAir-$V-android.apk SHA256SUMS"
-echo "mirror links: https://mirror.on-air.dev/https://github.com/adswill/OnAir/releases/download/v$V/<file>"
+echo "mirror links: https://mirror.on-air.dev/https://github.com/adswill/OnAir-SDR/releases/download/v$V/<file>"
 [ $fail = 0 ] && echo "ALL CHECKS PASSED for $V" || echo "CHECKS FAILED for $V"
 exit $fail

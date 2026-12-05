@@ -49,11 +49,11 @@ bool m17Codec2Available(std::string* path) {
 
 const char* m17Codec2InstallHint() {
 #if defined(__APPLE__)
-    return "This copy of OnAir came without its codec2 library: download the OnAir disk image again, or install it with Homebrew: brew install codec2";
+    return "This copy of OnAir SDR came without its codec2 library: download the OnAir SDR disk image again, or install it with Homebrew: brew install codec2";
 #elif defined(_WIN32)
-    return "This copy of OnAir came without libcodec2.dll: unpack the whole OnAir zip again (it belongs next to OnAir.exe), or install OnAir with its setup program.";
+    return "This copy of OnAir SDR came without libcodec2.dll: unpack the whole OnAir SDR zip again (it belongs next to OnAir.exe), or install OnAir SDR with its setup program.";
 #else
-    return "This copy of OnAir came without its codec2 library: install the OnAir package again, or install your distribution's codec2 package (libcodec2).";
+    return "This copy of OnAir SDR came without its codec2 library: install the OnAir SDR package again, or install your distribution's codec2 package (libcodec2).";
 #endif
 }
 

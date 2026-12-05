@@ -242,7 +242,7 @@ void calibrationPanel(App& a, TxUi& s, const DeviceInfo* radio, bool running) {
     // the power table
     ImGui::Spacing();
     ImGui::TextUnformatted(tr("Output power at the gain settings (measured with Carrier tune)"));
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Send Carrier tune (a full-scale carrier) into a power meter or a calibrated receiver and write down what it reads at a few gain settings. OnAir then shows the predicted output power of every signal (moved by its own level) and can set the level for a power you type. It never limits the power."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Send Carrier tune (a full-scale carrier) into a power meter or a calibrated receiver and write down what it reads at a few gain settings. OnAir SDR then shows the predicted output power of every signal (moved by its own level) and can set the level for a power you type. It never limits the power."));
     int del = -1;
     for (size_t i = 0; i < c.power.size(); i++) {
         ImGui::PushID((int)i);

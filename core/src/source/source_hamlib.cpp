@@ -90,11 +90,11 @@ bool hamlibLibLoad(std::string& err) {
     // Hamlib's own Windows build and MSYS2 call it libhamlib-4.dll; next to OnAir.exe, in the OnAir codecs folder or on the PATH (#495)
     if (!gLib.h && !gLib.open(native::libNames("hamlib", {".4"}, {"libhamlib-4.dll", "hamlib-4.dll", "libhamlib.dll", "hamlib.dll"}))) {
 #if defined(_WIN32)
-        gLibErr = "Hamlib: libhamlib-4.dll not found. Put it (with the DLLs from the bin folder of Hamlib's Windows zip) next to OnAir.exe or in the OnAir codecs folder; OnAir looks again every few seconds (docs/OPTIONAL-LIBRARIES.md)";
+        gLibErr = "Hamlib: libhamlib-4.dll not found. Put it (with the DLLs from the bin folder of Hamlib's Windows zip) next to OnAir.exe or in the OnAir SDR codecs folder; OnAir SDR looks again every few seconds (docs/OPTIONAL-LIBRARIES.md)";
 #elif defined(__APPLE__)
-        gLibErr = "Hamlib: libhamlib.4.dylib not found (brew install hamlib, or put it in the OnAir codecs folder; docs/OPTIONAL-LIBRARIES.md)";
+        gLibErr = "Hamlib: libhamlib.4.dylib not found (brew install hamlib, or put it in the OnAir SDR codecs folder; docs/OPTIONAL-LIBRARIES.md)";
 #else
-        gLibErr = "Hamlib: libhamlib.so.4 not found (install libhamlib4 or put it in the OnAir codecs folder; docs/OPTIONAL-LIBRARIES.md)";
+        gLibErr = "Hamlib: libhamlib.so.4 not found (install libhamlib4 or put it in the OnAir SDR codecs folder; docs/OPTIONAL-LIBRARIES.md)";
 #endif
         err = gLibErr;
         return false;

@@ -176,7 +176,7 @@ void dmrSlotSyncRow(TxUi& s) {
         ImGui::SetNextItemWidth(160 * gUi);
         double lo = -100, hi = 200;
         if (ImGui::SliderScalar(tr("Radio latency to the air (ms)"), ImGuiDataType_Double, &s.dmrLatencyMs, &lo, &hi, "%.2f")) plat::prefs().setD("tx.dmr.latencyMs", s.dmrLatencyMs);
-        ImGui::TextDisabled("%s", tr("The receive and transmit buffering of the radio, from the moment OnAir hands over the samples to the air. Adjust until the repeater takes the call."));
+        ImGui::TextDisabled("%s", tr("The receive and transmit buffering of the radio, from the moment OnAir SDR hands over the samples to the air. Adjust until the repeater takes the call."));
         ImGui::TreePop();
     }
 }
@@ -232,7 +232,7 @@ void hellFontRow() {
     if (!init) { init = true; snprintf(path, sizeof path, "%s", plat::prefs().getS("hellFont", "").c_str()); if (path[0]) apply(path); }
     if (!ImGui::TreeNode(trw("Advanced: font for other scripts"))) return;
     helpHint(tr("Which characters"), tr("Letters, digits, accented Latin, Cyrillic and Greek are built in. For Chinese, Japanese, Korean or symbols choose a .ttf or .otf font file that has them "
-                                "(for example GNU Unifont or Noto Sans CJK, downloaded from their own sites; OnAir does not ship it). Characters the font lacks stay '?'."));
+                                "(for example GNU Unifont or Noto Sans CJK, downloaded from their own sites; OnAir SDR does not ship it). Characters the font lacks stay '?'."));
     ImGui::SetNextItemWidth(320 * gUi);
     ImGui::InputText(tr("Font file"), path, sizeof path);
     ImGui::SameLine();
@@ -397,7 +397,7 @@ void muxIdentity(TxUi& s) {
                     ImGui::BeginDisabled(!have);
                     if (ImGui::Selectable(codn[k], s.svcCodec[i] == k)) s.svcCodec[i] = k;
                     ImGui::EndDisabled();
-                    if (!have && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("This build has no encoder for it. Patented codecs are not shipped with OnAir; a system FFmpeg that has one is used."));
+                    if (!have && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("This build has no encoder for it. Patented codecs are not shipped with OnAir SDR; a system FFmpeg that has one is used."));
                 }
                 ImGui::EndCombo();
             }
@@ -570,7 +570,7 @@ void customRow(TxUi& s, const TxModeSpec& mode, const PDef& d, bool running) {
     } else if (k == "voice.note") {
         const std::string note = txVocoderNote(mode);
         if (!note.empty()) banner(Note::Info, tr(note.c_str()));
-        if (id == "dmr") banner(Note::Info, tr("Your DMR ID and callsign go on the air. Voice bits are a test pattern (OnAir cannot encode AMBE+2). Not tested on air against a real repeater."));
+        if (id == "dmr") banner(Note::Info, tr("Your DMR ID and callsign go on the air. Voice bits are a test pattern (OnAir SDR cannot encode AMBE+2). Not tested on air against a real repeater."));
     } else if (k == "dmr.slotSync") dmrSlotSyncRow(s);
     else if (k == "tv.mux") { tvExtras(s, mode, running); muxIdentity(s); }
     else if (k == "atv.picture") atvPicture(s);

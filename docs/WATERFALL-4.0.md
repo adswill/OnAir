@@ -7,7 +7,7 @@ higher resolutions too.
 
 1. **Coarse bins stretched across many pixels.** The automatic FFT stops at 65536 bins (about 125 Hz bins, 36.6 Hz at 2.4 Msps, 305 Hz at
    20 Msps), and the history keeps at most 65536 columns. Zoomed in to a few kHz, one bin covered tens or hundreds of pixels.
-2. **The picture was interpolated twice.** The OnAir look had `wfSmooth` on: zoomed in, the view blended levels between columns
+2. **The picture was interpolated twice.** The OnAir SDR look had `wfSmooth` on: zoomed in, the view blended levels between columns
    (`slook::lerpLevel`). The view texture then had fewer texels than the plot had pixels, and the GPU stretched it with a linear filter.
    The trace used a cubic curve between bins. Together this gave the soft, smeared look.
 

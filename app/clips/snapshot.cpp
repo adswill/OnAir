@@ -13,7 +13,7 @@ std::string snapCaption(const SnapCaption& c) {
     if (c.freqHz > 0) s += " @ " + freqText(c.freqHz);
     s += " | " + utcText(c.epoch);
     if (!c.place.empty()) s += " | " + c.place;
-    s += " | OnAir" + (c.version.empty() ? std::string() : " " + c.version);
+    s += " | OnAir SDR" + (c.version.empty() ? std::string() : " " + c.version);
     return s;
 }
 
@@ -72,7 +72,7 @@ Image shareSnapshot(const std::vector<uint8_t>& lv, int w, int nRows, const uint
     if (!cap.place.empty()) detail += " | " + cap.place;
     drawText(im, 12, y0 + 8, asciiOnly(head), 3, 0xFFFFFF);
     drawText(im, 12, y0 + 40, asciiOnly(detail), 2, 0xD8C8A8);
-    const std::string wm = "OnAir" + (cap.version.empty() ? std::string() : " " + cap.version);
+    const std::string wm = "OnAir SDR" + (cap.version.empty() ? std::string() : " " + cap.version);
     const int ww = drawText(im, 0, 0, wm, 2, 0, true);
     drawText(im, W - ww - 12, y0 + 52, wm, 2, 0xE0B050);
     return im;

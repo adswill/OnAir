@@ -49,7 +49,7 @@ inline std::vector<CableTry> dvbcScanTries(const std::vector<double>& centres,
 // Text form of a channel list. One channel per line: frequency MHz, symbol rate kBd, QAM, programme names joined by '|'.
 // Tabs, line breaks and '|' inside a programme name become spaces so the format stays one line per channel.
 inline std::string dvbcScanListText(const std::vector<CableChannel>& list) {
-    std::string s = "# OnAir DVB-C scan list v1\n# frequency MHz, symbol rate kBd, QAM, programme names separated by |\n";
+    std::string s = "# OnAir SDR DVB-C scan list v1\n# frequency MHz, symbol rate kBd, QAM, programme names separated by |\n";
     char buf[64];
     for (const CableChannel& c : list) {
         snprintf(buf, sizeof buf, "%.3f\t%d\t%d\t", c.freqMhz, c.symbolRateKbd, c.qam);

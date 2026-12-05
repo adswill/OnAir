@@ -1,4 +1,4 @@
-# OnAir 4.1
+# OnAir SDR 4.1
 
 OnAir 4.1 adds 5 new receivers: 393 entries in MODES.md in total, 391 in the app's mode list (it has no row for Plugins or Mode Builder). It adds support for the Aaronia SPECTRAN V6 and a native SDRplay RSP1 / MSi2500 driver, RX888 MkII rates up to 130 Msps, a map layer for your own position, CPU savings in many modes, better sensitivity in more than a dozen receivers, a sensitivity table for every mode, diagnostic codes in log messages to make bug reports easier to trace, and the fixes that were planned as a separate fix release after 4.0; they are part of 4.1.
 

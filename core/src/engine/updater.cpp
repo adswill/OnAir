@@ -721,7 +721,7 @@ std::string updateResultPath() { const std::string t = tempRoot(); return t + (t
 // ---------------------------------------------------------------- the updater
 
 Updater::Updater(const std::string& v) : current_(v) {
-    api_ = "https://api.github.com/repos/adswill/OnAir/releases?per_page=12";
+    api_ = "https://api.github.com/repos/adswill/OnAir-SDR/releases?per_page=12";
     if (const char* e = getenv("ONAIR_UPDATE_URL")) if (*e) setApiUrl(e);
     const std::string ai = appImagePath();   // started from an AppImage: the program file is the AppImage, not the copy in its temporary mount
     setExecutable(ai.empty() ? executablePath() : ai, ai.empty() ? -1 : (int)InstallKind::LinuxAppImage);
@@ -781,8 +781,8 @@ bool mirrorEnabled(const MirrorConfig& c) {
 }
 
 bool isOfficialUrl(const std::string& u) {
-    return u.compare(0, 44, "https://api.github.com/repos/adswill/OnAir/r") == 0
-        || u.compare(0, 42, "https://github.com/adswill/OnAir/releases/") == 0;
+    return u.compare(0, 48, "https://api.github.com/repos/adswill/OnAir-SDR/r") == 0
+        || u.compare(0, 46, "https://github.com/adswill/OnAir-SDR/releases/") == 0;
 }
 
 static std::string percentEncode(const std::string& s) {
@@ -1064,8 +1064,8 @@ bool Updater::prepare(const std::string& file, std::string& err) {
         staged_ = file;
         return true;
     default:
-        DIAG_DEBUG(438976, "The update package cannot be prepared because this copy of OnAir is not an install that can replace itself.");
-        err = "this copy of OnAir cannot replace itself";
+        DIAG_DEBUG(438976, "The update package cannot be prepared because this copy of OnAir SDR is not an install that can replace itself.");
+        err = "this copy of OnAir SDR cannot replace itself";
         return false;
     }
 }
@@ -1165,7 +1165,7 @@ bool Updater::apply(bool restart, std::string* err) {
         return false;
     }
 #endif
-    if (err) *err = "this copy of OnAir cannot replace itself";
+    if (err) *err = "this copy of OnAir SDR cannot replace itself";
     return false;
 }
 
@@ -1175,9 +1175,9 @@ void Updater::openReleasePage() const {
         std::lock_guard<std::mutex> lk(mu_);
         url = st_.release.pageUrl;
         // after a failed installation the page of the version that did not install
-        if (url.empty() && st_.lastResult.found && !st_.lastResult.ok) url = "https://github.com/adswill/OnAir/releases/tag/v" + st_.lastResult.version;
+        if (url.empty() && st_.lastResult.found && !st_.lastResult.ok) url = "https://github.com/adswill/OnAir-SDR/releases/tag/v" + st_.lastResult.version;
     }
-    if (url.empty()) url = "https://github.com/adswill/OnAir/releases";
+    if (url.empty()) url = "https://github.com/adswill/OnAir-SDR/releases";
     openUrl(url);
 }
 
@@ -1196,7 +1196,7 @@ int curlDownloadFile(const std::string& url, const std::string& outFile, uint64_
     if (url.compare(0, 8, "https://") != 0) return 1;
     const std::vector<std::string> a = {"-fsSL", "--connect-timeout", "15", "--max-time", std::to_string(maxTime), "--max-redirs", "5", "--max-filesize", std::to_string(maxBytes),
                                         "--speed-limit", "1000", "--speed-time", "40", "--proto", "=https", "--proto-redir", "=https", "--retry", "2",
-                                        "-H", "User-Agent: OnAir", "-o", outFile, url};
+                                        "-H", "User-Agent: OnAir SDR", "-o", outFile, url};
     return runCurl(a, nullptr, cancel, tick);
 }
 int curlRun(const std::vector<std::string>& args, std::string* out, const std::atomic<bool>& cancel) { return runCurl(args, out, cancel, {}); }

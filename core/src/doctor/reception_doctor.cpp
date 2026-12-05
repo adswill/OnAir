@@ -195,7 +195,7 @@ Report diagnose(const cf32* x, size_t n, const Context& c) {
         }
         if (c.cpuDrops) {
             Finding f; f.code = Code::CpuDrops; f.severity = SevBad;
-            f.text = "OnAir cannot keep up with the sample rate and drops samples: close other programs or lower the sample rate.";
+            f.text = "OnAir SDR cannot keep up with the sample rate and drops samples: close other programs or lower the sample rate.";
             push(f);
         }
     }

@@ -120,7 +120,7 @@ void atsc3ReceiverTab(App& a) {
     if (t.selected >= 0) row("service signaling", "%ld objects on its signaling channel, %ld documents read%s", t.slsObjects, t.slsTables, t.llsSigned ? " (the station signs its signaling)" : "");
     if (t.alpCompressedIp > 0) {
         ImGui::PushTextWrapPos(0);
-        ImGui::TextColored(pal::warnAmber(), "%ld link layer packets have a compressed IP header (ROHC), which OnAir does not decode yet: services sent that way stay silent", t.alpCompressedIp);
+        ImGui::TextColored(pal::warnAmber(), "%ld link layer packets have a compressed IP header (ROHC), which OnAir SDR does not decode yet: services sent that way stay silent", t.alpCompressedIp);
         ImGui::PopTextWrapPos();
     }
     row("decoder load", "%.0f%% of real time%s", 100 * t.load, t.droppedBlocks ? "  (samples were dropped)" : "");

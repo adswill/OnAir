@@ -37,7 +37,7 @@ void codecNotLoadedReason(const std::string& id, std::string& status, std::strin
     codec::CodecLookup r;
     if (!codec::lastPluginLookup(id, r)) {
         status = "not_checked";
-        reason = "not loaded yet: no voice mode has asked for this codec since OnAir started";
+        reason = "not loaded yet: no voice mode has asked for this codec since OnAir SDR started";
         return;
     }
     switch (r.status) {
@@ -48,7 +48,7 @@ void codecNotLoadedReason(const std::string& id, std::string& status, std::strin
         return;
     case codec::CodecStatus::LoadFailed:
         status = "load_failed";
-        reason = "the plug-in file is there but would not load (built for another system or processor, or functions missing); OnAir's log says why";
+        reason = "the plug-in file is there but would not load (built for another system or processor, or functions missing); OnAir SDR's log says why";
         return;
     case codec::CodecStatus::Ready:
         status = "found";
@@ -501,7 +501,7 @@ std::vector<Tool> makeTools() {
     {
         Tool t;
         t.name = "list_radios"; t.title = "List radios";
-        t.description = "List the radios and sources OnAir knows (SDRs, the built-in test signal, recordings): index, name, kind, tuning and gain range. Use the index with set_radio / start_receiver.";
+        t.description = "List the radios and sources OnAir SDR knows (SDRs, the built-in test signal, recordings): index, name, kind, tuning and gain range. Use the index with set_radio / start_receiver.";
         t.schema = Schema().done();
         t.readOnly = true; t.idempotent = true;
         t.fn = [](ToolCtx& c, const Json&) {
@@ -626,7 +626,7 @@ std::vector<Tool> makeTools() {
     {
         Tool t;
         t.name = "list_modes"; t.title = "List decoder modes";
-        t.description = "The decoder modes OnAir has (several hundred): number, id, name, usual band, and well-known frequencies. Use query to narrow it (e.g. 'drm', 'ais', 'weather', 'pager'). Use the id with set_mode.";
+        t.description = "The decoder modes OnAir SDR has (several hundred): number, id, name, usual band, and well-known frequencies. Use query to narrow it (e.g. 'drm', 'ais', 'weather', 'pager'). Use the id with set_mode.";
         t.schema = Schema().add("query", prop("string", "Words to look for in the mode name or id.")).add("limit", prop("integer", "At most this many (default 40, at most 200).")).done();
         t.readOnly = true; t.idempotent = true;
         t.fn = [](ToolCtx& c, const Json& a) {
@@ -720,7 +720,7 @@ std::vector<Tool> makeTools() {
         t.description = "Work out what the signal at a frequency is (modulation, bandwidth, symbol rate, ranked candidate modes with confidence and the evidence). Without bandwidth_khz it looks for the signal nearest to the frequency in the current capture window.";
         t.schema = Schema()
                        .add("frequency_mhz", prop("number", "Frequency of the signal in MHz."), true)
-                       .add("bandwidth_khz", prop("number", "Width of the signal in kHz if you know it (e.g. 10 for DRM, 8000 for DVB-T); omit to let OnAir find it."))
+                       .add("bandwidth_khz", prop("number", "Width of the signal in kHz if you know it (e.g. 10 for DRM, 8000 for DVB-T); omit to let OnAir SDR find it."))
                        .done();
         t.readOnly = false;
         t.fn = [](ToolCtx& c, const Json& a) {
@@ -828,7 +828,7 @@ std::vector<Tool> makeTools() {
                 o.setBool("locked", false);
                 o.setStr("result", "no_decodable_signal");
                 o.set("steps", steps);
-                o.setStr("note", "No signal was found that OnAir can decode in this range. Try a wider range, another time of day (HF propagation changes), or check the antenna and gain (get_receiver_health).");
+                o.setStr("note", "No signal was found that OnAir SDR can decode in this range. Try a wider range, another time of day (HF propagation changes), or check the antenna and gain (get_receiver_health).");
                 return o;
             }
             steps.push(Json::string("mode " + pick->name + " at " + std::to_string(pickHz / 1e6) + " MHz"));
@@ -1047,7 +1047,7 @@ std::vector<Tool> makeTools() {
     {
         Tool t;
         t.name = "search_frequencies"; t.title = "Search the frequency database";
-        t.description = "Search OnAir's built-in database of well-known frequencies (broadcast, aviation, marine, ham, satellites, beacons, utility ...). Query words match name, notes, mode, region and category; a number matches a frequency in MHz ('15', '162.4').";
+        t.description = "Search OnAir SDR's built-in database of well-known frequencies (broadcast, aviation, marine, ham, satellites, beacons, utility ...). Query words match name, notes, mode, region and category; a number matches a frequency in MHz ('15', '162.4').";
         t.schema = Schema()
                        .add("query", prop("string", "Words or a frequency in MHz."))
                        .add("mode", prop("string", "Limit to one mode id (see list_modes)."))
@@ -1102,7 +1102,7 @@ std::vector<Tool> makeTools() {
     {
         Tool t;
         t.name = "get_codec_status"; t.title = "Voice codec status";
-        t.description = "Which user-installed voice codecs are present (OnAir ships none; digital voice modes need the user to install a codec plug-in, see docs/CODECS.md). Shows per codec whether "
+        t.description = "Which user-installed voice codecs are present (OnAir SDR ships none; digital voice modes need the user to install a codec plug-in, see docs/CODECS.md). Shows per codec whether "
                         "its plug-in file is installed, whether it is loaded (in use) and, when installed but not loaded, why (status, reason), and which modes need it. Does not load or run anything.";
         t.schema = Schema().done();
         t.readOnly = true; t.idempotent = true;
@@ -1136,7 +1136,7 @@ std::vector<Tool> makeTools() {
             }
             Json o = Json::object();
             o.set("codecs", arr);
-            o.setStr("note", "OnAir never ships patented speech codecs; the user installs them (docs/CODECS.md). The AI cannot install one.");
+            o.setStr("note", "OnAir SDR never ships patented speech codecs; the user installs them (docs/CODECS.md). The AI cannot install one.");
             return o;
         };
         add(t);
@@ -1285,9 +1285,9 @@ Json bandPlanFor(double hz) {
 
 std::string guideText() {
     return
-        "OnAir MCP guide for AI assistants\n"
+        "OnAir SDR MCP guide for AI assistants\n"
         "\n"
-        "OnAir is a software-defined-radio receiver with several hundred decoder modes. You drive it with tools.\n"
+        "OnAir SDR is a software-defined-radio receiver with several hundred decoder modes. You drive it with tools.\n"
         "\n"
         "Typical flow for 'find X around F MHz and decode it':\n"
         "1. get_status / list_radios: is a radio there and running? (A radio index 'Test signal' is a built-in synthetic signal, not real RF.)\n"
@@ -1297,7 +1297,7 @@ std::string guideText() {
         "4. If it does not lock: get_receiver_health gives plain-language hints (gain, clipping, wrong frequency, sample rate).\n"
         "\n"
         "Notes:\n"
-        "- Every tool call is shown to the user in OnAir's AI activity log.\n"
+        "- Every tool call is shown to the user in OnAir SDR's AI activity log.\n"
         "- Frequencies are in MHz. HF (3-30 MHz) needs a radio that covers it (HackRF, RSP, RX-888 ... not a plain RTL-SDR without an upconverter).\n"
         "- Digital voice modes need a codec the user installs themselves (get_codec_status). Encrypted traffic is never decoded.\n"
         "- There are no transmit tools unless the user switched on 'Allow transmit' for the assistant.\n"

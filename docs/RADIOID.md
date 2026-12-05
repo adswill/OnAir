@@ -1,6 +1,6 @@
 # Radio ID names (DMR and NXDN)
 
-DMR and NXDN calls carry only a number. With a radio ID list loaded, OnAir shows the name next to it:
+DMR and NXDN calls carry only a number. With a radio ID list loaded, OnAir SDR shows the name next to it:
 `1234567  W1ABC Joe Smith` in the DMR call log, slot cards and messages, and in the NXDN current call, call log and unit list.
 
 ## Where to get the list

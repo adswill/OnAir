@@ -61,7 +61,7 @@ std::string sondeLiveKml(const SondeInfo& s, const std::vector<sondecourse::Poin
         if (tr.empty() || tr.back().lat != p.lat || tr.back().lon != p.lon) tr.push_back(p);
     }
     std::string o = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<kml xmlns=\"http://www.opengis.net/kml/2.2\">\n<Document>\n<name>" + xport::xmlEscape(s.serial.empty() ? std::string("Radiosonde") : s.serial) + "</name>\n";
-    o += "<description>" + xport::xmlEscape("OnAir live track, updated " + utcText(nowUnix)) + "</description>\n";
+    o += "<description>" + xport::xmlEscape("OnAir SDR live track, updated " + utcText(nowUnix)) + "</description>\n";
     o += style("up", "ff00c800", "5500c800", 3) + style("down", "ff2020ff", "552020ff", 3);   // KML colours are aabbggrr
     o += "<Style id=\"pred\"><LineStyle><color>ff00d7ff</color><width>3</width></LineStyle></Style>\n";
     o += "<Style id=\"mark\"><IconStyle><scale>1.1</scale></IconStyle></Style>\n";

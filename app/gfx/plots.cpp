@@ -77,7 +77,7 @@ static float identifyButton(App& a, ImVec2 plotMin, ImVec2 plotSize, float right
     ImGui::PushStyleColor(ImGuiCol_Button, bg);
     if (ImGui::SmallButton(lb)) a.identifyTool = !a.identifyTool;
     ImGui::PopStyleColor();
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("What is this? Click a signal, or drag across it, and OnAir says what it is and how sure it is. Key I. Shift+drag does it without the tool."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("What is this? Click a signal, or drag across it, and OnAir SDR says what it is and how sure it is. Key I. Shift+drag does it without the tool."));
     if (a.identifyTool && plotSize.y > 3 * sz.y + 6 * m) {
         const char* hint = tr("Identify: click a signal or drag across it. Esc or I leaves the tool.");
         const ImVec2 hs = ImGui::CalcTextSize(hint);
@@ -1724,7 +1724,7 @@ void specDisplayPopup(App& a) {
     if (ImGui::RadioButton(tr("Tune (like SDR++)"), a.specDrag == dragtune::Tune)) { a.specDrag = dragtune::Tune; save = true; }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan."));
     ImGui::SameLine();
-    if (ImGui::RadioButton(tr("Pan (old OnAir)"), a.specDrag == dragtune::Pan)) { a.specDrag = dragtune::Pan; save = true; }
+    if (ImGui::RadioButton(tr("Pan (old OnAir SDR)"), a.specDrag == dragtune::Pan)) { a.specDrag = dragtune::Pan; save = true; }
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("A drag moves the view, a click tunes"));
     ImGui::TextDisabled("%s", tr("Spectrum click (a pan past the band retunes the radio)"));
     if (ImGui::RadioButton(tr("Retune radio"), a.tuningMode == 0)) { a.tuningMode = 0; save = true; }

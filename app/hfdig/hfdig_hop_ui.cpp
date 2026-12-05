@@ -66,7 +66,7 @@ void hfdigHopPanel(App& a, int mode) {
     if (mode >= 0 && mode < dect2::kFtxModes && mode != H.mode) { H.mode = mode; save(); }
     if (!ImGui::CollapsingHeader(trw("Band hopping##hfhop"))) return;
     if (ImGui::Checkbox(tr("Hop bands every 2 minutes"), &H.on)) { save(); H.lastSlot = 0; }
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir SDR's control."));
     ImGui::SameLine();
     if (ImGui::Checkbox(tr("Coordinated (the same band as other stations)"), &H.plan.coordinated)) save();
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn."));

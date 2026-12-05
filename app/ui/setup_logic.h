@@ -451,7 +451,7 @@ inline const char* radioHelpUrl(const std::string& board, const std::string& nam
         {"nrsp", "https://www.sdrplay.com/nrsp-st/"},
     };
     for (const R& r : k) if (b.find(r.key) != std::string::npos) return r.url;
-    return "https://github.com/adswill/OnAir/blob/main/DEVICES.md";
+    return "https://github.com/adswill/OnAir-SDR/blob/main/DEVICES.md";
 }
 
 // ---- who gets the wizard ----

@@ -464,7 +464,7 @@ export async function handle(req: Request, env: Env, d: Deps): Promise<Response>
     const u = new URL(req.url);
     const path = u.pathname.replace(/\/+$/, "") || "/";
     if (path.startsWith("/files/") && (req.method === "GET" || req.method === "HEAD")) return await serveFile(env, decodeURIComponent(path.slice(7)));
-    if (path === "/" || path === API) return json(200, { service: "OnAir plugin marketplace", api: API, docs: "https://github.com/adswill/OnAir/blob/main/docs/PLUGIN-MARKETPLACE-4.0.md" });
+    if (path === "/" || path === API) return json(200, { service: "OnAir plugin marketplace", api: API, docs: "https://github.com/adswill/OnAir-SDR/blob/main/docs/PLUGIN-MARKETPLACE-4.0.md" });
     if (!path.startsWith(API + "/")) return fail(404, "not_found", "Not found.");
     const parts = path.slice(API.length + 1).split("/");
     const m = req.method;

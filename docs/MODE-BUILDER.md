@@ -1,7 +1,7 @@
 # Mode Builder
 
 Tools > Mode Builder is a decoder you build without writing code. You describe a digital protocol (modulation, line code, sync word,
-frame length, error correction, check value and fields) and OnAir runs a working receiver from that description: on a signal on the
+frame length, error correction, check value and fields) and OnAir SDR runs a working receiver from that description: on a signal on the
 spectrum (register the definition as a mode, it then appears in the mode list under **CUSTOM MODES**) or on an IQ recording
 ("Test on recording").
 

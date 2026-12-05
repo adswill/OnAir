@@ -45,7 +45,7 @@ def main():
                 "description": "STUB package of the OnAir example plugin '%s' for testing the plugin store. %s Its library is a text file, not code. Source: sdk/examples/%s in the OnAir repository." % (pid, summary, pid),
                 "author": man["author"], "license": man["license"], "version": man["version"], "min_onair": man.get("minimum_onair", ""), "abi_version": man["abi_version"],
                 "kind": man["kind"], "permissions": man.get("permissions", []), "categories": cats, "tags": tags, "review": "reviewed",
-                "homepage": "https://github.com/adswill/OnAir", "source": "https://github.com/adswill/OnAir/tree/main/sdk/examples/" + pid, "screenshots": [], "downloads": downloads}
+                "homepage": "https://github.com/adswill/OnAir-SDR", "source": "https://github.com/adswill/OnAir-SDR/tree/main/sdk/examples/" + pid, "screenshots": [], "downloads": downloads}
         os.makedirs(os.path.join(OUT, "plugins", pid), exist_ok=True)
         open(os.path.join(OUT, "plugins", pid, "plugin.json"), "w", newline="\n").write(json.dumps(page, indent=2) + "\n")
     open(os.path.join(OUT, "revoked.json"), "w", newline="\n").write("[]\n")

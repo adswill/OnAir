@@ -48,7 +48,7 @@ a scope and up to two keys. The code asks `inputmap::pressed(Action)` instead of
 | Setting | Where it acts |
 |---|---|
 | Start-up mode / frequency | `settingsStartup()` after the preferences, `settingsFrame()` on frame 2 (a plain start only; start flags win) |
-| Start the receiver when OnAir starts | `settingsFrame()` at frame 30, the last radio, only when it is a radio |
+| Start the receiver when OnAir SDR starts | `settingsFrame()` at frame 30, the last radio, only when it is a radio |
 | After a crash, restore the last session | `workspaceSessionStart()` is not offered (Never) or answered at once (Always) |
 | Confirm before quitting | the window close is held back and a dialog asks (button, Alt+F4, File > Exit) |
 | IQ file name | `dect2::setRecordingNamePattern()` (core/src/source/iq_record.cpp); empty keeps the 3.9 name |

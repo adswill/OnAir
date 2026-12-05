@@ -26,7 +26,7 @@ programme uses, the file looped), and the hooks in each generator. Test: `tests/
 | General receiver: AM, NFM, WFM, DSB | - | yes | the sound replaces the test tone (SSB keeps its tone) |
 | HF SSTV | yes | - | the picture is scaled to the size of the chosen SSTV mode |
 
-Not possible, and why (they keep the built-in content; OnAir ships no encoder for them and never ships patented ones):
+Not possible, and why (they keep the built-in content; OnAir SDR ships no encoder for them and never ships patented ones):
 
 - DAB / DAB+: needs an MPEG audio encoder for DAB frames and the DAB+ HE-AAC encoder.
 - DRM, DRM+: needs an AAC / xHE-AAC encoder.

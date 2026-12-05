@@ -1,4 +1,4 @@
-# CF-RELAY (3.8): the OnAir relay on Cloudflare instead of a VPS
+# CF-RELAY (3.8): the OnAir SDR relay on Cloudflare instead of a VPS
 
 Question from the owner: why can't the WebOnAir relay run on Cloudflare instead of a VPS?
 

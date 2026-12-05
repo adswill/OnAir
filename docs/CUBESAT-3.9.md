@@ -36,7 +36,7 @@ dial (the first decodable one when the dial is unknown) and:
   it (1200, 2400, 19200 baud FSK; USP alone has 60 transmitters at 1200 / 2400);
 - shows what it set up (`CubeTelemetry::trackedSetup`, the log line "CubeSat: set up for ...").
 
-Field decoders OnAir has for gr-satellites' telemetry names: FUNcube, GOMX-1, the CSP header and the AX.25 header. The other telemetry
+Field decoders OnAir SDR has for gr-satellites' telemetry names: FUNcube, GOMX-1, the CSP header and the AX.25 header. The other telemetry
 formats in the table (about 40 satellite-specific ones) are named but not decoded into fields.
 
 ## Tests

@@ -5,7 +5,7 @@ A monitor, a TV or its HDMI / DVI cable leaks the TMDS pixel clock and the pictu
 - a clean line at the pixel clock (25.175, 74.25, 148.5, 297, 594 MHz ...) and at its harmonics;
 - around those lines, a comb of lines spaced by the line rate, the "parallel lines" on a waterfall. The line rate is the pixel clock divided by the total pixels per line, 27 - 135 kHz.
 
-OnAir now recognises this and labels it **"Local display / HDMI emission, not your SDR"**, so it is not mistaken for the radio's LO or clock leak.
+OnAir SDR now recognises this and labels it **"Local display / HDMI emission, not your SDR"**, so it is not mistaken for the radio's LO or clock leak.
 
 ## Where it shows
 

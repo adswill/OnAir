@@ -200,7 +200,7 @@ VoiceStatus VoiceMixer::status() const {
         bool loaded = codec::pluginLoaded("aeroambe");
         if (p_->factory) loaded = true;        // a test or the app supplied its own decoder: it works or says so when asked to decode
         if (!loaded)
-            s.message = "Voice needs the AMBE codec, which OnAir does not include. Install it yourself: " + codec::pluginStatusLine("aeroambe", p_->folder) +
+            s.message = "Voice needs the AMBE codec, which OnAir SDR does not include. Install it yourself: " + codec::pluginStatusLine("aeroambe", p_->folder) +
                         " See docs/CODECS.md. Until then the voice stays silent; calls are still counted and their coded frames are saved.";
     }
     return s;

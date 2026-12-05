@@ -1,4 +1,4 @@
-# OnAir for Android
+# OnAir SDR for Android
 
 The OnAir receiver on a phone: the same C++/Rust decoder core as the desktop program (built as `libonair.so`), with a Kotlin +
 Jetpack Compose user interface in the OnAir look (dark theme, OnAir colours, monospaced type). **Receive only**: nothing is

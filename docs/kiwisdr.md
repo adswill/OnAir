@@ -1,7 +1,7 @@
 # KiwiSDR (network HF receiver)
 
 A KiwiSDR is a software defined receiver that covers 0 to 30 MHz and is reached over the internet or a local network. Many owners make theirs public
-(list: <https://kiwisdr.com/public/>). OnAir uses one as a radio: **Network radios > Type KiwiSDR**, the receiver's address and port (default 8073),
+(list: <https://kiwisdr.com/public/>). OnAir SDR uses one as a radio: **Network radios > Type KiwiSDR**, the receiver's address and port (default 8073),
 the password if the owner set one, **Connect**. **Find KiwiSDR...** downloads the public list when you click it (never at startup) and adds a receiver
 with one click. The password is kept in OnAir's settings (the same file as the rest of the list) and is not shown in a name, a log line or a command.
 

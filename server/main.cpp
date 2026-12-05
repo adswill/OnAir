@@ -95,13 +95,13 @@ static std::vector<std::string> codecIdsFromArg(const std::string& arg, std::str
 }
 
 static void usage() {
-    printf("onair-server %s: OnAir with no window, controlled from a web browser or the remote-control API\n\n"
+    printf("onair-server %s: OnAir SDR with no window, controlled from a web browser or the remote-control API\n\n"
            "  onair-server [--config FILE] [options]\n\n"
            "  --config FILE      settings file (default %s)\n"
            "  --port N           web / API port (default 8765)\n"
            "  --app-password PW  set the password of the browser app (OnAir Web 3.9; stored hashed), then continue\n"
            "  --accept-codec-notice ID[,ID...]|all   accept the speech codec notice (printed) for these codec plug-ins, e.g. tetra,ysf; stored as\n"
-           "                     codec_notice_<id>=1, then continue (docs/CODECS.md; OnAir includes no codec)\n"
+           "                     codec_notice_<id>=1, then continue (docs/CODECS.md; OnAir SDR includes no codec)\n"
            "  --lan              accept other computers (needs a token; made and printed when there is none)\n"
            "  --token TEXT       use this access token (16 characters or more) for this run\n"
            "  --new-token        make a new token, save it in the settings file and print it\n"
@@ -113,7 +113,7 @@ static void usage() {
            "  --mode ID          receiver mode, e.g. fm, dab, t2, adsb, dvbs (see /api/v1/modes)\n"
            "  --freq MHZ         tuning frequency\n"
            "  --autostart        start the receiver at once and keep it running (comes back when the radio is replugged)\n"
-           "  --share-rtltcp [PORT]   also share the raw samples as an rtl_tcp server (default port 1234) for SDR++, SDR# or another OnAir; no access control: trusted networks only\n"
+           "  --share-rtltcp [PORT]   also share the raw samples as an rtl_tcp server (default port 1234) for SDR++, SDR# or another OnAir SDR; no access control: trusted networks only\n"
            "  --web              OnAir Web: many listeners, each with an own receiver in this radio's capture (docs/ONAIR-WEB.md)\n"
            "  --web-port N       OnAir Web port (default 8073)\n"
            "  --web-lan          OnAir Web on every interface (without TLS only private addresses are let in)\n"
@@ -362,7 +362,7 @@ int main(int argc, char** argv) {
         if (!ss.listening) fprintf(stderr, "onair-server: rtl_tcp share: %s\n", ss.lastError.c_str());
         else {
             printf("onair-server: sharing the samples as rtl_tcp on port %d (%s; no password)\n", sharePort, api.lan ? "whole network" : "this computer only");
-            printf("onair-server: add it in another OnAir (or SDR++, SDR#) as an rtl_tcp radio: <this computer>:%d (port %d is the web page, not rtl_tcp)\n", sharePort, live.port);
+            printf("onair-server: add it in another OnAir SDR (or SDR++, SDR#) as an rtl_tcp radio: <this computer>:%d (port %d is the web page, not rtl_tcp)\n", sharePort, live.port);
         }
     } else {
         printf("onair-server: to use this radio from another computer as an rtl_tcp radio, start with --share-rtltcp (port %d); port %d is only the web page and remote control\n", sharePort, live.port);

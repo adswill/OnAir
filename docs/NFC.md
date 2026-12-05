@@ -1,6 +1,6 @@
 # NFC / RFID at 13.56 MHz
 
-OnAir's NFC mode listens to the 13.56 MHz contactless band and decodes the three public high-frequency standards as far as
+OnAir SDR's NFC mode listens to the 13.56 MHz contactless band and decodes the three public high-frequency standards as far as
 their public specifications allow. It is **receive only** in normal use; an **active reader** transmitter exists behind the TX
 gate (Phase 2 below). Nothing is cloned, no encrypted content is decoded, and no keys are attacked.
 
@@ -30,7 +30,7 @@ Because the answer sits on sidebands at ±847.5 kHz, the receiver must sample fa
 and refuses below 2 Msps (±1 MHz still holds the 847.5 kHz subcarrier; the transmit side keeps 2.4 Msps). Any HF-capable receiver works: RTL-SDR V4 in direct-HF mode, HackRF,
 Airspy HF+, or an RX888.
 
-## What OnAir decodes
+## What OnAir SDR decodes
 
 ISO/IEC 14443 Type A: REQA / WUPA, ATQA, the anticollision loop and SELECT at cascade levels 1–3 (with the 0x88 cascade tag),
 SAK and the UID size (single 4-byte, double 7-byte, triple 10-byte), the BCC and CRC_A checks, HLTA, RATS / ATS, and generic

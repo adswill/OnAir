@@ -45,7 +45,7 @@ inline std::string formatLine(const Row& r, timefmt::Zone z, bool label) {
 }
 
 inline std::string headerLine(timefmt::Zone z) {
-    return std::string("# OnAir message log: time (") + timefmt::zoneName(z) + ") | mode | frequency | address | text";
+    return std::string("# OnAir SDR message log: time (") + timefmt::zoneName(z) + ") | mode | frequency | address | text";
 }
 
 // The whole list as the text of a file (header first).

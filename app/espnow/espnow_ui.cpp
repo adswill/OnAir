@@ -79,7 +79,7 @@ std::string payloadLine(const std::vector<uint8_t>& p, size_t max = 24) {
 
 void receiveNote() {
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("Receive only: OnAir never transmits. Needs a radio with 20 MHz of bandwidth on 2.4 GHz (HackRF, Pluto, LimeSDR, USRP, bladeRF). "
+    ImGui::TextDisabled("%s", tr("Receive only: OnAir SDR never transmits. Needs a radio with 20 MHz of bandwidth on 2.4 GHz (HackRF, Pluto, LimeSDR, USRP, bladeRF). "
                                  "Encrypted packets are shown as encrypted; a key you enter under Tools > Keys (protocol ESP-NOW) opens your own."));
     ImGui::PopTextWrapPos();
 }

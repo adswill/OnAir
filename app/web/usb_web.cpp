@@ -72,12 +72,12 @@ static bool poll(App& a) {
 
 void picker(App& a) {
     if (!poll(a)) {
-        ImGui::TextDisabled("%s", tr("This browser has no WebUSB. Use Chrome or Edge, or the OnAir helper."));
+        ImGui::TextDisabled("%s", tr("This browser has no WebUSB. Use Chrome or Edge, or the OnAir SDR helper."));
         return;
     }
     if (ImGui::Button(tr("Add USB radio..."))) js_request();
     ImGui::TextDisabled("%s", tr("Works in Chrome and Edge"));
-    if (js_state() == 1) ImGui::TextUnformatted(tr("Click on OnAir once more to choose the radio."));
+    if (js_state() == 1) ImGui::TextUnformatted(tr("Click on OnAir SDR once more to choose the radio."));
 }
 
 bool available(App& a) { return poll(a); }
@@ -89,9 +89,9 @@ bool button(App& a, const char* label) {
     const bool clicked = ImGui::Button(label ? label : tr("Add USB radio..."));
     ImGui::EndDisabled();
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-        ImGui::SetTooltip("%s", has ? (js_state() == 1 ? tr("Click on OnAir once more to choose the radio.")
-                                                       : tr("A HackRF, RTL-SDR, Airspy or other USB radio plugged into this computer: the browser asks which one OnAir may use"))
-                                    : tr("This browser has no WebUSB. Use Chrome or Edge, or the OnAir helper."));
+        ImGui::SetTooltip("%s", has ? (js_state() == 1 ? tr("Click on OnAir SDR once more to choose the radio.")
+                                                       : tr("A HackRF, RTL-SDR, Airspy or other USB radio plugged into this computer: the browser asks which one OnAir SDR may use"))
+                                    : tr("This browser has no WebUSB. Use Chrome or Edge, or the OnAir SDR helper."));
     if (clicked) js_request();
     return clicked;
 }

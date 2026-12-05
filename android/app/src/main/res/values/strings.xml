@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">OnAir</string>
+    <string name="app_name">OnAir SDR</string>
 
     <!-- tabs -->
     <string name="tab_receiver">Receiver</string>
@@ -90,7 +90,7 @@
     <string name="update_mirror_address">Mirror address</string>
     <string name="update_check_now">Check now</string>
     <string name="update_checking">Checking for updates…</string>
-    <string name="update_up_to_date">OnAir is up to date.</string>
+    <string name="update_up_to_date">OnAir SDR is up to date.</string>
     <string name="update_banner">Update %1$s is available. Tap to download and install it.</string>
     <string name="update_available">Version %1$s is available.</string>
     <string name="update_download">Download (%1$s)</string>
@@ -100,14 +100,14 @@
     <string name="update_cancel">Cancel</string>
     <string name="update_ready">Version %1$s is downloaded and checked (SHA-256 and signature).</string>
     <string name="update_install">Install</string>
-    <string name="update_install_permission">Allow OnAir to install packages in the screen that opens, then come back and tap Install.</string>
+    <string name="update_install_permission">Allow OnAir SDR to install packages in the screen that opens, then come back and tap Install.</string>
     <string name="update_installing">Waiting for Android\'s install screen…</string>
     <string name="update_failed">Update failed: %1$s</string>
     <string name="update_via_mirror">via the mirror</string>
     <string name="verbose_log">Verbose logging</string>
     <string name="verbose_log_help">Adds USB transfer counts, bytes per second, stall restarts and frame times to the log. Switch it on, reproduce the problem, then Log &gt; share and send the file.</string>
     <string name="dark_theme">Dark theme</string>
-    <string name="about_text">OnAir %1$s. Receive only: nothing is transmitted and nothing is sent to any server. The decoders are the ones of the OnAir desktop program.</string>
+    <string name="about_text">OnAir SDR %1$s. Receive only: nothing is transmitted and nothing is sent to any server. The decoders are the ones of the OnAir SDR desktop program.</string>
     <string name="settings_setting_on">On</string>
 
     <!-- mode tab -->
@@ -156,7 +156,7 @@
     <string name="state_stopping">Stopping</string>
     <string name="state_receiving">Receiving</string>
     <string name="channel_receiver">Receiver</string>
-    <string name="channel_receiver_desc">Shown while OnAir receives, with a button to stop.</string>
+    <string name="channel_receiver_desc">Shown while OnAir SDR receives, with a button to stop.</string>
     <string name="native_missing">The receiver library (libonair.so) did not load: this build has no decoders.</string>
     <string name="engine_init_failed">Engine start-up failed: %1$s</string>
     <string name="engine_call_failed">Receiver call %1$s failed: %2$s</string>
@@ -203,7 +203,7 @@
     <string name="cd_record_stop">Stop recording</string>
     <string name="cd_record_unavailable">Recording is not in this build yet</string>
     <string name="cd_split_handle">Drag to change the size of the spectrum and the panels</string>
-    <string name="crash_banner">OnAir closed unexpectedly last time. Tap to see and share the log.</string>
+    <string name="crash_banner">OnAir SDR closed unexpectedly last time. Tap to see and share the log.</string>
 
     <!-- mode picker -->
     <string name="favourites">Favourites</string>
@@ -228,15 +228,15 @@
     <string name="usb_not_in_build">Direct USB radios come with the next update; an RTL-SDR works now through the rtl_tcp driver app.</string>
     <string name="usb_none">No USB radio connected. Plug one in with an OTG adapter, then tap here.</string>
     <string name="usb_ready">Ready</string>
-    <string name="usb_needs_permission">Tap to allow OnAir to open it</string>
-    <string name="usb_setup_hint">Plug the radio in with an OTG adapter; Android asks once whether OnAir may open it.</string>
+    <string name="usb_needs_permission">Tap to allow OnAir SDR to open it</string>
+    <string name="usb_setup_hint">Plug the radio in with an OTG adapter; Android asks once whether OnAir SDR may open it.</string>
     <string name="add_network_radio">Add a network radio…</string>
     <string name="section_selected_source">Chosen source</string>
     <string name="network_unsaved">Not saved: add it with “Add a network radio”</string>
     <string name="network_kind">Kind</string>
     <string name="network_name">Name</string>
     <string name="network_name_hint">Roof antenna</string>
-    <string name="network_privacy">OnAir only connects to the address you give. Nothing is sent to any server.</string>
+    <string name="network_privacy">OnAir SDR only connects to the address you give. Nothing is sent to any server.</string>
     <string name="discovery_title">Look for radios on this network</string>
     <string name="discovery_help">Lists rtl_tcp and SpyServer servers that announce themselves on your Wi-Fi (mDNS). Off until you turn it on.</string>
     <string name="discovery_searching">Looking… servers that do not announce themselves are added by address.</string>
@@ -275,24 +275,24 @@
 
     <!-- about -->
     <string name="about_source">Source code</string>
-    <string name="about_support">Support OnAir</string>
+    <string name="about_support">Support OnAir SDR</string>
     <string name="credits_title">Credits</string>
     <string name="contributors_title">Contributors</string>
     <string name="supporters_title">Supporters</string>
     <string name="licences_title">Licences</string>
     <string name="credits_missing">Not included in this build.</string>
-    <string name="contributors_intro">OnAir exists because of these people: fixes, bug reports, recordings, translations and ideas.</string>
+    <string name="contributors_intro">OnAir SDR exists because of these people: fixes, bug reports, recordings, translations and ideas.</string>
     <string name="supporters_intro">Thank you to our supporters on Ko-fi.</string>
     <string name="fonts_licence_intro">The Inter and JetBrains Mono fonts are used under the SIL Open Font License 1.1:</string>
 
     <!-- first-run guide -->
     <string name="setup_title">Setup  (%1$d / %2$d)</string>
-    <string name="setup_welcome">OnAir is a receiver: TV, radio, aircraft, ships, satellites and more, decoded on this phone.</string>
+    <string name="setup_welcome">OnAir SDR is a receiver: TV, radio, aircraft, ships, satellites and more, decoded on this phone.</string>
     <string name="setup_privacy">Receive only: nothing is transmitted and nothing is sent to any server. There is no account.</string>
     <string name="setup_radio_question">Which radio do you have? You can go on without one: the test signal and IQ files work with no hardware.</string>
     <string name="setup_network_hint">An rtl_tcp server or a SpyServer on your network, by its address</string>
     <string name="setup_permissions">Permissions</string>
-    <string name="setup_notifications_why">Android shows a notification while OnAir receives in the background, with a Stop button. Receiving works without it too.</string>
+    <string name="setup_notifications_why">Android shows a notification while OnAir SDR receives in the background, with a Stop button. Receiving works without it too.</string>
     <string name="setup_notifications_ok">Notifications: allowed (or not needed on this Android).</string>
     <string name="setup_allow_notifications">Allow notifications</string>
     <string name="setup_usb_permission">USB radios: Android asks once per radio when you plug it in. No other permission is needed.</string>
@@ -311,7 +311,7 @@
     <string name="auto_start_help">Picking a mode in the list starts receiving straight away.</string>
     <string name="battery_title">Keep receiving in the background</string>
     <string name="battery_ok">Background running is allowed</string>
-    <string name="battery_hint">Android may stop a long decode to save battery. Tap to let OnAir keep running.</string>
+    <string name="battery_hint">Android may stop a long decode to save battery. Tap to let OnAir SDR keep running.</string>
     <string name="mode_note_desktop">Not available on Android: this needs the desktop program\'s own screens.</string>
     <string name="mode_note_picture">Shows signal, lock and service information. No picture or TV sound on Android: the video decoders are not in this build.</string>
     <string name="mode_note_sound">Shows signal and programme data. Compressed audio (DAB+, xHE-AAC, HD Radio) needs a codec that is not in this build.</string>
@@ -345,7 +345,7 @@
     <string name="fox_title">Fox hunt</string>
     <string name="fox_why">Fox hunt finds a hidden transmitter. Walk or drive with the phone and the radio: the signal strength is shown big and a beep gets higher and faster as you get closer. To place the readings on a map it needs your phone location while this screen is open. The location stays on the phone and nothing is uploaded.</string>
     <string name="fox_allow">Allow location</string>
-    <string name="fox_denied">Location is off for OnAir. Allow it in the phone settings to use Fox hunt.</string>
+    <string name="fox_denied">Location is off for OnAir SDR. Allow it in the phone settings to use Fox hunt.</string>
     <string name="fox_start">Start</string>
     <string name="fox_pause">Pause</string>
     <string name="fox_resume">Resume</string>
@@ -374,7 +374,7 @@
     <string name="channel_watch_desc">A short alert when something on your watch list is received. Your smartwatch shows it too.</string>
     <string name="watch_title">Watch alerts</string>
     <string name="watch_send">Send alerts to my watch</string>
-    <string name="watch_send_help">When something on your list is received, OnAir sends a notification. A smartwatch paired with this phone shows it and can open the app or mute alerts for an hour. Off until you turn it on.</string>
+    <string name="watch_send_help">When something on your list is received, OnAir SDR sends a notification. A smartwatch paired with this phone shows it and can open the app or mute alerts for an hour. Off until you turn it on.</string>
     <string name="watch_kind_aircraft">Aircraft (ICAO or callsign)</string>
     <string name="watch_kind_ship">Ships (MMSI or name)</string>
     <string name="watch_kind_ham">Ham call signs</string>
@@ -397,5 +397,5 @@
     <string name="watch_open">Open</string>
     <string name="watch_mute_hour">Mute 1 h</string>
     <string name="watch_digest_title">%d more on your watch list</string>
-    <string name="watch_digest_text">Open OnAir to see them.</string>
+    <string name="watch_digest_text">Open OnAir SDR to see them.</string>
 </resources>

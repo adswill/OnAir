@@ -1,6 +1,6 @@
 # OmniRig and other CAT programs (TS-2000 on a serial port)
 
-Programs that read the radio's frequency through OmniRig (CSVUserlist for HF, RRUK Scanner Linker for VHF/UHF, loggers) talk to a "rig" on a COM port. OnAir can be that rig: it answers as a Kenwood TS-2000.
+Programs that read the radio's frequency through OmniRig (CSVUserlist for HF, RRUK Scanner Linker for VHF/UHF, loggers) talk to a "rig" on a COM port. OnAir SDR can be that rig: it answers as a Kenwood TS-2000.
 
 1. Install a virtual COM port pair (com0com or VSPE). Say it gives COM8 and COM9, joined to each other.
 2. In OnAir, open Data feeds (the remote API section) and tick "CAT on a serial port (Kenwood TS-2000, for OmniRig)". Type COM8 as the port (on Linux or macOS a pty or /dev/ttyUSB0) and pick the baud rate (57600 by default; 9600, 19200, 38400 and 115200 also work). It is off by default.

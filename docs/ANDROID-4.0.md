@@ -10,7 +10,7 @@ phone, A/V sync by eye and ear, and every radio below on a real OTG port are **n
 ## 1. TV picture and sound
 
 Before: the TV modes (DVB-T/T2, DVB-C, DVB-S/S2, ATSC, ATSC 3.0, ISDB-T, DTMB, ISDB-S) locked and showed their service tables, but
-there was no picture and no sound, because FFmpeg is stubbed out of the Android build and OnAir must not ship patented codecs.
+there was no picture and no sound, because FFmpeg is stubbed out of the Android build and OnAir SDR must not ship patented codecs.
 
 Now every TV mode has a **Watch** panel (first tab). OnAir ships no video codec and no Dolby or AAC codec: it demultiplexes the
 transport stream and hands the elementary streams to the decoders the phone already has (Android `MediaCodec`). Which formats play

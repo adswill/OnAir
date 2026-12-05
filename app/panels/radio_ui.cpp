@@ -578,7 +578,7 @@ static void icomFirmwareUi(App& a) {
             if (noteOk) a.devicesDirty = true;
         }
     }
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Choose IC-R8600_usb_iq.spt (or spt_seq.json). OnAir converts it, checks its SHA-256 and keeps a copy in your OnAir folder."));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Choose IC-R8600_usb_iq.spt (or spt_seq.json). OnAir SDR converts it, checks its SHA-256 and keeps a copy in your OnAir SDR folder."));
     ImGui::SameLine();
     if (ImGui::SmallButton("?##icomfw")) ImGui::OpenPopup("icomfwhelp");
     if (ImGui::BeginPopup("icomfwhelp")) {
@@ -586,19 +586,19 @@ static void icomFirmwareUi(App& a) {
         ImGui::TextUnformatted(tr("Icom IC-R8600 (I/Q)"));
         ImGui::Separator();
         ImGui::TextWrapped("%s", tr("The I/Q OUT USB port of the IC-R8600 has no program of its own: it needs Icom's firmware each time it is plugged in. "
-                                    "OnAir cannot include it (it is Icom's), so you bring the file once."));
+                                    "OnAir SDR cannot include it (it is Icom's), so you bring the file once."));
         ImGui::Spacing();
         ImGui::TextDisabled("%s", tr("Where to get it"));
         ImGui::TextWrapped("%s", tr("Install Icom's free \"USB I/Q Package for HDSDR\" on a Windows PC. It puts IC-R8600_usb_iq.spt in "
                                     "C:\\Windows\\System32\\IC-R8600\\ . Copy that file to this computer and choose Import Icom firmware."));
         ImGui::Spacing();
-        ImGui::TextDisabled("%s", tr("What OnAir does"));
-        ImGui::TextWrapped("%s", tr("It converts the file, checks it against the Icom package (SHA-256), keeps a copy in your OnAir folder and writes it into the "
+        ImGui::TextDisabled("%s", tr("What OnAir SDR does"));
+        ImGui::TextWrapped("%s", tr("It converts the file, checks it against the Icom package (SHA-256), keeps a copy in your OnAir SDR folder and writes it into the "
                                     "radio's USB RAM when you start (nothing is flashed to the radio). Connect the I/Q OUT USB port, not the control port. Receive only."));
         ImGui::Spacing();
         ImGui::TextDisabled("%s", tr("Windows, Linux"));
         ImGui::TextWrapped("%s", tr("Windows: install the WinUSB driver (Zadig) for USB IDs 0C26:0022 and 0C26:0023, and close HDSDR. "
-                                    "Linux: OnAir's udev rules cover both. This driver has not been tried on a real radio yet: please report how it goes."));
+                                    "Linux: OnAir SDR's udev rules cover both. This driver has not been tried on a real radio yet: please report how it goes."));
         ImGui::Spacing();
         ImGui::TextDisabled("%s", tr("Credit"));
         ImGui::TextWrapped("%s", tr("Driver written from the work of Topol (in collaboration with AI, MIT) and Pieter Ibelings (ic-r8600-usb-iq, MIT)."));
@@ -650,7 +650,7 @@ void radioSettingsUi(App& a, bool vertical) {
         char lb[48];
         if (cur > 1) snprintf(lb, sizeof lb, "%d x", cur); else snprintf(lb, sizeof lb, "%s", tr("Off"));
         ImGui::SetNextItemWidth(110 * gUi);
-        if (ImGui::BeginCombo(tr("Decimate in OnAir"), lb)) {
+        if (ImGui::BeginCombo(tr("Decimate in OnAir SDR"), lb)) {
             for (int v : kDec) {
                 char o[48];
                 if (v > 1) snprintf(o, sizeof o, "%d x", v); else snprintf(o, sizeof o, "%s", tr("Off"));
@@ -663,7 +663,7 @@ void radioSettingsUi(App& a, bool vertical) {
             ImGui::EndCombo();
         }
         if (ImGui::IsItemHovered())
-            ImGui::SetTooltip("%s", tr("The radio runs this many times faster than the mode asks, and OnAir filters the samples down to the mode's rate itself.\n"
+            ImGui::SetTooltip("%s", tr("The radio runs this many times faster than the mode asks, and OnAir SDR filters the samples down to the mode's rate itself.\n"
                                        "For radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\n"
                                        "the radio's highest rate still applies. Off: the radio runs at the mode's rate."));
     }

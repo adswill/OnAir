@@ -1,6 +1,6 @@
 # Remote control API
 
-A small HTTP/1.1 + WebSocket server so scripts and other programs can control OnAir. Version 1, all paths under `/api/v1/`.
+A small HTTP/1.1 + WebSocket server so scripts and other programs can control OnAir SDR. Version 1, all paths under `/api/v1/`.
 Settings: View > Data feeds > Remote control API. It is off until you turn it on.
 
 ## Safety rules

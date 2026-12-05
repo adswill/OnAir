@@ -100,8 +100,8 @@ int capture(const ChanInfo& ci, const std::string& fifo, int port, int waitSec) 
         if (rc != 1) {
             const double el = std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count();
             if (!everConnected && waitSec > 0 && el > waitSec) {
-                if (rc == 0) fprintf(stderr, "OnAir is running, but its Wireshark switch for %s is off. Turn it on in OnAir: View > Wireshark.\n", ci.display);
-                else fprintf(stderr, "OnAir is not running, or no Wireshark switch is on (port %d). Start OnAir and turn on %s in View > Wireshark.\n", port, ci.display);
+                if (rc == 0) fprintf(stderr, "OnAir SDR is running, but its Wireshark switch for %s is off. Turn it on in OnAir SDR: View > Wireshark.\n", ci.display);
+                else fprintf(stderr, "OnAir SDR is not running, or no Wireshark switch is on (port %d). Start OnAir SDR and turn on %s in View > Wireshark.\n", port, ci.display);
                 return 1;
             }
             std::this_thread::sleep_for(std::chrono::milliseconds(500));
@@ -124,8 +124,8 @@ int capture(const ChanInfo& ci, const std::string& fifo, int port, int waitSec) 
 }
 
 void listInterfaces() {
-    printf("extcap {version=%s}{help=https://github.com/adswill/OnAir/blob/main/docs/WIRESHARK-3.8.md}\n", ONAIR_VERSION_TEXT);
-    for (const ChanInfo& c : kChans) printf("interface {value=onair_%s}{display=OnAir: %s}\n", c.id, c.display);
+    printf("extcap {version=%s}{help=https://github.com/adswill/OnAir-SDR/blob/main/docs/WIRESHARK-3.8.md}\n", ONAIR_VERSION_TEXT);
+    for (const ChanInfo& c : kChans) printf("interface {value=onair_%s}{display=OnAir SDR: %s}\n", c.id, c.display);
 }
 
 } // namespace
@@ -146,8 +146,8 @@ int main(int argc, char** argv) {
         else if (a == "--port" && next) { port = atoi(next); i++; }
         else if (a == "--connect-wait" && next) { waitSec = atoi(next); i++; }
         else if (a == "--help" || a == "-h") {
-            puts("onair-extcap: OnAir as a Wireshark capture interface. Wireshark runs this program itself; copy it into Wireshark's personal extcap folder\n"
-                 "(About Wireshark > Folders), or press \"Add OnAir to Wireshark\" in OnAir: View > Wireshark.");
+            puts("onair-extcap: OnAir SDR as a Wireshark capture interface. Wireshark runs this program itself; copy it into Wireshark's personal extcap folder\n"
+                 "(About Wireshark > Folders), or press \"Add OnAir SDR to Wireshark\" in OnAir SDR: View > Wireshark.");
             return 0;
         }
         // anything else (--extcap-version, --extcap-capture-filter ...) is not needed here
@@ -157,8 +157,8 @@ int main(int argc, char** argv) {
     if (!ci) { fprintf(stderr, "onair-extcap: unknown interface \"%s\"\n", iface.c_str()); return 1; }
     if (wantDlts) { printf("dlt {number=%u}{name=%s}{display=%s}\n", ci->linktype, ci->linkName, ci->display); return 0; }
     if (wantConfig) {
-        printf("arg {number=0}{call=--port}{display=OnAir local port}{type=integer}{range=1,65535}{default=%d}{tooltip=The port on this computer, as set in OnAir (View > Wireshark, Advanced)}\n", kDefaultStreamPort);
-        printf("arg {number=1}{call=--connect-wait}{display=Give up after (seconds, 0 never)}{type=integer}{range=0,86400}{default=20}{tooltip=How long to wait for OnAir before the capture stops with a message}\n");
+        printf("arg {number=0}{call=--port}{display=OnAir SDR local port}{type=integer}{range=1,65535}{default=%d}{tooltip=The port on this computer, as set in OnAir SDR (View > Wireshark, Advanced)}\n", kDefaultStreamPort);
+        printf("arg {number=1}{call=--connect-wait}{display=Give up after (seconds, 0 never)}{type=integer}{range=0,86400}{default=20}{tooltip=How long to wait for OnAir SDR before the capture stops with a message}\n");
         return 0;
     }
     if (wantCapture) {

@@ -119,9 +119,9 @@ object UsbCatalog {
                 "HF 9 kHz - 31 MHz and VHF 60 - 260 MHz")
             Family.MIRICS -> when (pid) {
                 0x2500 -> Model("SDRplay RSP1 / MSi2500 (untested)", f, 10e3, 2000e6, 8.064e6, false, 200,
-                    "OnAir's own driver, untested on hardware: please report whether it works (issue #503)")
+                    "OnAir SDR's own driver, untested on hardware: please report whether it works (issue #503)")
                 else -> Model("${p.ifEmpty { "Mirics MSi2500 stick" }} (untested)", f, 10e3, 2000e6, 8.064e6, false, 200,
-                    "MSi2500 + MSi001 TV stick; OnAir's own driver, untested on hardware")
+                    "MSi2500 + MSi001 TV stick; OnAir SDR's own driver, untested on hardware")
             }
         }
     }

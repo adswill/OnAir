@@ -70,7 +70,7 @@ std::unique_ptr<TxGenerator> makeMeshCoreTxGenerator(const TxRequest& r, double 
     if (!r.payload.empty()) {
         if (!meshCoreTxFrames(r.payload, frames)) { err = "the MeshCore frames are malformed"; return nullptr; }
     } else {
-        const std::string text = r.text.empty() ? std::string("hello from OnAir") : r.text;
+        const std::string text = r.text.empty() ? std::string("hello from OnAir SDR") : r.text;
         meshcore::Packet p = meshcore::buildGroupText(meshcore::publicChannel(), (uint32_t)std::time(nullptr), r.name.empty() ? std::string("OnAir") : r.name, text);
         meshcore::floodOf(p, 1);
         frames.push_back(p.bytes());

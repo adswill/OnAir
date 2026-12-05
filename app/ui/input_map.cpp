@@ -365,7 +365,7 @@ void window() {
     if (!gOpen) { gCapture = -1; return; }
     firstWindowSize(820 * gUi, 640 * gUi);
     if (!ImGui::Begin(trw("Controls"), &gOpen)) { ImGui::End(); return; }
-    ImGui::TextWrapped("%s", tr("Choose what the keys, the extra mouse buttons and the mouse wheel do. Nothing here is needed: the defaults are what OnAir has always done. The same page is in Settings > Keyboard and mouse."));
+    ImGui::TextWrapped("%s", tr("Choose what the keys, the extra mouse buttons and the mouse wheel do. Nothing here is needed: the defaults are what OnAir SDR has always done. The same page is in Settings > Keyboard and mouse."));
     ImGui::Spacing();
     editor();
     ImGui::End();

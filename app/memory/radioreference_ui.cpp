@@ -80,7 +80,7 @@ void radioReferencePopup(dect2::MemoryBank& b) {
         }
     }
 
-    helpHint(tr("United States"), tr("Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference."));
+    helpHint(tr("United States"), tr("Needs your own RadioReference premium account and your own application key from RadioReference. OnAir SDR does not include a key. They stay in OnAir SDR's settings on this computer and are sent only to RadioReference."));
     bool ch = false;
     ImGui::SetNextItemWidth(220 * gUi); ch |= ImGui::InputText(tr("User name"), s.user, sizeof s.user);
     ImGui::SetNextItemWidth(220 * gUi); ch |= ImGui::InputText(tr("Password"), s.pass, sizeof s.pass, ImGuiInputTextFlags_Password);

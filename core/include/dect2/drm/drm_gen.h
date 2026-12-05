@@ -67,7 +67,7 @@ struct DrmTxConfig {
     int partABytes = 0;          // bytes of the audio stream in part A (0: equal error protection)
     bool longInterleave = true;  // 2 s (otherwise 400 ms)
     int sdcMode = 0;             // 0 16-QAM, 1 4-QAM
-    std::string label = "OnAir DRM";
+    std::string label = "OnAir SDR DRM";
     uint32_t serviceId = 0xE12345;
     int language = 5;            // Table 18: English
     std::string language3 = "eng", country2 = "ae";
@@ -80,7 +80,7 @@ struct DrmTxConfig {
                                  // AAC: 5 or 10 audio frames per super frame (mode E: 24000, 5 frames
                                  // in an audio super frame of 200 ms that two logical frames carry)
     bool textMessage = true;
-    std::string text = "OnAir DRM test signal";
+    std::string text = "OnAir SDR DRM test signal";
     int year = 2026, month = 10, day = 6, hour = 12, minute = 0;   // the clock that SDC type 8 reports (advances with the signal)
     bool sendTime = true, sendLanguage = true;
     bool sdcRotate = true;       // the optional SDC entities take turns; false: the SDC is the same block every time
@@ -98,7 +98,7 @@ struct DrmTxConfig {
     int dataLossEvery = 0;               // > 0: every n-th packet is not sent at all (the continuity index jumps)
     int dataBadCrcEvery = 0;             // > 0: every n-th packet is sent with a wrong CRC-16
     int dataOtherIdEvery = 0;            // > 0: every n-th packet slot carries a packet of another Packet Id (an unrelated application)
-    std::string dataLabel = "OnAir Data";
+    std::string dataLabel = "OnAir SDR Data";
     bool dataFirst = false;              // the data service is short id 0 on stream 0 and the audio service short id 1 on stream 1 (equal error protection only)
 };
 

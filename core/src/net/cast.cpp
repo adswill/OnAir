@@ -351,8 +351,8 @@ bool Caster::playBest(const Device& d, const std::string& tsUrl, const std::stri
     sinks(d, sk, e2);   // a device that does not answer is tried with the transport stream, as before
     used = chooseFormat(sk);
     if (used == Format::None || used == Format::Audio) {
-        err = d.name + " only plays audio files or formats OnAir cannot send";
-        DIAG(514733, "The device %s lists no video format OnAir can send (transport stream or HLS), so casting did not start.", d.name.c_str());
+        err = d.name + " only plays audio files or formats OnAir SDR cannot send";
+        DIAG(514733, "The device %s lists no video format OnAir SDR can send (transport stream or HLS), so casting did not start.", d.name.c_str());
         return false;
     }
     const std::string& url = used == Format::Hls ? hlsUrl : tsUrl;

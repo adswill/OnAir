@@ -226,7 +226,7 @@ void drawWindow(App& a) {
                 if (ImGui::SmallButton(tr("Tune"))) tuneTo(a, t);
                 if (ImGui::IsItemHovered()) {
                     const int fam = dect2::satnogsFamily(t.mode, t.baud);
-                    ImGui::SetTooltip("%s", fam ? tr("Sets the frequency and opens the OnAir mode that fits this mode") : tr("Sets the frequency (OnAir has no decoder for this mode)"));
+                    ImGui::SetTooltip("%s", fam ? tr("Sets the frequency and opens the OnAir SDR mode that fits this mode") : tr("Sets the frequency (OnAir SDR has no decoder for this mode)"));
                 }
                 ImGui::PopID();
             }

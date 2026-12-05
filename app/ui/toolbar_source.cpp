@@ -253,7 +253,7 @@ void sampleRateControl(App& a) {
     if (run && radio && a.tune.sampleRate > 0 && a.engine.radioRate() > 0 && std::fabs(a.engine.radioRate() - a.tune.sampleRate) > a.tune.sampleRate * 1e-3) {
         ImGui::SameLine(0, 6 * gUi);
         ImGui::TextColored(ImVec4(0.9f, 0.7f, 0.28f, 1), tr("radio runs at %s"), mspsText(a.engine.radioRate()).c_str());
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip(tr("The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself."), mspsText(a.engine.radioRate()).c_str(), mspsText(a.tune.sampleRate).c_str());
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip(tr("The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir SDR runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir SDR) and brings it back to the asked rate itself."), mspsText(a.engine.radioRate()).c_str(), mspsText(a.tune.sampleRate).c_str());
     }
     if (!a.rateRefusal.empty()) {   // the radio refused what was typed: its own message, the previous rate is back
         ImGui::SameLine(0, 6 * gUi);
@@ -433,7 +433,7 @@ static void synthSourceOptionsBody(App& a, bool running) {
         return;
     }
     if (a.family >= 2 && a.family <= 5) {   // DAB, ATSC 3.0, ISDB-T and FM: fixed signals, with noise and carrier offset to play with
-        ImGui::TextDisabled(a.family == 2 ? "DAB+ ensemble OnAir DAB, 4 services (tones and a melody)" : a.family == 3 ? "ATSC 3.0 test card, QPSK 8/15" : a.family == 4 ? "ISDB-T mode 3, test programme" : "FM stereo with RDS, 1 kHz left and 3 kHz right");
+        ImGui::TextDisabled(a.family == 2 ? "DAB+ ensemble OnAir SDR DAB, 4 services (tones and a melody)" : a.family == 3 ? "ATSC 3.0 test card, QPSK 8/15" : a.family == 4 ? "ISDB-T mode 3, test programme" : "FM stereo with RDS, 1 kHz left and 3 kHz right");
         flowNext(14 * gUi); ImGui::TextDisabled("%s", tr("SNR")); ImGui::SameLine(); ImGui::SetNextItemWidth(90 * gUi);
         float snr = (float)sc.snrDb; if (ImGui::SliderFloat("##ssnr", &snr, 5, 45, "%.0f dB")) { sc.snrDb = snr; ch = true; }
         flowNext(); ImGui::TextDisabled("%s", tr("CFO")); ImGui::SameLine(); ImGui::SetNextItemWidth(110 * gUi);

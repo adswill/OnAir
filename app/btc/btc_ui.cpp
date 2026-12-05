@@ -54,7 +54,7 @@ bool passes(const dect2::BtcDevice& d) {
 
 void privacyNote() {
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("Receive only: OnAir listens and never inquires, pages or answers. Every Bluetooth Classic packet starts with the sync word of the "
+    ImGui::TextDisabled("Receive only: OnAir SDR listens and never inquires, pages or answers. Every Bluetooth Classic packet starts with the sync word of the "
                         "master's LAP, so a piconet in use shows up by its LAP. A device that is discoverable and answers an inquiry also gives its full "
                         "address and class of device. The radio hops over 79 channels, so a capture of 20 MHz sees about a quarter of the packets. "
                         "Names are not sent in these packets. Bluetooth LE devices are in the Bluetooth LE mode.");

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "author": "OnAir contributors",
   "license": "CC0-1.0",
-  "homepage": "https://github.com/adswill/OnAir",
+  "homepage": "https://github.com/adswill/OnAir-SDR",
   "description": "Appends automation events to events.log in the plugin's data folder. Set a prefix such as adsb. to log only those events.",
   "kind": "action",
   "abi_version": 1,

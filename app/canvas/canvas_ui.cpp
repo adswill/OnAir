@@ -487,7 +487,7 @@ void clockBody(Block& b) {
 void sourceBody(Workspace& w, Block& b) {
     App* r = rxOf(w, b.id);
     if (!r) {
-        ImGui::TextWrapped("%s", tr("No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver."));
+        ImGui::TextWrapped("%s", tr("No receiver for this block: OnAir SDR runs four at most. Remove another Radio source block, or close a receiver."));
         return;
     }
     RxPrefs rp(r->rxId);

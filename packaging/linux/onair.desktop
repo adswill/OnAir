@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=OnAir
+Name=OnAir SDR
 GenericName=DVB-T2 / DVB-T / ATSC receiver
 Comment=Digital TV receiver for HackRF and other software-defined radios
 Exec=onair

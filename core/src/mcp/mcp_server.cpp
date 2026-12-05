@@ -126,7 +126,7 @@ struct Server::Impl {
             record(name, args, false, m);
             return res;
         };
-        if (!tool || (tool->needsTx && !o.allowTx)) return fail(tool ? "Transmit control is switched off in OnAir (Settings > AI assistant > Allow transmit)." : "Unknown tool '" + name + "'.");
+        if (!tool || (tool->needsTx && !o.allowTx)) return fail(tool ? "Transmit control is switched off in OnAir SDR (Settings > AI assistant > Allow transmit)." : "Unknown tool '" + name + "'.");
         if (!args.isNull() && !args.isObj()) return fail("arguments must be an object");
         if (!rateOk()) return fail("Rate limit: more than " + std::to_string(o.maxCallsPerMinute) + " tool calls in a minute. Wait a little.");
         std::lock_guard<std::mutex> tl(toolMu);
@@ -156,10 +156,10 @@ struct Server::Impl {
             r.setStr("uri", uri); r.setStr("name", name); r.setStr("description", desc); r.setStr("mimeType", mime);
             arr.push(r);
         };
-        add("onair://guide", "OnAir guide for AI assistants", "How to use the OnAir tools: the typical flow, limits and safety notes.", "text/plain");
+        add("onair://guide", "OnAir SDR guide for AI assistants", "How to use the OnAir SDR tools: the typical flow, limits and safety notes.", "text/plain");
         add("onair://status", "Receiver status", "Running, radio, mode, frequency, sample rate, gain.", "application/json");
         add("onair://modes", "Decoder modes", "All decoder modes with number, id, name, band and known frequencies.", "application/json");
-        add("onair://activity", "AI activity log", "The tool calls an AI made in this session (what the user sees in OnAir).", "application/json");
+        add("onair://activity", "AI activity log", "The tool calls an AI made in this session (what the user sees in OnAir SDR).", "application/json");
         Json o = Json::object();
         o.set("resources", arr);
         return o;
@@ -259,16 +259,16 @@ struct Server::Impl {
         if (name == "find_and_decode") {
             const std::string sig = args.strOr("signal"), f = args.strOr("frequency_mhz");
             if (sig.empty()) { err = "argument 'signal' is required"; return false; }
-            text = "Use the OnAir tools to find " + sig + (f.empty() ? "" : " around " + f + " MHz") + " and decode it. Start with get_status, then call auto_decode" +
+            text = "Use the OnAir SDR tools to find " + sig + (f.empty() ? "" : " around " + f + " MHz") + " and decode it. Start with get_status, then call auto_decode" +
                    (f.empty() ? "" : " with frequency_mhz " + f) + " and mode set to the matching id from list_modes. If it does not lock, call get_receiver_health, fix what it suggests (gain, sample rate, frequency) and try again. "
                    "When it locks, summarise what you decoded (get_decoder_state, get_messages) and tell me how reliable it is.";
         } else if (name == "survey_band") {
             const std::string a = args.strOr("start_mhz"), b = args.strOr("stop_mhz");
             if (a.empty() || b.empty()) { err = "arguments 'start_mhz' and 'stop_mhz' are required"; return false; }
-            text = "Survey " + a + " - " + b + " MHz with OnAir: call get_status, set a wide sample rate if the radio allows, then scan_band. Report each signal with its frequency, bandwidth and what it most likely is (and how sure the identifier is), "
+            text = "Survey " + a + " - " + b + " MHz with OnAir SDR: call get_status, set a wide sample rate if the radio allows, then scan_band. Report each signal with its frequency, bandwidth and what it most likely is (and how sure the identifier is), "
                    "and use search_frequencies / get_band_plan to say what is expected there. Offer to decode the interesting ones.";
         } else if (name == "why_not_decoding") {
-            text = "OnAir is not decoding anything. Call get_status and get_receiver_health, look at get_spectrum, and explain in plain words what is wrong and what I should change (antenna, gain, frequency, sample rate, mode). Apply safe fixes yourself (gain, sample rate) and tell me what you changed.";
+            text = "OnAir SDR is not decoding anything. Call get_status and get_receiver_health, look at get_spectrum, and explain in plain words what is wrong and what I should change (antenna, gain, frequency, sample rate, mode). Apply safe fixes yourself (gain, sample rate) and tell me what you changed.";
         } else { err = "unknown prompt"; return false; }
         Json m = Json::object();
         m.setStr("role", "user");
@@ -313,7 +313,7 @@ struct Server::Impl {
             Json info = Json::object();
             const Options o = options();
             info.setStr("name", o.serverName);
-            info.setStr("title", "OnAir software-defined radio");
+            info.setStr("title", "OnAir SDR software-defined radio");
             info.setStr("version", o.serverVersion);
             Json caps = Json::object();
             Json tools = Json::object(); tools.setBool("listChanged", false);

@@ -174,7 +174,7 @@ stdenv.mkDerivation {
 
   meta = {
     description = "Software radio receiver for HackRF and other SDRs: DVB-T2, DVB-T, ATSC, FM and many more modes";
-    homepage = "https://github.com/adswill/OnAir";
+    homepage = "https://github.com/adswill/OnAir-SDR";
     license = lib.licenses.gpl3Only; # LICENSE is GPL-3.0; THIRD_PARTY.md lists the bundled code
     platforms = lib.platforms.linux;
     mainProgram = prog;

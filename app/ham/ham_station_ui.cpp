@@ -254,7 +254,7 @@ bool hamBandBar(App& a, const std::string& modeId, int slotMode) {
 void hamMoreModesCombo(App& a) {
     ImGui::SetNextItemWidth(150 * gUi);
     if (!ImGui::BeginCombo("##hammore", tr("More modes"))) {
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Every other amateur mode OnAir SDR decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view."));
         return;
     }
     std::string group;
@@ -303,7 +303,7 @@ void hamClusterTab(App& a, const std::function<void(const std::string& call, con
     ham::SpotFeedConfig& f = s.feedCfg;
     const bool anyOn = f.cluster || f.rbn || f.rbnDigital || f.pota || f.sota || f.pskr;
     if (ImGui::CollapsingHeader(trw("Spot sources (off by default)"), anyOn ? 0 : ImGuiTreeNodeFlags_DefaultOpen)) {
-        ImGui::TextWrapped("%s", tr("Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off."));
+        ImGui::TextWrapped("%s", tr("Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir SDR sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off."));
         bool ch = false;
         ch |= ImGui::Checkbox(tr("DX cluster"), &f.cluster);
         ImGui::SameLine(); ImGui::SetNextItemWidth(200 * gUi);
@@ -483,7 +483,7 @@ void hamActivateTab(App& a) {
                 }
                 ImGui::PopID();
             }
-            ImGui::TextDisabled("%s", tr("Upload the file at pota.app yourself; OnAir does not send it."));
+            ImGui::TextDisabled("%s", tr("Upload the file at pota.app yourself; OnAir SDR does not send it."));
         }
         if (s.act.prog == ham::Program::Sota && !s.act.refs.empty() && ImGui::Button(tr("Export the SOTA CSV"))) {
             const std::string p2 = plat::saveFileDialog("sota.csv");
@@ -513,7 +513,7 @@ void hamStationOnLog(ham::LogQso& q) {
 // ---- callsign lookup ----
 void hamCallbookSettings() {
     HamStation& s = hamStation();
-    ImGui::TextWrapped("%s", tr("Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used."));
+    ImGui::TextWrapped("%s", tr("Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir SDR looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir SDR's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used."));
     int sv = (int)s.cbCfg.service;
     ImGui::SetNextItemWidth(140 * gUi);
     bool ch = ImGui::Combo(tr("Online lookup"), &sv, "off\0QRZ.com\0HamQTH\0");
@@ -720,7 +720,7 @@ void hamLogToolsUi() {
     ImGui::TextDisabled("%d %s %s", (int)bks.size(), tr("backups (one a day, the last 30 kept) in"), bkDir.c_str());
     // LoTW through TQSL
     ImGui::SeparatorText("LoTW (TQSL)");
-    ImGui::TextWrapped("%s", tr("OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location."));
+    ImGui::TextWrapped("%s", tr("OnAir SDR does not hold your LoTW certificate. With TQSL installed, OnAir SDR writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location."));
     static char tp[256] = {}, loc[96] = {};
     static bool init = false;
     if (!init) { init = true; snprintf(tp, sizeof tp, "%s", s.tqslPath.c_str()); snprintf(loc, sizeof loc, "%s", s.tqslLocation.c_str()); }

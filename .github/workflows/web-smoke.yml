@@ -1,6 +1,6 @@
 # Web smoke: opens the onair-web build (Web build workflow's artifact) in headless Chromium and checks the app starts and draws frames.
 # Output: artifact web-smoke (smoke.png, console.log). Nothing is deployed.
-#   gh workflow run web-smoke.yml -R adswill/OnAir --ref feat50-web-smoke -f run_id=<Web build run id>
+#   gh workflow run web-smoke.yml -R adswill/OnAir-SDR --ref feat50-web-smoke -f run_id=<Web build run id>
 name: Web smoke
 on:
   workflow_dispatch:

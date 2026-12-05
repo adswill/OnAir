@@ -1,6 +1,6 @@
 # TETRA in 3.9
 
-Two changes: a more sensitive pi/4-DQPSK demodulator, and a first part of TETRA Enhanced Data Service (TEDS) limited to identity and signalling. All results come from OnAir's own test signal. No real TEDS or weak-signal TETRA recording was available, so everything here is **simulated only**.
+Two changes: a more sensitive pi/4-DQPSK demodulator, and a first part of TETRA Enhanced Data Service (TEDS) limited to identity and signalling. All results come from OnAir SDR's own test signal. No real TEDS or weak-signal TETRA recording was available, so everything here is **simulated only**.
 
 ## Sensitivity
 

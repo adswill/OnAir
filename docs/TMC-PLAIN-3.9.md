@@ -1,6 +1,6 @@
 # RDS-TMC in plain words (3.9, issue #476)
 
-OnAir already decoded RDS-TMC (groups 3A and 8A, ISO 14819-1) with a built-in English table of about 170 frequent events. Location codes were shown as numbers. 3.9 adds these:
+OnAir SDR already decoded RDS-TMC (groups 3A and 8A, ISO 14819-1) with a built-in English table of about 170 frequent events. Location codes were shown as numbers. 3.9 adds these:
 
 - **Import of your own TMC files.** FM > Traffic (TMC) > *TMC tables and log* has *Import file...* and *Import folder...*. The files are checked, then copied to the settings folder (`<data folder>/tmc`) and read again at every start. *Remove all* deletes that folder.
 - **Messages in plain words.** Each message shows the event text, the road (number and name), the location name with its junction number, the direction ("towards Basel"), the extent ("from Frankfurt-Süd (2 locations)"), the duration and diversion advice. The additional events of multi-group messages are translated as well, and "diversion via" / "destination" use location names. When an event list gives the duration type (D or L), the duration text follows it.

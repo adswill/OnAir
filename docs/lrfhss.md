@@ -1,7 +1,7 @@
 # LR-FHSS (long-range frequency-hopping LoRa)
 
 LR-FHSS is the uplink LoRa devices use for long range: a packet is sent as many short pieces on narrow carriers (488 Hz symbols) that hop over a
-137, 336 or 1523 kHz channel. LoRaWAN devices and satellite IoT services use it. OnAir receives it; it does not transmit it. Set the channel
+137, 336 or 1523 kHz channel. LoRaWAN devices and satellite IoT services use it. OnAir SDR receives it; it does not transmit it. Set the channel
 frequency in the tuning bar (868.3 MHz is only a start; the mode takes 400 - 1000 MHz). Sample rate: 500 ksps at least, 2 Msps by default; the
 1523 kHz channel width needs 2 Msps or more.
 
@@ -13,7 +13,7 @@ frequency in the tuning bar (868.3 MHz is only a start; the mode takes 400 - 100
 The channel width selector in the mode screen has Auto (tries 137, 336 and 1523 kHz), 137, 336 and 1523 kHz. Tested widths: all three, in the
 loopback and impairment tests. The code rate (1/3, 2/3, 1/2, 5/6) is read from each packet header.
 
-## What OnAir decodes
+## What OnAir SDR decodes
 
 * the sync word and header of every packet (header copies, code rate, hop sequence number, packet length),
 * the hop pattern (where each payload fragment is), then the payload fragments combined with a soft-decision decoder, accepted on a good CRC-16,

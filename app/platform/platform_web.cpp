@@ -256,7 +256,7 @@ bool decodeImage(const std::string& path, int& w, int& h, std::vector<uint32_t>&
 }
 
 void locateStart() {}
-int locateState(double&, double&, double&, std::string& msg) { msg = "the browser build has no location service in OnAir yet: enter the position by hand"; return 3; }
+int locateState(double&, double&, double&, std::string& msg) { msg = "the browser build has no location service in OnAir SDR yet: enter the position by hand"; return 3; }
 
 // The browser has no system fonts the app can read: the interface uses its built-in font.
 std::vector<std::string> uiFontCandidates() { return {}; }

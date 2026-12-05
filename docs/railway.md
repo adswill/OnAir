@@ -3,7 +3,7 @@
 The LBJ message parser and the KLW / TDCS receive chain are ported from
 [railair-terminal](https://github.com/frank-1225/railair-terminal), source revision
 `a3a2bcbc998ca79c379f0af05d4ae3ffee033164`, under GPL-3.0-or-later.
-The existing OnAir LBJ modem is retained. KLW and TDCS share `core/src/railway/`
+The existing OnAir SDR LBJ modem is retained. KLW and TDCS share `core/src/railway/`
 and have separate mode entries and receiver state.
 
 | Mode | Default frequency | Engine standard | Active telemetry standard | Data |

@@ -215,7 +215,7 @@ void kaalPanel(TxUi& s, bool running) {
         s.kaalV4Voice = std::max(0, std::min(4, (int)p.getD("tx.kaal.v4voice", 1)));
     }
     ImGui::TextWrapped("%s", "KAAL: digital voice, 10 kHz wide (20 kHz at 24 and 32 kbit/s). The speech of the audio input below is coded and sent with the identity beacon. "
-                              "Empty callsign and grid send the demo identity ONAIR / AA00aa. OnAir sets no limit on the frequency or the power.");
+                              "Empty callsign and grid send the demo identity ONAIR / AA00aa. OnAir SDR sets no limit on the frequency or the power.");
     ImGui::BeginDisabled(running);
     {
         int fv = s.kaalFrame == 4 ? 1 : 0;

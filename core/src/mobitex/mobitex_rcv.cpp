@@ -247,7 +247,7 @@ std::vector<uint8_t> bytesOf(const char* s) { return std::vector<uint8_t>(s, s +
 class MobitexSynth : public ModeSynth {
 public:
     MobitexSynth(const SynthConfig& s, double rate) : rate_(rate), rng_(11) {
-        const std::vector<uint8_t> bits = frameBits(kTestBase, kTestControl, {bytesOf("OnAir test frame 1"), bytesOf("OnAir test frame 2")});
+        const std::vector<uint8_t> bits = frameBits(kTestBase, kTestControl, {bytesOf("OnAir SDR test frame 1"), bytesOf("OnAir SDR test frame 2")});
         double ph = 0;
         for (uint8_t b : bits)
             for (int k = 0; k < kSps; k++) {

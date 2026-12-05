@@ -24,9 +24,9 @@ const std::vector<CodecInfo>& codecTable() {
         {"iridium", "AMBE-family (Iridium)", CodecKind::Patented, "Iridium voice", "plug-in onair-codec-iridium; gets the 39 byte voice field of each frame, first bit received = least significant bit (iridium-toolkit .dfs order; unverified without recordings)"},
         {"tetra", "TETRA ACELP",        CodecKind::Patented, "TETRA", "plug-in onair-codec-tetra (unencrypted calls only)"},
         {"tetrapol", "TETRAPOL RP-CELP", CodecKind::Patented, "TETRAPOL", "plug-in onair-codec-tetrapol (clear calls only)"},
-        {"",      "Codec 2",            CodecKind::Open,     "M17, FreeDV 700D / 700E / 1600", "built in (libcodec2 comes with OnAir)"},
+        {"",      "Codec 2",            CodecKind::Open,     "M17, FreeDV 700D / 700E / 1600", "built in (libcodec2 comes with OnAir SDR)"},
         {"",      "KA codecs",          CodecKind::Open,     "KAAL, KAPP, KAFT, KAVB, KAIT, KAWS", "built in"},
-        {"",      "DECT and satellite voice", CodecKind::Unsupported, "DECT, other satellite voice", "no voice decoder in OnAir (signalling and data only)"},
+        {"",      "DECT and satellite voice", CodecKind::Unsupported, "DECT, other satellite voice", "no voice decoder in OnAir SDR (signalling and data only)"},
     };
     return t;
 }
@@ -74,7 +74,7 @@ std::unique_ptr<SpeechCodec> pluginVocoder(const std::string& id) {
 std::string pluginStatusLine(const std::string& id, const std::string& folder) {
     std::string p;
     if (pluginLoaded(id, &p)) return "Codec plug-in loaded: " + p;
-    return "Codec plug-in not found. OnAir looks for " + speechCodecFileName(id) + " in " + folder + " (Windows onair-codec-" + id + ".dll, macOS .dylib, Linux .so).";
+    return "Codec plug-in not found. OnAir SDR looks for " + speechCodecFileName(id) + " in " + folder + " (Windows onair-codec-" + id + ".dll, macOS .dylib, Linux .so).";
 }
 
 void notePluginLookup(const std::string& id, const CodecLookup& r) {

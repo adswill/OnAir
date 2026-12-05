@@ -21,7 +21,7 @@ a caller-owned arena). Sockets, connections, locks and the radio drivers stay in
 What deliberately stays in C++: the sockets and threads, the IQ sample conversion of the three clients (hot loops, no parsing), the gain plan and rate combo heuristics of the SDR++
 menu (they work on the widgets), the Hermes Lite 2 / Red Pitaya discovery packets, SoapyRemote glue, and `share_server.cpp` (a socket loop).
 
-Licences: all of this is a translation of OnAir's own C++ (SHA-1 and base64 were written for OnAir from RFC 3174 / RFC 4648); the SpyServer and SDR++ message formats are
+Licences: all of this is a translation of OnAir SDR's own C++ (SHA-1 and base64 were written for OnAir from RFC 3174 / RFC 4648); the SpyServer and SDR++ message formats are
 implemented from the public protocol descriptions, no code of those projects is copied, so no third party notice is needed. Anything ported from elsewhere in future must keep its
 notice here and in the THIRD_PARTY notes.
 

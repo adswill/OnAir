@@ -24,7 +24,7 @@ Sensors mode (family 241) vendors the whole rtl_433 device list. It already has 
 - Each burst is cut out, mixed to 0 Hz, filtered (600 kHz) and resampled to 4 Msps, FM-demodulated, sliced at four sample phases, and searched for a 72-bit access code: the 7 Barker and LAP-top bits, then the sync word of the LAP found in it with at most two bit errors, then the alternating preamble. The 64-bit sync word carries the LAP (24 bits), so any packet names its piconet master or the device being paged; no key, clock or UAP is needed.
 - An access code with the GIAC and a trailer is an inquiry response: its FHS packet (FEC 1/3 header, HEC with UAP 0, FEC 2/3 payload, CRC-16) is decoded for all 64 whitening seeds, giving the full address (NAP:UAP:LAP), class of device (major and minor class, service classes) and clock. Names are not in these packets.
 - The radio hops 1600 times a second over 79 channels, so a 20 MHz capture hears about a quarter of the packets of a device; discovery fills in over a minute or two.
-- Not done: packet payloads, connection following, UAP recovery by HEC brute force from ordinary packets, Enhanced Data Rate payloads (the access code of those packets is found like any other), Bluetooth LE (its own mode), inquiry by OnAir (never transmits).
+- Not done: packet payloads, connection following, UAP recovery by HEC brute force from ordinary packets, Enhanced Data Rate payloads (the access code of those packets is found like any other), Bluetooth LE (its own mode), inquiry by OnAir SDR (never transmits).
 
 Numbers: family 380, engine standard 382, active standard 381, poll slot 380. `kNumFamilies` is 381 and `kPollSeqSlots` 381 in this branch; the integrator takes the larger value of every branch.
 

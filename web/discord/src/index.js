@@ -38,7 +38,7 @@ export async function runCommand(name, env, token, fetchFn = fetch) {
   await Promise.all(jobs);
   if (!stats) {
     await editOriginal(env, token, {
-      title: "OnAir live map", url: mapUrl, color: 0xd73a49,
+      title: "OnAir SDR live map", url: mapUrl, color: 0xd73a49,
       description: "Could not read live stats: " + statsErr,
     }, shot && shot.png, fetchFn);
     return;
@@ -53,7 +53,7 @@ export async function runCommand(name, env, token, fetchFn = fetch) {
 }
 
 export async function handle(req, env, ctx, fetchFn = fetch) {
-  if (req.method !== "POST") return new Response("OnAir Discord bot", { status: 200 });
+  if (req.method !== "POST") return new Response("OnAir SDR Discord bot", { status: 200 });
   const body = await req.text();
   const ok = await verifySignature(
     env.DISCORD_PUBLIC_KEY,

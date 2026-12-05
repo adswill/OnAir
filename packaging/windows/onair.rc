@@ -12,7 +12,7 @@ BEGIN
     BLOCK "040904B0"
     BEGIN
       VALUE "FileDescription", "OnAir DVB-T2 / DVB-T / ATSC / DAB receiver"
-      VALUE "ProductName", "OnAir"
+      VALUE "ProductName", "OnAir SDR"
       VALUE "ProductVersion", "5.0"
       VALUE "LegalCopyright", "Code: GPL-3.0-or-later. OnAir name and logo (c) 2026 Kristijonas Adomaitis, all rights reserved; the logo is not covered by the GPL."
     END

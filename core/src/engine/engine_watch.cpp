@@ -47,7 +47,7 @@ void Engine::watchRadio() {
             automation::receiverState("dropped", "the radio stopped sending samples");
             nextReconnect_ = now + seconds(1);
             lostSince_ = lastSamples_;
-            DIAG(805884, "The radio stopped sending samples for more than 2 seconds, so OnAir waits for it to come back (or reopens it).");
+            DIAG(805884, "The radio stopped sending samples for more than 2 seconds, so OnAir SDR waits for it to come back (or reopens it).");
             // a HackRF is reopened below and the native radios reopen themselves; a SoapySDR (SoapyRemote too), Hamlib or audio radio does not
             const bool reopens = lastDev_.kind == DeviceInfo::HackRF || lastDev_.kind == DeviceInfo::Native;
             log(!reopens ? "radio stopped sending samples - press Stop and Start to open it again"
@@ -95,7 +95,7 @@ void Engine::watchRadio() {
     } else if (err != reconnectErr_) {
         reconnectErr_ = err;
         log("radio not available yet: " + err);
-        DIAG(230972, "Reopening the radio after it stopped sending samples failed (%s), so OnAir keeps trying every two seconds.", err.c_str());
+        DIAG(230972, "Reopening the radio after it stopped sending samples failed (%s), so OnAir SDR keeps trying every two seconds.", err.c_str());
     }
 }
 

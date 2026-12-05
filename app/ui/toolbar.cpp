@@ -72,7 +72,7 @@ static void toolbarSource(App& a, bool vertical, bool running) {
         // in the browser a USB radio is listed only after the user picks it in the browser's own chooser
         if (webusb::available(a)) {
             if (ImGui::Selectable(tr("Add USB radio (HackRF, RTL-SDR…)"))) webusb::request();
-            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The browser asks which USB radio OnAir may use. Pick it there and it is added to this list."));
+            if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The browser asks which USB radio OnAir SDR may use. Pick it there and it is added to this list."));
         } else {
             ImGui::TextDisabled("%s", tr("USB radios: use Chrome or Edge (this browser has no WebUSB)"));
         }

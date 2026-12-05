@@ -46,7 +46,7 @@ Mode list: *Weather & science* > **Horus balloons**. Family 148, engine standard
 ## Tables (user-editable, nothing downloaded)
 
 - **Payload IDs** - one `id, callsign` per line, `#` starts a comment (commas, tabs or spaces; the shape of horusdemodlib's
-  `payload_id_list.txt`, so lines from it can be pasted). OnAir ships only `256, 4FSKTEST-V2`, the ID the wiki's test packet shows;
+  `payload_id_list.txt`, so lines from it can be pasted). OnAir SDR ships only `256, 4FSKTEST-V2`, the ID the wiki's test packet shows;
   add the IDs of the payloads you follow. Unknown IDs are shown as `ID <n>`.
 - **Custom fields** - the JSON of horusdemodlib's `custom_field_list.json` as the wiki documents it:
   `{"CALL": {"comment": "...", "struct": "<hhBHxx", "fields": [["ascent_rate", "divide_by_100"], ...]}}`. Struct characters

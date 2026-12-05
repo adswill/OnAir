@@ -121,7 +121,7 @@ std::vector<Recipe> builtinRecipes() {
         {act("notify", {{"title", "{{call}} on {{band}}"}, {"body", "{{mode}} {{snr_db}} dB: {{text}}"}}), act("sound")}, "call", 900));
     v.push_back(rule("Daily digest", "Once a day (21:00 by default) a notification with what every mode heard: aircraft, ships, new DXCC, Meteor passes. Change the action to ntfy or Telegram to get it on the phone.",
         "session.digest", "not empty",
-        {act("notify", {{"title", "OnAir today"}, {"body", "{{text}}"}})}, "day", 3600));
+        {act("notify", {{"title", "OnAir SDR today"}, {"body", "{{text}}"}})}, "day", 3600));
     v.push_back(rule("Mesh node silent", "A node you watch (Mesh, Nodes, Watch) has not been heard for the set hours (6 by default).",
         "lora.node_silent", "not back",
         {act("notify", {{"title", "{{name}} silent"}, {"body", "Not heard for {{hours}} h"}})}, "id", 3600));

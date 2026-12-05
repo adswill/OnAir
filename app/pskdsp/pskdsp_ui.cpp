@@ -156,7 +156,7 @@ void topRow(App& a) {
         if (save) S.cfg.savePath = newSavePath();
         S.dirty = true;
     }
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Write the decoded bits, packed into bytes (first bit in the top bit), to a new file in the psk-bits folder of the OnAir data folder"));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Write the decoded bits, packed into bytes (first bit in the top bit), to a new file in the psk-bits folder of the OnAir SDR data folder"));
     if (S.cfg.saveBits && live(a) && !a.rx.pskd.savingTo.empty()) {
         flowNext(6 * gUi);
         ImGui::TextDisabled("%s (%llu B)", a.rx.pskd.savingTo.c_str(), (unsigned long long)a.rx.pskd.bytesSaved);

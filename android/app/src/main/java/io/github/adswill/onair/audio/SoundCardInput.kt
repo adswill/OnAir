@@ -32,7 +32,7 @@ class SoundCardInput(private val ctx: Context, val rate: Int = 48000) {
     @SuppressLint("MissingPermission")   // checked by [permitted]
     fun start(source: Int = MediaRecorder.AudioSource.UNPROCESSED): String {
         if (run) return ""
-        if (!permitted) return "OnAir needs the microphone permission for the sound-card input. Allow it when asked, or in the phone's app settings."
+        if (!permitted) return "OnAir SDR needs the microphone permission for the sound-card input. Allow it when asked, or in the phone's app settings."
         if (!RadioNative.loaded) return "The receiver library is missing"
         val fmt = AudioFormat.ENCODING_PCM_FLOAT
         val ch = AudioFormat.CHANNEL_IN_STEREO

@@ -148,7 +148,7 @@ Step GeneralAuto::decode(double nowSec, int labelId) {
     Step s;
     const Label* cl = find(labelId);
     if (!cl) { s.note = "That signal is gone."; return s; }
-    if (!decodable(cl->d)) { s.note = "OnAir has no decoder for " + cl->d.name + "."; return s; }
+    if (!decodable(cl->d)) { s.note = "OnAir SDR has no decoder for " + cl->d.name + "."; return s; }
     for (Label& l : labels_) l.decoding = false;
     Label* l = nullptr;
     for (Label& x : labels_) if (x.id == labelId) l = &x;

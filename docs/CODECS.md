@@ -1,6 +1,6 @@
 # Voice and audio codecs
 
-> **DMR, P25, NXDN, dPMR and D-STAR voice is silent until you install mbelib.** The calls, IDs and data are shown without it. Its vocoders are patented, so OnAir does not include it: put `libmbe` / `mbelib` in the codecs folder (the **?** button next to the sound has an **Open codecs folder** button), then press **Look again**.
+> **DMR, P25, NXDN, dPMR and D-STAR voice is silent until you install mbelib.** The calls, IDs and data are shown without it. Its vocoders are patented, so OnAir SDR does not include it: put `libmbe` / `mbelib` in the codecs folder (the **?** button next to the sound has an **Open codecs folder** button), then press **Look again**.
 >
 > **Built codecs on Discord.** Every codec install screen and notice in OnAir (the **?** help, **Help > Voice codecs**, the setup wizard and the voice and sound panels) has a **Join the Discord to get access to built codecs** button. It opens <https://discord.gg/ptxkzCuzR> in your browser and nothing else: OnAir itself never downloads, bundles or installs a codec, so the install-it-yourself steps below stay the way to do it, and you still copy the file into the codecs folder yourself. The Dropbox link with the ready-built files for every codec above (Windows, macOS, Linux) is posted in the [OnAir Discord](https://discord.gg/ptxkzCuzR): join it, download the files for your system, put them in the codecs folder and press **Look again**.
 
@@ -75,7 +75,7 @@ OnAir tries these file names. Folders are searched in this order; inside each fo
 | DRA+ add-on | `onair_dra.dll`, `libonair_dra.dll` | `libonair_dra.dylib` | `libonair_dra.so` |
 | codec2 | `codec2.dll`, `libcodec2.dll` | `libcodec2.1.2.dylib` ... `libcodec2.dylib` | `libcodec2.so.1.2` ... `libcodec2.so` (any `libcodec2.so.*`) |
 
-### The OnAir codecs folders
+### The OnAir SDR codecs folders
 
 | OS | Next to the program | In your user folder |
 |---|---|---|
@@ -160,7 +160,7 @@ when it finds itself loaded with the other one.
 Plug-ins may export `int onair_speech_abi(void)` returning `1`: OnAir refuses a plug-in that answers another number, with a message
 that says so, instead of calling it.
 
-### macOS: build for the processor OnAir runs as
+### macOS: build for the processor OnAir SDR runs as
 
 A plug-in must be built for the same processor as the running OnAir. The release has two Mac builds: `OnAir-<version>-macos-arm64.dmg`
 (Apple Silicon, M1 and later) and `OnAir-<version>-macos-x86_64.dmg` (Intel Macs). The Intel build also starts on an Apple Silicon Mac
@@ -293,7 +293,7 @@ Or set `DECT2_DRA_PATH` to the full path of the file. Press **Look again** in th
 macOS:
 ```
 brew install cmake git python3
-git clone https://github.com/adswill/OnAir && cd OnAir/tools/addons/dra
+git clone https://github.com/adswill/OnAir-SDR && cd OnAir/tools/addons/dra
 python3 extract_dra.py
 cmake -S . -B build -DDRA_SRC=dra_src && cmake --build build
 mkdir -p ~/Library/Application\ Support/OnAir/codecs && cp build/libonair_dra.dylib ~/Library/Application\ Support/OnAir/codecs/
@@ -301,7 +301,7 @@ mkdir -p ~/Library/Application\ Support/OnAir/codecs && cp build/libonair_dra.dy
 Linux:
 ```
 sudo apt install git python3 cmake build-essential
-git clone https://github.com/adswill/OnAir && cd OnAir/tools/addons/dra
+git clone https://github.com/adswill/OnAir-SDR && cd OnAir/tools/addons/dra
 python3 extract_dra.py
 cmake -S . -B build -DDRA_SRC=dra_src && cmake --build build
 mkdir -p ~/.local/share/onair/codecs && cp build/libonair_dra.so ~/.local/share/onair/codecs/
@@ -309,7 +309,7 @@ mkdir -p ~/.local/share/onair/codecs && cp build/libonair_dra.so ~/.local/share/
 Windows (MSYS2 MINGW64 shell; use the 64-bit one if OnAir is 64-bit):
 ```
 pacman -S --needed git python mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake make
-git clone https://github.com/adswill/OnAir && cd OnAir/tools/addons/dra
+git clone https://github.com/adswill/OnAir-SDR && cd OnAir/tools/addons/dra
 python extract_dra.py
 cmake -S . -B build -G "MSYS Makefiles" -DDRA_SRC=dra_src && cmake --build build
 mkdir -p "$LOCALAPPDATA/OnAir/codecs" && cp build/onair_dra.dll "$LOCALAPPDATA/OnAir/codecs/"
@@ -328,7 +328,7 @@ The Android app (4.0) has a **Sound** tab on the CDR mode. Without the add-on it
 The phone cannot build the add-on itself: build it on a computer with the **Android NDK** (Android Studio's SDK Manager > SDK Tools > NDK,
 or the zip from developer.android.com/ndk), for arm64:
 ```
-git clone https://github.com/adswill/OnAir && cd OnAir/tools/addons/dra
+git clone https://github.com/adswill/OnAir-SDR && cd OnAir/tools/addons/dra
 python3 extract_dra.py
 cmake -S . -B build-android -DDRA_SRC=dra_src -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
       -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28

@@ -24,7 +24,7 @@ void scanIdentifyBar(App& a) {
         else identifyStart(a, rc, 0, 0, rc);   // no region: the strongest signal in the capture
     }
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-        ImGui::SetTooltip("%s", tr("I don't know what this is: measure the strongest signal (or the region you dragged on the spectrum) and show the most likely modes with how sure OnAir is."));
+        ImGui::SetTooltip("%s", tr("I don't know what this is: measure the strongest signal (or the region you dragged on the spectrum) and show the most likely modes with how sure OnAir SDR is."));
     if (!running) {
         ImGui::EndDisabled();
         ImGui::SameLine();

@@ -33,7 +33,7 @@ lets the player go only when the destroyed Surface is the one in use, because th
 ## Formats a phone cannot play
 
 Codecs are user-installed and never shipped. `notHandledNote` gives the plain line:
-- AVS, AVS+, AVS2, AVS3 video (stream types 0x42, 0xD2, 0xD4 or a codec name starting with AVS): no Android decoder, OnAir ships none, the
+- AVS, AVS+, AVS2, AVS3 video (stream types 0x42, 0xD2, 0xD4 or a codec name starting with AVS): no Android decoder, OnAir SDR ships none, the
   desktop shows it with the AVS+ add-on the user installs (docs/CODECS.md).
 - DRA sound: the same, with the DRA add-on.
 - Anything else not handed over (AC-4, MPEG-H ...): the general line from 4.0.

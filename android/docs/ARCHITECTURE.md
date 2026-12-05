@@ -1,4 +1,4 @@
-# OnAir Android: architecture (0.3.0 base)
+# OnAir SDR Android: architecture (0.3.0 base)
 
 The base the USB (`android-usb-030`), UI (`android-ui-030`) and modes (`android-modes-030`) work builds on. Build steps and signing are
 in [../README.md](../README.md).

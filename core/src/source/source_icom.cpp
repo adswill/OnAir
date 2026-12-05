@@ -62,10 +62,10 @@ std::vector<RadioSetting> icomSettings() {
     rf.key = "rfgain";
     rf.label = "Icom RF gain (radio units, not dB)";
     rf.help = "The radio's own RF gain, 0 to 255 in Icom units (NOT dB; 255 is the maximum). Lowering it can make the I/Q output weak. The Gain slider "
-              "in the toolbar is a separate digital gain inside OnAir. Sent when the radio starts and when changed.";
+              "in the toolbar is a separate digital gain inside OnAir SDR. Sent when the radio starts and when changed.";
     rf.minV = 0; rf.maxV = 255; rf.step = 1; rf.def = "255";
     v.push_back(rf);
-    const char* note = " \"Leave as is\" stops OnAir changing it; it does not undo an earlier change. Stopping does not restore the radio's earlier values.";
+    const char* note = " \"Leave as is\" stops OnAir SDR changing it; it does not undo an earlier change. Stopping does not restore the radio's earlier values.";
     v.push_back(choiceSetting("att", "Icom attenuator", std::string("The radio's attenuator ahead of the receiver. Use it on strong signals or overload: software gain cannot repair a clipped converter.") + note,
                               {"keep", "0", "10", "20", "30"}, {"Leave as is", "Off (0 dB)", "10 dB", "20 dB", "30 dB"}, "keep"));
     v.push_back(choiceSetting("preamp", "Icom preamplifier", std::string("The radio's preamplifier. On can help weak signals and can worsen overload from strong ones.") + note,
@@ -444,7 +444,7 @@ void icomDevicesFrom(const std::vector<UsbSeen>& seen, bool haveFirmware, std::v
         for (double r : kRates) d.rateRanges.push_back({r, r});
         d.gainMinDb = 0;
         d.gainMaxDb = 48;
-        d.gainNote = "This gain is DIGITAL, inside OnAir (0 to 48 dB). The radio's own RF gain, attenuator and preamp are under Radio settings.";
+        d.gainNote = "This gain is DIGITAL, inside OnAir SDR (0 to 48 dB). The radio's own RF gain, attenuator and preamp are under Radio settings.";
         d.minFreqHz = kMinHz;
         d.maxFreqHz = kMaxHz;
         d.canTransmit = false;   // a receiver: there is no transmit path

@@ -251,7 +251,7 @@ void kawsPanel(TxUi& s, bool running) {
     ImGui::TextWrapped("%s", "KAWS: HF weak-signal chat and beacons, 2.4 kHz wide, sent as upper-sideband audio (the dial frequency is the carrier of an SSB transmitter; "
                               "the signal sits 300 to 2700 Hz above it). A burst starts 1.5 s into a UTC slot of the profile, so the computer clock must be UTC-accurate (NTP). "
                               "The message goes out one-way, in the caller's (even) slots, and the whole message is sent several times: there is no acknowledgement. "
-                              "KAWS is simulation-only: it has never been on the air. Empty callsign sends the demo identity ONAIR. OnAir sets no limit on the frequency or the power.");
+                              "KAWS is simulation-only: it has never been on the air. Empty callsign sends the demo identity ONAIR. OnAir SDR sets no limit on the frequency or the power.");
     ImGui::BeginDisabled(running);
     ImGui::SetNextItemWidth(220 * gUi);
     if (ImGui::BeginCombo("Kind", kKindNames[std::max(0, std::min(2, s.kawsKind))])) {

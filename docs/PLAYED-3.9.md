@@ -20,7 +20,7 @@ Round-4 items 12 and 32 (scratchpad r4-per-mode list). Branch feat39-r4.
   - **Favourite artist on the radio**: notify and record 4 minutes of the sound. Change the name in the rule.
   - **Word in the radio text**: notify. "traffic" is the example word.
   - **Traffic announcement**: when the FM station starts a TA, notify and record 2 minutes.
-- Recording uses the existing `record_audio` action, so it records the service that is playing. OnAir does not switch to another service by itself.
+- Recording uses the existing `record_audio` action, so it records the service that is playing. OnAir SDR does not switch to another service by itself.
 
 ## Tests
 `tests/dab/test_dab_played.cpp`:

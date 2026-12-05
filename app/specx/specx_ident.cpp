@@ -177,7 +177,7 @@ void resultView(App& a, const si::Result& res) {
             ImGui::TextDisabled("%s", tr("The frequency list has here:"));
             for (const std::string& p : res.priors) ImGui::BulletText("%s", p.c_str());
         }
-        ImGui::TextDisabled("%s", tr("A score is the share of the evidence that holds; the percentages are calibrated on OnAir's own test signals, not on every real signal."));
+        ImGui::TextDisabled("%s", tr("A score is the share of the evidence that holds; the percentages are calibrated on OnAir SDR's own test signals, not on every real signal."));
         ImGui::TreePop();
     }
 }

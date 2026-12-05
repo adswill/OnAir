@@ -13,7 +13,7 @@ namespace {
 NSMutableDictionary* baseQuery(const std::string& account) {
     NSMutableDictionary* q = [NSMutableDictionary dictionary];
     q[(__bridge id)kSecClass] = (__bridge id)kSecClassGenericPassword;
-    q[(__bridge id)kSecAttrService] = @"OnAir voice keys";
+    q[(__bridge id)kSecAttrService] = @"OnAir SDR voice keys";
     q[(__bridge id)kSecAttrAccount] = [NSString stringWithUTF8String:account.c_str()];
     return q;
 }

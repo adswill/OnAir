@@ -27,7 +27,7 @@ const DecoderInfo kTable[] = {
     {Dec::DominoEx, "dominoex", "DominoEX", "Text", "DominoEX incremental frequency keying.", Out::Text, +1, 1500, 24000, nullptr, "dominoex", 14.0715},
     {Dec::Hell, "hell", "Hell", "Images", "Hellschreiber: the text is drawn as a picture of the received pixels.", Out::Picture, +1, 1500, 24000, nullptr, "hell", 14.063},
     {Dec::HamDrm, "hamdrm", "HamDRM", "Images", "HamDRM / EasyPal pictures and files (a DRM-style OFDM signal in 2.5 kHz).", Out::Picture, +1, 1500, 24000, nullptr, "hamdrm", 14.233},
-    {Dec::FreeDv, "freedv", "FreeDV", "Other", "FreeDV digital voice (the speech is played). Needs the Codec2 library, which OnAir does not ship.", Out::Status, +1, 1500, 24000, "the Codec2 library (libcodec2)", "freedv", 14.236},
+    {Dec::FreeDv, "freedv", "FreeDV", "Other", "FreeDV digital voice (the speech is played). Needs the Codec2 library, which OnAir SDR does not ship.", Out::Status, +1, 1500, 24000, "the Codec2 library (libcodec2)", "freedv", 14.236},
     {Dec::Ale, "ale", "ALE", "Data links", "Automatic Link Establishment (MIL-STD-188-141): calls, soundings, addresses.", Out::Lines, +1, 1500, 24000, nullptr, "ale", 10.0},
     {Dec::Ardop, "ardop", "ARDOP", "Data links", "ARDOP frames heard (leader, connect requests, ID frames, data).", Out::Status, +1, 1500, 24000, nullptr, "ardop", 7.103},
     {Dec::Pactor, "pactor", "PACTOR", "Data links", "PACTOR-I (FSK 100 baud) monitor.", Out::Status, +1, 1500, 24000, nullptr, "pactor", 14.1},

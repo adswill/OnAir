@@ -181,13 +181,13 @@ std::vector<RadioSetting> settingsOf(const ServerState& st) {
                               "half the network (2 bytes a sample) and lets a slow link carry a higher rate; float is exact but takes 8 bytes a sample.",
                               {"8", "16", "32"}, {"8-bit", "16-bit", "32-bit float"}, "16"));
     v.push_back(boolSetting("keepgain", "Leave the gain to the server",
-                            "OnAir does not move the server's gain slider: the gain stays as it is set in SDR++ (or by the server's AGC)."));
+                            "OnAir SDR does not move the server's gain slider: the gain stays as it is set in SDR++ (or by the server's AGC)."));
     v.push_back(ppmSetting());
     const int rateCombo = sdrppRateCombo(st.ui);
     const SdrppGainPlan gp = sdrppGainPlan(st.ui);
     const std::string src = sourceOf(st.ui);
     const std::string help = "A control of the SDR++ server" + (src.empty() ? std::string() : " (" + src + ")") +
-                             ", changed on the server itself: SDR++ keeps it after OnAir disconnects. Untouched, OnAir leaves it as the server has it.";
+                             ", changed on the server itself: SDR++ keeps it after OnAir SDR disconnects. Untouched, OnAir SDR leaves it as the server has it.";
     std::set<std::string> done;
     for (size_t k = 0; k < st.ui.size(); k++) {
         const auto& w = st.ui[k];
@@ -439,7 +439,7 @@ private:
         }
         if (type == kPktBasebandZstd) {   // never asked for (SET_COMPRESSION 0 is sent): say so once and drop it
             std::lock_guard<std::mutex> lk(stMu_);
-            if (!zstd_) { fprintf(stderr, "SDR++ server: %s sends compressed samples, which OnAir does not read\n", addr_.c_str()); fflush(stderr); }
+            if (!zstd_) { fprintf(stderr, "SDR++ server: %s sends compressed samples, which OnAir SDR does not read\n", addr_.c_str()); fflush(stderr); }
             zstd_ = true;
             return;
         }
@@ -470,7 +470,7 @@ private:
             if (cmd == kCmdGetUi || cmd == kCmdUiAction) {
                 std::vector<SdrppWidget> w;
                 if (sdrppParseUi(b + 4, n - 4, w)) ui_ = std::move(w);
-                else { fprintf(stderr, "SDR++ server: %s sent a menu OnAir cannot read\n", addr_.c_str()); fflush(stderr); }
+                else { fprintf(stderr, "SDR++ server: %s sent a menu OnAir SDR cannot read\n", addr_.c_str()); fflush(stderr); }
             }
             if (cmd < 8) acks_[cmd]++;
             // what the server had in its own pipeline when it answered (the stream's two buffers) was taken before the change too
@@ -501,7 +501,7 @@ private:
 };
 
 std::string busyText(const std::string& addr) {
-    return "the SDR++ server at " + addr + " is busy: it serves one client at a time and another one (SDR++, or another OnAir) is connected";
+    return "the SDR++ server at " + addr + " is busy: it serves one client at a time and another one (SDR++, or another OnAir SDR) is connected";
 }
 std::string silentText(const std::string& addr) { return addr + " accepted the connection but did not answer as an SDR++ server (is this its port, 5259 by default?)"; }
 
@@ -671,7 +671,7 @@ protected:
         if (ok && !radioFlag(s, "keepgain")) {
             const auto ui = link_.ui();
             const SdrppGainPlan g = sdrppGainPlan(ui);
-            if (g.sliders.empty()) addNote(warn, "the server's radio has no gain control OnAir can find: set the gain in SDR++");
+            if (g.sliders.empty()) addNote(warn, "the server's radio has no gain control OnAir SDR can find: set the gain in SDR++");
             else if (!g.drivable) addNote(warn, "the gain is set by the server's AGC (switch it off under Radio settings to set it here)");
             for (int k : g.sliders) {
                 const auto& w = ui[(size_t)k];

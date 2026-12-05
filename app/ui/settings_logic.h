@@ -144,7 +144,7 @@ inline std::string unescapeText(const std::string& s) {
     return o;
 }
 inline std::string exportText(const std::vector<Info>& t, const std::vector<Val>& v) {
-    std::string o = "# OnAir settings\n";
+    std::string o = "# OnAir SDR settings\n";
     for (size_t k = 0; k < t.size() && k < v.size(); k++) {
         if (t[k].kind == Kind::Custom || t[k].kind == Kind::Link) continue;
         char b[64];

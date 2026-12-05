@@ -41,10 +41,10 @@ Configure with a clean `build` folder after changing these. Other options in `CM
    ```sh
    pacman -S --needed git zip mingw-w64-ucrt-x86_64-{gcc,cmake,ninja,python,pkgconf,ffmpeg,glfw,hackrf,soapysdr,libiconv}
    ```
-   Optional: `mingw-w64-ucrt-x86_64-nsis` for the setup .exe. (codec2 is built from `third_party/codec2` with OnAir and goes into the zip.)
+   Optional: `mingw-w64-ucrt-x86_64-nsis` for the setup .exe. (codec2 is built from `third_party/codec2` with OnAir SDR and goes into the zip.)
 4. Get the source and build:
    ```sh
-   git clone https://github.com/adswill/OnAir.git
+   git clone https://github.com/adswill/OnAir-SDR.git
    cd OnAir
    cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDECT2_BUILD_APP=ON
    cmake --build build

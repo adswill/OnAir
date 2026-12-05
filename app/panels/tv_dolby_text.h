@@ -44,7 +44,7 @@ inline std::string line(const dect2::PlayerStats& ps) {
 // Why the Atmos height and object sound is not heard, when it is not passed through (empty otherwise)
 inline const char* atmosNote(const dect2::PlayerStats& ps) {
     if (ps.atmos != 1 || ps.passthrough) return "";
-    return tr("Dolby Atmos: OnAir plays the channel bed; the objects need Dolby's renderer. A receiver or soundbar renders them: Settings > Audio > Pass Dolby audio through.");
+    return tr("Dolby Atmos: OnAir SDR plays the channel bed; the objects need Dolby's renderer. A receiver or soundbar renders them: Settings > Audio > Pass Dolby audio through.");
 }
 
 } // namespace dolbytext

@@ -39,6 +39,6 @@ The app files were checked with `clang++ -fsyntax-only` only: **no full app buil
 
 - **"Send" does not upload.** The app has no upload path and no endpoint was specified, so inventing one was ruled out. The clip is saved to `failed_signals/` in the data folder and the user attaches it to an issue or the sample library.
 - **#384, partly.** Separate audio outputs per placed signal and two modes on the same frequency are not done. The placed signals use the existing `WsKind` decoders, so a placed signal can be any of those, not any mode in the list.
-- **Automatic antenna choice is advice only.** OnAir cannot switch a physical antenna; the mode card names the pair to use.
+- **Automatic antenna choice is advice only.** OnAir SDR cannot switch a physical antenna; the mode card names the pair to use.
 - **Decoder progress covers the receivers wired into the table** in `doctor_ui.cpp` (40 or so, those with a `state` field). Others show "not reported" and do not open the doctor.
 - New interface strings are not translated yet.

@@ -152,7 +152,7 @@ int Profile::earnedCount() const { int n = 0; for (const auto& b : badges) if (b
 Profile parseMe(const std::string& body) {
     Profile p;
     aj::Value v; std::string e;
-    if (body.empty() || !aj::parse(body, v, e) || v.type != aj::Value::Obj) { p.error = "The map server sent an answer OnAir could not read."; return p; }
+    if (body.empty() || !aj::parse(body, v, e) || v.type != aj::Value::Obj) { p.error = "The map server sent an answer OnAir SDR could not read."; return p; }
     p.ok = true;
     p.signedIn = v.flag("signedIn");
     p.configured = v.flag("configured", true);

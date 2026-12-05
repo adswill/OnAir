@@ -147,7 +147,7 @@ static std::string adifMode(const std::string& m) {
 }
 
 std::string toAdif(const Table& t) {
-    std::string o = "OnAir logbook export\n";
+    std::string o = "OnAir SDR logbook export\n";
     adifField(o, "ADIF_VER", "3.1.4");
     adifField(o, "PROGRAMID", "OnAir");
     o += "<EOH>\n";

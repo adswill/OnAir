@@ -1,6 +1,6 @@
 # Long-range and satellite AIS
 
-OnAir's AIS mode receives the two long-range channels and message 27 alongside AIS 1 and AIS 2. It also has a satellite mode for IQ that a receiver in low earth orbit picked up.
+OnAir SDR's AIS mode receives the two long-range channels and message 27 alongside AIS 1 and AIS 2. It also has a satellite mode for IQ that a receiver in low earth orbit picked up.
 
 Background: Li, Chen and Chen, "Long-range AIS message analysis based on the TianTuo-3 micro satellite", *Acta Astronautica*, 2017, doi:10.1016/j.actaastro.2017.02.014. The message formats follow ITU-R M.1371-5.
 

@@ -32,7 +32,7 @@ public:
         auracast::GenConfig g;
         g.rate = rate; g.centerHz = 2440e6; g.seconds = 0.2; g.snrDb = std::min(s.snrDb, 99.0); g.cfoHz = s.cfoHz;
         g.advChannel = 16; g.syncChannel = 18;
-        g.name = "OnAir Auracast";
+        g.name = "OnAir SDR Auracast";
         sig_ = auracast::makeCapture(g);
     }
     double sampleRate() const override { return rate_; }

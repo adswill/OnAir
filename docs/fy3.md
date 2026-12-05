@@ -68,4 +68,4 @@ frames that do not sync or pictures with the wrong channels; the receiver tries 
 ## Credits
 
 The channel coding, the virtual channel numbers and the VIRR / MERSI frame layouts follow the FengYun-3 plug-in of **SatDump** (Aang23 and contributors, GPL-3.0,
-https://github.com/SatDump/SatDump, plugins/fengyun3_support). The code is written for OnAir; THIRD_PARTY.md and the Credits window name it.
+https://github.com/SatDump/SatDump, plugins/fengyun3_support). The code is written for OnAir SDR; THIRD_PARTY.md and the Credits window name it.

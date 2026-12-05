@@ -6,17 +6,17 @@
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#252526">
   <meta name="description" content="Public OnAir Web receivers you can listen to in a browser. Receivers list themselves; nothing about listeners is collected.">
-  <title>OnAir Receivers</title>
+  <title>OnAir SDR Receivers</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <header class="menubar">
-    <a class="brand" href="https://on-air.dev" aria-label="OnAir home">OnAir</a>
+    <a class="brand" href="https://on-air.dev" aria-label="OnAir SDR home">OnAir SDR</a>
     <span class="rxname">Receivers</span>
     <span class="grow"></span>
-    <a class="mi" href="https://github.com/adswill/OnAir">GitHub</a>
+    <a class="mi" href="https://github.com/adswill/OnAir-SDR">GitHub</a>
     <button id="themeBtn" type="button" class="mi" aria-label="Switch colour theme">Theme: Dark</button>
   </header>
   <div class="tabrow">
@@ -107,7 +107,7 @@ web_directory_loc=54.69,25.28     # optional, or a locator such as KO24pq
 web_directory_radio=HackRF Pro
 web_directory_desc=Wideband receiver on the roof
 web_directory_ack=&lt;code from the preview&gt;</pre>
-      <p>The address must be HTTPS, and listing needs OnAir 3.2 or newer. Only name, address, rough location, coverage and listener counts are sent, every 5 minutes. Full steps: <a href="https://github.com/adswill/OnAir/blob/main/docs/HOST-A-RECEIVER.md">guide for beginners</a>, <a href="https://github.com/adswill/OnAir/blob/main/docs/ONAIR-WEB.md">OnAir Web guide</a> and <a href="https://github.com/adswill/OnAir/blob/main/docs/ONAIR-DIRECTORY.md">directory notes</a>.</p>
+      <p>The address must be HTTPS, and listing needs OnAir SDR 3.2 or newer. Only name, address, rough location, coverage and listener counts are sent, every 5 minutes. Full steps: <a href="https://github.com/adswill/OnAir-SDR/blob/main/docs/HOST-A-RECEIVER.md">guide for beginners</a>, <a href="https://github.com/adswill/OnAir-SDR/blob/main/docs/ONAIR-WEB.md">OnAir Web guide</a> and <a href="https://github.com/adswill/OnAir-SDR/blob/main/docs/ONAIR-DIRECTORY.md">directory notes</a>.</p>
     </section>
   </div>
 
@@ -122,14 +122,14 @@ web_directory_ack=&lt;code from the preview&gt;</pre>
       <li><b>If it asks for a password or invite,</b> the owner keeps it private. Ask them; nothing here can give you one.</li>
     </ol>
     <p>Something wrong with a receiver? Use Report next to it. Listings are written by their owners and nobody checks them first.</p>
-    <p>Full guide for listeners and owners: <a href="https://github.com/adswill/OnAir/blob/main/docs/ONAIR-WEB.md">OnAir Web guide</a> or the <a href="https://github.com/adswill/OnAir/wiki/OnAir-Web">wiki page</a>.</p>
+    <p>Full guide for listeners and owners: <a href="https://github.com/adswill/OnAir-SDR/blob/main/docs/ONAIR-WEB.md">OnAir Web guide</a> or the <a href="https://github.com/adswill/OnAir-SDR/wiki/OnAir-Web">wiki page</a>.</p>
   </div>
 
   <div id="p-list" class="page" hidden>
     <h1>List your receiver here</h1>
     <p class="lead">Listing is optional and off by default. Nobody has to approve it; your server signs each message so nobody else can edit your entry.</p>
-    <div class="callout"><b>Needs OnAir 3.2 or newer.</b> The 3.1 downloads have no HTTPS support built in, so they cannot send the listing message. 3.2 is coming; you do not need to build anything from source.</div>
-    <p>Before you start: your OnAir Web server must already be reachable over <b>HTTPS</b> (see <a href="#run">Run your own</a>). The same steps, written for complete beginners on Windows, Mac, Linux and Raspberry Pi, are in the <a href="https://github.com/adswill/OnAir/blob/main/docs/HOST-A-RECEIVER.md">beginner's guide</a>.</p>
+    <div class="callout"><b>Needs OnAir SDR 3.2 or newer.</b> The 3.1 downloads have no HTTPS support built in, so they cannot send the listing message. 3.2 is coming; you do not need to build anything from source.</div>
+    <p>Before you start: your OnAir Web server must already be reachable over <b>HTTPS</b> (see <a href="#run">Run your own</a>). The same steps, written for complete beginners on Windows, Mac, Linux and Raspberry Pi, are in the <a href="https://github.com/adswill/OnAir-SDR/blob/main/docs/HOST-A-RECEIVER.md">beginner's guide</a>.</p>
     <ol class="steps">
       <li><b>Stop the server and open its settings file</b> (Windows <code>%APPDATA%\OnAir\server.conf</code>; Mac and Linux <code>~/.config/onair/server.conf</code>) and add:
 <pre>web_directory=1
@@ -145,15 +145,15 @@ web_directory_loc=54.69,25.28</pre>
       <li><b>Wait about a minute.</b> Your receiver appears on the <a href="#receivers">Receivers</a> tab and is refreshed every 5 minutes. If the server stops, the entry disappears after about 15 minutes.</li>
       <li><b>To remove yourself:</b> run <code>onair-server --directory-remove</code>, or set <code>web_directory=0</code>.</li>
     </ol>
-    <p>What is sent: name, description, address, rough location, radio name, frequency coverage, listener limit and the current <i>number</i> of listeners. Never sent: who listens, what they listen to, or your own IP address. Details: <a href="https://github.com/adswill/OnAir/blob/main/docs/ONAIR-DIRECTORY.md">directory notes</a>.</p>
+    <p>What is sent: name, description, address, rough location, radio name, frequency coverage, listener limit and the current <i>number</i> of listeners. Never sent: who listens, what they listen to, or your own IP address. Details: <a href="https://github.com/adswill/OnAir-SDR/blob/main/docs/ONAIR-DIRECTORY.md">directory notes</a>.</p>
   </div>
 
   <div id="p-run" class="page" hidden>
     <h1>Run your own receiver</h1>
     <p class="lead">One radio, many listeners: each listener gets their own virtual receiver inside what your radio captures. Receive only.</p>
-    <div class="callout">The OnAir download already contains the server (<code>onair-server</code>); nothing to build. There is a <a href="https://github.com/adswill/OnAir/blob/main/docs/HOST-A-RECEIVER.md">step-by-step guide for complete beginners</a> (Windows, Mac, Linux, Raspberry Pi). The short version is below. It has not yet been tried with real browsers over the internet or on a Raspberry Pi.</div>
+    <div class="callout">The OnAir SDR download already contains the server (<code>onair-server</code>); nothing to build. There is a <a href="https://github.com/adswill/OnAir-SDR/blob/main/docs/HOST-A-RECEIVER.md">step-by-step guide for complete beginners</a> (Windows, Mac, Linux, Raspberry Pi). The short version is below. It has not yet been tried with real browsers over the internet or on a Raspberry Pi.</div>
     <ol class="steps">
-      <li><b>Install OnAir</b> from the <a href="https://github.com/adswill/OnAir/releases/latest">releases page</a> (Windows installer, Mac disk image, Linux .deb or portable archive). Plug in your radio.</li>
+      <li><b>Install OnAir SDR</b> from the <a href="https://github.com/adswill/OnAir-SDR/releases/latest">releases page</a> (Windows installer, Mac disk image, Linux .deb or portable archive). Plug in your radio.</li>
       <li><b>Start the server.</b> In a terminal (no radio yet? the built-in test signal is <code>--device test</code>):
 <pre># Windows
 "C:\Program Files\OnAir\onair-server.exe" --web --device test
@@ -169,10 +169,10 @@ onair-server --web --device test</pre></li>
 web_password=choose-eight-or-more
 web_max_users=6</pre>
         Start with a password or invites: open access means anyone, and they share your upload bandwidth.</li>
-      <li><b>Put it on the internet</b> with HTTPS. The easiest way needs no router changes and no domain: <a href="https://tailscale.com/kb/1223/funnel">Tailscale Funnel</a> (<code>tailscale funnel --bg 8073</code>) gives a free <code>https://&lt;name&gt;.ts.net</code> address. Alternatives: Cloudflare Tunnel (needs a domain) or a router port forward with Caddy. Add <code>web_trust_proxy=1</code> and <code>web_origin=https://your-address</code> to the settings file. All three ways, step by step, are in the <a href="https://github.com/adswill/OnAir/blob/main/docs/HOST-A-RECEIVER.md">guide</a>.</li>
-      <li><b>Start it by itself</b> after a restart, and <b>list it here</b> (optional, needs OnAir 3.2 or newer): <a href="#list">List your receiver</a>, using your HTTPS address as <code>web_public_url</code>.</li>
+      <li><b>Put it on the internet</b> with HTTPS. The easiest way needs no router changes and no domain: <a href="https://tailscale.com/kb/1223/funnel">Tailscale Funnel</a> (<code>tailscale funnel --bg 8073</code>) gives a free <code>https://&lt;name&gt;.ts.net</code> address. Alternatives: Cloudflare Tunnel (needs a domain) or a router port forward with Caddy. Add <code>web_trust_proxy=1</code> and <code>web_origin=https://your-address</code> to the settings file. All three ways, step by step, are in the <a href="https://github.com/adswill/OnAir-SDR/blob/main/docs/HOST-A-RECEIVER.md">guide</a>.</li>
+      <li><b>Start it by itself</b> after a restart, and <b>list it here</b> (optional, needs OnAir SDR 3.2 or newer): <a href="#list">List your receiver</a>, using your HTTPS address as <code>web_public_url</code>.</li>
     </ol>
-    <p>All settings, limits, frequency restrictions and the admin API: <a href="https://github.com/adswill/OnAir/blob/main/docs/ONAIR-WEB.md">OnAir Web guide</a>, <a href="https://github.com/adswill/OnAir/wiki/Host-a-Receiver">wiki: Host a receiver</a>, <a href="https://github.com/adswill/OnAir/wiki/OnAir-Web">wiki: OnAir Web</a>.</p>
+    <p>All settings, limits, frequency restrictions and the admin API: <a href="https://github.com/adswill/OnAir-SDR/blob/main/docs/ONAIR-WEB.md">OnAir Web guide</a>, <a href="https://github.com/adswill/OnAir-SDR/wiki/Host-a-Receiver">wiki: Host a receiver</a>, <a href="https://github.com/adswill/OnAir-SDR/wiki/OnAir-Web">wiki: OnAir Web</a>.</p>
   </div>
 
   <div id="p-faq" class="page" hidden>
@@ -185,20 +185,20 @@ web_max_users=6</pre>
       <dt>What does it store about receivers?</dt>
       <dd>What the owner chose to send (see <a href="#list">List your receiver</a>). The server's IP address is not stored.</dd>
       <dt>Are the listed receivers checked?</dt>
-      <dd>No. Entries are self-registered. A green dot means the directory asked the address and an OnAir server answered; grey means not checked. Use Report if something is wrong.</dd>
+      <dd>No. Entries are self-registered. A green dot means the directory asked the address and an OnAir SDR server answered; grey means not checked. Use Report if something is wrong.</dd>
       <dt>Is it legal to share my receiver?</dt>
-      <dd>Rules differ by country. Receiving some services (for example private or encrypted traffic) can be restricted, and you are responsible for what your receiver offers. OnAir keeps voice and pager decoders off until the host accepts a legal notice, and you can limit frequencies. This is not legal advice.</dd>
+      <dd>Rules differ by country. Receiving some services (for example private or encrypted traffic) can be restricted, and you are responsible for what your receiver offers. OnAir SDR keeps voice and pager decoders off until the host accepts a legal notice, and you can limit frequencies. This is not legal advice.</dd>
       <dt>Why is my receiver not showing?</dt>
       <dd>Check that you added the confirmation code, that the public address starts with <code>https://</code> and opens from outside your network, and that the server's clock is right (within 5 minutes). Give it a few minutes.</dd>
       <dt>Where do I ask for help?</dt>
-      <dd><a href="https://discord.gg/ptxkzCuzR">OnAir Discord</a> or <a href="https://github.com/adswill/OnAir/issues">GitHub issues</a>.</dd>
+      <dd><a href="https://discord.gg/ptxkzCuzR">OnAir SDR Discord</a> or <a href="https://github.com/adswill/OnAir-SDR/issues">GitHub issues</a>.</dd>
     </dl>
   </div>
   </main>
 
   <footer class="foot">
     <span>Data: <a href="/api/v1/servers">/api/v1/servers</a> (JSON, open to any site). Your location, if you share it, stays in this browser.</span>
-    <a href="https://github.com/adswill/OnAir">OnAir on GitHub</a>
+    <a href="https://github.com/adswill/OnAir-SDR">OnAir SDR on GitHub</a>
   </footer>
 
   <dialog id="rep" aria-labelledby="rep-h">

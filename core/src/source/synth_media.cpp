@@ -54,7 +54,7 @@ int synthMediaSupport(const SynthConfig& c, std::string* note) {
     const char* ts = "Encoded as MPEG-2 video and MP2 sound in the transport stream the signal carries (the picture is scaled to 640 x 360).";
     switch (c.mode) {
     case 0:
-        if (c.dab) return say(0, "DAB needs its own audio encoder, which OnAir does not include: the built-in ensemble is kept.");
+        if (c.dab) return say(0, "DAB needs its own audio encoder, which OnAir SDR does not include: the built-in ensemble is kept.");
         return say(kSynthMediaPicture | kSynthMediaAudio, ts);
     case 3: case 6: case 732: case 743: case 8: case 9: case 42: case 156: case 748:
         return say(kSynthMediaPicture | kSynthMediaAudio, ts);
@@ -66,10 +66,10 @@ int synthMediaSupport(const SynthConfig& c, std::string* note) {
     case 27:
         if (c.modeOpt[0] == 1) return say(kSynthMediaPicture, "The picture is sent as the SSTV image (scaled to the size of the chosen SSTV mode).");
         return say(0, "This signal carries no picture or sound.");
-    case 4: return say(0, "DAB needs its own audio encoder, which OnAir does not include: the built-in ensemble is kept.");
-    case 5: return say(0, "ATSC 3.0 needs HEVC and AC-4 encoders, which OnAir does not include: the built-in test card is kept.");
-    case 12: return say(0, "DRM needs an AAC or xHE-AAC encoder, which OnAir does not include: the built-in programme is kept.");
-    case 23: return say(0, "HD Radio needs the patented HDC codec, which OnAir does not include: the built-in programme is kept.");
+    case 4: return say(0, "DAB needs its own audio encoder, which OnAir SDR does not include: the built-in ensemble is kept.");
+    case 5: return say(0, "ATSC 3.0 needs HEVC and AC-4 encoders, which OnAir SDR does not include: the built-in test card is kept.");
+    case 12: return say(0, "DRM needs an AAC or xHE-AAC encoder, which OnAir SDR does not include: the built-in programme is kept.");
+    case 23: return say(0, "HD Radio needs the patented HDC codec, which OnAir SDR does not include: the built-in programme is kept.");
     default: return say(0, "This mode's test signal has no picture or sound to replace.");
     }
 }

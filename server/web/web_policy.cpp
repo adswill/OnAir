@@ -140,7 +140,7 @@ const char* legalNoticeText() {
            "In many countries it is an offence to disclose, publish or pass on the content of radio messages that are not meant for the general "
            "public (for example the EU member states' telecommunications laws, the UK Wireless Telegraphy Act 2006 s.48, the US 47 U.S.C. 605 and "
            "the ECPA). Pager messages often carry personal and medical data. Turning a decoder on here makes its output available to everyone who "
-           "can open your OnAir Web page. You, the host, are responsible for what your server makes available. OnAir never decodes encrypted "
+           "can open your OnAir Web page. You, the host, are responsible for what your server makes available. OnAir SDR never decodes encrypted "
            "traffic and never gives web listeners keys. By accepting you confirm that you have checked this and take that responsibility.";
 }
 

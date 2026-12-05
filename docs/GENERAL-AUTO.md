@@ -1,4 +1,4 @@
-# General / Auto: tune around, OnAir spots the signal
+# General / Auto: tune around, OnAir SDR spots the signal
 
 In the General receiver (family 55) OnAir looks at the spectrum in the background and labels every signal it recognises.
 Press **Decode** on a label and the radio is tuned and set up for that mode, but you stay in General: tune away from the

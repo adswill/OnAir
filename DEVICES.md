@@ -1,6 +1,6 @@
 # Any frequency, on every radio
 
-OnAir does not limit the frequency you can enter, in any mode and on any radio. The numbers in this file (and in the radio list) are
+OnAir SDR does not limit the frequency you can enter, in any mode and on any radio. The numbers in this file (and in the radio list) are
 the range a radio is **specified** for, not a limit OnAir enforces: the frequency is passed to the driver as you typed it. Outside the
 specified range you get a note in plain words ("this radio is specified for X to Y MHz; the driver may not reach this frequency or the
 signal may be weak or absent") and the radio keeps running. What stays an error is only what the hardware or its driver itself refuses

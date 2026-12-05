@@ -33,7 +33,7 @@ English line.
   Waiting and Stalled show "Some samples were lost while the receiver was held up for a moment. The CPU is not the limit; close busy
   programs if it keeps happening." The tooltip says which one it was. `ONAIR_TRACE_OVERFLOW=1` prints each overflow and its window.
 - The receive-path timing now covers all of `Engine::ingest()`, because the front end before the receiver runs on the same thread.
-- The Reception doctor's "OnAir cannot keep up" finding now needs the Cpu cause. Network link gaps count as radio-side drops.
+- The Reception doctor's "OnAir SDR cannot keep up" finding now needs the Cpu cause. Network link gaps count as radio-side drops.
 
 Tests: `overflow_cause` simulates a ring of the engine's size and a sample thread running the engine's loop. It checks a receiver at 130 %
 of real time on the CPU (Cpu), the same receiver 20 % on the CPU (Waiting), a fast receiver held up 1-9 s (Stalled, never Cpu), a hold-up

@@ -15,7 +15,7 @@ With docking on:
   **Reset docked layout** and **Undock all** start again. **View > Reset layout** clears the mode's layout too.
 
 Not possible yet: moving a window out onto another monitor as its own operating-system window. That needs Dear ImGui's multi-viewport
-(docking branch) build, which OnAir does not use; a floating window stays inside the OnAir window (make the OnAir window span both
+(docking branch) build, which OnAir SDR does not use; a floating window stays inside the OnAir window (make the OnAir window span both
 monitors to use the space). Tabs cannot be reordered by dragging, and the classic interface does not dock.
 
 Developer check: `--dockselftest` runs a hidden test of dragging, the shortcuts and turning docking off (11 checks).

@@ -138,7 +138,7 @@ bool pwsCwopSend(const std::string& call, const std::string& pass, const std::st
     sockRecvTimeout(s, 5000);
     char buf[512];
     sockRecv(s, buf, sizeof buf);   // the server's banner
-    const std::string login = "user " + call + " pass " + (pass.empty() ? "-1" : pass) + " vers OnAir 3.9\r\n";
+    const std::string login = "user " + call + " pass " + (pass.empty() ? "-1" : pass) + " vers OnAir SDR 3.9\r\n";
     bool ok = sockSendAll(s, login.data(), login.size());
     if (ok) { sockRecv(s, buf, sizeof buf); const std::string line = packet + "\r\n"; ok = sockSendAll(s, line.data(), line.size()); }
     if (!ok) err = "could not send to " + host;

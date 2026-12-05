@@ -2,7 +2,7 @@
 
 Per-radio test results and limits: [DEVICES.md](../DEVICES.md). Network radios in detail: [NETWORK_RADIOS.md](NETWORK_RADIOS.md).
 
-OnAir supports the **HackRF One and HackRF Pro** natively, and drives these radios directly too:
+OnAir SDR supports the **HackRF One and HackRF Pro** natively, and drives these radios directly too:
 
 | Radio | Wide TV channels (6 – 8 MHz) | DAB, FM and narrow channels | Notes |
 |---|:---:|:---:|---|

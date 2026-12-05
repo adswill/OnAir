@@ -1,6 +1,6 @@
 # IQ stream (network radio, receive only)
 
-Another program has the receiver and sends its IQ samples over the network; OnAir takes them as a radio. That program can run on the
+Another program has the receiver and sends its IQ samples over the network; OnAir SDR takes them as a radio. That program can run on the
 same computer (address `127.0.0.1`) or on another one. Two network radio types do it:
 
 | Type | Who connects | Address | Port |

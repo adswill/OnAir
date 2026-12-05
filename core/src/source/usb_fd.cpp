@@ -85,8 +85,8 @@ bool usbFdPick(const std::string& kind, const std::string& serialWish, UsbFdRadi
     const auto v = usbFdList(kind);
     const std::string what = kind == "hackrf" ? "HackRF" : kind == "airspy" ? "Airspy" : kind == "airspyhf" ? "Airspy HF+" : kind == "rtlsdr" ? "RTL-SDR" : kind == "mirics" ? "SDRplay RSP1 / Mirics" : "radio";
     if (v.empty()) {
-         DIAG_ERROR(135969, "No %s is connected or Android has not given OnAir permission for it, so it cannot be opened.", what.c_str());
-         err = "No " + what + " is connected, or Android has not given OnAir permission for it yet: plug it in (through an OTG adapter) and tap Allow";
+         DIAG_ERROR(135969, "No %s is connected or Android has not given OnAir SDR permission for it, so it cannot be opened.", what.c_str());
+         err = "No " + what + " is connected, or Android has not given OnAir SDR permission for it yet: plug it in (through an OTG adapter) and tap Allow";
         return false;
     }
     if (serialWish.empty()) { out = v[0]; return true; }
@@ -102,7 +102,7 @@ bool usbFdPick(const std::string& kind, const std::string& serialWish, UsbFdRadi
 std::string usbFdErrorText(int code) {
     switch (code) {
     case 0: return "";
-    case -3: return "Android has not given OnAir access to the radio: unplug it, plug it in again and tap Allow";
+    case -3: return "Android has not given OnAir SDR access to the radio: unplug it, plug it in again and tap Allow";
     case -4: return "The radio is gone: check the cable and the OTG adapter. If it drops out by itself, the phone may not give it enough "
                     "power: try a powered USB hub or a Y cable";
     case -5: return "The radio was not found (it may have been unplugged)";

@@ -6,7 +6,7 @@ which shows "ISSI 1234 Name -> GSSI 91 Name (slot 2)" for calls heard in the las
 changes only what is displayed, never what is decoded. Receive only.
 
 Open the **Names** tab of the TETRA screen: pick ISSI or GSSI, type number and name (optional notes, MCC and MNC, colour code, site), **Add**; **Edit**
-and **Delete** on a row; **Search**; **Import ...** and **Export ...**. The list is kept in `<data folder>/tetra_names.csv` and read at the start. OnAir
+and **Delete** on a row; **Search**; **Import ...** and **Export ...**. The list is kept in `<data folder>/tetra_names.csv` and read at the start. OnAir SDR
 ships no names and the file never leaves your computer.
 
 ## Network

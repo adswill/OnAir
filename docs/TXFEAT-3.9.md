@@ -14,7 +14,7 @@ Branch `feat39-txfeat`. No new modes. Both features extend existing transmit pat
   - Under Advanced: tone length (default 100 ms), gap (default 100 ms), level per tone (35 %) and twist (0 dB). These are kept in the settings (`tx.dtmf.*`).
   - Broadcast FM and the digital vocoder modes do not show the keypad.
 - Test: `tests/tx/test_tx_dtmf.cpp` (ctest `tx_dtmf`).
-  - Every key goes through NFM, AM and USB transmit and back through OnAir's tone decoder.
+  - Every key goes through NFM, AM and USB transmit and back through OnAir SDR's tone decoder.
   - Impairments: carrier offset, noise and timing settings.
   - Simulated signals only. It has not been tested on air against an EchoLink or IRLP node.
 

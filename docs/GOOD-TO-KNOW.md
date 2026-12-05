@@ -2,7 +2,7 @@
 
 - Encrypted (scrambled) services cannot be decoded.
 > [!NOTE]
-> **Built codecs on Discord.** Don't want to build them yourself? Join the [OnAir Discord](https://discord.gg/ptxkzCuzR): the Dropbox link with the ready-built codec files (DMR / NXDN / dPMR, D-STAR, P25, Yaesu Fusion, TETRA, TETRAPOL, Iridium, Inmarsat Aero, HD Radio, CDR, AC-4; Windows, macOS, Linux) is posted there. Whether you install or use them is your own responsibility: follow the patent and radio-listening law where you live. Details: [docs/CODECS.md](CODECS.md).
+> **Built codecs on Discord.** Don't want to build them yourself? Join the [OnAir SDR Discord](https://discord.gg/ptxkzCuzR): the Dropbox link with the ready-built codec files (DMR / NXDN / dPMR, D-STAR, P25, Yaesu Fusion, TETRA, TETRAPOL, Iridium, Inmarsat Aero, HD Radio, CDR, AC-4; Windows, macOS, Linux) is posted there. Whether you install or use them is your own responsibility: follow the patent and radio-listening law where you live. Details: [docs/CODECS.md](CODECS.md).
 
 > **mbelib is not included from 0.2.6.** DMR, P25, NXDN, dPMR and D-STAR voice is silent until you install mbelib yourself, because the AMBE / IMBE vocoders are patented. Calls, IDs and data work without it. Put the library in the codecs folder (the **?** next to the sound has an **Open codecs folder** button), then press **Look again**. The build helper in **Help > Voice codecs** builds the plug-ins on your computer for you. Steps: **[docs/CODECS.md](CODECS.md)**.
 >

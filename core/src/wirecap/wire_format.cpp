@@ -166,7 +166,7 @@ Bytes zwaveUser(const uint8_t* mpdu, size_t n, int rate) {
 }
 
 const char* luaDissectors() {
-    return R"LUA(-- OnAir: Wireshark helpers (written by OnAir, Wireshark window: "Add OnAir to Wireshark").
+    return R"LUA(-- OnAir SDR: Wireshark helpers (written by OnAir SDR, Wireshark window: "Add OnAir to Wireshark").
 -- Mode S / ADS-B and Z-Wave have no dissector in Wireshark, so OnAir writes them under private link
 -- types (USER0, USER1) and this file reads them. NMEA 0183 has a dissector that is off by default
 -- on UDP: this file turns it on for the port OnAir uses for AIS. Described in docs/WIRESHARK-3.8.md.
@@ -174,7 +174,7 @@ local user0 = (wtap_encaps and wtap_encaps.USER0) or (wtap and wtap.USER0) or 45
 local user1 = (wtap_encaps and wtap_encaps.USER1) or (wtap and wtap.USER1) or 46
 
 -- USER0: a Mode S frame, 7 or 14 bytes, with its parity
-local adsb = Proto("onair_modes", "Mode S / ADS-B (OnAir)")
+local adsb = Proto("onair_modes", "Mode S / ADS-B (OnAir SDR)")
 local f_df = ProtoField.uint8("onair_modes.df", "Downlink format", base.DEC, nil, 0xF8)
 local f_ca = ProtoField.uint8("onair_modes.ca", "Capability / third field", base.DEC, nil, 0x07)
 local f_icao = ProtoField.uint24("onair_modes.icao", "Address (DF 11, 17, 18)", base.HEX)
@@ -206,7 +206,7 @@ end
 DissectorTable.get("wtap_encap"):add(user0, adsb)
 
 -- USER1: one byte for the rate, then a Z-Wave MPDU
-local zw = Proto("onair_zwave", "Z-Wave (OnAir)")
+local zw = Proto("onair_zwave", "Z-Wave (OnAir SDR)")
 local rates = { [0] = "9.6 kbit/s", [1] = "40 kbit/s", [2] = "100 kbit/s" }
 local z_rate = ProtoField.uint8("onair_zwave.rate", "Rate", base.DEC, rates)
 local z_home = ProtoField.uint32("onair_zwave.home", "Home ID", base.HEX)

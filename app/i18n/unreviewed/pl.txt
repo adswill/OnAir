@@ -997,7 +997,7 @@ Only one receiver plays its sound at a time	Tylko jeden odbiornik odtwarza dźwi
 Demodulator blocks mixed in	Dołączone bloki demodulatorów
 local	lokalny
 Local time	Czas lokalny
-No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	Brak odbiornika dla tego bloku: OnAir uruchamia najwyżej cztery. Usuń inny blok źródła radiowego albo zamknij odbiornik.
+No receiver for this block: OnAir SDR runs four at most. Remove another Radio source block, or close a receiver.	Brak odbiornika dla tego bloku: OnAir SDR uruchamia najwyżej cztery. Usuń inny blok źródła radiowego albo zamknij odbiornik.
 Resume	Wznów
 Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	Wstrzymano: dekoder źródła się zatrzymuje (działa wtedy odbiornik Ogólny na tej samej częstotliwości), pozostałe bloki działają dalej
 Paused.	Wstrzymano.
@@ -1135,7 +1135,7 @@ Shift (Hz, 0 = automatic)	Przesunięcie (Hz, 0 = automatycznie)
 The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	Link do Dropbox z gotowymi plikami kodeków jest zamieszczony na Discordzie: pobierz pliki dla swojego systemu, umieść je w folderze kodeków i naciśnij Sprawdź ponownie.
 Look again##wizcodecs	Sprawdź ponownie##wizcodecs
 Copy build command##wizcodecs	Kopiuj polecenie budowania##wizcodecs
-Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Biblioteki, których OnAir może użyć po ich dodaniu. Umieść plik w folderze kodeków; przetrwa aktualizacje. Pobieraj każdą tylko z oficjalnej strony poniżej: DLL z nieoficjalnej strony może być złośliwym oprogramowaniem.
+Libraries OnAir SDR can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	Biblioteki, których OnAir SDR może użyć po ich dodaniu. Umieść plik w folderze kodeków; przetrwa aktualizacje. Pobieraj każdą tylko z oficjalnej strony poniżej: DLL z nieoficjalnej strony może być złośliwym oprogramowaniem.
 File names	Nazwy plików
 Put it in	Umieść w
 Official source	Oficjalne źródło

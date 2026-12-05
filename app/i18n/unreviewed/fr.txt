@@ -1682,7 +1682,7 @@ OnAir saved its current state.
 OnAir crashed the last time it ran. Its state at the crash was saved.
 OnAir did not respond for a while. Its state at that moment was saved.
 OnAir did not respond the last time it ran, and was closed. Its state at that moment was saved.
-Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir/issues). Nothing is uploaded by OnAir.
+Answer the three questions and press Save. Attach the zip to a new issue on GitHub (github.com/adswill/OnAir-SDR/issues). Nothing is uploaded by OnAir.
 No stack dump
 What were you doing?
 How can you reproduce it?

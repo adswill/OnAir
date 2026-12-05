@@ -1,4 +1,4 @@
-# OnAir on Linux Mint (4.0)
+# OnAir SDR on Linux Mint (4.0)
 
 A Discord report said OnAir did not work on the newest Linux Mint. The user moved to Ubuntu, where it worked. A second user asked for help with OnAir on Mint. Neither gave details.
 

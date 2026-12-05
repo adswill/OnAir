@@ -131,7 +131,7 @@ std::vector<RadioSetting> fobosSettings(bool clock) {
         ppmSetting(0.01),
         choiceSetting("hf", "HF input (below 50 MHz)",
                       "The tuner starts at 50 MHz. Below that the radio samples one of its two HF inputs directly (0.1 MHz to half the\n"
-                      "converter's rate, 25 MHz at 50 Msps), and OnAir shifts and filters the wanted part.\n"
+                      "converter's rate, 25 MHz at 50 Msps), and OnAir SDR shifts and filters the wanted part.\n"
                       "HF1 / HF2: the connector the HF antenna is on. Off: the RF input only.",
                       {"hf1", "hf2", "off"}, {"HF1", "HF2", "Off"}, "hf1"),
         choiceSetting("hfadc", "HF converter rate",

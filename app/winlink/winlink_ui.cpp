@@ -204,7 +204,7 @@ void sendTick(App& a) {
     if (!txClaimRadio(dev, err)) { txFail(a, err); return; }
     d.claimed = true;
     std::unique_ptr<TxSink> sink = makeTxSink(dev);
-    if (!sink) { const std::string why = txUnavailableReason(dev); txFail(a, why.empty() ? std::string("this radio has no transmit driver in OnAir") : why); return; }
+    if (!sink) { const std::string why = txUnavailableReason(dev); txFail(a, why.empty() ? std::string("this radio has no transmit driver in OnAir SDR") : why); return; }
     TxRequest q;
     q.modeId = mode->id;
     q.payload = ardop ? winlinkTxPayloadArdop(d.outAr) : winlinkTxPayloadAx25(d.tr == Transport::Packet9600 ? kModemPacket9600 : kModemPacket1200, d.outAx);
@@ -228,7 +228,7 @@ void noticePopup() {
         ImGui::Spacing();
         ImGui::TextUnformatted(tr("Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others "
                                   "(including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. "
-                                  "OnAir does not limit the frequency or the power: the radio's own limits are the only ones."));
+                                  "OnAir SDR does not limit the frequency or the power: the radio's own limits are the only ones."));
         ImGui::PopTextWrapPos();
         ImGui::Spacing();
         if (ImGui::Button(tr("I understand"), ImVec2(220 * gUi, 0))) { plat::basePrefs().setB("txNoticeAccepted", true); plat::basePrefs().flush(); d.askNotice = false; ImGui::CloseCurrentPopup(); }
@@ -470,7 +470,7 @@ void compose() {
 void gateways(int ctx) {
     W& d = w();
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("Gateways are entered by hand: OnAir does not look them up on the internet. Winlink publishes the list of gateways (RMS) with their frequencies."));
+    ImGui::TextDisabled("%s", tr("Gateways are entered by hand: OnAir SDR does not look them up on the internet. Winlink publishes the list of gateways (RMS) with their frequencies."));
     ImGui::PopTextWrapPos();
     if (ImGui::BeginTable("##wlgw", 6, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerV)) {
         ImGui::TableSetupColumn(tr("Gateway")); ImGui::TableSetupColumn(tr("Link")); ImGui::TableSetupColumn(tr("MHz / host"));
@@ -552,29 +552,29 @@ void gateways(int ctx) {
 // The help lines come from the core (modemHelp in core/src/winlink/wl_extmodem.cpp) and are translated line by line in modemHelpBlock:
 // listed here so that the catalog check (tests/app/test_i18n.cpp) knows them.
 [[maybe_unused]] static const char* const kModemHelpTexts[] = {
-    N_("OnAir does not include, start or bundle this modem: it is a separate program that OnAir connects to over TCP."),
-    N_("The modem program owns the sound card and the radio's PTT. Set the audio device and PTT in the modem program, not in OnAir."),
+    N_("OnAir SDR does not include, start or bundle this modem: it is a separate program that OnAir SDR connects to over TCP."),
+    N_("The modem program owns the sound card and the radio's PTT. Set the audio device and PTT in the modem program, not in OnAir SDR."),
     N_("Use Test connection: it opens the two ports and asks for the version; nothing is sent over the air."),
     N_("1. Install ardopcf (open source) and start it: ardopcf 8515 <capture device> <playback device> (see its USAGE files)."),
-    N_("2. In OnAir add an ARDOP profile: host 127.0.0.1, command port 8515, data port 8516."),
+    N_("2. In OnAir SDR add an ARDOP profile: host 127.0.0.1, command port 8515, data port 8516."),
     N_("3. Choose the BW (ARQBW), for example 500MAX, or leave it empty for the modem's own setting."),
     N_("4. Add a gateway with link type External modem, pick the profile, enter the gateway's call sign."),
     N_("ardopcf listens on all network interfaces by default: keep the ports behind a firewall."),
     N_("ardopcf is open source (MIT licence). ARDOP's specification is public."),
     N_("1. Install VARA HF from its author's site (EA5HVK) and start it. It is Windows software."),
-    N_("2. Linux and macOS: people run it under Wine in its own prefix (see the Pat wiki page on VARA and the DF3FY guide, linked in docs/HFMODEMS-3.9.md). OnAir cannot check that setup."),
-    N_("3. In OnAir add a VARA HF profile: host 127.0.0.1, command port 8300, data port 8301 (the defaults; check VARA's Settings > TCP ports)."),
+    N_("2. Linux and macOS: people run it under Wine in its own prefix (see the Pat wiki page on VARA and the DF3FY guide, linked in docs/HFMODEMS-3.9.md). OnAir SDR cannot check that setup."),
+    N_("3. In OnAir SDR add a VARA HF profile: host 127.0.0.1, command port 8300, data port 8301 (the defaults; check VARA's Settings > TCP ports)."),
     N_("4. BW: 500, 2300 (the default) or 2750. Add a gateway with link type External modem and pick the profile."),
-    N_("5. For a peer-to-peer session mark the gateway entry as another station: OnAir then sends P2P SESSION."),
-    N_("VARA's free version is speed limited; a licence key (bought from the author) removes the limit. OnAir does not read or change it."),
-    N_("VARA is closed, proprietary, Windows-only software by EA5HVK. Its licence and any registration are between you and its author. OnAir does not contain or decode VARA."),
+    N_("5. For a peer-to-peer session mark the gateway entry as another station: OnAir SDR then sends P2P SESSION."),
+    N_("VARA's free version is speed limited; a licence key (bought from the author) removes the limit. OnAir SDR does not read or change it."),
+    N_("VARA is closed, proprietary, Windows-only software by EA5HVK. Its licence and any registration are between you and its author. OnAir SDR does not contain or decode VARA."),
     N_("1. Install VARA FM from its author's site and start it. It is Windows software."),
-    N_("2. In OnAir add a VARA FM profile: host 127.0.0.1, command port 8300, data port 8301 (VARA FM and HF both default to these, so run one at a time or change one program's ports)."),
+    N_("2. In OnAir SDR add a VARA FM profile: host 127.0.0.1, command port 8300, data port 8301 (VARA FM and HF both default to these, so run one at a time or change one program's ports)."),
     N_("3. VARA FM has no BW command. Digipeaters go in the gateway's Via field and are sent as: CONNECT <mycall> <call> via <digi1> <digi2>."),
     N_("4. Add a gateway with link type External modem and pick the profile."),
-    N_("VARA FM is closed, proprietary, Windows-only software by EA5HVK. OnAir does not contain or decode it."),
+    N_("VARA FM is closed, proprietary, Windows-only software by EA5HVK. OnAir SDR does not contain or decode it."),
     N_("1. Install Mercury (Rhizomatica, open source) and start it; it exposes a VARA-style TCP interface."),
-    N_("2. In OnAir add a Mercury profile: host 127.0.0.1, command port 8300, data port 8301 (Mercury: -p <base_port>, data = base + 1)."),
+    N_("2. In OnAir SDR add a Mercury profile: host 127.0.0.1, command port 8300, data port 8301 (Mercury: -p <base_port>, data = base + 1)."),
     N_("3. BW: 500, 2300 or 2750 (2750 behaves as 2300 today). Add a gateway with link type External modem and pick the profile."),
     N_("A Mercury call can last up to 300 s before it gives up: the connect timeout of the profile is 330 s unless you set one."),
     N_("Mercury is open source (GPL-3.0-or-later; some bundled parts under LGPL, MIT, Unlicense)."),
@@ -624,7 +624,7 @@ ModemProfile editorProfile() {
 void modems() {
     W& d = w();
     ImGui::PushTextWrapPos(0);
-    ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.35f, 1), "%s", tr("OnAir does not include, start or bundle ARDOP, VARA or Mercury. Each is a separate program that does the radio part; OnAir connects to it over TCP and carries the Winlink session through it."));
+    ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.35f, 1), "%s", tr("OnAir SDR does not include, start or bundle ARDOP, VARA or Mercury. Each is a separate program that does the radio part; OnAir SDR connects to it over TCP and carries the Winlink session through it."));
     ImGui::TextDisabled("%s", tr("Tested only against mock modems built from the published command descriptions: no real ARDOP, VARA or Mercury modem was used."));
     ImGui::PopTextWrapPos();
     if (d.mtest && d.mtest->done) { d.mtestMsg = d.mtest->r.message; d.mtest.reset(); }
@@ -771,7 +771,7 @@ void winlinkPanel(App& a, int ctx) {
         if (ImGui::Button(tr("Connect"), ImVec2(120 * gUi, 0))) connect(a);
         ImGui::SameLine();
         if (ImGui::Button(tr("Listen for a station"))) listenP2p(a, ctx);
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Peer to peer: another station connects to you on the selected entry's link and frequency (tested between two OnAir stations only)."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("Peer to peer: another station connects to you on the selected entry's link and frequency (tested between two OnAir SDR stations only)."));
     } else if (ImGui::Button(d.st->listening() ? tr("Stop listening") : tr("Stop"), ImVec2(120 * gUi, 0))) d.st->stop(mono());
     ImGui::SameLine();
     const std::string s = d.st->status();

@@ -19,7 +19,7 @@ Because every listener only cuts its own few bins out of the shared transform, t
 
 ## Quick start (your own network)
 
-After installing OnAir, `onair-server` is already on your computer; nothing else to download:
+After installing OnAir SDR, `onair-server` is already on your computer; nothing else to download:
 
 | System | Where it is | Start it with |
 |---|---|---|
@@ -72,7 +72,7 @@ New to this? docs/HOST-A-RECEIVER.md walks through it for complete beginners (Ta
 
 `web_plain_internet=1` lets plain HTTP in from every address. Do not use it except behind something else that does the encryption.
 
-## Easy setup inside OnAir (Server > Share this radio)
+## Easy setup inside OnAir SDR (Server > Share this radio)
 
 In the app open **Server > Share on web ...** and press **Share my radio**. It works with the defaults (the first radio, the whole span of the radio, all safe decoders, a public address: through the OnAir relay once it is hosted (docs/ONAIR-WEB-RELAY.md), until then a free Cloudflare tunnel that the app downloads once with your OK; nothing to open on the router) and shows the link, a QR code and a copy button. While sharing the window shows the relay's state, the processor and upload budgets, the listeners (with **Kick** and **Block 24 h**), blocked addresses (**Allow again**), invite links, and changes you make are applied by themselves after a moment (the link stays the same); a web server that stops by itself is started again (three times in ten minutes). The tabs hold the choices: the radio and range (with presets), which decoders and listening modes are offered, the limits, who may listen (anyone with the link, a password, or invite links only), how listeners reach you (relay, Cloudflare tunnel, your own address, this network only), the **Server settings** tab (port, certificate, relay address, listeners per address, processor and bandwidth caps, idle and session limits, spectrum row size and rate), the optional listing on the public directory (a preview of exactly what is sent, then **List it**: name, description, location rounded to 100 km / 10 km / 1 km ..., radio, antenna, contact), plus **Test connection**. If the relay service does not answer, the window uses the Cloudflare quick tunnel for the link when its helper is on the computer and switches to the relay when it answers. Everything is described in docs/ONAIR-WEB-SHARING.md.
 

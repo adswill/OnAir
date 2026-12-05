@@ -1,18 +1,18 @@
 <p align="center"><img src="packaging/icons/onair_1024.png" width="140" alt="OnAir logo"></p>
 
-<h1 align="center">OnAir</h1>
+<h1 align="center">OnAir SDR</h1>
 
 <p align="center"><b>Receive TV, radio, aircraft, ships, satellites, two-way radio, pagers, time signals and more: <!-- modecount -->410<!-- /modecount --> modes with one software-defined radio.</b><br>
 Free and open source, for macOS, Windows, Linux and Android.</p>
 
 <p align="center">
-  <a href="https://github.com/adswill/OnAir/releases/latest"><img src="https://img.shields.io/github/v/release/adswill/OnAir?label=download&color=2ea44f" alt="Latest release"></a>
-  <a href="https://github.com/adswill/OnAir/releases"><img src="https://img.shields.io/github/downloads/adswill/OnAir/total?color=blue" alt="Downloads"></a>
-  <a href="https://github.com/adswill/OnAir/stargazers"><img src="https://img.shields.io/github/stars/adswill/OnAir?style=flat&color=yellow" alt="Stars"></a>
-  <a href="https://github.com/adswill/OnAir/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/adswill/OnAir?color=success&label=issues%20closed" alt="Issues closed"></a>
-  <a href="https://github.com/adswill/OnAir/pulls?q=is%3Apr+is%3Aclosed"><img src="https://img.shields.io/github/issues-pr-closed/adswill/OnAir?color=success&label=pull%20requests%20closed" alt="Pull requests closed"></a>
-  <a href="https://github.com/adswill/OnAir/actions/workflows/ci.yml"><img src="https://github.com/adswill/OnAir/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://app.codacy.com/gh/adswill/OnAir/dashboard?branch=0.2.7"><img src="https://img.shields.io/badge/code%20quality-A-brightgreen?logo=codacy" alt="Code quality: Codacy grade A"></a> <!-- swap for the dynamic badge: Codacy > Repository settings > General > Badges (Markdown) -->
+  <a href="https://github.com/adswill/OnAir-SDR/releases/latest"><img src="https://img.shields.io/github/v/release/adswill/OnAir-SDR?label=download&color=2ea44f" alt="Latest release"></a>
+  <a href="https://github.com/adswill/OnAir-SDR/releases"><img src="https://img.shields.io/github/downloads/adswill/OnAir-SDR/total?color=blue" alt="Downloads"></a>
+  <a href="https://github.com/adswill/OnAir-SDR/stargazers"><img src="https://img.shields.io/github/stars/adswill/OnAir-SDR?style=flat&color=yellow" alt="Stars"></a>
+  <a href="https://github.com/adswill/OnAir-SDR/issues?q=is%3Aissue+is%3Aclosed"><img src="https://img.shields.io/github/issues-closed/adswill/OnAir-SDR?color=success&label=issues%20closed" alt="Issues closed"></a>
+  <a href="https://github.com/adswill/OnAir-SDR/pulls?q=is%3Apr+is%3Aclosed"><img src="https://img.shields.io/github/issues-pr-closed/adswill/OnAir-SDR?color=success&label=pull%20requests%20closed" alt="Pull requests closed"></a>
+  <a href="https://github.com/adswill/OnAir-SDR/actions/workflows/ci.yml"><img src="https://github.com/adswill/OnAir-SDR/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://app.codacy.com/gh/adswill/OnAir-SDR/dashboard?branch=0.2.7"><img src="https://img.shields.io/badge/code%20quality-A-brightgreen?logo=codacy" alt="Code quality: Codacy grade A"></a> <!-- swap for the dynamic badge: Codacy > Repository settings > General > Badges (Markdown) -->
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-lightgrey" alt="Platforms">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-orange" alt="License: GPL-3.0"></a>
   <a href="https://on-air.dev"><img src="https://img.shields.io/badge/website-on--air.dev-1b232b" alt="Website"></a>
@@ -22,8 +22,8 @@ Free and open source, for macOS, Windows, Linux and Android.</p>
 <p align="center">
   <a href="https://on-air.dev"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="https://on-air.dev/docs/"><b>Docs</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/adswill/OnAir/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/adswill/OnAir/releases/download/v0.2.7/OnAir_promo_v0.2.7.mp4"><b>Overview video</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/adswill/OnAir-SDR/releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/adswill/OnAir-SDR/releases/download/v0.2.7/OnAir_promo_v0.2.7.mp4"><b>Overview video</b></a> &nbsp;·&nbsp;
   <a href="https://discord.gg/ptxkzCuzR"><b>Discord</b></a> &nbsp;·&nbsp;
   <a href="https://files.on-air.dev"><b>Signal samples</b></a> &nbsp;·&nbsp;
   <a href="https://map.on-air.dev"><b>Live map</b></a> &nbsp;·&nbsp;
@@ -46,7 +46,7 @@ OnAir turns a low-cost software-defined radio (a HackRF, an RTL-SDR, an Airspy a
 
 ## Download and install
 
-Get the file for your system from the **[latest release](https://github.com/adswill/OnAir/releases/latest)**. Nothing to compile.
+Get the file for your system from the **[latest release](https://github.com/adswill/OnAir-SDR/releases/latest)**. Nothing to compile.
 
 | System | File | Install |
 |---|---|---|
@@ -696,7 +696,7 @@ The full list: [docs/FEATURES.md](docs/FEATURES.md) and [docs/TOOLS-AND-NOTES.md
 - [Codecs](docs/CODECS.md) (voice and audio codecs you install yourself) and [optional libraries](docs/OPTIONAL-LIBRARIES.md)
 - [Plugins](docs/plugins.md) and the [plugin SDK](docs/PLUGIN-SDK.md)
 - [Updates and Discord status](docs/UPDATES.md)
-- Changelogs: one file per release in [docs/](docs/) (for example [4.8](docs/CHANGELOG-4.8.md)), and the [releases page](https://github.com/adswill/OnAir/releases)
+- Changelogs: one file per release in [docs/](docs/) (for example [4.8](docs/CHANGELOG-4.8.md)), and the [releases page](https://github.com/adswill/OnAir-SDR/releases)
 - The wiki, a page per mode: [on-air.dev/docs](https://on-air.dev/docs/)
 
 > [!NOTE]
@@ -705,7 +705,7 @@ The full list: [docs/FEATURES.md](docs/FEATURES.md) and [docs/TOOLS-AND-NOTES.md
 ## Community and support
 
 - **[Discord](https://discord.gg/ptxkzCuzR)**: support, feature requests, and sharing what you receive.
-- **[GitHub Issues](https://github.com/adswill/OnAir/issues)**: bug reports; see [Reporting a bug](docs/TROUBLESHOOTING.md#reporting-a-bug). Pull requests are welcome.
+- **[GitHub Issues](https://github.com/adswill/OnAir-SDR/issues)**: bug reports; see [Reporting a bug](docs/TROUBLESHOOTING.md#reporting-a-bug). Pull requests are welcome.
 - **[Signal sample library](https://files.on-air.dev)**: IQ and audio recordings of real signals.
 - **Buy me a coffee:** OnAir is free and always will be. If it is useful to you, a tip on **[Ko-fi](https://ko-fi.com/adswill)** helps keep new modes coming. Bug reports and recordings help just as much.
 
@@ -739,17 +739,17 @@ Thanks to everyone who sent fixes, reported bugs, shared recordings, translated 
 
 Thank you to everyone who has contributed to OnAir!
 
-<a href="https://github.com/adswill/OnAir/graphs/contributors">
-  <img alt="OnAir contributors" src="https://contrib.rocks/image?repo=adswill/OnAir&max=100&columns=12" />
+<a href="https://github.com/adswill/OnAir-SDR/graphs/contributors">
+  <img alt="OnAir contributors" src="https://contrib.rocks/image?repo=adswill/OnAir-SDR&max=100&columns=12" />
 </a>
 
 ## Star history
 
-<a href="https://star-history.com/#adswill/OnAir&Date">
+<a href="https://star-history.com/#adswill/OnAir-SDR&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=adswill/OnAir&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=adswill/OnAir&type=Date" />
-    <img alt="Star history chart for OnAir" src="https://api.star-history.com/svg?repos=adswill/OnAir&type=Date" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=adswill/OnAir-SDR&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=adswill/OnAir-SDR&type=Date" />
+    <img alt="Star history chart for OnAir" src="https://api.star-history.com/svg?repos=adswill/OnAir-SDR&type=Date" />
   </picture>
 </a>
 

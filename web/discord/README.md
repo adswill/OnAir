@@ -1,4 +1,4 @@
-# OnAir Discord bot
+# OnAir SDR Discord bot
 
 Cloudflare Worker `onair-discord`. Slash commands: `/map` (screenshot of https://map.on-air.dev plus stats) and `/stats` (stats only). No npm dependencies.
 

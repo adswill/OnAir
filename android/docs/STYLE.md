@@ -1,4 +1,4 @@
-# OnAir for Android: style
+# OnAir SDR for Android: style
 
 The phone app must look and feel like the desktop program. This page maps the desktop's names (ImGui style, `pal::`, the new
 interface's "instrument" palette, `typo::`) to the Compose tokens in `app/src/main/java/io/github/adswill/onair/Theme.kt`, and lists the

@@ -45,7 +45,7 @@ std::string eEmptyMount() { return DIAG_TEXT(878997, "The NTRIP caster address o
 std::string eListFail(const std::string& host, const std::string& why) { return DIAG_TEXT(404728, "The list of mountpoints could not be read from the NTRIP caster %s (%s).", host.c_str(), why.c_str()); }
 std::string eUnreachable(const std::string& host, const std::string& why) { return DIAG_TEXT(189849, "The NTRIP caster %s could not be reached (%s), so no correction stream is running.", host.c_str(), why.c_str()); }
 std::string eClosedEarly(const std::string& host) { return DIAG_TEXT(478933, "The NTRIP caster %s closed the connection before it answered, so no correction stream is running.", host.c_str()); }
-std::string eNotNtrip(const std::string& host) { return DIAG_TEXT(423702, "The NTRIP caster %s did not answer like an NTRIP server (the port may need TLS, which OnAir does not support).", host.c_str()); }
+std::string eNotNtrip(const std::string& host) { return DIAG_TEXT(423702, "The NTRIP caster %s did not answer like an NTRIP server (the port may need TLS, which OnAir SDR does not support).", host.c_str()); }
 std::string eRefused(const std::string& host) { return DIAG_TEXT(351527, "The NTRIP caster %s refused the user name or password.", host.c_str()); }
 std::string eListStatus(const std::string& host, const std::string& st) { return DIAG_TEXT(352066, "The NTRIP caster %s answered \"%s\" instead of its list of mountpoints.", host.c_str(), st.c_str()); }
 std::string eListEmpty(const std::string& host) { return DIAG_TEXT(256353, "The NTRIP caster %s sent no usable list of mountpoints.", host.c_str()); }

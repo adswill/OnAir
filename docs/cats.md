@@ -1,9 +1,9 @@
 # CATS (balloon packet radio)
 
 CATS (Communication And Telemetry System, cats.radio) is a packet radio format that high-altitude balloons and small trackers use in place of APRS.
-OnAir receives it; it does not transmit it. No calling frequency is fixed: set the frequency in the tuning bar (70 cm is typical).
+OnAir SDR receives it; it does not transmit it. No calling frequency is fixed: set the frequency in the tuning bar (70 cm is typical).
 
-## What OnAir decodes
+## What OnAir SDR decodes
 
 * the physical layer: 2-FSK at 9600 baud with 4.8 kHz deviation,
 * the identification: callsign, SSID and icon,

@@ -148,7 +148,7 @@ void updatePicture(double now) {
         if (S.th.joinable()) S.th.join();
         S.fetch = 1;
         const std::string u = S.url;
-        S.th = dect2::namedThread("onair-rfcam", [u, file] { S.fetch = plat::fetchUrl(u, file, "OnAir RF camera") ? 2 : 3; });
+        S.th = dect2::namedThread("onair-rfcam", [u, file] { S.fetch = plat::fetchUrl(u, file, "OnAir SDR RF camera") ? 2 : 3; });
     }
 }
 

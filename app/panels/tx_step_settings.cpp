@@ -180,7 +180,7 @@ void destinationPanel(TxUi& s, const TxModeSpec& mode, bool running) {
             }
             ImGui::EndCombo();
         }
-        ImGui::TextDisabled("%s", tr("On the receiver choose the source OnAir TX (UDP or TCP). The frequency above and the sample rate go with the signal."));
+        ImGui::TextDisabled("%s", tr("On the receiver choose the source OnAir SDR TX (UDP or TCP). The frequency above and the sample rate go with the signal."));
     }
     if (s.destKind == 3) {   // a sound card (a cable into another radio, or a virtual audio cable)
         const std::vector<std::string> devs = AudioOut::devices();
@@ -316,7 +316,7 @@ void stepSettings(App& a, TxUi& s, const DeviceInfo* radio, int conflict, const 
         const char* tips[] = {tr("The signal goes to the transmit radio below. TRANSMIT needs ARM first."),
                               tr("Runs the signal generator at the radio's sample rate into nothing: no radio is opened and nothing is sent. The preview, meters and log show what would go out."),
                               tr("Writes the same IQ to a file instead (SigMF, WAV, raw ...): no radio is needed."),
-                              tr("Sends the IQ over UDP or TCP to a receiver of OnAir (on this computer or another): pick the source OnAir TX there. The frequency and sample rate go along, so it tunes by itself."),
+                              tr("Sends the IQ over UDP or TCP to a receiver of OnAir SDR (on this computer or another): pick the source OnAir SDR TX there. The frequency and sample rate go along, so it tunes by itself."),
                               tr("Plays the signal on a sound card or a virtual audio cable (left = I, right = Q), for a cable into another radio.")};
         for (int i = 0; i < 5; i++) {
             if (i) ImGui::SameLine();

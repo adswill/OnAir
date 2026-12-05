@@ -378,7 +378,7 @@ inline const char* usbErrorMeaning(int code, bool windows = kOnWindows) {
     case -3:
         if (windows) return "Windows refused access: another program has the radio open, or the radio does not have the WinUSB driver.";
 #ifdef __linux__
-        return "This user has no permission to open the radio: OnAir's udev rules are not installed.";
+        return "This user has no permission to open the radio: OnAir SDR's udev rules are not installed.";
 #else
         return "Access was refused: another program may be using the radio.";
 #endif

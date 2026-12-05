@@ -97,7 +97,7 @@ figure (and how much worse it gets turned down) and IIP3, and a note for the use
 first for sensitivity, back first for linearity, the front to 60 % first for balanced) with a final pass that reaches totals the greedy
 split misses; `cascade` gives the plan's noise figure (Friis) and cascaded IIP3.
 
-| Radio | OnAir sets | Notes |
+| Radio | OnAir SDR sets | Notes |
 |---|---|---|
 | HackRF One / Pro | LNA 0-40 dB (8 dB), VGA 0-62 dB (2 dB) | amp +14 dB: the user's only |
 | RTL-SDR R820T/R820T2, R828D, Blog V3, Blog V4, V4 Lite, E4000; rtl_tcp | the tuner gain list (29 steps; E4000 14) | tuner LNA / mixer / IF VGA listed, set by the driver; rtl_tcp settles longer |

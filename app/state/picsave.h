@@ -66,7 +66,7 @@ inline std::string parentOf(const std::string& path) {
 inline std::string savedText(const std::string& path) { return "Saved to " + path; }
 inline std::string tooltipText(const std::string& folder, const std::string& mode) { return "Save this picture to " + folderFor(folder, mode); }
 inline std::string failText(const std::string& folder, bool createFailed) {
-    return std::string(createFailed ? "OnAir cannot create the folder " : "OnAir cannot write to ") + folder +
+    return std::string(createFailed ? "OnAir SDR cannot create the folder " : "OnAir SDR cannot write to ") + folder +
            ". Choose another folder under Save pictures to (it may be read-only, full or not allowed).";
 }
 

@@ -15,7 +15,7 @@ std::vector<Descriptor> inventory() {
         Descriptor d;
         d.id = "frequencies"; d.name = "Frequency lists (HF, VHF, marine, aviation, amateur, satellite, PMR, broadcast, data, QO-100)";
         d.source = "data/frequencies/*.tsv; each group names its sources (WSJT-X tables, IARU band plans, ITU-R, national publications)";
-        d.licence = "Facts compiled by the OnAir project; same licence as OnAir (GPL-3.0-or-later)"; d.attribution = "See the @source line of each group";
+        d.licence = "Facts compiled by the OnAir SDR project; same licence as OnAir SDR (GPL-3.0-or-later)"; d.attribution = "See the @source line of each group";
         d.version = "bundled"; d.format = Format::FreqTsv; d.bundled = true;
         d.note = "Your records win over the bundled one with the same frequency, mode and name; other records are kept.";
         d.bundledText = [] { std::string t; for (size_t i = 0; i < freqDataFileCount(); i++) { t += freqDataFile(i); t += '\n'; } return t; };
@@ -33,7 +33,7 @@ std::vector<Descriptor> inventory() {
     {
         Descriptor d;
         d.id = "bandplans"; d.name = "Band plans (TV channel plans, amateur, broadcast)";
-        d.source = "data/bandplans/builtin.json: CEPT, ITU-R, IARU and national band plans, each with its source"; d.licence = "Facts compiled by the OnAir project (GPL-3.0-or-later)";
+        d.source = "data/bandplans/builtin.json: CEPT, ITU-R, IARU and national band plans, each with its source"; d.licence = "Facts compiled by the OnAir SDR project (GPL-3.0-or-later)";
         d.attribution = "Each template names its source"; d.version = "bundled"; d.format = Format::BandplanJson; d.bundled = true;
         d.note = "A plan with the same id as a bundled one replaces it (Band plans window > import).";
         d.bundledText = [] { return std::string(bandplan::builtinBandPlanText()); };
@@ -42,8 +42,8 @@ std::vector<Descriptor> inventory() {
     {
         Descriptor d;
         d.id = "marine-mid"; d.name = "Marine MMSI country codes (MID) and flags";
-        d.source = "ITU Maritime Identification Digits list (MARS)"; d.licence = "Public list; table written by the OnAir project"; d.attribution = "ITU";
-        d.version = "compiled in"; d.bundled = true; d.replaceable = false; d.note = "A code table in the program (core/src/marine/marine_mmsi.cpp); updates come with a new OnAir version.";
+        d.source = "ITU Maritime Identification Digits list (MARS)"; d.licence = "Public list; table written by the OnAir SDR project"; d.attribution = "ITU";
+        d.version = "compiled in"; d.bundled = true; d.replaceable = false; d.note = "A code table in the program (core/src/marine/marine_mmsi.cpp); updates come with a new OnAir SDR version.";
         v.push_back(d);
     }
     // the downloadable packs (View > Data packs): source and licence only

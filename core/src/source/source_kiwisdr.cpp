@@ -202,7 +202,7 @@ private:
         bool refused = false;
         const std::string path = "/kiwi/" + std::to_string((long long)std::time(nullptr)) + "/W/F";
         std::string e;
-        if (ws.handshake(host_, port_, path, e) && ws.sendText(kiwi::authCmd(pw_)) && ws.sendText("SET ident_user=OnAir") &&
+        if (ws.handshake(host_, port_, path, e) && ws.sendText(kiwi::authCmd(pw_)) && ws.sendText("SET ident_user=OnAir SDR") &&
             ws.sendText(kiwi::wfLevelCmd(-10, -110)) && ws.sendText("SET wf_speed=2") && ws.sendText("SET wf_comp=0")) {
             sentZoom_ = -1; sentCf_ = 0;
             { std::lock_guard<std::mutex> lk(mu_); zoomMax_ = kiwi::kWfZoomMax; fftBins_ = 0; }
@@ -327,7 +327,7 @@ protected:
         maxHz_ = info.maxHz;
         wfOn_ = !radioFlag(s, "nowf", false);   // the receiver's own waterfall next to the IQ stream (a second connection, as the Kiwi's page does)
         // set-up commands that need no tuning
-        bool ok = ws_.sendText("SET ident_user=OnAir") && ws_.sendText("SET compression=0") && ws_.sendText("SET squelch=0 max=0") && ws_.sendText("SET genattn=0") && ws_.sendText("SET gen=0 mix=-1");
+        bool ok = ws_.sendText("SET ident_user=OnAir SDR") && ws_.sendText("SET compression=0") && ws_.sendText("SET squelch=0 max=0") && ws_.sendText("SET genattn=0") && ws_.sendText("SET gen=0 mix=-1");
         if (!ok) { closeWs(ws_); err = "KiwiSDR: the connection to " + addr_ + " dropped"; if (established_) schedule(Why::Closed); else openFailure_ = OpenFailure::Final; return false; }
         sockRecvTimeout(ws_.sock(), kKeepaliveMs);
         if (!configure(s, err, false)) { closeWs(ws_); if (established_) schedule(Why::Closed); else openFailure_ = OpenFailure::Final; return false; }
@@ -536,7 +536,7 @@ static void setCaps(DeviceInfo& d) {
                                        {"3000", "5000", "5900"}, {"+-3.0 kHz", "+-5.0 kHz", "+-5.9 kHz"}, "5000"));
     d.settings.push_back(choiceSetting("agc", "Gain control", "Automatic gain (the Kiwi's AGC), or the manual gain set by the gain slider (0 to 120 dB in the Kiwi's own scale).",
                                        {"auto", "manual"}, {"AGC", "Manual (gain slider)"}, "auto"));
-    d.settings.push_back(boolSetting("nowf", "No wide waterfall", "By default OnAir also opens the receiver's waterfall connection (what its web page does) and shows that as the spectrum, so you see the band around the frequency, not only the 12 kHz of IQ. Turn on to use the 12 kHz of IQ only (one connection fewer on a busy receiver).", false, true));
+    d.settings.push_back(boolSetting("nowf", "No wide waterfall", "By default OnAir SDR also opens the receiver's waterfall connection (what its web page does) and shows that as the spectrum, so you see the band around the frequency, not only the 12 kHz of IQ. Turn on to use the 12 kHz of IQ only (one connection fewer on a busy receiver).", false, true));
     d.settings.push_back(boolSetting("swapiq", "Swap I and Q", "Mirrors the spectrum. Turn on if signals that should be on the upper side of the frequency appear on the lower side."));
 }
 

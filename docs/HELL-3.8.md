@@ -4,7 +4,7 @@ Branch `feat38-hell`, based on `integ-38`.
 
 ## What was reported (BI4PYM, on 3.7.0)
 
-1. Hell is on/off keyed, so the transmitted spectrum should peak at the chosen audio frequency (for example 1500 Hz above the SSB carrier). OnAir's transmitted signal looked asymmetric.
+1. Hell is on/off keyed, so the transmitted spectrum should peak at the chosen audio frequency (for example 1500 Hz above the SSB carrier). OnAir SDR's transmitted signal looked asymmetric.
 2. To receive, the user had to click 1500 Hz away from the signal. fldigi keeps the dial fixed and lets you click the signal itself.
 3. In dual-line view the second copy came later. It should be drawn at the same time as the first.
 

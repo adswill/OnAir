@@ -24,7 +24,7 @@ Walked through the question "what can I hear from my location next, and how do I
 | 13 | The prediction ran on the UI thread (every 10 minutes, for the whole list). | `compute` line 331 in the frame loop. |
 | 14 | The screen had TLE data, Orbit from Doppler and the scheduler above the table, pushing the list down. | Walkthrough screenshot; lines 910-923. |
 
-Compared with Gpredict (lists, map, polar view, Hamlib rigs and rotors), SatDump's autotrack (scheduling, record and live decode, minimum elevation at TCA), Look4Sat (list of active and upcoming passes, polar view, map with footprint and ground track, up to a week ahead), N2YO (category lists and live map with footprint) and Orbitron (rotor and radio drivers). CubicSDR has no tracker: it is a tuner, so it sets no expectation here. All of it is OnAir's own code; nothing is copied from those programs, so THIRD_PARTY.md gained no entry.
+Compared with Gpredict (lists, map, polar view, Hamlib rigs and rotors), SatDump's autotrack (scheduling, record and live decode, minimum elevation at TCA), Look4Sat (list of active and upcoming passes, polar view, map with footprint and ground track, up to a week ahead), N2YO (category lists and live map with footprint) and Orbitron (rotor and radio drivers). CubicSDR has no tracker: it is a tuner, so it sets no expectation here. All of it is OnAir SDR's own code; nothing is copied from those programs, so THIRD_PARTY.md gained no entry.
 
 ## What changed
 

@@ -201,7 +201,7 @@ void play(App& a, const std::string& url, const iptv::Channel* ch, const std::st
         for (auto& h : ch->headers) o.headers.push_back(h);
     }
     if (ch && ch->drm) {
-        S.msg = "This channel is marked as DRM protected in the playlist. OnAir does not open DRM protected streams.";
+        S.msg = "This channel is marked as DRM protected in the playlist. OnAir SDR does not open DRM protected streams.";
         return;
     }
     stopPlaying(a);
@@ -297,7 +297,7 @@ void loadGuideAsync(const std::string& srcIn) {
         const iptv::Url u = iptv::parseUrl(src);
         if (u.ok) { iptv::HttpResult r; if (!iptv::httpGetAll(src, ho, body, r, 256u << 20)) err = r.error; }
         else { body = readAll(src); if (body.empty()) err = "cannot read " + src; }
-        if (err.empty() && body.size() > 2 && (uint8_t)body[0] == 0x1f && (uint8_t)body[1] == 0x8b) err = "the guide is compressed (.gz); OnAir cannot unpack it yet, use the uncompressed .xml address";
+        if (err.empty() && body.size() > 2 && (uint8_t)body[0] == 0x1f && (uint8_t)body[1] == 0x8b) err = "the guide is compressed (.gz); OnAir SDR cannot unpack it yet, use the uncompressed .xml address";
         iptv::Guide g;
         if (err.empty()) { g = iptv::parseXmltv(body); if (g.programmes == 0) err = "no programmes found in this XMLTV file"; }
         std::lock_guard<std::mutex> l(S.mu);
@@ -464,15 +464,15 @@ void tab(App& a) {
     pumpLogos();
     if (S.dirty) rebuildShown();
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open."));
+    ImGui::TextDisabled("%s", tr("OnAir SDR plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open."));
     ImGui::PopTextWrapPos();
     if (ImGui::SmallButton("?##iptvhelp")) ImGui::OpenPopup("iptvhelp");
     if (ImGui::BeginPopup("iptvhelp")) {
         ImGui::PushTextWrapPos(520 * gUi);
         ImGui::TextColored(pal::heading(), "%s", tr("Internet TV"));
         ImGui::TextUnformatted(tr("Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast)."));
-        ImGui::TextUnformatted(tr("Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops."));
-        ImGui::TextUnformatted(tr("OnAir comes with no channels. You are responsible for what you open; use sources you may watch."));
+        ImGui::TextUnformatted(tr("Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir SDR tells you and stops."));
+        ImGui::TextUnformatted(tr("OnAir SDR comes with no channels. You are responsible for what you open; use sources you may watch."));
         ImGui::TextUnformatted(tr("Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it."));
         ImGui::TextUnformatted(tr("If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md."));
         ImGui::PopTextWrapPos();
@@ -524,13 +524,13 @@ void tab(App& a) {
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled)) ImGui::SetTooltip("%s", tr("Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you."));
     // advanced
     if (ImGui::CollapsingHeader("Advanced##iptvadv")) {
-        ImGui::SetNextItemWidth(320 * gUi); ImGui::InputTextWithHint("User-Agent##iptvua", "OnAir (some providers want a player name, e.g. VLC/3.0)", S.uaBuf, sizeof S.uaBuf);
+        ImGui::SetNextItemWidth(320 * gUi); ImGui::InputTextWithHint("User-Agent##iptvua", "OnAir SDR (some providers want a player name, e.g. VLC/3.0)", S.uaBuf, sizeof S.uaBuf);
         ImGui::SetNextItemWidth(320 * gUi); ImGui::InputTextWithHint("Referer##iptvref", "optional", S.refBuf, sizeof S.refBuf);
         ImGui::InputTextMultiline("Headers##iptvhdr", S.hdrBuf, sizeof S.hdrBuf, ImVec2(320 * gUi, 56 * gUi));
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("One per line, Name: value. For example Authorization or Cookie, if your provider gives you one."));
         ImGui::SetNextItemWidth(160 * gUi); ImGui::InputTextWithHint("Multicast interface##iptvif", "this computer's address, optional", S.ifaceBuf, sizeof S.ifaceBuf);
         ImGui::Checkbox("Ignore certificate errors (only for a stream you trust)##iptvins", &S.insecure);
-        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway."));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("By default OnAir SDR refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway."));
         if (ImGui::Button("Save these settings##iptvsave")) saveState();
     }
     ImGui::Separator();

@@ -2,7 +2,7 @@
 
 The General receiver (family 55) has its own screen in 4.0. The spectrum and the waterfall fill almost the whole window. Every control sits
 in one sidebar on the left, in folding sections that are all on screen at once, with no tabs. The layout follows the idea SDR++ made popular:
-one menu on the left and the plots everywhere else. The code and artwork are OnAir's own.
+one menu on the left and the plots everywhere else. The code and artwork are OnAir SDR's own.
 
 Code: `app/general/general_screen.cpp` (the screen), `app/general/general_ui.cpp` (the receiver's controls and the VFO),
 `app/general/general_layout.h` (pure logic, tested), `app/general/general_panels.h` (the interfaces between them),

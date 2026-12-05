@@ -1,6 +1,6 @@
 # Plugins
 
-Plugins let other people add decoders ("modes") and actions to OnAir without rebuilding it. A plugin is a shared library plus a `manifest.json`. OnAir
+Plugins let other people add decoders ("modes") and actions to OnAir SDR without rebuilding it. A plugin is a shared library plus a `manifest.json`. OnAir
 loads it, gives it IQ samples (or automation events), and draws whatever the plugin reports with one generic screen, so a plugin author writes no UI
 code. The SDK is in `sdk/` (header, CMake helper, three C++ examples, a Rust crate); the host is in `core/src/plugin/`.
 

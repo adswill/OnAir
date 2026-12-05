@@ -1,4 +1,4 @@
-# Dolby Atmos and Dolby TV sound in OnAir 3.9
+# Dolby Atmos and Dolby TV sound in OnAir SDR 3.9
 
 Request: a user with a Windows laptop (ASUS 2025) that has Dolby Atmos asked for Atmos support, mainly for ATSC 1.0, ATSC 3.0 and DVB-T. This page covers what can legitimately be done and what was implemented. It also covers what cannot be done, and why.
 

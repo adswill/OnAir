@@ -31,7 +31,7 @@ fun saturation(clipFraction: Double, adcDbfs: Double): Saturation = when {
 }
 
 /** GPX 1.1 of the trail (level per point) with each mark as a waypoint named "Strongest". */
-fun toFoxGpx(samples: List<Sample>, marks: List<FoxMark>, name: String = "OnAir fox hunt"): String {
+fun toFoxGpx(samples: List<Sample>, marks: List<FoxMark>, name: String = "OnAir SDR fox hunt"): String {
     val gpx = toGpx(samples, null, name)
     val w = StringBuilder()
     for (m in marks) w.append(String.format(Locale.US, "  <wpt lat=\"%.7f\" lon=\"%.7f\"><name>Strongest</name><desc>%.1f dB</desc></wpt>\n", m.lat, m.lon, m.levelDb))

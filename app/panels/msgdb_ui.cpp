@@ -165,7 +165,7 @@ void exportGeoButton(const char* label, dect2::xport::Format fmt) {
             g.lat = r.lat; g.lon = r.lon; g.time = r.time;
             pts.push_back(g);
         }
-        data = fmt == xp::Format::Kml ? xp::toKml(pts, {}, "OnAir messages") : fmt == xp::Format::Gpx ? xp::toGpx(pts, {}, "OnAir messages") : xp::toGeoJson(pts);
+        data = fmt == xp::Format::Kml ? xp::toKml(pts, {}, "OnAir SDR messages") : fmt == xp::Format::Gpx ? xp::toGpx(pts, {}, "OnAir SDR messages") : xp::toGeoJson(pts);
     }
     const std::string path = saveFileDialog((std::string("messages-") + std::to_string((long long)au::wallNow()) + xp::formatExt(fmt)).c_str());
     if (path.empty()) return;

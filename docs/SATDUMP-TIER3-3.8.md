@@ -32,6 +32,6 @@ GK-2A keys are not touched by this batch. Spacecraft telemetry is shown as recei
 - Doppler for the S-band table would need a NORAD id per entry.
 - GRB (DVB-S2) never run on a real recording; real TS/GS signalling may differ from the test signal.
 
-Sources: formats and parameters from SatDump (GPL-3.0, Copyright Aang23 and contributors): plugins goes_support, gk2a_support, cubesat_support, spacex_support, resources/pipelines. Code written for OnAir; notice in each file; THIRD_PARTY.md and in-app credits. DecompWT, fcidecomp and libtomcrypt were not used.
+Sources: formats and parameters from SatDump (GPL-3.0, Copyright Aang23 and contributors): plugins goes_support, gk2a_support, cubesat_support, spacex_support, resources/pipelines. Code written for OnAir SDR; notice in each file; THIRD_PARTY.md and in-app credits. DecompWT, fcidecomp and libtomcrypt were not used.
 
 Checks: core with `clang++ -fsyntax-only` and tests/sd3 standalone against the libraries of /private/tmp/b37t. The app was not built locally (overnight limits); the mode-numbers test runs on CI.

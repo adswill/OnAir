@@ -26,7 +26,7 @@ struct FmGenConfig {
     bool rds = true;
     double rdsDevKhz = 2;         // RDS injection
     std::string ps = "TESTFM  ";  // 8 characters
-    std::string rt = "OnAir FM test signal";
+    std::string rt = "OnAir SDR FM test signal";
     int pi = 0x4A21;
     int pty = 10;
     bool tp = true, ta = false, music = true;

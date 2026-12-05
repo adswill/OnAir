@@ -90,7 +90,7 @@ void tryLoad(const std::string& pass) {
     S.fileNeedsPass = false;
     if (!S.haveFile) { S.unlocked = true; return; }   // nothing stored yet: an empty store, ready to fill
     bool needs = false;
-    if (!vk::fileNeedsPassphrase(bytes, needs)) { DIAG(870281, "The selected key file is not an OnAir key file, so it stays locked."); S.error = "The key file is not an OnAir key file."; S.unlocked = false; return; }
+    if (!vk::fileNeedsPassphrase(bytes, needs)) { DIAG(870281, "The selected key file is not an OnAir SDR key file, so it stays locked."); S.error = "The key file is not an OnAir SDR key file."; S.unlocked = false; return; }
     S.fileNeedsPass = needs;
     if (needs && pass.empty()) { S.unlocked = false; return; }   // locked: ask for the passphrase
     const std::string err = vk::loadFromFile(filePath(), pass);
@@ -317,7 +317,7 @@ void importDialog() {
     if (!ImGui::BeginPopupModal("Import keys##vkimp", &open)) return;
     auto close = [&] { wipe(S.importBytes); S.preview = {}; wipe(S.importPass, sizeof S.importPass); ImGui::CloseCurrentPopup(); };
     if (S.importNeedsPass) {
-        ImGui::TextUnformatted(tr("This is an OnAir export locked with a passphrase. Type it to see what is inside."));
+        ImGui::TextUnformatted(tr("This is an OnAir SDR export locked with a passphrase. Type it to see what is inside."));
         ImGui::SetNextItemWidth(260 * gUi);
         const bool enter = ImGui::InputText("##imppass", S.importPass, sizeof S.importPass, ImGuiInputTextFlags_Password | ImGuiInputTextFlags_EnterReturnsTrue);
         ImGui::SameLine();
@@ -484,11 +484,11 @@ void voiceKeysWindow(App& a) {
     if (st == keyswin::StoreState::Locked) { lockedBody(); ImGui::End(); return; }
 
     ImGui::PushTextWrapPos(0);
-    ImGui::TextDisabled("%s", tr("OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key."));
+    ImGui::TextDisabled("%s", tr("OnAir SDR decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir SDR never searches for a key."));
     ImGui::PopTextWrapPos();
     if (!vk::haveSecretProvider() && S.passphrase.empty()) {
         ImGui::SeparatorText(tr("Choose a passphrase"));
-        ImGui::TextWrapped("%s", tr("This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered."));
+        ImGui::TextWrapped("%s", tr("This system has no keychain OnAir SDR can use, so your keys are locked with a passphrase you type each time OnAir SDR starts. If you forget it the keys cannot be recovered."));
         if (passphraseSetter(tr("Set passphrase"))) { S.passphrase = S.pass; wipe(S.pass, sizeof S.pass); wipe(S.pass2, sizeof S.pass2); persist(); }
         ImGui::Separator();
     }

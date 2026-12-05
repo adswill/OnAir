@@ -35,7 +35,7 @@ Message	メッセージ
 Mic level	マイクレベル
 Microphone	マイク
 Mode	モード
-OnAir still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	OnAir は引き続きラジオにこれを要求しますが、ラジオまたはそのドライバーがこの周波数に届かないか、信号が弱い、または存在しない可能性があります。
+OnAir SDR still asks the radio for it, but the radio or its driver may not reach this frequency, or the signal may be weak or absent.	OnAir SDR は引き続きラジオにこれを要求しますが、ラジオまたはそのドライバーがこの周波数に届かないか、信号が弱い、または存在しない可能性があります。
 Path	経路
 QO-100 path	QO-100 経路
 Radio ID	無線 ID
@@ -55,7 +55,7 @@ The capture rate of the sound card. The engine runs at this rate; there is no ra
 The microphone starts only when you press START TRANSMITTING.	マイクは「送信開始」を押したときにのみ起動します。
 This frequency is outside what this radio is specified for	この周波数はこのラジオの仕様範囲外です
 this mode has no transmit generator	このモードには送信ジェネレーターがありません
-This vocoder cannot encode: OnAir loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.	このボコーダーはエンコードできません: OnAir は mbelib をデコード専用で読み込みます (AMBE/IMBE)。宛先 ID / トークグループ / カラーコードは送信されますが、音声ビットはテストパターンです。代わりに 1 kHz トーン、無音、または WAV/MP3 をアナログ NFM として送信できます。
+This vocoder cannot encode: OnAir SDR loads mbelib for decode only (AMBE/IMBE). Destination ID / talkgroup / colour code still go on the air; voice bits are the test pattern. A 1 kHz tone, silence or a WAV/MP3 can be sent as analog NFM instead.	このボコーダーはエンコードできません: OnAir SDR は mbelib をデコード専用で読み込みます (AMBE/IMBE)。宛先 ID / トークグループ / カラーコードは送信されますが、音声ビットはテストパターンです。代わりに 1 kHz トーン、無音、または WAV/MP3 をアナログ NFM として送信できます。
 To	To
 USB audio	USB オーディオ
 View	表示
@@ -145,7 +145,7 @@ Instrument palette	計器のパレット
 Mono palette	モノクロのパレット
 Show in Discord	Discord に表示
 Show the frequency	周波数を表示
-Shows on your Discord profile that you are using OnAir, the mode and the frequency. Needs the Discord desktop app running.	OnAir を使用中であることを、モードと周波数とともに Discord のプロフィールに表示します。Discord のデスクトップアプリが起動している必要があります。
+Shows on your Discord profile that you are using OnAir SDR, the mode and the frequency. Needs the Discord desktop app running.	OnAir SDR を使用中であることを、モードと周波数とともに Discord のプロフィールに表示します。Discord のデスクトップアプリが起動している必要があります。
 Discord application ID not set in this build	このビルドでは Discord のアプリケーション ID が設定されていません
 Passes	衛星パス
 Data feeds...	データフィード...
@@ -201,7 +201,7 @@ no stations yet: run the scan	放送局がまだありません: スキャンを
 no saved channels yet: run the scan	保存されたチャンネルがまだありません: スキャンを実行してください
 Hz	Hz
 Frequency in MHz (%.3f to %.3f)	周波数 (MHz) (%.3f ～ %.3f)
-OnAir crashed	OnAir がクラッシュしました
+OnAir SDR crashed	OnAir SDR がクラッシュしました
 no picture - press Esc	映像なし - Esc を押してください
 no picture	映像なし
 Video	映像
@@ -501,7 +501,7 @@ Import CSV...	CSV をインポート...
 Export CSV...	CSV をエクスポート...
 Columns: frequency_mhz, mode, name, dwell_s, lockout, priority.\nmode is a mode id: fm, dab, airband, dmr, pocsag, ft8 ...	列: frequency_mhz, mode, name, dwell_s, lockout, priority。\nmode はモード ID です: fm, dab, airband, dmr, pocsag, ft8 ...
 imported %d entries%s	%d 件をインポートしました%s
- (some with a mode OnAir does not know)	 (OnAir が知らないモードを含むものあり)
+ (some with a mode OnAir SDR does not know)	 (OnAir SDR が知らないモードを含むものあり)
 exported	エクスポートしました
 could not write	書き込めませんでした
 start MHz	開始 MHz
@@ -563,10 +563,10 @@ Skip this version	このバージョンをスキップ
 Release page	リリースページ
 Download page	ダウンロードページ
 Checking and preparing the new version…	新しいバージョンを確認して準備しています…
-Downloaded and checked. It is installed when you close OnAir.	ダウンロードと確認が完了しました。OnAir を閉じるときにインストールされます。
+Downloaded and checked. It is installed when you close OnAir SDR.	ダウンロードと確認が完了しました。OnAir SDR を閉じるときにインストールされます。
 Restart now and update	今すぐ再起動して更新
 Windows asks for permission to run the installer.	Windows がインストーラーの実行の許可を求めます。
-This copy of OnAir cannot replace itself.	この OnAir は自分自身を置き換えられません。
+This copy of OnAir SDR cannot replace itself.	この OnAir SDR は自分自身を置き換えられません。
 The update to v%s did not install (setup exit code %d).	v%s へのアップデートはインストールされませんでした (セットアップの終了コード %d)。
 Only github.com is contacted. Downloads are checked against the SHA-256 GitHub lists for the file.	通信先は github.com のみです。ダウンロードは、GitHub がファイルに記載している SHA-256 と照合されます。
 checking…	確認中…
@@ -612,7 +612,7 @@ Another program is using the HackRF	別のプログラムが HackRF を使用し
 Australia and New Zealand	オーストラリアとニュージーランド
 Average	平均
 CPU load now: %.0f%% (100%% = one core)	現在の CPU 負荷: %.0f%% (100%% = 1 コア)
-Calls and data are shown, but the voice is silent until you install the codec yourself. OnAir does not ship it (patents).	通話とデータは表示されますが、コーデックを自分でインストールするまで音声は無音です。OnAir には特許の関係で同梱されていません。
+Calls and data are shown, but the voice is silent until you install the codec yourself. OnAir SDR does not ship it (patents).	通話とデータは表示されますが、コーデックを自分でインストールするまで音声は無音です。OnAir SDR には特許の関係で同梱されていません。
 Cancel	キャンセル
 Carrier MHz	キャリア MHz
 Channel MHz	チャンネル MHz
@@ -628,7 +628,7 @@ Choose a frequency inside the range shown in the message.	メッセージに表�
 Choose the file again.	ファイルを選び直してください。
 Close other programs that use the radio.	無線機を使用している他のプログラムを閉じてください。
 Close programs that hold the sound device exclusively.	サウンドデバイスを占有しているプログラムを閉じてください。
-Close the other program (a second OnAir, SDR software, hackrf_info).	他のプログラム (2 つ目の OnAir、SDR ソフトウェア、hackrf_info) を閉じてください。
+Close the other program (a second OnAir SDR, SDR software, hackrf_info).	他のプログラム (2 つ目の OnAir SDR、SDR ソフトウェア、hackrf_info) を閉じてください。
 Close this receiver: it stops and lets go of its radio	この受信機を閉じる: 停止して無線機を解放します
 Colour map	カラーマップ
 Converter (up-converter / LNB)	コンバーター (アップコンバーター / LNB)
@@ -650,7 +650,7 @@ Files: audio and IQ	ファイル: 音声と IQ
 Fill under the line	線の下を塗りつぶす
 Find "SDRplay API Service" and press Start (or Restart).	「SDRplay API Service」を探して、開始 (または再起動) を押してください。
 Fix the address of the network radio (host:port).	ネットワーク無線機のアドレス (ホスト:ポート) を修正してください。
-Download OnAir again and unpack or install the whole package: the codec2 library belongs next to the program.	OnAir をダウンロードし直し、パッケージ全体を展開またはインストールしてください。codec2 ライブラリはプログラムと同じ場所に置く必要があります。
+Download OnAir SDR again and unpack or install the whole package: the codec2 library belongs next to the program.	OnAir SDR をダウンロードし直し、パッケージ全体を展開またはインストールしてください。codec2 ライブラリはプログラムと同じ場所に置く必要があります。
 Follow the steps in the full instructions to install the codec.	詳しい手順に従ってコーデックをインストールしてください。
 For an RSP, install the SDRplay API first (sdrplay.com).	RSP の場合は、先に SDRplay API (sdrplay.com) をインストールしてください。
 Found %s (%s)	%s (%s) を検出しました
@@ -663,13 +663,13 @@ How far the converter's oscillator runs fast (positive) or slow. The LO used is 
 How fast the max-hold line falls; 0: it stays until reset	マックスホールドの線が下がる速さ。0: リセットするまで保持
 How to fix	対処方法
 Images	画像
-Install OnAir's blacklist file (the .deb package does it), or run: sudo systemctl restart sdrplay	OnAir のブラックリストファイルをインストールする (.deb パッケージなら自動で行われます)か、次を実行してください: sudo systemctl restart sdrplay
+Install OnAir SDR's blacklist file (the .deb package does it), or run: sudo systemctl restart sdrplay	OnAir SDR のブラックリストファイルをインストールする (.deb パッケージなら自動で行われます)か、次を実行してください: sudo systemctl restart sdrplay
 Install the SDRplay API	SDRplay API をインストール
 Install the SDRplay API from sdrplay.com if you have not.	まだの場合は、sdrplay.com から SDRplay API をインストールしてください。
 Install the WinUSB driver once with Zadig (zadig.akeo.ie): choose the radio, then the driver WinUSB, then Install.	Zadig (zadig.akeo.ie) で WinUSB ドライバーを一度インストールしてください。無線機を選び、ドライバーに WinUSB を選んで Install を押します。
 Install the udev rules (install-udev-rules.sh), then unplug and replug the radio.	udev ルール (install-udev-rules.sh) をインストールしてから、無線機を抜き差ししてください。
-Install the udev rules: run install-udev-rules.sh from the OnAir folder (the .deb does it).	udev ルールをインストールしてください: OnAir フォルダー内の install-udev-rules.sh を実行します (.deb なら自動で行われます)。
-Install the udev rules: run install-udev-rules.sh from the OnAir folder (the .deb package does it for you).	udev ルールをインストールしてください: OnAir フォルダー内の install-udev-rules.sh を実行します (.deb パッケージなら自動で行われます)。
+Install the udev rules: run install-udev-rules.sh from the OnAir SDR folder (the .deb does it).	udev ルールをインストールしてください: OnAir SDR フォルダー内の install-udev-rules.sh を実行します (.deb なら自動で行われます)。
+Install the udev rules: run install-udev-rules.sh from the OnAir SDR folder (the .deb package does it for you).	udev ルールをインストールしてください: OnAir SDR フォルダー内の install-udev-rules.sh を実行します (.deb パッケージなら自動で行われます)。
 Intensity (dB)	強度 (dB)
 IoT, 2.4 GHz	IoT、2.4 GHz
 IoT, sub-GHz	IoT、サブ GHz
@@ -701,13 +701,13 @@ No sound output	音声出力がありません
 North America	北米
 Not a locator or coordinates	ロケーターでも座標でもありません
 On Windows a HackRF needs its WinUSB driver once: install it with Zadig (zadig.akeo.ie).	Windows では、HackRF に WinUSB ドライバーが一度だけ必要です。Zadig (zadig.akeo.ie) でインストールしてください。
-OnAir %s	OnAir %s
-OnAir cannot see a HackRF on the USB ports.	OnAir は USB ポート上に HackRF を見つけられません。
-OnAir could not open the speakers, so there will be no sound.	OnAir がスピーカーを開けなかったため、音は出ません。
-OnAir could not use the rtl_tcp server, or the connection dropped.	OnAir は rtl_tcp サーバーを使用できなかったか、接続が切れました。
-OnAir found the SDRplay software, but its background service does not answer, so the RSP cannot be opened.	OnAir は SDRplay のソフトウェアを見つけましたが、そのバックグラウンドサービスが応答しないため、RSP を開けません。
-OnAir lists a radio when the computer sees it. You can still try everything with the synthetic signal or an IQ file.	OnAir は、コンピューターが認識した無線機を一覧に表示します。無線機がなくても、合成信号や IQ ファイルですべてを試せます。
-OnAir needs SDRplay API 3.07 or a newer 3.x.	OnAir には SDRplay API 3.07 以降の 3.x が必要です。
+OnAir SDR %s	OnAir SDR %s
+OnAir SDR cannot see a HackRF on the USB ports.	OnAir SDR は USB ポート上に HackRF を見つけられません。
+OnAir SDR could not open the speakers, so there will be no sound.	OnAir SDR がスピーカーを開けなかったため、音は出ません。
+OnAir SDR could not use the rtl_tcp server, or the connection dropped.	OnAir SDR は rtl_tcp サーバーを使用できなかったか、接続が切れました。
+OnAir SDR found the SDRplay software, but its background service does not answer, so the RSP cannot be opened.	OnAir SDR は SDRplay のソフトウェアを見つけましたが、そのバックグラウンドサービスが応答しないため、RSP を開けません。
+OnAir SDR lists a radio when the computer sees it. You can still try everything with the synthetic signal or an IQ file.	OnAir SDR は、コンピューターが認識した無線機を一覧に表示します。無線機がなくても、合成信号や IQ ファイルですべてを試せます。
+OnAir SDR needs SDRplay API 3.07 or a newer 3.x.	OnAir SDR には SDRplay API 3.07 以降の 3.x が必要です。
 Only one program can use an rtl_tcp server at a time: close any other client.	rtl_tcp サーバーは同時に 1 つのプログラムしか使えません。他のクライアントを閉じてください。
 Only one program can use the radio at a time.	無線機は同時に 1 つのプログラムしか使えません。
 Only one receiver plays its sound at a time: click to hear this one	音声を再生できる受信機は同時に 1 つだけです。クリックでこの受信機の音を聴く
@@ -719,7 +719,7 @@ Open firmware page	ファームウェアのページを開く
 Open the SDRplay API page	SDRplay API のページを開く
 Open the device list	デバイス一覧を開く
 Or choose another radio from the list.	または、一覧から別の無線機を選んでください。
-Or install OnAir's blacklist file (the .deb package does it).	または、OnAir のブラックリストファイルをインストールしてください (.deb パッケージなら自動で行われます)。
+Or install OnAir SDR's blacklist file (the .deb package does it).	または、OnAir SDR のブラックリストファイルをインストールしてください (.deb パッケージなら自動で行われます)。
 Or set the UHD_IMAGES_DIR variable to the folder with the images.	または、環境変数 UHD_IMAGES_DIR をイメージのあるフォルダーに設定してください。
 Own accent colour	独自のアクセントカラー
 PSK Reporter	PSK Reporter
@@ -732,7 +732,7 @@ Plug the radio in, directly or through a powered hub.	無線機を直接、ま�
 Press "Look again" in the ? help next to the sound.	音声の横の ? ヘルプにある「再検索」を押してください。
 Press the refresh button next to the radio list.	無線機一覧の横にある更新ボタンを押してください。
 Press the refresh button next to the source.	ソースの横にある更新ボタンを押してください。
-Put the library in the OnAir codecs folder (button below).	ライブラリを OnAir のコーデックフォルダーに置いてください (下のボタン)。
+Put the library in the OnAir SDR codecs folder (button below).	ライブラリを OnAir SDR のコーデックフォルダーに置いてください (下のボタン)。
 Put the panels back to their automatic sizes (drag the bars between panels to resize them)	パネルを自動サイズに戻します (パネル間のバーをドラッグしてサイズを変更できます)
 Radar chirps, HF	レーダーチャープ、HF
 Radio settings (%d changed)###radioset	無線機の設定 (%d 件変更)###radioset
@@ -742,8 +742,8 @@ Reduce CPU when hidden	非表示時に CPU 使用を抑える
 Remote driver	リモートドライバー
 Reset	リセット
 Reset layout	レイアウトをリセット
-Restart OnAir (the installer starts SDRplay's background service).	OnAir を再起動してください (インストーラーが SDRplay のバックグラウンドサービスを開始します)。
-Restart OnAir.	OnAir を再起動してください。
+Restart OnAir SDR (the installer starts SDRplay's background service).	OnAir SDR を再起動してください (インストーラーが SDRplay のバックグラウンドサービスを開始します)。
+Restart OnAir SDR.	OnAir SDR を再起動してください。
 Restart the Mac, or run in Terminal: sudo launchctl kickstart -k system/com.sdrplay.service	Mac を再起動するか、ターミナルで次を実行してください: sudo launchctl kickstart -k system/com.sdrplay.service
 Right-click the speaker icon, open Sound settings and pick an output device.	スピーカーアイコンを右クリックし、サウンド設定を開いて出力デバイスを選んでください。
 Run in a terminal: sudo systemctl restart sdrplay	ターミナルで次を実行してください: sudo systemctl restart sdrplay
@@ -800,7 +800,7 @@ The radio's USB connection failed	無線機の USB 接続に失敗しました
 The recording file is missing, moved or not readable.	録音ファイルが存在しないか、移動されたか、読み取れません。
 The rtl_tcp address is not valid	rtl_tcp のアドレスが無効です
 The server has no radio	サーバーに無線機がありません
-The text and data are shown, but speech needs the codec2 library. It comes with OnAir, so this copy is probably incomplete.	テキストとデータは表示されますが、音声には codec2 ライブラリが必要です。これは OnAir に付属しているため、このコピーは不完全な可能性があります。
+The text and data are shown, but speech needs the codec2 library. It comes with OnAir SDR, so this copy is probably incomplete.	テキストとデータは表示されますが、音声には codec2 ライブラリが必要です。これは OnAir SDR に付属しているため、このコピーは不完全な可能性があります。
 The voice codec (mbelib) is not installed	音声コーデック (mbelib) がインストールされていません
 This frequency is not reachable through the converter.	この周波数はコンバーター経由では受信できません。
 This is a Linux problem. On this system, unplug the radio, plug it in again and press the refresh button.	これは Linux 側の問題です。このシステムでは、無線機を抜いて差し直し、更新ボタンを押してください。
@@ -883,8 +883,8 @@ WSJT, 14.100 MHz	WSJT、14.100 MHz
 %s, %llu spots sent in %llu packets, %llu duplicates skipped	%s、%llu 件のスポットを %llu パケットで送信、重複 %llu 件をスキップ
 offset %+.3f %+.3f	オフセット %+.3f %+.3f
 sigma %.3f per axis (%.0f%% of the half-distance to a neighbour)	シグマ 軸あたり %.3f (隣接点との半分の距離の %.0f%%)
-A second OnAir (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. Without 'allow remote control' the clients cannot change the frequency or gain.	2 台目の OnAir (ネットワーク無線機を追加、rtl_tcp)、SDR#、SDR++ が、このコンピューターのアドレスとポートに接続します。サンプルは無線機の動作レートで 8 ビット IQ として送られます。「リモート制御を許可」がオフの場合、クライアントは周波数やゲインを変更できません。
-Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir'. Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'.	デコードした FT8、FT4、FT2、WSPR、JS8Call、PSK31、CW の局を pskreporter.info に送信し、公開マップと統計に表示します。レポートの内容は、送信局のコールサイン、周波数、SNR、モード、メッセージにロケーターがあればそのロケーター、受信時刻、そしてあなたのコールサイン、ロケーター、アンテナの説明、「OnAir」です。レポートはまとめて 5 分ごとに送信され、同じバンドの同じ局は 10 分に 1 回だけ送信されます。チェックボックスをオンにするまで何も送信されません。スポットは公開されるため、ご自身の有効なアマチュア無線のコールサインを使用してください。CW と PSK31 は、テキストに「DE コールサイン」がある場合のみ報告されます。
+A second OnAir SDR (Add network radio, rtl_tcp), SDR# or SDR++ connects to this computer's address and the port. Samples are sent as 8-bit IQ at the rate the radio runs at. Without 'allow remote control' the clients cannot change the frequency or gain.	2 台目の OnAir SDR (ネットワーク無線機を追加、rtl_tcp)、SDR#、SDR++ が、このコンピューターのアドレスとポートに接続します。サンプルは無線機の動作レートで 8 ビット IQ として送られます。「リモート制御を許可」がオフの場合、クライアントは周波数やゲインを変更できません。
+Sends the FT8, FT4, FT2, WSPR, JS8Call, PSK31 and CW stations you decode to pskreporter.info, so they show on its public map and statistics. A report is: the sender's callsign, frequency, SNR, mode, its locator when the message has one, and when it was heard; with your callsign, locator, antenna text and 'OnAir SDR'. Reports are batched and sent every 5 minutes; the same station on the same band is sent once per 10 minutes. Nothing is sent until you tick the box. Spots are public: use your own valid amateur radio callsign. CW and PSK31 are only reported when the text says 'DE callsign'.	デコードした FT8、FT4、FT2、WSPR、JS8Call、PSK31、CW の局を pskreporter.info に送信し、公開マップと統計に表示します。レポートの内容は、送信局のコールサイン、周波数、SNR、モード、メッセージにロケーターがあればそのロケーター、受信時刻、そしてあなたのコールサイン、ロケーター、アンテナの説明、「OnAir SDR」です。レポートはまとめて 5 分ごとに送信され、同じバンドの同じ局は 10 分に 1 回だけ送信されます。チェックボックスをオンにするまで何も送信されません。スポットは公開されるため、ご自身の有効なアマチュア無線のコールサインを使用してください。CW と PSK31 は、テキストに「DE コールサイン」がある場合のみ報告されます。
 BW	BW
 CH	CH
 Channel scan	チャンネルスキャン
@@ -910,7 +910,7 @@ MHz	MHz
 Nothing heard yet: the plot fills in as positions arrive.	まだ何も受信していません。位置情報が届くとプロットが埋まっていきます。
 Pass of %s in %d:%02d (max %.0f deg): the receiver starts by itself	%s のパスまで %d:%02d (最大 %.0f 度): 受信機は自動で開始します
 Plug the radio into a USB 3 port directly on the computer, not through a USB 2 hub.	無線機は USB 2 ハブ経由ではなく、コンピューター本体の USB 3 ポートに直接接続してください。
-Put the file in OnAir's codecs folder (button below).	ファイルを OnAir のコーデックフォルダーに置いてください (下のボタン)。
+Put the file in OnAir SDR's codecs folder (button below).	ファイルを OnAir SDR のコーデックフォルダーに置いてください (下のボタン)。
 Range	距離
 Rolling window: a sector's furthest position counts only for this long	移動ウィンドウ: 各セクターの最遠位置は、この時間だけ有効です
 Save CSV...	CSV を保存...
@@ -919,7 +919,7 @@ Set the receiver position first: ranges are measured from it.	先に受信地点
 The RX888 MkII sends up to 256 MB per second. It needs a USB 3 (SuperSpeed) port and a USB 3 cable; on a USB 2 port it cannot stream.	RX888 MkII は最大で毎秒 256 MB を送出します。USB 3 (SuperSpeed) ポートと USB 3 ケーブルが必要で、USB 2 ポートではストリーミングできません。
 The RX888 is on a USB 2 port	RX888 が USB 2 ポートに接続されています
 The RX888 needs its firmware file	RX888 にはファームウェアファイルが必要です
-The RX888 MkII has no program of its own in its USB chip: OnAir loads SDDC_FX3.img into RAM when the radio is in boot-loader mode (nothing is flashed to the radio). Official OnAir packages include this file; a copy built by hand may not.	RX888 MkII の USB チップには自前のプログラムがなく、OnAir はブートローダーモードで SDDC_FX3.img を RAM に読み込みます（無線機には書き込みません）。公式 OnAir パッケージには含まれます。手元でビルドしたコピーには含まれない場合があります。
+The RX888 MkII has no program of its own in its USB chip: OnAir SDR loads SDDC_FX3.img into RAM when the radio is in boot-loader mode (nothing is flashed to the radio). Official OnAir SDR packages include this file; a copy built by hand may not.	RX888 MkII の USB チップには自前のプログラムがなく、OnAir SDR はブートローダーモードで SDDC_FX3.img を RAM に読み込みます（無線機には書き込みません）。公式 OnAir SDR パッケージには含まれます。手元でビルドしたコピーには含まれない場合があります。
 Use a USB 3 cable (the one that came with the radio).	USB 3 ケーブル (無線機に付属のもの) を使用してください。
 last downloaded %s	最終ダウンロード %s
 remind %.0f min before	%.0f 分前に通知
@@ -944,9 +944,9 @@ Frequency (MHz)	周波数 (MHz)
 +14 dB amplifier	+14 dB アンプ
 Repeat until stopped	停止するまで繰り返す
 seconds	秒
-This radio has no transmit driver in OnAir.	この無線機には OnAir の送信ドライバーがありません。
+This radio has no transmit driver in OnAir SDR.	この無線機には OnAir SDR の送信ドライバーがありません。
 Before you transmit	送信する前に
-Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others (including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. OnAir does not limit the frequency or the power: the radio's own limits are the only ones.	お住まいの場所で送信するには免許または許可が必要です。発射するものと、他者(安全のために人々が頼るサービスを含む)に混信しないことについては、あなたが責任を負います。開始前に、無線機にアンテナ、アッテネーター、またはダミーロードを接続してください。OnAir は周波数も出力も制限しません。制限は無線機自身のものだけです。
+Transmitting needs a licence or permission where you are. You are responsible for what you emit and for not interfering with others (including services that people rely on for safety). Connect an antenna, an attenuator or a dummy load to the radio before you start. OnAir SDR does not limit the frequency or the power: the radio's own limits are the only ones.	お住まいの場所で送信するには免許または許可が必要です。発射するものと、他者(安全のために人々が頼るサービスを含む)に混信しないことについては、あなたが責任を負います。開始前に、無線機にアンテナ、アッテネーター、またはダミーロードを接続してください。OnAir SDR は周波数も出力も制限しません。制限は無線機自身のものだけです。
 I understand	了解しました
 TX VGA 0 to 47 dB; the +14 dB amplifier has its own switch	TX VGA は 0〜47 dB。+14 dB アンプには専用のスイッチがあります
 the AD9361's TX attenuation shown as a gain: -89.75 dB (least power) to 0 dB (most)	AD9361 の送信減衰量をゲインとして表示: -89.75 dB(最小出力)〜0 dB(最大)
@@ -964,7 +964,7 @@ Bluetooth LE advertisements, JSON (UDP)	Bluetooth LE アドバタイズ、JSON�
 LoRa / LoRaWAN / Meshtastic, JSON (UDP)	LoRa / LoRaWAN / Meshtastic、JSON（UDP）
 JSON lines (one object a line) unless GNSS, which is NMEA. Off until you turn a feed on. Only modes that already have structured messages are sent.	JSON行（1行に1オブジェクト）。GNSSだけはNMEAです。フィードを入れるまでオフ。構造化されたメッセージがあるモードだけを送ります。
 Support	サポート
-Support OnAir on Ko-fi	Ko-fi で OnAir を支援
+Support OnAir SDR on Ko-fi	Ko-fi で OnAir SDR を支援
 Documentation	ドキュメント
 Troubleshooting	トラブルシューティング
 Website	ウェブサイト
@@ -996,14 +996,14 @@ Bright numbers: preferred scanning channels (PSC), where FILS discovery is sent.
 start the receiver to see the channels	受信機を起動するとチャンネルが表示されます
 # map server start-up question
 Keep sending positions	位置情報の送信を続ける
-OnAir asks this question at every start. "No, do not ask again" stops it until OnAir is updated.	OnAir は起動のたびにこの質問をします。「いいえ、今後は尋ねない」を選ぶと、OnAir が更新されるまで表示されません。
-Nothing is sent in this session. OnAir asks again the next time it starts.	このセッションでは何も送信されません。次回の起動時に OnAir が再度尋ねます。
-Nothing is sent and this question is not shown again until OnAir is updated. You can still turn it on later in the Server menu.	何も送信されず、この質問は OnAir が更新されるまで表示されません。あとでサーバーメニューからオンにできます。
+OnAir SDR asks this question at every start. "No, do not ask again" stops it until OnAir SDR is updated.	OnAir SDR は起動のたびにこの質問をします。「いいえ、今後は尋ねない」を選ぶと、OnAir SDR が更新されるまで表示されません。
+Nothing is sent in this session. OnAir SDR asks again the next time it starts.	このセッションでは何も送信されません。次回の起動時に OnAir SDR が再度尋ねます。
+Nothing is sent and this question is not shown again until OnAir SDR is updated. You can still turn it on later in the Server menu.	何も送信されず、この質問は OnAir SDR が更新されるまで表示されません。あとでサーバーメニューからオンにできます。
 #  Wi-Fi HaLow
 (hidden)	(非表示)
 The radio runs at %.1f Msps: %d MHz channels need at least %.0f Msps (%.0f recommended). Pick the RATE in the top bar or another receive width.	無線機は %.1f Msps で動作中です: %d MHz チャネルには少なくとも %.0f Msps が必要です(推奨 %.0f)。上部バーのレートか別の受信幅を選んでください。
 At %.1f Msps channels up to %d MHz are read; 16 MHz channels need 16 Msps or more (20 recommended).	%.1f Msps では %d MHz までのチャネルを読み取ります。16 MHz チャネルには 16 Msps 以上(推奨 20)が必要です。
-Receive only: OnAir never transmits, probes, joins or answers a network, and nothing is decrypted. The security type is what the beacon announces, shown for information. Sub-GHz Wi-Fi HaLow (802.11ah) is for low power sensors and cameras at long range; 1, 2, 4, 8 and 16 MHz channels. 1 and 2 MHz channels work from 2.4 Msps (an RTL-SDR), 4 MHz from 4 Msps, 8 MHz from 10 Msps, 16 MHz from 20 Msps.	受信専用: OnAir は送信、問い合わせ、接続、応答を一切行わず、何も復号しません。セキュリティの種類はビーコンが告知する内容を参考として表示するだけです。サブ GHz の Wi-Fi HaLow (802.11ah) は低消費電力のセンサーやカメラを長距離でつなぎます。1、2、4、8、16 MHz チャネル。1・2 MHz は 2.4 Msps(RTL-SDR)から、4 MHz は 4 Msps から、8 MHz は 10 Msps から、16 MHz は 20 Msps から動作します。
+Receive only: OnAir SDR never transmits, probes, joins or answers a network, and nothing is decrypted. The security type is what the beacon announces, shown for information. Sub-GHz Wi-Fi HaLow (802.11ah) is for low power sensors and cameras at long range; 1, 2, 4, 8 and 16 MHz channels. 1 and 2 MHz channels work from 2.4 Msps (an RTL-SDR), 4 MHz from 4 Msps, 8 MHz from 10 Msps, 16 MHz from 20 Msps.	受信専用: OnAir SDR は送信、問い合わせ、接続、応答を一切行わず、何も復号しません。セキュリティの種類はビーコンが告知する内容を参考として表示するだけです。サブ GHz の Wi-Fi HaLow (802.11ah) は低消費電力のセンサーやカメラを長距離でつなぎます。1、2、4、8、16 MHz チャネル。1・2 MHz は 2.4 Msps(RTL-SDR)から、4 MHz は 4 Msps から、8 MHz は 10 Msps から、16 MHz は 20 Msps から動作します。
 channel	チャネル
 Filter	フィルタ
 SSID, BSSID, vendor, security, country	SSID、BSSID、ベンダー、セキュリティ、国
@@ -1029,7 +1029,7 @@ Security	セキュリティ
 Beacon	ビーコン
 Country	国
 Last seen	最終受信
-What the beacon announces, for information. OnAir does not decrypt or test anything.	ビーコンが告知する内容(参考)。OnAir は何も復号・検証しません。
+What the beacon announces, for information. OnAir SDR does not decrypt or test anything.	ビーコンが告知する内容(参考)。OnAir SDR は何も復号・検証しません。
 nothing heard yet	まだ何も受信していません
 no network passes the filter	フィルタに合うネットワークはありません
 start the receiver to see the frames	受信を開始するとフレームが表示されます
@@ -1234,7 +1234,7 @@ Ham It Down: 1500 MHz down-converter for about 1.5 to 3 GHz (2.4 GHz, 2.3/3.4 GH
 Contrast	コントラスト
 Below 1 lifts the weak signals, above 1 darkens the noise (double click: 1)	1 未満で弱い信号を持ち上げ、1 超でノイズを暗くします (ダブルクリック: 1)
 Credits and licences	クレジットとライセンス
-OnAir is free software under the GNU General Public License v3 or later. It is built on the work of the people and projects below; thank you.	OnAir は GNU General Public License v3 以降のフリーソフトウェアです。以下の人々とプロジェクトの成果の上に作られています。ありがとうございます。
+OnAir SDR is free software under the GNU General Public License v3 or later. It is built on the work of the people and projects below; thank you.	OnAir SDR は GNU General Public License v3 以降のフリーソフトウェアです。以下の人々とプロジェクトの成果の上に作られています。ありがとうございます。
 Click a link to open it in your browser. The full notices and open licence points are in THIRD_PARTY.md.	リンクをクリックするとブラウザで開きます。完全な通知と未解決のライセンス事項は THIRD_PARTY.md にあります。
 Project	プロジェクト
 Author	作者
@@ -1328,13 +1328,13 @@ HDC sound codec not installed (no sound; click ? for the steps)	HDC 音声コー
 sound: HD%d (HDC)	音声: HD%d (HDC)
 sound: HD%d, waiting for audio	音声: HD%d、音声を待っています
 The HD Radio sound codec (HDC) is not installed	HD Radio 音声コーデック (HDC) がインストールされていません
-The station, program data and pictures are shown, but HD Radio sound stays silent until you install the codec yourself. OnAir does not ship it (HDC is patented and owned by Xperi).	放送局、番組データ、画像は表示されますが、ご自分でコーデックをインストールするまで HD Radio の音声は無音のままです。OnAir には同梱されていません (HDC は特許があり Xperi が所有しています)。
+The station, program data and pictures are shown, but HD Radio sound stays silent until you install the codec yourself. OnAir SDR does not ship it (HDC is patented and owned by Xperi).	放送局、番組データ、画像は表示されますが、ご自分でコーデックをインストールするまで HD Radio の音声は無音のままです。OnAir SDR には同梱されていません (HDC は特許があり Xperi が所有しています)。
 Build the HDC-patched FAAD2 as the full instructions explain (it needs the open-source nrsc5 patch).	完全な手順の説明に従って、HDC パッチ付きの FAAD2 をビルドしてください (オープンソースの nrsc5 のパッチが必要です)。
-Put the library (libfaad_hdc) in the OnAir codecs folder (button below).	ライブラリ (libfaad_hdc) を OnAir のコーデックフォルダに置いてください (下のボタン)。
+Put the library (libfaad_hdc) in the OnAir SDR codecs folder (button below).	ライブラリ (libfaad_hdc) を OnAir SDR のコーデックフォルダに置いてください (下のボタン)。
 The HD Radio sound library cannot be used	HD Radio 音声ライブラリは使用できません
-OnAir found a library for HDC, but it is not a FAAD2 build with the HDC patch that OnAir knows how to call, so it was left alone.	OnAir は HDC 用のライブラリを見つけましたが、OnAir が呼び出せる HDC パッチ付き FAAD2 のビルドではないため、使用しませんでした。
+OnAir SDR found a library for HDC, but it is not a FAAD2 build with the HDC patch that OnAir SDR knows how to call, so it was left alone.	OnAir SDR は HDC 用のライブラリを見つけましたが、OnAir SDR が呼び出せる HDC パッチ付き FAAD2 のビルドではないため、使用しませんでした。
 Build the library again from FAAD2 2.10 or 2.11 with the nrsc5 patch, as the full instructions explain.	完全な手順の説明に従って、FAAD2 2.10 または 2.11 と nrsc5 のパッチでライブラリをビルドし直してください。
-Replace the file in the OnAir codecs folder (button below).	OnAir のコーデックフォルダのファイルを置き換えてください (下のボタン)。
+Replace the file in the OnAir SDR codecs folder (button below).	OnAir SDR のコーデックフォルダのファイルを置き換えてください (下のボタン)。
 # band plans (scan tab, TV channel list)
 Band plan	バンドプラン
 None (built-in ranges)	なし（内蔵の範囲）
@@ -1408,9 +1408,9 @@ Saves the sound you hear, in any mode, to a file (before the volume slider, so t
 MP3 needs the LAME library (libmp3lame), which is not installed	MP3にはLAMEライブラリ(libmp3lame)が必要ですが、インストールされていません
 WAV: 16-bit, large. FLAC: lossless, about half the size. MP3: small (needs libmp3lame). FM stereo is kept as stereo.	WAV: 16ビット、大きい。FLAC: ロスレスで約半分のサイズ。MP3: 小さい(libmp3lameが必要)。FMステレオはステレオのまま保存します。
 One file per transmission: a new file starts after 3 s of silence	送信ごとに1ファイル：3秒の無音の後に新しいファイルを開始します
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir, and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	このOnAirにはSoapyRemoteモジュールが含まれていないため、リモートのラジオに接続できません。OnAirを再インストールしてください。再発する場合はご報告ください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
-The SoapyRemote module is missing from this installation of OnAir, so it cannot reach a remote radio. Reinstall OnAir (or run brew install soapyremote), and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	このOnAirにはSoapyRemoteモジュールが含まれていないため、リモートのラジオに接続できません。OnAirを再インストールしてください(またはbrew install soapyremoteを実行)。再発する場合はご報告ください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; other systems: github.com/pothosware/SoapyRemote), then restart OnAir. The radio's computer must run SoapySDRServer --bind.	このSoapySDRにはSoapyRemoteクライアントモジュールがないため、リモートのラジオに接続できません。インストールして(Debian/Ubuntu: sudo apt install soapysdr-module-remote、その他: github.com/pothosware/SoapyRemote)、OnAirを再起動してください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
+The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR, and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	このOnAir SDRにはSoapyRemoteモジュールが含まれていないため、リモートのラジオに接続できません。OnAir SDRを再インストールしてください。再発する場合はご報告ください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
+The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR (or run brew install soapyremote), and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	このOnAir SDRにはSoapyRemoteモジュールが含まれていないため、リモートのラジオに接続できません。OnAir SDRを再インストールしてください(またはbrew install soapyremoteを実行)。再発する場合はご報告ください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; other systems: github.com/pothosware/SoapyRemote), then restart OnAir SDR. The radio's computer must run SoapySDRServer --bind.	このSoapySDRにはSoapyRemoteクライアントモジュールがないため、リモートのラジオに接続できません。インストールして(Debian/Ubuntu: sudo apt install soapysdr-module-remote、その他: github.com/pothosware/SoapyRemote)、OnAir SDRを再起動してください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
 # frequency database
 %zu built in, %zu yours	内蔵 %zu 件、自分の %zu 件
 Add entry...	項目を追加...
@@ -1494,7 +1494,7 @@ Listeners:	リスナー:
 video	映像
 audio	音声
 profile	プロファイル
-Video: %s (OnAir cannot decode this video) — audio, subtitles and data still work	映像: %s (OnAir はこの映像をデコードできません) — 音声、字幕、データは引き続き動作します
+Video: %s (OnAir SDR cannot decode this video) — audio, subtitles and data still work	映像: %s (OnAir SDR はこの映像をデコードできません) — 音声、字幕、データは引き続き動作します
 Open in an external player	外部プレーヤーで開く
 Save the transport stream to a file	トランスポートストリームをファイルに保存
 Stream it as UDP to %s	%s へ UDP としてストリーム
@@ -1697,7 +1697,7 @@ Password	パスワード
 blank if the owner set none	所有者が設定していなければ空欄
 Find KiwiSDR…	KiwiSDR を探す…
 pick a public receiver from the list	リストから公開レシーバーを選ぶ
-A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir takes its 12 kHz IQ stream. Public ones have few user slots and many end a session after about 30 minutes: use one connection per receiver and leave when you are done. The password is kept in OnAir's settings.	KiwiSDR はインターネット上の 0〜30 MHz をカバーするレシーバーで、OnAir はその 12 kHz の IQ ストリームを使います。公開レシーバーはユーザー枠が少なく、約 30 分でセッションを終了するものが多いです。1 台につき接続は 1 つだけにし、使い終わったら切断してください。パスワードは OnAir の設定に保存されます。
+A KiwiSDR is a receiver on the internet that covers 0 to 30 MHz; OnAir SDR takes its 12 kHz IQ stream. Public ones have few user slots and many end a session after about 30 minutes: use one connection per receiver and leave when you are done. The password is kept in OnAir SDR's settings.	KiwiSDR はインターネット上の 0〜30 MHz をカバーするレシーバーで、OnAir SDR はその 12 kHz の IQ ストリームを使います。公開レシーバーはユーザー枠が少なく、約 30 分でセッションを終了するものが多いです。1 台につき接続は 1 つだけにし、使い終わったら切断してください。パスワードは OnAir SDR の設定に保存されます。
 S-meter %.0f dBm%s	Sメーター %.0f dBm%s
 , ADC overload	、ADC オーバーロード
 Find KiwiSDR	KiwiSDR を探す
@@ -1712,7 +1712,7 @@ Distance	距離
 offline	オフライン
 full	満員
 Adds this receiver to the Network radios (it does not connect until you pick it as the radio).	このレシーバーをネットワークラジオに追加します（ラジオとして選ぶまで接続しません）。
-The downloaded list has no receivers OnAir can read.	ダウンロードしたリストに OnAir が読めるレシーバーがありません。
+The downloaded list has no receivers OnAir SDR can read.	ダウンロードしたリストに OnAir SDR が読めるレシーバーがありません。
 Could not download the list. Check the internet connection.	リストをダウンロードできませんでした。インターネット接続を確認してください。
 # live transcripts (docs/TRANSCRIBE.md)
 Voice (radio calls)	音声（無線交信）
@@ -1740,7 +1740,7 @@ checking	確認中
 CPU threads	CPU スレッド数
 Keep transcripts (days)	文字起こしの保存期間（日）
 Download the speech model %s (%d MB)?	音声モデル %s（%d MB）をダウンロードしますか？
-OnAir asks the model repository (huggingface.co) for this one file and sends nothing else. The file is checked against a fixed SHA-256 checksum and thrown away if it does not match. The model is MIT licensed.	OnAir はモデルのリポジトリ（huggingface.co）にこの1ファイルだけを要求し、ほかには何も送りません。ファイルは固定の SHA-256 チェックサムで検証され、一致しなければ破棄されます。モデルは MIT ライセンスです。
+OnAir SDR asks the model repository (huggingface.co) for this one file and sends nothing else. The file is checked against a fixed SHA-256 checksum and thrown away if it does not match. The model is MIT licensed.	OnAir SDR はモデルのリポジトリ（huggingface.co）にこの1ファイルだけを要求し、ほかには何も送りません。ファイルは固定の SHA-256 チェックサムで検証され、一致しなければ破棄されます。モデルは MIT ライセンスです。
 Download	ダウンロード
 Delete all saved transcripts? This cannot be undone.	保存したすべての文字起こしを削除しますか？ 元に戻せません。
 Delete all	すべて削除
@@ -2014,7 +2014,7 @@ Timeshift	タイムシフト
 Play	再生
 behind live	ライブより遅れ
 Live	ライブ
-Recordings run only while OnAir is open and the computer is awake; a sleeping computer records nothing. Scrambled services are recorded as they arrive and are not decoded. For personal use only.	録画はOnAirが開いていてコンピューターが動作している間のみ行われ、スリープ中は何も録画されません。スクランブルされたサービスは受信したまま記録され、復号されません。個人利用に限ります。
+Recordings run only while OnAir SDR is open and the computer is awake; a sleeping computer records nothing. Scrambled services are recorded as they arrive and are not decoded. For personal use only.	録画はOnAir SDRが開いていてコンピューターが動作している間のみ行われ、スリープ中は何も録画されません。スクランブルされたサービスは受信したまま記録され、復号されません。個人利用に限ります。
 Scheduled	予約済み
 recording	録画中
 conflict	競合
@@ -2057,7 +2057,7 @@ Last 24 hours (UTC), 15 minute cells, darker: fewer stations	直近24時間(UTC)
 # plugins (plugin/plugin_app.cpp, the PLUGINS group, View > Plugins)
 %s asks for these permissions:	%s は次の権限を要求しています:
 A crash or a hang of the plugin then only ends its helper process. Takes effect the next time the plugin starts.	プラグインがクラッシュまたはフリーズしても、ヘルパープロセスが終了するだけです。次回プラグインを起動したときに有効になります。
-Add decoders and actions without rebuilding OnAir: install, enable and set up plugins	OnAir を再ビルドせずにデコーダーやアクションを追加: プラグインのインストール、有効化、設定
+Add decoders and actions without rebuilding OnAir SDR: install, enable and set up plugins	OnAir SDR を再ビルドせずにデコーダーやアクションを追加: プラグインのインストール、有効化、設定
 Add-ons	拡張
 Allow	許可
 Asks for	要求する権限
@@ -2076,7 +2076,7 @@ No plugins installed. Use Install from file, or copy a plugin folder into the pl
 Not installed	インストールできませんでした
 Open its folder	そのフォルダーを開く
 PLUGINS	プラグイン
-Permissions are what OnAir hands the plugin. A plugin running inside OnAir can still use the system itself: install plugins you trust, or run them in a helper process.	権限は OnAir がプラグインに渡す機能を決めるものです。OnAir 内で動くプラグインは、それでもシステムを直接使える可能性があります。信頼できるプラグインだけをインストールするか、ヘルパープロセスで実行してください。
+Permissions are what OnAir SDR hands the plugin. A plugin running inside OnAir SDR can still use the system itself: install plugins you trust, or run them in a helper process.	権限は OnAir SDR がプラグインに渡す機能を決めるものです。OnAir SDR 内で動くプラグインは、それでもシステムを直接使える可能性があります。信頼できるプラグインだけをインストールするか、ヘルパープロセスで実行してください。
 Plugin idle	プラグインは待機中
 Plugin log	プラグインのログ
 Plugin modes run on receiver 1.	プラグインのモードは受信機 1 で動作します。
@@ -2153,7 +2153,7 @@ sky + spill K	空 + スピルオーバー K
 , %s wide	, 幅 %s
 , bursts (%.0f %% on)	, バースト (オン %.0f %%)
 , useful symbol %.4g us	, 有効シンボル %.4g µs
-A score is the share of the evidence that holds; the percentages are calibrated on OnAir's own test signals, not on every real signal.	スコアは当てはまる根拠の割合です。パーセントは OnAir 自身のテスト信号で較正したもので、すべての実際の信号で検証したものではありません。
+A score is the share of the evidence that holds; the percentages are calibrated on OnAir SDR's own test signals, not on every real signal.	スコアは当てはまる根拠の割合です。パーセントは OnAir SDR 自身のテスト信号で較正したもので、すべての実際の信号で検証したものではありません。
 Add to memory	Memory に追加
 Best guess	最有力候補
 Copy as text	テキストとしてコピー
@@ -2169,7 +2169,7 @@ Opened %s	%s を開きました
 Perhaps %s (%.0f %%).	たぶん %s (%.0f %%)。
 Signals in the view	表示内の信号
 The frequency list has here:	周波数リストにはここに次があります:
-What is this? Click a signal, or drag across it, and OnAir says what it is and how sure it is. Key I. Shift+drag does it without the tool.	これは何? 信号をクリックするかその上をドラッグすると、OnAir が正体と確度を示します。キー I。Shift+ドラッグならツールなしでも使えます。
+What is this? Click a signal, or drag across it, and OnAir SDR says what it is and how sure it is. Key I. Shift+drag does it without the tool.	これは何? 信号をクリックするかその上をドラッグすると、OnAir SDR が正体と確度を示します。キー I。Shift+ドラッグならツールなしでも使えます。
 Why?	なぜ?
 Identify selected	選択を識別
 Tune the radio to the selected signal and say what it is (needs the receiver in a mode whose sample rate covers it)	選択した信号に無線機を合わせて、その正体を示します (サンプルレートが信号をカバーするモードでレシーバーが動作している必要があります)
@@ -2326,7 +2326,7 @@ The live rooms server did not answer in time.	ライブルームのサーバー�
 The live rooms server is full right now. Try again later.	ライブルームのサーバーは現在満員です。後でもう一度お試しください。
 Too many rooms were started from here. Try again in a few minutes.	ここから開始されたルームが多すぎます。数分後にもう一度お試しください。
 The live rooms server refused the request.	ライブルームのサーバーがリクエストを拒否しました。
-The live rooms server sent an answer OnAir does not understand.	ライブルームのサーバーが OnAir の理解できない応答を返しました。
+The live rooms server sent an answer OnAir SDR does not understand.	ライブルームのサーバーが OnAir SDR の理解できない応答を返しました。
 Checking the live rooms server...	ライブルームのサーバーを確認中...
 Check the live rooms server again	ライブルームのサーバーを再確認
 Live rooms: while you are live, anyone with the room link can watch this receiver's waterfall, the mode and the frequency you are tuned to, and chat with each other. The room list on the web also shows its title. Nothing is sent before you press Go live, and nothing is stored after the room ends. Your location, your name and the audio are never sent.	ライブルーム: ライブ中は、ルームのリンクを知っている人なら誰でも、この受信機のウォーターフォール、モード、受信周波数を見て、互いにチャットできます。ウェブのルーム一覧にはタイトルも表示されます。「ライブ配信を開始」を押すまでは何も送信されず、ルームが終了すると何も保存されません。あなたの位置情報、名前、音声は送信されません。
@@ -2480,7 +2480,7 @@ One per line: a call sign. Without an SSID (LY1ABC) every SSID matches; with one
 One per line: a frequency in MHz (162.025), with a unit (162025 kHz) or a range (144-146). Anything decoded on it counts.	1行に1件: MHz 単位の周波数 (162.025)、単位付き (162025 kHz)、または範囲 (144-146)。その周波数でデコードされたものはすべて対象になります。
 One per line: a word or a phrase (not case sensitive). A trailing * matches word starts (fire*). Searched in pager, ACARS, APRS and other decoded text.	1行に1件: 単語またはフレーズ (大文字小文字は区別しません)。末尾の * は単語の先頭に一致します (fire*)。ポケベル、ACARS、APRS などのデコードされたテキストから検索します。
 New list...	新しいリスト...
-Make a list on the left: aircraft, ships, APRS call signs, frequencies or words. OnAir tells you when something on it is heard.	左側でリストを作成します: 航空機、船舶、APRS コールサイン、周波数、単語。リストにあるものが受信されると OnAir が知らせます。
+Make a list on the left: aircraft, ships, APRS call signs, frequencies or words. OnAir SDR tells you when something on it is heard.	左側でリストを作成します: 航空機、船舶、APRS コールサイン、周波数、単語。リストにあるものが受信されると OnAir SDR が知らせます。
 On	オン
 Tolerance (kHz)	許容差 (kHz)
 entries	件
@@ -3136,7 +3136,7 @@ start the receiver to see the codes	受信機を起動するとコードが表�
 Squawk and altitude, 1090 MHz	スコーク（スクォーク）と高度、1090 MHz
 Mode A is the squawk, Mode C the altitude in 100 ft steps. A reply does not say which of the two it is: a code shows as A/C until it can only be a squawk or is matched to a Mode S aircraft by its squawk or its altitude.	モードAはスコーク、モードCは100フィート刻みの高度です。応答だけではどちらか分かりません。スコークにしかなり得ない場合や、スコークまたは高度でモードS機に対応付けられるまでは、コードはA/Cと表示されます。
 # BLE tracker detector
-Receive only: item trackers are recognised from their public advertisements. OnAir never connects to one, sends to one or reads its owner's data. Identifiers stay in memory for 30 minutes after a tracker was last heard, are shown as the last two address bytes only and are never saved.	受信専用：物品トラッカーは公開されているアドバタイズから識別します。OnAirはトラッカーに接続せず、何も送信せず、所有者のデータも読みません。識別子は最後に受信してから30分間だけメモリに保持され、アドレスの下位2バイトのみ表示され、保存されることはありません。
+Receive only: item trackers are recognised from their public advertisements. OnAir SDR never connects to one, sends to one or reads its owner's data. Identifiers stay in memory for 30 minutes after a tracker was last heard, are shown as the last two address bytes only and are never saved.	受信専用：物品トラッカーは公開されているアドバタイズから識別します。OnAir SDRはトラッカーに接続せず、何も送信せず、所有者のデータも読みません。識別子は最後に受信してから30分間だけメモリに保持され、アドレスの下位2バイトのみ表示され、保存されることはありません。
 your own	自分用
 following you	あなたを追跡中
 separated from its owner	持ち主から離れている
@@ -3233,7 +3233,7 @@ Unknown frequency? Turn on Whole span (top right of the spectrum): every pager c
 Watch list	Watch list
 Capcodes (RICs) to watch, separated by spaces or commas; a range like 2000-2099. Watched rows are marked; Messages > Watched only shows just them.	Capcodes (RICs) to watch, separated by spaces or commas; a range like 2000-2099. Watched rows are marked; Messages > Watched only shows just them.
 Off	Off
-Decimate in OnAir	Decimate in OnAir
+Decimate in OnAir SDR	Decimate in OnAir SDR
 Setting up the server…	Setting up the server…
 How to run rtl_tcp, SpyServer, SoapySDRServer, SDR++ server, KiwiSDR or TCI on the radio's computer, and what to do when it does not connect (opens the guide in the browser)	How to run rtl_tcp, SpyServer, SoapySDRServer, SDR++ server, KiwiSDR or TCI on the radio's computer, and what to do when it does not connect (opens the guide in the browser)
 Use docking	Use docking
@@ -3245,7 +3245,7 @@ Dock as a tab of the spectrum	Dock as a tab of the spectrum
 Undock	Undock
 Next tab	Next tab
 Previous tab	Previous tab
-The radio runs this many times faster than the mode asks, and OnAir filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.	The radio runs this many times faster than the mode asks, and OnAir filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.
+The radio runs this many times faster than the mode asks, and OnAir SDR filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.	The radio runs this many times faster than the mode asks, and OnAir SDR filters the samples down to the mode's rate itself.\nFor radios that are poor at low sample rates (images, a weak anti-alias filter). Costs CPU and USB bandwidth;\nthe radio's highest rate still applies. Off: the radio runs at the mode's rate.
 At a set speed each row is the highest level of the frames in between, so a short burst is never missed.\nAverage: the mean level instead, which calms the noise and shows steady weak signals better.	At a set speed each row is the highest level of the frames in between, so a short burst is never missed.\nAverage: the mean level instead, which calms the noise and shows steady weak signals better.
 Export results CSV...	検索結果をCSVにエクスポート...
 Nothing to export: no row matches the search.	エクスポートするものがありません。検索に一致する行がありません。
@@ -3287,16 +3287,16 @@ Units	単位
 Follow the region	地域に合わせる
 Metric	メートル法
 Imperial	ヤード・ポンド法
-Which antenna will you use? It matters more than the radio. OnAir uses the answer for hints only; nothing is changed in the radio.	どのアンテナを使いますか? 無線機よりも重要です。OnAir は回答をヒントにのみ使い、無線機の設定は変更しません。
+Which antenna will you use? It matters more than the radio. OnAir SDR uses the answer for hints only; nothing is changed in the radio.	どのアンテナを使いますか? 無線機よりも重要です。OnAir SDR は回答をヒントにのみ使い、無線機の設定は変更しません。
 What this means for you	あなたにとっての意味
 Digital voice (DMR, P25, NXDN, dPMR, D-STAR, Yaesu, TETRA) is silent until you install its codec plug-in. The calls, IDs and data work without it.	デジタル音声(DMR、P25、NXDN、dPMR、D-STAR、Yaesu、TETRA)は、コーデックのプラグインをインストールするまで無音です。通話、ID、データはなくても動作します。
 Only digital voice modes need a codec. You can skip this screen and come back from Help > Voice codecs.	コーデックが必要なのはデジタル音声モードだけです。この画面はスキップして、後でヘルプ > 音声コーデックから戻れます。
-OnAir does not include or download these codecs (they are patented). You build or install them on your own computer; whether you may use them is your own responsibility. FreeDV, M17, DAB, DRM and TV need nothing.	OnAir はこれらのコーデック(特許あり)を含まず、ダウンロードもしません。お使いのコンピューターでビルドまたはインストールしてください。使用してよいかは自己責任です。FreeDV、M17、DAB、DRM、TV は何も必要ありません。
+OnAir SDR does not include or download these codecs (they are patented). You build or install them on your own computer; whether you may use them is your own responsibility. FreeDV, M17, DAB, DRM and TV need nothing.	OnAir SDR はこれらのコーデック(特許あり)を含まず、ダウンロードもしません。お使いのコンピューターでビルドまたはインストールしてください。使用してよいかは自己責任です。FreeDV、M17、DAB、DRM、TV は何も必要ありません。
 Antenna: %s	アンテナ: %s
 Easy mode (recommended)	かんたんモード(推奨)
 Every mode opens its Simple view: the spectrum and one screen with a Start button and the key controls. The detailed tabs are one click away (Simple | Advanced above them).	各モードはシンプル表示で開きます。スペクトラムと、スタートボタンと主要な操作がある1つの画面です。詳細タブは1クリックで開けます(上の シンプル | 詳細)。
 Change any of this at any time: Help > Setup and lessons > Run setup again, Mode > Modes shown, View > Language, Settings > Appearance > Font look.	これらはいつでも変更できます: ヘルプ > セットアップとレッスン > セットアップをもう一度実行、モード > 表示するモード、表示 > 言語、設定 > 外観 > フォントの見た目。
-The setup has six short screens and every one can be skipped. Nothing is forced.\n\nRadio: OnAir looks for radios on USB and on the network and picks one. "?" beside a radio opens its help page. Without a radio, the test signal lets you try OnAir.\n\nLocation: one click on a region preset (Lithuania, the EU, ...) or a city, a locator or coordinates give your country, the band plan, the TV channels, the FM band and step, the default frequencies and the units.\n\nAntenna: hints for what you can hear with the antenna you have.\n\nInterests: decide which modes are starred and listed first, where OnAir starts and a few starter presets. Everything stays available.\n\nCodecs: digital voice needs a codec plug-in that you install yourself; Look again checks the folder.\n\nEasy mode on the last screen opens every mode in its Simple view. Run the setup again any time from Help > Setup and lessons > Run setup again, or from Settings.	セットアップは短い6つの画面で、どれもスキップできます。強制されるものはありません。\n\n無線機: OnAir は USB とネットワークの無線機を探し、1つを選びます。無線機の横の「?」でヘルプページを開きます。無線機がなくてもテスト信号で OnAir を試せます。\n\n場所: 地域プリセット(リトアニア、EU など)をクリックするか、都市・ロケーター・座標で、国、バンドプラン、TV チャンネル、FM 帯とステップ、既定の周波数、単位が設定されます。\n\nアンテナ: お持ちのアンテナで何が聞けるかのヒント。\n\n興味: 星印を付けて先頭に並べるモード、OnAir の開始場所、いくつかの開始プリセットを決めます。すべて引き続き利用できます。\n\nコーデック: デジタル音声にはご自身でインストールするコーデックのプラグインが必要です。もう一度探すでフォルダーを確認します。\n\n最後の画面のかんたんモードで、すべてのモードがシンプル表示で開きます。セットアップはいつでも ヘルプ > セットアップとレッスン > セットアップをもう一度実行、または設定から再実行できます。
+The setup has six short screens and every one can be skipped. Nothing is forced.\n\nRadio: OnAir SDR looks for radios on USB and on the network and picks one. "?" beside a radio opens its help page. Without a radio, the test signal lets you try OnAir SDR.\n\nLocation: one click on a region preset (Lithuania, the EU, ...) or a city, a locator or coordinates give your country, the band plan, the TV channels, the FM band and step, the default frequencies and the units.\n\nAntenna: hints for what you can hear with the antenna you have.\n\nInterests: decide which modes are starred and listed first, where OnAir SDR starts and a few starter presets. Everything stays available.\n\nCodecs: digital voice needs a codec plug-in that you install yourself; Look again checks the folder.\n\nEasy mode on the last screen opens every mode in its Simple view. Run the setup again any time from Help > Setup and lessons > Run setup again, or from Settings.	セットアップは短い6つの画面で、どれもスキップできます。強制されるものはありません。\n\n無線機: OnAir SDR は USB とネットワークの無線機を探し、1つを選びます。無線機の横の「?」でヘルプページを開きます。無線機がなくてもテスト信号で OnAir SDR を試せます。\n\n場所: 地域プリセット(リトアニア、EU など)をクリックするか、都市・ロケーター・座標で、国、バンドプラン、TV チャンネル、FM 帯とステップ、既定の周波数、単位が設定されます。\n\nアンテナ: お持ちのアンテナで何が聞けるかのヒント。\n\n興味: 星印を付けて先頭に並べるモード、OnAir SDR の開始場所、いくつかの開始プリセットを決めます。すべて引き続き利用できます。\n\nコーデック: デジタル音声にはご自身でインストールするコーデックのプラグインが必要です。もう一度探すでフォルダーを確認します。\n\n最後の画面のかんたんモードで、すべてのモードがシンプル表示で開きます。セットアップはいつでも ヘルプ > セットアップとレッスン > セットアップをもう一度実行、または設定から再実行できます。
 Interests	興味
 Codecs	コーデック
 Done	完了
@@ -3367,7 +3367,7 @@ Looking for signals...	信号を探しています...
 Start the receiver to begin.	開始するには受信機を起動してください。
 The decoders' share of one processor core, against the limit. Above the limit the lowest ranked signals are paused.	デコーダが使うCPUコア1つ分の割合と上限の比較。上限を超えると、順位の低い信号から一時停止します。
 Find every signal in the whole capture (digital voice, TETRA, pagers, packet radio, air band, Inmarsat, TV) and decode all of them at once.	キャプチャ全体からすべての信号（デジタル音声、TETRA、ポケベル、パケット無線、航空無線、Inmarsat、TV）を見つけ、同時にデコードします。
-One capture, every signal in it. OnAir finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand.	1回のキャプチャ内のすべての信号。OnAirが信号を見つけ、種類を判定し、適切なデコーダを起動します。個別にオフにしたり、一時停止させたくない信号を固定したり、不明な信号に手動でモードを指定できます。
+One capture, every signal in it. OnAir SDR finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand.	1回のキャプチャ内のすべての信号。OnAir SDRが信号を見つけ、種類を判定し、適切なデコーダを起動します。個別にオフにしたり、一時停止させたくない信号を固定したり、不明な信号に手動でモードを指定できます。
 When the decoders take longer than this share of one core, the lowest ranked signal is paused (never a pinned one or the one you listen to) and comes back when there is room. 0: no limit.	デコーダがコア1つ分のこの割合を超えると、順位の最も低い信号が一時停止され（固定した信号や聴いている信号は対象外）、余裕ができると復帰します。0: 上限なし。
 This computer cannot keep up: %d signals are paused to save CPU. Pin the ones you need, or raise the limit.	このコンピューターでは処理が追いつきません。CPU節約のため%d個の信号を一時停止しています。必要な信号を固定するか、上限を上げてください。
 TV channels in the capture: %.0f MHz wide	キャプチャ内のTVチャンネル: 幅 %.0f MHz
@@ -3393,10 +3393,10 @@ Allow again##wsUnban	再び許可##wsUnban
 Make an invite link	招待リンクを作成
 Copy invite link	招待リンクをコピー
 Server settings	サーバー設定
-Connected to the OnAir relay.	OnAirリレーに接続しました。
-Connecting to the OnAir relay ...	OnAirリレーに接続中 ...
+Connected to the OnAir SDR relay.	OnAir SDRリレーに接続しました。
+Connecting to the OnAir SDR relay ...	OnAir SDRリレーに接続中 ...
 The relay link dropped (%s). Trying again in %d s.	リレーとの接続が切れました（%s）。%d 秒後に再試行します。
-The OnAir relay refuses or cannot be reached: %s	OnAirリレーが拒否したか、到達できません: %s
+The OnAir SDR relay refuses or cannot be reached: %s	OnAir SDRリレーが拒否したか、到達できません: %s
 Blocked: %s (%d min left)	ブロック中: %s（残り %d 分）
 Processor %.0f%% of the %.0f%% limit	プロセッサ %.0f%%（上限 %.0f%%）
 Upload %.0f of %.0f kbit/s	アップロード %.0f / %.0f kbit/s
@@ -3413,7 +3413,7 @@ Password (8 characters or more)	パスワード（8文字以上）
 Apply changes	変更を適用
 What to do:	対処方法:
 Will share: %s, %s MHz, up to %d listeners, %s, %s.	共有する内容: %s、%s MHz、最大 %d 人のリスナー、%s、%s。
-through the OnAir relay (no router settings needed)	OnAirリレー経由（ルーター設定不要）
+through the OnAir SDR relay (no router settings needed)	OnAir SDRリレー経由（ルーター設定不要）
 through a Cloudflare tunnel	Cloudflareトンネル経由
 at your own address	自分のアドレスで
 on this network only	このネットワークのみ
@@ -3421,7 +3421,7 @@ invite links only	招待リンクのみ
 open to anyone with the link	リンクを知っている人なら誰でも
 with a password	パスワード付き
 no radio found	ラジオが見つかりません
-Join the OnAir Discord	OnAir の Discord に参加
+Join the OnAir SDR Discord	OnAir SDR の Discord に参加
 
 # Multi-radio trunking (trunk pool)
 tuning	同調中
@@ -3565,7 +3565,7 @@ Downloading orbits from CelesTrak (the built-in set is used meanwhile).	CelesTra
 Writes the packets as a SatNOGS-ready file (one telemetry record per line), a CSV and a KISS file to the data folder. Nothing is uploaded.	パケットを SatNOGS 用ファイル（1行に1件のテレメトリ）、CSV、KISS ファイルとしてデータフォルダーに書き出します。アップロードはされません。
 Press the button: it does the rest.	ボタンを押すだけで、あとは自動です。
 BPSK	BPSK
-A country file (cty.dat, wl_cty.dat) from country-files.com gives every DXCC entity with its CQ and ITU zone. Thanks to Jim Reisert AD1C and the country-files.com team. OnAir does not bundle it: load one you have, or press Download (only on your click).	country-files.com の国ファイル (cty.dat, wl_cty.dat) は、すべての DXCC エンティティを CQ ゾーンと ITU ゾーンとともに提供します。Jim Reisert AD1C と country-files.com チームに感謝します。OnAir には同梱されていません。お持ちのファイルを読み込むか、ダウンロードを押してください (クリックした時のみ)。
+A country file (cty.dat, wl_cty.dat) from country-files.com gives every DXCC entity with its CQ and ITU zone. Thanks to Jim Reisert AD1C and the country-files.com team. OnAir SDR does not bundle it: load one you have, or press Download (only on your click).	country-files.com の国ファイル (cty.dat, wl_cty.dat) は、すべての DXCC エンティティを CQ ゾーンと ITU ゾーンとともに提供します。Jim Reisert AD1C と country-files.com チームに感謝します。OnAir SDR には同梱されていません。お持ちのファイルを読み込むか、ダウンロードを押してください (クリックした時のみ)。
 Show country and zone in decoded messages	デコードしたメッセージに国とゾーンを表示
 Load file...	ファイルを読み込む...
 Download from country-files.com	country-files.com からダウンロード
@@ -3583,7 +3583,7 @@ Used by every Remove after row set to Custom.	「カスタム」にした削除�
 Default	既定
 Custom	カスタム
 Join the Discord to get access to built codecs	Discord に参加してビルド済みコーデックを入手する
-Opens the OnAir Discord in your browser. OnAir itself never downloads or includes a codec.	ブラウザで OnAir の Discord を開きます。OnAir 自身がコーデックをダウンロードしたり同梱したりすることはありません。
+Opens the OnAir SDR Discord in your browser. OnAir SDR itself never downloads or includes a codec.	ブラウザで OnAir SDR の Discord を開きます。OnAir SDR 自身がコーデックをダウンロードしたり同梱したりすることはありません。
 Unknown language	Unknown language
 Teletext subtitles	Teletext subtitles
 DVB subtitles	DVB subtitles
@@ -3604,12 +3604,12 @@ T2-Lite carries at most 4 Mbit/s for a programme (EN 302 755 annex I.10): lower 
 A code rate of T2-Lite only (EN 302 755 annex I, table I.1): set the profile to T2-Lite or Any.	T2-Lite 専用の符号化率です (EN 302 755 附属書 I、表 I.1)。プロファイルを T2-Lite または Any にしてください。
 T2-Lite carries at most	T2-Lite の上限
 The total rate of the transport stream: video, audio, tables and null packets that pad it to a constant rate. Keep it at or below the net bitrate of the DVB link, e.g. DVB-T 8 MHz, 64-QAM, code rate 2/3, guard interval 1/4 carries about 19.9 Mbit/s; QPSK 1/2 about 5 Mbit/s. For DVB-T2-Lite keep it at or below 4 Mbit/s, the most a T2-Lite programme may carry (the transmitter then says the exact rate). Auto uses the estimate on the right plus a small margin.	トランスポートストリームの合計レート: 映像、音声、テーブル、そして一定レートにするための NULL パケット。DVB リンクの正味ビットレート以下にしてください。例えば DVB-T 8 MHz、64-QAM、符号化率 2/3、ガードインターバル 1/4 は約 19.9 Mbit/s、QPSK 1/2 は約 5 Mbit/s を運びます。DVB-T2-Lite では、T2-Lite の番組が運べる最大値である 4 Mbit/s 以下にしてください (正確なレートは送信機が表示します)。Auto は右側の推定値に少し余裕を加えた値を使います。
-Enjoying OnAir? A star on GitHub helps others find it. Thank you!	OnAirを気に入っていただけましたか？GitHubでスターを付けると、他の人が見つけやすくなります。ありがとうございます！
+Enjoying OnAir SDR? A star on GitHub helps others find it. Thank you!	OnAir SDRを気に入っていただけましたか？GitHubでスターを付けると、他の人が見つけやすくなります。ありがとうございます！
 Star on GitHub	GitHubでスターを付ける
 Maybe later	あとで
 Don't ask again	今後は表示しない
 Star reminder	スターのお願い
-Now and then a small card asks if you would star OnAir on GitHub. Off: it never shows. Nothing is sent anywhere.	ときどき、GitHubでOnAirにスターを付けるかどうか小さなカードで尋ねます。オフ：表示しません。何も送信されません。
+Now and then a small card asks if you would star OnAir SDR on GitHub. Off: it never shows. Nothing is sent anywhere.	ときどき、GitHubでOnAir SDRにスターを付けるかどうか小さなカードで尋ねます。オフ：表示しません。何も送信されません。
 Export this session	このセッションを書き出す
 Export this session...	このセッションを書き出す…
 One zip with the decoded log (CSV, KML, GPX), a list of your recordings, settings, the radio and a text summary. Good for forum posts and bug reports. Credentials and folders are never included.	デコードしたログ (CSV, KML, GPX)、録音一覧、設定、無線機、テキスト概要を1つのzipにまとめます。フォーラム投稿や不具合報告に便利です。認証情報とフォルダは含まれません。
@@ -3618,7 +3618,7 @@ My location	自分の位置
 Snapshot of the spectrum and waterfall	スペクトルとウォーターフォールのスナップショット
 Place (optional, shown in the caption)	場所（任意、キャプションに表示）
 Save snapshot...	スナップショットを保存…
-A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir version in a caption.	現在のスペクトルとウォーターフォールのPNG。周波数、モード、時刻、OnAirのバージョンをキャプションに入れます。
+A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir SDR version in a caption.	現在のスペクトルとウォーターフォールのPNG。周波数、モード、時刻、OnAir SDRのバージョンをキャプションに入れます。
 Copy caption	キャプションをコピー
 Copied: paste it with the picture	コピーしました。画像と一緒に貼り付けてください
 Nothing to save: no waterfall yet	保存するものがありません：ウォーターフォールがまだありません
@@ -3707,11 +3707,11 @@ Rig connected:	リグに接続しました:
 Hamlib rigs	Hamlib リグ
 This build has no Hamlib. Rebuild with -DDECT2_HAVE_HAMLIB=ON after installing Hamlib.	このビルドには Hamlib が含まれていません。Hamlib をインストールした後、-DDECT2_HAVE_HAMLIB=ON を付けて再ビルドしてください。
 About CAT radios	CAT 対応ラジオについて
-A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir never transmits through this.	CAT で制御するラジオ (Icom IC-R8600、IC-7300、ネットワーク上の rigctld)。OnAir とリグは互いの周波数とモードに追従します。IQ または音声はサウンドカードから入ります。OnAir がこれを通じて送信することはありません。
+A radio controlled over CAT (an Icom IC-R8600, an IC-7300, a rigctld on the network): OnAir SDR and the rig follow each other's frequency and mode. IQ or audio comes from a sound card. OnAir SDR never transmits through this.	CAT で制御するラジオ (Icom IC-R8600、IC-7300、ネットワーク上の rigctld)。OnAir SDR とリグは互いの周波数とモードに追従します。IQ または音声はサウンドカードから入ります。OnAir SDR がこれを通じて送信することはありません。
 Hamlib + audio	Hamlib + 音声
 Hamlib follows the rig's frequency and mode both ways; IQ or audio is captured at the sound card's rate.	Hamlib は周波数とモードを双方向で同期します。IQ または音声はサウンドカードのレートで取り込まれます。
 radio runs at %s	ラジオは %s で動作中
-The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir) and brings it back to the asked rate itself.	ラジオは %s で動作中です。要求は %s でした。ドライバーがレートを丸めたか、OnAir が意図的に速く動かしています (DC スパイクから離すオフセット同調、OnAir でのデシメーション) ので、要求されたレートには自動で戻します。
+The radio is running at %s; %s was asked for. The driver rounded the rate, or OnAir SDR runs the radio faster on purpose (offset tuning away from the DC spike, Decimate in OnAir SDR) and brings it back to the asked rate itself.	ラジオは %s で動作中です。要求は %s でした。ドライバーがレートを丸めたか、OnAir SDR が意図的に速く動かしています (DC スパイクから離すオフセット同調、OnAir SDR でのデシメーション) ので、要求されたレートには自動で戻します。
 The radio's sample rate for this mode, remembered for this radio. The standard rate is the mode's own; tick Custom to choose any rate: the ones the radio lists, or a typed one that goes to the driver as it is. A rate the radio does not list, or below what the decoder needs, only gets a warning.	このラジオのこのモードのサンプルレート。このラジオ用に記憶されます。標準レートはモード固有のものです。カスタムにチェックを入れると任意のレートを選べます: ラジオが一覧にあるもの、または入力した値 (そのままドライバーに渡ります)。ラジオが一覧にないレート、またはデコーダーに必要な値未満のレートは警告のみ表示されます。
 Custom##srcustom	カスタム##srcustom
 content	内容
@@ -3879,10 +3879,10 @@ Noise, SNR and frequency offsets here are for the receiver's test signal: the tr
 Other programs	他のプログラム
 Calibration of this radio	このラジオの校正
 This radio's frequency correction, I/Q balance, carrier leak and measured output power. Saved per radio and applied to every transmission on it.	このラジオの周波数補正、I/Q バランス、搬送波漏れ、測定した出力。ラジオごとに保存され、そのラジオのすべての送信に適用されます。
-Quit OnAir?##exitask	OnAir を終了しますか？##exitask
-A recording is running: it ends when OnAir quits.	録音中です: OnAir を終了すると録音も終わります。
+Quit OnAir SDR?##exitask	OnAir SDR を終了しますか？##exitask
+A recording is running: it ends when OnAir SDR quits.	録音中です: OnAir SDR を終了すると録音も終わります。
 The receiver is running.	受信機は動作中です。
-Quit OnAir?	OnAir を終了しますか？
+Quit OnAir SDR?	OnAir SDR を終了しますか？
 Settings > General > Confirm before quitting	設定 > 一般 > 終了前に確認
 Quit	終了
 IQ recording stopped: the disk is almost full	IQ 録音を停止しました: ディスクの空きがほとんどありません
@@ -3907,19 +3907,19 @@ Profiles	プロファイル
 The interface language. Same as the system follows the computer.	インターフェースの言語。既定はコンピューターの設定に従います。
 Choose which modes the mode lists, picker and keys 1-9 show.	モード一覧、選択画面、数字キー 1 〜 9 に表示するモードを選びます。
 Start-up mode	起動時のモード
-The mode OnAir opens with: the one you had last (default) or always the same one.	OnAir が開くモード: 前回使ったもの (既定) または常に同じもの。
+The mode OnAir SDR opens with: the one you had last (default) or always the same one.	OnAir SDR が開くモード: 前回使ったもの (既定) または常に同じもの。
 Open in	開く画面
-The screen OnAir opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	OnAir が開く画面: 前回実行したモード (既定)、受信 (一般)、またはデコーダー (前回のモード。一般にはなりません)。新しいプロファイルは FM 帯の受信 (一般) で開きます。
+The screen OnAir SDR opens with: the mode of the last run (default), Listen (General), or the decoder (the mode of the last run, never General). A new profile opens in Listen (General) on the FM band.	OnAir SDR が開く画面: 前回実行したモード (既定)、受信 (一般)、またはデコーダー (前回のモード。一般にはなりません)。新しいプロファイルは FM 帯の受信 (一般) で開きます。
 The mode of the last run|Listen (General)|The decoder	前回実行したモード|受信 (一般)|デコーダー
 Start-up frequency	起動時の周波数
-The frequency OnAir starts on: the last one (default) or a fixed frequency below.	OnAir が起動時に使う周波数: 前回のもの (既定) または下で指定する固定周波数。
+The frequency OnAir SDR starts on: the last one (default) or a fixed frequency below.	OnAir SDR が起動時に使う周波数: 前回のもの (既定) または下で指定する固定周波数。
 The last frequency|A fixed frequency	前回の周波数|固定周波数
 Fixed start-up frequency (MHz)	起動時の固定周波数 (MHz)
 Used when Start-up frequency is A fixed frequency.	起動時の周波数が「固定周波数」のときに使われます。
-Start the receiver when OnAir starts	OnAir の起動時に受信を開始
+Start the receiver when OnAir SDR starts	OnAir SDR の起動時に受信を開始
 Opens the radio you used last and starts receiving at once. Off (default): press Start.	前回使ったラジオを開き、すぐに受信を始めます。オフ (既定): 開始を押してください。
 After a crash, restore the last session	異常終了後に前回のセッションを復元
-When OnAir did not end normally: ask (default), restore it at once, or never offer it.	OnAir が正常終了しなかった場合: 確認 (既定)、すぐに復元、または復元を提案しない。
+When OnAir SDR did not end normally: ask (default), restore it at once, or never offer it.	OnAir SDR が正常終了しなかった場合: 確認 (既定)、すぐに復元、または復元を提案しない。
 Ask|Always restore|Never offer	確認|常に復元|復元を提案しない
 Keep the frequency when changing mode	モード変更時に周波数を維持
 Changing mode keeps the frequency the radio is on instead of jumping to the new mode's default (the Mode Browser has the same checkbox; Shift-click does it once).	モードを変えても、新しいモードの既定値に飛ばず、ラジオの現在の周波数を保ちます (モードブラウザーにも同じチェックボックスがあり、Shift+クリックで一度だけ実行できます)。
@@ -4048,7 +4048,7 @@ Spectrum click	スペクトラムのクリック
 Retune the radio or only move the decode offset (sticky LO).	受信機ごと同調するか、復号のオフセットだけを動かすか (固定 LO)。
 Click centres the radio	クリックで受信機の中心を移動
 A click on the spectrum puts the radio centre there.	スペクトラムをクリックすると、受信機の中心がその位置に移ります。
-Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir).	同調: スペクトラムや滝表示を押すとその位置に合わせ、ドラッグで同調し続けます。Shift または Ctrl で細かく調整。周波数目盛りをドラッグ (右またはミドルドラッグ)、または目盛り上のホイールで表示を移動。表示移動: ドラッグで表示を動かし、クリックで同調します (従来の OnAir)。
+Tune: press on the spectrum or waterfall to tune there and drag to keep tuning, Shift or Ctrl for fine steps; drag the frequency scale, right- or middle-drag, or the wheel over the scale to pan. Pan: a drag moves the view and a click tunes (the old OnAir SDR).	同調: スペクトラムや滝表示を押すとその位置に合わせ、ドラッグで同調し続けます。Shift または Ctrl で細かく調整。周波数目盛りをドラッグ (右またはミドルドラッグ)、または目盛り上のホイールで表示を移動。表示移動: ドラッグで表示を動かし、クリックで同調します (従来の OnAir SDR)。
 Dragging the band moves the tuned frequency	帯域をドラッグすると同調周波数が動く
 When you drag the view past the edge of the band, the tuned frequency moves with the radio. Off: only the radio centre moves.	表示を帯域の端を越えてドラッグすると、同調周波数も受信機と一緒に動きます。オフ: 受信機の中心だけが動きます。
 Click snaps to a multiple of (Hz)	クリック時に次の倍数に合わせる (Hz)
@@ -4078,7 +4078,7 @@ TV sound speakers	TV 音声のスピーカー
 Automatic plays 5.1 or 7.1 TV sound (Dolby Digital, Dolby Digital Plus, the bed of Dolby Atmos) on as many speakers as the output device has, and mixes it to stereo otherwise. Or always stereo, stereo with Dolby Surround (Lt/Rt) matrix for a surround decoder, 5.1 or 7.1.	自動: 5.1 または 7.1 の TV 音声 (Dolby Digital、Dolby Digital Plus、Dolby Atmos のベッド) を、出力機器のスピーカー数に合わせて再生し、足りない場合はステレオにミックスします。ステレオ固定、Dolby Surround (Lt/Rt) マトリクス付きステレオ、5.1、7.1 も選べます。
 Automatic (the device's speakers)|Stereo|Stereo, Dolby Surround (Lt/Rt)|5.1|7.1	自動 (機器のスピーカー)|ステレオ|ステレオ、Dolby Surround (Lt/Rt)|5.1|7.1
 Pass Dolby audio through to my receiver (bitstream, experimental)	Dolby 音声をレシーバーへそのまま送る (ビットストリーム、実験的)
-Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Dolby Digital と Dolby Digital Plus (Dolby Atmos を含む) を加工せず HDMI または光デジタルで AV レシーバーやサウンドバーへ送り、そこで復号します。OnAir では復号しません。ビットストリームに対応した機器でのみ動作し、PC 内蔵スピーカーでは使えません。実機での試験はまだです。音量はレシーバーで設定します。
+Sends Dolby Digital and Dolby Digital Plus (with its Dolby Atmos) untouched over HDMI or optical to an AV receiver or soundbar, which decodes it: OnAir SDR decodes nothing. Works only with devices that accept a bitstream; a laptop's own speakers cannot take it. Not tested on real hardware yet. The volume is then set on the receiver.	Dolby Digital と Dolby Digital Plus (Dolby Atmos を含む) を加工せず HDMI または光デジタルで AV レシーバーやサウンドバーへ送り、そこで復号します。OnAir SDR では復号しません。ビットストリームに対応した機器でのみ動作し、PC 内蔵スピーカーでは使えません。実機での試験はまだです。音量はレシーバーで設定します。
 Output device	出力機器
 The sound output for every mode that has not picked its own in its Audio pop-up. Default: the system's.	各モードの Audio ポップアップで個別に選ばれていない場合に使う音声出力。既定: システムの設定。
 Audio AGC for new modes	新しいモードの音声 AGC
@@ -4112,7 +4112,7 @@ Where recordings (IQ, audio, images, logs) are saved. Choose your own folder; de
 Data folder	データフォルダー
 Where recordings, layouts and settings live.	録音、レイアウト、設定の保存先。
 IQ file name	IQ ファイル名
-Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir can read the file back.	置換文字: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}。空欄: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}。OnAir が読み戻せるよう {freq}MHz と {rate}Msps は残してください。
+Tokens: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}. Empty: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}. Keep {freq}MHz and {rate}Msps so OnAir SDR can read the file back.	置換文字: {mode} {freq} (MHz) {khz} {rate} (Msps) {date} {time} {utcdate} {utctime}。空欄: onair_{mode}_{freq}MHz_{rate}Msps_{date}-{time}。OnAir SDR が読み戻せるよう {freq}MHz と {rate}Msps は残してください。
 Split IQ recordings every (MB)	IQ 録音を指定サイズごとに分割 (MB)
 Starts a new file when one reaches this size. 0: one file.	1 ファイルがこのサイズに達すると新しいファイルを開始します。0: 分割しない。
 Stop recording below free space (MB)	空き容量がこの値を下回ると IQ 録音を停止 (MB)
@@ -4166,8 +4166,8 @@ Mouse wheel changes sliders	マウスホイールでスライダーを変更
 On (default): the wheel over a slider changes its value. Off: the wheel scrolls the panel instead, and sliders change only by dragging, clicking or the keyboard.	オン (既定): スライダー上のホイールで値を変えます。オフ: ホイールはパネルをスクロールし、スライダーはドラッグ・クリック・キーボードでのみ変わります。
 System notifications	システム通知
 Alerts (watch lists, automations, pass reminders) also go to the system's notification centre.	アラート (監視リスト、自動化、パスのリマインダー) をシステムの通知センターにも送ります。
-Banner in OnAir	OnAir 内のバナー
-Alerts show a banner at the top of the OnAir window.	アラートを OnAir ウィンドウの上部にバナーで表示します。
+Banner in OnAir SDR	OnAir SDR 内のバナー
+Alerts show a banner at the top of the OnAir SDR window.	アラートを OnAir SDR ウィンドウの上部にバナーで表示します。
 Banner time (seconds)	バナーの表示時間 (秒)
 How long the banner stays.	バナーを表示する時間。
 Alert sounds	アラート音
@@ -4201,7 +4201,7 @@ When the tiles take more room, the ones used longest ago are deleted.	タイル�
 Map badges	地図のバッジ
 Sign in with GitHub and earn badges for what you share to the live map (Server > Badges). Off until you sign in and turn on Earn badges; your profile and the leaderboard are on map.on-air.dev.	GitHub でサインインし、ライブマップに共有した内容でバッジを獲得します (サーバー > バッジ)。サインインして「バッジを獲得」をオンにするまでオフ。プロフィールとランキングは map.on-air.dev にあります。
 Keep map tiles between runs	地図タイルを次回起動後も保持
-Off: the tiles of a session are deleted when OnAir ends.	オフ: セッションのタイルは OnAir を終了すると削除されます。
+Off: the tiles of a session are deleted when OnAir SDR ends.	オフ: セッションのタイルは OnAir SDR を終了すると削除されます。
 Streamer mode	配信モード
 Keeps private details off the screen while you stream or share it. The switches below say which. Also File > Streamer mode; a notice stays in the status line while it is on.	配信や画面共有中に、個人情報を画面から隠します。下のスイッチで対象を選べます。ファイル > 配信モードからも設定でき、オンの間はステータス行に通知が残ります。
 Hide my location	自分の位置を隠す
@@ -4215,7 +4215,7 @@ The data folder path is not shown in Settings.	データフォルダーのパス
 What leaves this computer	このコンピューターから出る通信
 The update check (when on) sends one HTTPS request to api.github.com, or to your mirror, with the header User-Agent: OnAir/<version>. GitHub therefore sees your IP address and the app version, nothing else. The plug-in Store (View > Plugins > Store) contacts its registry only when you press Refresh, open a plug-in's page or install one: HTTPS requests to the registry address with the header User-Agent: OnAir-Store/<version>; that server sees your IP address and the app version, nothing else. Sending your station to the map server and the Discord status are opt-in and off until you turn them on. The HFDL live ground-station list (below) is off until you turn it on.	アップデート確認 (オンの場合) は、api.github.com またはミラーへ User-Agent: OnAir/<version> ヘッダー付きの HTTPS リクエストを 1 回送ります。GitHub に見えるのは IP アドレスとアプリのバージョンだけです。プラグインストア (表示 > プラグイン > ストア) は、更新を押した時、プラグインのページを開いた時、またはインストールした時だけレジストリに接続します (User-Agent: OnAir-Store/<version>)。局の情報を地図サーバーへ送ることと Discord の状態表示は任意で、オンにするまでオフです。HFDL のライブ地上局一覧 (下記) もオンにするまでオフです。
 Casting to a TV or speaker	テレビやスピーカーへのキャスト
-OnAir looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir がテレビ、スピーカー、Chromecast を探すのは、キャスト一覧で「機器を検索」を押した時だけです。検索パケット 1 つ (SSDP または mDNS) が自分のローカルネットワークに送られ、インターネットには送られません。キャストは再生中のサービスをこのコンピューターから自分のネットワーク上の機器へ送るもので、何もアップロードされません。
+OnAir SDR looks for TVs, speakers and Chromecasts on your network only when you press Find devices in the Cast list: one search packet (SSDP or mDNS) goes to your local network, never to the Internet. Casting sends the playing service from this computer to that device on your own network, using an address with a secret key; nothing is uploaded.	OnAir SDR がテレビ、スピーカー、Chromecast を探すのは、キャスト一覧で「機器を検索」を押した時だけです。検索パケット 1 つ (SSDP または mDNS) が自分のローカルネットワークに送られ、インターネットには送られません。キャストは再生中のサービスをこのコンピューターから自分のネットワーク上の機器へ送るもので、何もアップロードされません。
 Fetch online map tiles	オンライン地図タイルを取得
 The map screens load OpenStreetMap tiles (or your tile server's). Only tile numbers are sent; the server sees your IP address and the area. Off: offline maps only.	地図画面は OpenStreetMap (またはタイルサーバー) のタイルを読み込みます。送られるのはタイル番号だけですが、サーバーには IP アドレスと地域が見えます。オフ: オフライン地図のみ。
 HFDL: live ground-station list (hfdl.observer)	HFDL: ライブ地上局一覧 (hfdl.observer)
@@ -4244,15 +4244,15 @@ Save every setting of this window and the keys under a name, switch between them
 Verbose logging	詳細ログ
 USB transfer counts, data rates, stall restarts and frame times in the log. For bug reports.	ログに USB 転送の回数、データ速度、停止からの再開、フレーム時間を記録します。不具合報告用。
 FFmpeg libraries	FFmpeg ライブラリ
-Bundled (default): the FFmpeg inside OnAir. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	同梱 (既定): OnAir 内の FFmpeg を使います。外部フォルダー: 自分の FFmpeg ビルド (共有 libavcodec、libavutil。ソフトウェアコーデック付きの公式ビルドなど) を、実行時に FFmpeg を読み込むオプションの追加機能 (AC-4、AVS+) が使います。OnAir は追加のコーデックを同梱も取得もしません。TV、DAB、DRM の復号器は引き続き同梱の FFmpeg を使います。
+Bundled (default): the FFmpeg inside OnAir SDR. External folder: your own FFmpeg build (shared libavcodec, libavutil, e.g. an official build with software codecs) is used by the optional add-ons that load FFmpeg at run time (AC-4, AVS+). OnAir SDR ships and downloads no extra codecs; the TV, DAB and DRM decoders keep using the bundled FFmpeg.	同梱 (既定): OnAir SDR 内の FFmpeg を使います。外部フォルダー: 自分の FFmpeg ビルド (共有 libavcodec、libavutil。ソフトウェアコーデック付きの公式ビルドなど) を、実行時に FFmpeg を読み込むオプションの追加機能 (AC-4、AVS+) が使います。OnAir SDR は追加のコーデックを同梱も取得もしません。TV、DAB、DRM の復号器は引き続き同梱の FFmpeg を使います。
 Optional libraries and codecs	オプションのライブラリとコーデック
-Every library OnAir loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	OnAir が実行時に読み込み、同梱しないライブラリ (MP3、AAC、音声コーデック、受信機ドライバー) の一覧。見つかったか、置くべきフォルダー、公式の入手先を表示します。
+Every library OnAir SDR loads at run time and does not ship (MP3, AAC, voice codecs, radio drivers), with found or missing, the folder to put it in and the official source.	OnAir SDR が実行時に読み込み、同梱しないライブラリ (MP3、AAC、音声コーデック、受信機ドライバー) の一覧。見つかったか、置くべきフォルダー、公式の入手先を表示します。
 Log SDRconnect websocket traffic	SDRconnect の WebSocket 通信を記録
-Write every message OnAir sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	OnAir と SDRconnect (nRSP-ST) の間のメッセージを時刻付きで、データフォルダー内の sdrconnect-ws.log に書き出します。不具合報告用。IQ データは記録されません。
+Write every message OnAir SDR sends to and receives from SDRconnect (nRSP-ST) with a time stamp to sdrconnect-ws.log in the data folder. For bug reports. IQ data is not logged.	OnAir SDR と SDRconnect (nRSP-ST) の間のメッセージを時刻付きで、データフォルダー内の sdrconnect-ws.log に書き出します。不具合報告用。IQ データは記録されません。
 Receiver on its own thread	受信機を専用スレッドで動かす
 At high sample rates the receiver runs on a second CPU core, behind the front end, so a fast computer keeps up with more. Automatic: from 4 Msps on a computer with 4 or more cores, not in Low power mode. The results are the same; takes effect at the next Start.	高いサンプルレートでは、受信機がフロントエンドの後ろで 2 つ目の CPU コアを使い、高速なコンピューターでより多くの帯域を処理できます。自動: 4 コア以上のコンピューターで 4 Msps 以上の時。省電力モードでは使いません。結果は同じです。次の開始時に反映されます。
 Decoding threads (-1 = automatic)	復号スレッド数 (-1 = 自動)
-How many worker threads the decoders use, 0 to 64. -1 lets OnAir choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	復号器が使うワーカースレッド数 (0〜64)。-1 は CPU コア数から OnAir が選びます。少なくすると他のプログラム用にコアが空きます。次の起動時に反映されます。DECT2_THREADS 環境変数があればそちらが優先されます。
+How many worker threads the decoders use, 0 to 64. -1 lets OnAir SDR choose from the number of CPU cores. A lower number leaves cores free for other programs; takes effect at the next start. The DECT2_THREADS environment variable still wins.	復号器が使うワーカースレッド数 (0〜64)。-1 は CPU コア数から OnAir SDR が選びます。少なくすると他のプログラム用にコアが空きます。次の起動時に反映されます。DECT2_THREADS 環境変数があればそちらが優先されます。
 MIDI controller	MIDI コントローラー
 A MIDI knob moves the radio gain: the HackRF LNA and VGA, or the overall gain of a radio that has one. Set the controller numbers below. Buttons with a light (antenna power) get the light switched on and off from the app.	MIDI のノブで受信機のゲインを動かします。HackRF の LNA と VGA、またはゲイン調整を持つ受信機の全体ゲインです。下でコントローラー番号を設定してください。ライト付きのボタン (アンテナ電源) は、アプリからライトのオンとオフを切り替えます。
 MIDI port	MIDI ポート
@@ -4395,7 +4395,7 @@ no elevation files (add them in Propagation, Terrain): worked out over sea level
 Theoretical range (terrain horizon)	理論的な到達距離 (地形の水平線)
 Show on the map##hz	地図に表示##hz
 Import upintheair.json...##hz	upintheair.json を読み込む...##hz
-The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir only reads it.	パノラマ用に heywhatsthat.com が作るファイル (tar1090 の到達範囲の輪郭)。ブラウザーでダウンロードしてください。OnAir は読み込むだけです。
+The file heywhatsthat.com makes for your panorama (the tar1090 range outline). Download it in your browser; OnAir SDR only reads it.	パノラマ用に heywhatsthat.com が作るファイル (tar1090 の到達範囲の輪郭)。ブラウザーでダウンロードしてください。OnAir SDR は読み込むだけです。
 Work out from elevation files##hz	標高ファイルから計算##hz
 From the SRTM / GeoTIFF files you added in the propagation tool, at the antenna position, for 10 000, 20 000 and 40 000 ft.	伝搬ツールで追加した SRTM / GeoTIFF ファイルから、アンテナ位置について 10 000、20 000、40 000 ft で計算します。
 Antenna above ground (m)##hz	アンテナの地上高 (m)##hz
@@ -4808,20 +4808,20 @@ Could not reach the map server	マップサーバーに接続できませんで�
 Sign in with GitHub first.	先に GitHub にサインインしてください。
 The map server did not save it	マップサーバーが保存しませんでした
 Saved.	保存しました。
-GitHub sign-in goes through the OnAir plugin marketplace, which is not set up in this build yet.	GitHub へのサインインは OnAir プラグインマーケットプレイスを経由します。このビルドではまだ設定されていません。
+GitHub sign-in goes through the OnAir SDR plugin marketplace, which is not set up in this build yet.	GitHub へのサインインは OnAir SDR プラグインマーケットプレイスを経由します。このビルドではまだ設定されていません。
 Sign-in cancelled.	サインインをキャンセルしました。
 The code expired. Press Sign in with GitHub again.	コードの有効期限が切れました。もう一度「GitHub でサインイン」を押してください。
 Signed in as	次のアカウントでサインインしました:
 The sign-in was refused on GitHub.	GitHub でサインインが拒否されました。
 Signed in with GitHub as	GitHub でサインインしました:
 Sign out##badges	サインアウト##badges
-Signs OnAir out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	マップのバッジとプラグインマーケットプレイス用に、OnAir の GitHub からサインアウトします (1 回のサインインで両方使えます)。
+Signs OnAir SDR out of GitHub for the map badges and the plugin marketplace (one sign-in serves both).	マップのバッジとプラグインマーケットプレイス用に、OnAir SDR の GitHub からサインアウトします (1 回のサインインで両方使えます)。
 Asking GitHub for a code...	GitHub にコードを要求しています...
 Open GitHub, sign in there and enter this code:	GitHub を開いてサインインし、このコードを入力してください:
 Open GitHub##badges	GitHub を開く##badges
 Copy code##badges	コードをコピー##badges
 Cancel##badgesignin	キャンセル##badgesignin
-Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir shows a code that you enter on github.com; OnAir never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	ライブマップで共有した内容に対するバッジを得るため、GitHub でサインインします。希望すれば公開プロフィールにも表示できます。OnAir は github.com で入力するコードを表示します。OnAir があなたのパスワードを見ることはなく、GitHub トークンも保存しません。同じサインインがプラグインマーケットプレイスでも使われます。
+Sign in with GitHub to earn badges for what you share to the live map, and to show them on a public profile if you want. OnAir SDR shows a code that you enter on github.com; OnAir SDR never sees your password and keeps no GitHub token. The same sign-in is used by the plugin marketplace.	ライブマップで共有した内容に対するバッジを得るため、GitHub でサインインします。希望すれば公開プロフィールにも表示できます。OnAir SDR は github.com で入力するコードを表示します。OnAir SDR があなたのパスワードを見ることはなく、GitHub トークンも保存しません。同じサインインがプラグインマーケットプレイスでも使われます。
 Sign in with GitHub##badges	GitHub でサインイン##badges
 Badge earned	バッジを獲得
 View##badgetoast	表示##badgetoast
@@ -4829,7 +4829,7 @@ Badges...##mapbadges	バッジ...##mapbadges
 Sign in with GitHub and earn badges for what you share to the live map; your profile and the leaderboard are on map.on-air.dev.	GitHub でサインインして、ライブマップで共有した内容に対するバッジを獲得します。プロフィールとランキングは map.on-air.dev にあります。
 Badges	バッジ
 Earn badges	バッジを獲得
-Your map posts carry your OnAir sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	マップへの投稿には OnAir のサインイン情報が付きます。マップは共有内容を統計とバッジに数えます。オフ: 投稿は従来どおり匿名です。
+Your map posts carry your OnAir SDR sign-in, and the map counts what you share for stats and badges. Off: posts are anonymous as before.	マップへの投稿には OnAir SDR のサインイン情報が付きます。マップは共有内容を統計とバッジに数えます。オフ: 投稿は従来どおり匿名です。
 Public profile and leaderboard	公開プロフィールとランキング
 Shows your badges and stats at map.on-air.dev/u/<your GitHub login>, lists you on the leaderboard and puts your top badge next to your map name. Off: only you can see them.	バッジと統計を map.on-air.dev/u/<GitHub のログイン名> に表示し、ランキングに載せ、マップ上の名前の横に最上位のバッジを付けます。オフ: 自分だけが見られます。
 Use my area for range badges	距離バッジに自分の地域を使う
@@ -4914,7 +4914,7 @@ Only one receiver plays its sound at a time	一度に音を再生できる受信
 Demodulator blocks mixed in	混ぜ込まれた復調器ブロック
 local	ローカル
 Local time	現地時間
-No receiver for this block: OnAir runs four at most. Remove another Radio source block, or close a receiver.	このブロックの受信機がありません: OnAir は最大 4 つまでです。別の無線機ソースブロックを削除するか、受信機を閉じてください。
+No receiver for this block: OnAir SDR runs four at most. Remove another Radio source block, or close a receiver.	このブロックの受信機がありません: OnAir SDR は最大 4 つまでです。別の無線機ソースブロックを削除するか、受信機を閉じてください。
 Resume	再開
 Paused: the source's decoder stops (it runs the General receiver at the same frequency), the other blocks keep working	一時停止: ソースの復号器は停止します (同じ周波数で一般受信機が動きます)。他のブロックは動き続けます
 Paused.	一時停止中。
@@ -5052,7 +5052,7 @@ Shift (Hz, 0 = automatic)	シフト (Hz、0 = 自動)
 The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again.	ビルド済みのコーデックファイルの Dropbox リンクは Discord に掲載されています。お使いのシステム用のファイルをダウンロードし、codecs フォルダーに入れて「再確認」を押してください。
 Look again##wizcodecs	再確認##wizcodecs
 Copy build command##wizcodecs	ビルドコマンドをコピー##wizcodecs
-Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	追加すると OnAir が使えるライブラリです。ファイルは codecs フォルダーに入れてください。アップデート後も残ります。各ライブラリは下の公式ページからのみ入手してください。非公式サイトの DLL はマルウェアの可能性があります。
+Libraries OnAir SDR can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware.	追加すると OnAir SDR が使えるライブラリです。ファイルは codecs フォルダーに入れてください。アップデート後も残ります。各ライブラリは下の公式ページからのみ入手してください。非公式サイトの DLL はマルウェアの可能性があります。
 File names	ファイル名
 Put it in	配置先
 Official source	公式の入手先
@@ -5320,7 +5320,7 @@ no position known yet for the transmitters heard: the reasons are below the map	
 What you can do:	次の対応ができます:
 qt-dab's transmitter list was found on this computer:	このコンピューターで qt-dab の送信所リストが見つかりました:
 use it	使用する
-FMLIST's data, for personal use: OnAir reads it where it is and never copies, exports or shares it.	FMLIST のデータは個人利用です。OnAir はその場で読み込むだけで、コピー・書き出し・共有は一切しません。
+FMLIST's data, for personal use: OnAir SDR reads it where it is and never copies, exports or shares it.	FMLIST のデータは個人利用です。OnAir SDR はその場で読み込むだけで、コピー・書き出し・共有は一切しません。
 Have a transmitter list (qt-dab's .txdata.tii, or a CSV)? "import list..." below.	送信所リスト (qt-dab の .txdata.tii または CSV) をお持ちですか? 下の「リストを読み込む...」から読み込めます。
 Know where a transmitter stands? Put it in your own list ("export heard", fill in, "import list..."), or share it with everyone: "share..." on its row (optional).	送信所の場所がわかりますか? ご自身のリストに入れてください (「受信分を書き出す」で書き出し、記入して、「リストを読み込む...」で読み込み)。または全員と共有してください: その行の「共有...」から (任意)。
 from your own file	ご自身のファイルから
@@ -5460,7 +5460,7 @@ no file yet	まだファイルはありません
 Files	ファイル
 Announcement channel	アナウンスチャンネル
 no session yet	まだセッションはありません
-Some sessions use ROUTE. OnAir lists them but does not receive them yet.	一部のセッションは ROUTE を使用します。OnAir は一覧表示しますが、まだ受信はしません。
+Some sessions use ROUTE. OnAir SDR lists them but does not receive them yet.	一部のセッションは ROUTE を使用します。OnAir SDR は一覧表示しますが、まだ受信はしません。
 DVB-NIP: internet data sent over a DVB-S2 satellite carrier. Set the carrier in the tuning bar.	DVB-NIP: DVB-S2 衛星の搬送波で送られるインターネットデータ。チューニングバーで搬送波を設定してください。
 no services yet	まだサービスはありません
 symbol rate	シンボルレート
@@ -5522,8 +5522,8 @@ Import list...	リストを読み込む...
 Download from Open Repeater	Open Repeater からダウンロード
 Downloads the repeaters within 300 km of your position from openrepeater.org (CC0 data) with your own API key (free account, 30 requests a day), and keeps a copy on this computer. Needs your position (View > Map) and the key below.	openrepeater.org (CC0 データ) から、現在地から 300 km 以内の中継局を、ご自身の API キー (無料アカウント、1 日 30 回) でダウンロードし、このコンピューターにコピーを保存します。現在地 (表示 > 地図) と下のキーが必要です。
 Open Repeater API key	Open Repeater API キー
-Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	中継局データ: Open Repeater (openrepeater.org)、CC0。キーとリストはこのコンピューターに残ります。OnAir には同梱していません。
-OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir には中継局リストを同梱していません。ご自身の無料 API キーで Open Repeater からダウンロードするか、お使いの中継局ディレクトリから CSV を書き出して (出力周波数と位置の列を含む) ここで読み込んでください。データはこのコンピューターに残ります。
+Repeater data: Open Repeater (openrepeater.org), CC0. Your key and the list stay on this computer; nothing is bundled.	中継局データ: Open Repeater (openrepeater.org)、CC0。キーとリストはこのコンピューターに残ります。OnAir SDR には同梱していません。
+OnAir SDR ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer.	OnAir SDR には中継局リストを同梱していません。ご自身の無料 API キーで Open Repeater からダウンロードするか、お使いの中継局ディレクトリから CSV を書き出して (出力周波数と位置の列を含む) ここで読み込んでください。データはこのコンピューターに残ります。
 Set your position (View > Map) to see the ones near you.	近くの中継局を見るには現在地を設定してください (表示 > 地図)。
 None within 300 km in this list.	このリストには 300 km 以内の中継局はありません。
 Call	コールサイン
@@ -5658,7 +5658,7 @@ Retries (0-15)	再送回数 (0-15)
 Payload length (0 = dynamic, 1-32)	ペイロード長 (0 = 可変、1-32)
 Power	出力
 Promiscuous (find unknown addresses)	プロミスキャス (未知のアドレスを探す)
-The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir. Sees much less than the SDR mode: only frames the chip's matcher lets through.	チップは CRC なしの 2 バイトアドレスに設定され、OnAir が生のバイト列からフレームを探します。SDR モードよりはるかに少ししか見えません: チップの照合を通過したフレームのみです。
+The chip is set to a 2-byte address with no CRC and the raw bytes are searched for frames by OnAir SDR. Sees much less than the SDR mode: only frames the chip's matcher lets through.	チップは CRC なしの 2 バイトアドレスに設定され、OnAir SDR が生のバイト列からフレームを探します。SDR モードよりはるかに少ししか見えません: チップの照合を通過したフレームのみです。
 Channel (0 = hop)	チャンネル (0 = ホップ)
 Hop time (ms)	ホップ時間 (ms)
 Channels (bit mask 37/38/39)	チャンネル (ビットマスク 37/38/39)
@@ -5977,7 +5977,7 @@ How long each blank lasts after a click: as short as removes the click	クリッ
 Drag on spectrum	スペクトラム上のドラッグ
 Tune (like SDR++)	合わせる (SDR++ のように)
 Press to tune there and drag to keep tuning (Shift or Ctrl: fine steps). Drag the frequency scale, right- or middle-drag, or turn the wheel over the scale to pan.	押すとその位置に合わせ、ドラッグで合わせ続けます (Shift または Ctrl: 細かいステップ)。周波数目盛りをドラッグ、右または中ボタンでドラッグ、または目盛りの上でホイールを回すとパンします。
-Pan (old OnAir)	パン (旧 OnAir)
+Pan (old OnAir SDR)	パン (旧 OnAir SDR)
 A drag moves the view, a click tunes	ドラッグで表示を移動、クリックで合わせる
 Spectrum click (a pan past the band retunes the radio)	スペクトラムのクリック (帯域外へパンすると無線機を合わせ直します)
 Retune radio	無線機を合わせ直す
@@ -6127,7 +6127,7 @@ Focus RX here	ここに RX をフォーカス
 Set RX here	ここに RX を設定
 ARMED: click to disarm	準備完了: クリックで解除
 Arm TX	TX を準備
-Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir warns you and still sends: you are responsible.	準備されていない限り何も送信されません。免許がない場合やアマチュアバンド外では OnAir が警告しますが、送信は行われます。責任はご自身にあります。
+Nothing is sent unless this is armed. Without a licence or outside the amateur bands OnAir SDR warns you and still sends: you are responsible.	準備されていない限り何も送信されません。免許がない場合やアマチュアバンド外では OnAir SDR が警告しますが、送信は行われます。責任はご自身にあります。
 Halt TX	TX を停止
 Hellschreiber is a picture: see the Hellschreiber view of the receiver.	Hellschreiber は画像です: 受信機の Hellschreiber 表示をご覧ください。
 Callsigns heard (click to work):	受信したコールサイン (クリックで交信):
@@ -6207,19 +6207,19 @@ call or country	コールまたは国
 Stations heard in the last hour (from your own decodes). Double click: call the station.	直近 1 時間に受信した局 (自局のデコードから)。ダブルクリック: その局を呼びます。
 Your callsign and your grid locator go into every message and every log entry.	コールサインとグリッドロケーターは、すべてのメッセージと記録に入ります。
 From my position: 	自局の位置:
-4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir shows the locator of any place.	4 文字または 6 文字 (例: KO24、KO24pq)。OnAir の地図表示では任意の場所のロケーターを確認できます。
+4 or 6 characters, e.g. KO24 or KO24pq. The Map view of OnAir SDR shows the locator of any place.	4 文字または 6 文字 (例: KO24、KO24pq)。OnAir SDR の地図表示では任意の場所のロケーターを確認できます。
 That does not look like a callsign.	コールサインのようには見えません。
 A grid is 2 letters, 2 digits and optionally 2 letters (KO24 / KO24pq).	グリッドは英字 2 文字、数字 2 桁、任意で英字 2 文字です (KO24 / KO24pq)。
 Callsign of	コールサイン:
-OnAir transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir は TX の準備を押した後にのみ送信します。免許が設定されていない場合や、信号がアマチュアバンドまたはお住まいの国の周波数計画の外にある場合は警告しますが、判断はご自身に委ねられます。送信が許可されているかどうかは、ご自身の責任です。ご自身の免許クラスとバンドプランに従ってください。
-You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.	ハードウェアの責任もご自身にあります。出力のオーバードライブや長いデューティーサイクルは無線機を損傷する恐れがあります。送信中、およびその後 10 分間は、OnAir の地図サーバーに何もアップロードされません。
+OnAir SDR transmits only after you press Arm. It warns you when no licence is set or the signal lies outside an amateur band or your country's plan, and then leaves the decision to you: you are responsible for being allowed to transmit. Your own licence class and band plan are yours to follow.	OnAir SDR は TX の準備を押した後にのみ送信します。免許が設定されていない場合や、信号がアマチュアバンドまたはお住まいの国の周波数計画の外にある場合は警告しますが、判断はご自身に委ねられます。送信が許可されているかどうかは、ご自身の責任です。ご自身の免許クラスとバンドプランに従ってください。
+You are also responsible for your hardware: overdriving the output or a long duty cycle can damage the radio. While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir SDR map server.	ハードウェアの責任もご自身にあります。出力のオーバードライブや長いデューティーサイクルは無線機を損傷する恐れがあります。送信中、およびその後 10 分間は、OnAir SDR の地図サーバーに何もアップロードされません。
 Licence class	免許クラス
 choose or type	選択または入力
 Use the region of my grid	グリッドの地域を使う
 The band bar warns when the dial is outside your region's band.	ダイヤルが地域のバンド外にあるとバンドバーが警告します。
 I hold an amateur licence for this callsign and will follow its rules	このコールサインのアマチュア免許を持っており、その規則に従います
-Without it OnAir warns you when you transmit: you are responsible for being allowed to.	これがない場合、送信時に OnAir が警告します。送信が許可されているかどうかは、ご自身の責任です。
-Written into the log (TX_PWR) and shown to you; OnAir does not set the rig's power.	ログ (TX_PWR) に記録され、表示されます。OnAir は無線機の出力を設定しません。
+Without it OnAir SDR warns you when you transmit: you are responsible for being allowed to.	これがない場合、送信時に OnAir SDR が警告します。送信が許可されているかどうかは、ご自身の責任です。
+Written into the log (TX_PWR) and shown to you; OnAir SDR does not set the rig's power.	ログ (TX_PWR) に記録され、表示されます。OnAir SDR は無線機の出力を設定しません。
 Callsign lookup (optional)	コールサイン検索 (任意)
 PTT: a Hamlib rig keys the transmitter over CAT; none means VOX (the rig keys on the audio). Audio out is the sound card that feeds the rig. Receive audio comes from the radio source chosen in the toolbar (an SDR, or the rig's sound card as an audio source).	PTT: Hamlib の無線機は CAT 経由で送信機を切り替えます。なしの場合は VOX (音声で切り替え) です。音声出力は無線機に接続するサウンドカードです。受信音声はツールバーで選んだ無線ソース (SDR、または無線機のサウンドカードを音声ソースとして使用) から来ます。
 Start with a low level and raise it until the rig shows a little power and no ALC.	低いレベルから始め、無線機にわずかな出力が表示され ALC が動かなくなるまで上げます。
@@ -6236,9 +6236,9 @@ dBm = dBFS +	dBm = dBFS +
 Usual	通常
 Back to the usual frequency of this mode on this band (forgets the remembered one).	このバンドでこのモードの通常の周波数に戻します (記憶された周波数は消去されます)。
 More modes	その他のモード
-Every other amateur mode OnAir decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	OnAir がデコードするその他のアマチュアモード (JS8Call、SSTV、デジタル音声、パケット、SSB / AM / FM) は、それぞれ専用の画面で開きます。ログ、コールブック、スポットはハム表示に残ります。
+Every other amateur mode OnAir SDR decodes (JS8Call, SSTV, digital voice, packet, SSB / AM / FM): opens its own screen. Your log, callbook and spots stay in the Ham view.	OnAir SDR がデコードするその他のアマチュアモード (JS8Call、SSTV、デジタル音声、パケット、SSB / AM / FM) は、それぞれ専用の画面で開きます。ログ、コールブック、スポットはハム表示に残ります。
 Spot sources (off by default)	スポットの情報源 (既定はオフ)
-Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	プライバシー: DX クラスターと Reverse Beacon Network は、コールサインを求める telnet サーバーです。OnAir が送るのはコールサインだけです。POTA と SOTA のスポットは公開ページから読み取り、あなたに関する情報は送信しません。PSK Reporter には、どの局があなたのコールサインを受信したかを問い合わせます (コールサインはリクエストに含まれます)。オフの間は何も動作しません。
+Privacy: a DX cluster and the Reverse Beacon Network are telnet servers that ask for your callsign; OnAir SDR sends only that. POTA and SOTA spots are read from their public pages; nothing about you is sent. PSK Reporter is asked which stations heard your callsign (the callsign is in the request). Nothing runs while it is off.	プライバシー: DX クラスターと Reverse Beacon Network は、コールサインを求める telnet サーバーです。OnAir SDR が送るのはコールサインだけです。POTA と SOTA のスポットは公開ページから読み取り、あなたに関する情報は送信しません。PSK Reporter には、どの局があなたのコールサインを受信したかを問い合わせます (コールサインはリクエストに含まれます)。オフの間は何も動作しません。
 DX cluster	DX クラスター
 cluster host	クラスターのホスト
 RBN (CW, RTTY)	RBN (CW、RTTY)
@@ -6271,12 +6271,12 @@ Start the activation	運用を開始
 activated	運用中
 QSOs still needed today	本日まだ必要な QSO
 Export the POTA file for 	POTA 用ファイルを書き出す:
-Upload the file at pota.app yourself; OnAir does not send it.	pota.app でファイルを自分でアップロードしてください。OnAir は送信しません。
+Upload the file at pota.app yourself; OnAir SDR does not send it.	pota.app でファイルを自分でアップロードしてください。OnAir SDR は送信しません。
 Export the SOTA CSV	SOTA CSV を書き出す
 Hunting	ハンティング
 Stations picked from POTA / SOTA spots; their reference goes into the log with the QSO.	POTA / SOTA のスポットから選んだ局。その参照番号は QSO と一緒にログに記録されます。
 Clear the list	リストを消去
-Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	任意。QRZ.com (XML 購読) または HamQTH のアカウントがあると、OnAir は交信相手の局の名前、QTH、グリッドを検索します。ユーザー名とパスワードはこのコンピューターの OnAir 設定に保存され、HTTPS でリクエスト本文に含めてそのサービスにのみ送信されます。オフの場合は、キャッシュと自分のログのみを使います。
+Optional. With an account at QRZ.com (XML subscription) or HamQTH, OnAir SDR looks up the name, QTH and grid of the station you work. Your user name and password stay in OnAir SDR's settings on this computer and are sent only to that service, over HTTPS, in the request body. Off: only the cache and your own log are used.	任意。QRZ.com (XML 購読) または HamQTH のアカウントがあると、OnAir SDR は交信相手の局の名前、QTH、グリッドを検索します。ユーザー名とパスワードはこのコンピューターの OnAir SDR 設定に保存され、HTTPS でリクエスト本文に含めてそのサービスにのみ送信されます。オフの場合は、キャッシュと自分のログのみを使います。
 Online lookup	オンライン検索
 User	ユーザー
 Calls in the cache:	キャッシュ内のコール:
@@ -6298,7 +6298,7 @@ Import Cabrillo	Cabrillo を読み込む
 QSL confirmations from a downloaded ADIF file:	ダウンロードした ADIF ファイルからの QSL 確認:
 Back up the log now	今すぐログをバックアップ
 backups (one a day, the last 30 kept) in	バックアップ (1 日 1 回、直近 30 件を保存) の場所:
-OnAir does not hold your LoTW certificate. With TQSL installed, OnAir writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir は LoTW の証明書を保持しません。TQSL がインストールされていれば、OnAir は未送信の QSO をファイルに書き出し、TQSL に署名とアップロードを依頼します。TQSL はご自身の証明書と局の所在地を使います。
+OnAir SDR does not hold your LoTW certificate. With TQSL installed, OnAir SDR writes the QSOs not yet sent to a file and asks TQSL to sign and upload it; TQSL uses your own certificate and station location.	OnAir SDR は LoTW の証明書を保持しません。TQSL がインストールされていれば、OnAir SDR は未送信の QSO をファイルに書き出し、TQSL に署名とアップロードを依頼します。TQSL はご自身の証明書と局の所在地を使います。
 TQSL program	TQSL プログラム
 Station location	局の所在地
 Sign and upload with TQSL	TQSL で署名してアップロード
@@ -6327,7 +6327,7 @@ Audio level into the rig. Set it so the rig shows no ALC action and the power st
 Split (fake it)	スプリット (擬似)
 Slot modes with a CAT rig: for each transmission the rig's dial moves in 500 Hz steps so your audio stays between 1500 and 2000 Hz (cleaner, no harmonics in the passband), and comes back after. The RF frequency is the same.	CAT 無線機のスロットモード: 送信ごとに無線機のダイヤルを 500 Hz 単位で動かし、音声が 1500 から 2000 Hz の間に収まるようにして (よりクリーンで、通過帯域に高調波が入りません)、後で元に戻します。RF 周波数は同じです。
 Stops at once: the burst is cut, PTT released, the QSO and the beacon stopped, TX disarmed (Esc)	すぐに停止: バーストを打ち切り、PTT を解除し、QSO とビーコンを停止し、TX の準備を解除します (Esc)
-Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	準備されていない限り何も送信されません。免許がない場合、アマチュアバンド外、またはお住まいの国の計画外では、OnAir が警告しますが送信は行われます。責任はご自身にあります。停止した場合やウォッチドッグが作動した場合は、再び準備が解除されます。
+Nothing is sent unless this is armed. Without a licence, outside the amateur bands or outside your country's plan OnAir SDR warns you and still sends: you are responsible. Disarmed again when you halt or the watchdog fires.	準備されていない限り何も送信されません。免許がない場合、アマチュアバンド外、またはお住まいの国の計画外では、OnAir SDR が警告しますが送信は行われます。責任はご自身にあります。停止した場合やウォッチドッグが作動した場合は、再び準備が解除されます。
 Hold TX frequency: calling a station does not move your TX frequency to theirs.	TX 周波数を保持: 局を呼んでも、TX 周波数は相手の周波数に移動しません。
 Auto-seq	自動シーケンス
 Answers the replies to your CQ or call by itself: report, R-report, RR73, 73.	CQ または呼び出しへの応答を自動で返します: レポート、R レポート、RR73、73。
@@ -6467,7 +6467,7 @@ no band on this hour	この時間帯にバンドはありません
 now 	現在
 Band hopping##hfhop	バンド切り替え##hfhop
 Hop bands every 2 minutes	2 分ごとにバンドを切り替え
-For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir's control.	狭帯域の無線機 1 台向け: 2 分ごとのスロットの開始時に、ダイヤルがこの UTC 時刻に有効な次のバンドへ移動します。無線機が OnAir の制御下にあるときは、無線機も追従します。
+For one narrow radio: at the start of each 2-minute slot the dial moves to the next band switched on for this UTC hour. The radio follows when it is under OnAir SDR's control.	狭帯域の無線機 1 台向け: 2 分ごとのスロットの開始時に、ダイヤルがこの UTC 時刻に有効な次のバンドへ移動します。無線機が OnAir SDR の制御下にあるときは、無線機も追従します。
 Coordinated (the same band as other stations)	協調 (他局と同じバンド)
 The 20-minute cycle 160, 80, 60, 40, 30, 20, 17, 15, 12, 10 m, one band per 2-minute slot from the hour, as WSJT-X's coordinated hopping. A band you switched off gives its slot to the next one. Your own frequencies are not part of that cycle: with this on they are used only in an hour where no standard band is ticked; switch it off to hop to them in turn.	WSJT-X の協調ホッピングと同じく、20 分サイクルの 160、80、60、40、30、20、17、15、12、10 m を、時刻から 2 分スロットごとに 1 バンドずつ使います。オフにしたバンドは、そのスロットを次のバンドに譲ります。ご自身の周波数はこのサイクルに含まれません。これがオンの場合は、標準バンドがチェックされていない時間帯にのみ使われます。オフにすると、順番にそれらへ切り替わります。
 copy down	下にコピー
@@ -6594,7 +6594,7 @@ Satellite passes	衛星の通過
 Time signals	時刻信号
 Receiver status	受信機の状態
 Publish to an MQTT broker	MQTT ブローカーへ送信
-OnAir connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir は、ここに入力したブローカーにのみ、チェックが入っている間だけ接続します。初期設定のサーバーはありません。
+OnAir SDR connects only to the broker you type here, and only while this is ticked. There is no default server.	OnAir SDR は、ここに入力したブローカーにのみ、チェックが入っている間だけ接続します。初期設定のサーバーはありません。
 Broker address	ブローカーのアドレス
 e.g. 192.168.1.20 or broker.example.org	例: 192.168.1.20 または broker.example.org
 Port##mqtt	ポート##mqtt
@@ -6619,7 +6619,7 @@ a path in a folder you can write to	書き込み可能なフォルダー内の�
 Rotate at (MB, 0 = never)	ローテーションサイズ (MB、0 = なし)
 Send a test message##web	テストメッセージを送信##web
 Save decoded messages to files	復号したメッセージをファイルに保存
-Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	OnAir がすべてのモードで復号したメッセージは、下のフォルダー内のファイルに追記されます。モードごと・日ごとに 1 ファイル（例: onair-Inmarsat-C-2026-10-31.jsonl）。各レコードには、UTC 時刻、モード、送信者 / ID、周波数、信号品質、復号された全フィールドを含むメッセージ本文が入ります。
+Every message OnAir SDR decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields.	OnAir SDR がすべてのモードで復号したメッセージは、下のフォルダー内のファイルに追記されます。モードごと・日ごとに 1 ファイル（例: onair-Inmarsat-C-2026-10-31.jsonl）。各レコードには、UTC 時刻、モード、送信者 / ID、周波数、信号品質、復号された全フィールドを含むメッセージ本文が入ります。
 a folder you can write to	書き込み可能なフォルダー
 Use the default	初期値を使う
 This is separate from the message database and from the UDP output (Settings > Server), which sends over the network and writes no file.	これはメッセージデータベースおよび UDP 出力（設定 > サーバー）とは別です。UDP 出力はネットワーク経由で送信し、ファイルは書き込みません。
@@ -6628,9 +6628,9 @@ At most this many events per second (0 = no limit)	1 秒あたりの最大イベ
 Saved messages	保存されたメッセージ
 Dropped (queue full):	破棄 (キューが満杯):
 over the rate limit:	レート制限超過:
-The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window.	パスワードとトークンは、データフォルダー内の連携フォルダーに保存されます（ご自身のみ読み取り可能）。ログ、メッセージ、このウィンドウには一切出力されません。このウィンドウから OnAir マップへは何も送信されません。
+The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir SDR map by this window.	パスワードとトークンは、データフォルダー内の連携フォルダーに保存されます（ご自身のみ読み取り可能）。ログ、メッセージ、このウィンドウには一切出力されません。このウィンドウから OnAir SDR マップへは何も送信されません。
 Integrations	連携
-Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	OnAir が復号した内容を他のプログラムへ送信します: MQTT（Home Assistant、Node-RED など）、Webhook、ファイル。チェックを入れてアドレスを入力するまで、すべてオフです。
+Send what OnAir SDR decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address.	OnAir SDR が復号した内容を他のプログラムへ送信します: MQTT（Home Assistant、Node-RED など）、Webhook、ファイル。チェックを入れてアドレスを入力するまで、すべてオフです。
 Save messages	メッセージを保存
 MQTT	MQTT
 Webhook and file	Webhook とファイル
@@ -6638,17 +6638,17 @@ NOW	現在
 %d min left	残り %d 分
 NEXT	次
 no programme information for this channel in the guide	番組表にこのチャンネルの番組情報がありません
-OnAir plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir はインターネットで配信されるテレビを再生します。チャンネルは含まれていません。提供元など、利用が許可されている情報源から再生リスト（M3U / M3U8）を追加するか、ストリームのアドレスを 1 つ貼り付けてください。開くものはご自身の責任で選んでください。
+OnAir SDR plays television that is streamed over the internet. It comes with no channels: add a playlist (M3U / M3U8) from your provider or another source you are allowed to use, or paste the address of one stream. You are responsible for what you open.	OnAir SDR はインターネットで配信されるテレビを再生します。チャンネルは含まれていません。提供元など、利用が許可されている情報源から再生リスト（M3U / M3U8）を追加するか、ストリームのアドレスを 1 つ貼り付けてください。開くものはご自身の責任で選んでください。
 Internet TV	インターネットテレビ
 Opens: playlists (M3U / M3U8, an address or a file); HLS streams (.m3u8, live or on demand, several bitrates, AES-128); MPEG-TS over http or https; udp:// and rtp:// (also multicast).	開けるもの: 再生リスト (M3U / M3U8、アドレスまたはファイル)、HLS ストリーム (.m3u8、ライブまたはオンデマンド、複数のビットレート、AES-128)、http または https の MPEG-TS、udp:// と rtp:// (マルチキャストを含む)。
-Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir tells you and stops.	未対応: RTSP、DASH、フラグメント MP4 (CMAF) の HLS。非対応: DRM で保護されたストリーム (Widevine、PlayReady、FairPlay)。OnAir はその旨を通知して停止します。
-OnAir comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir にはチャンネルが含まれていません。開くものはご自身の責任で選び、視聴が許可されている情報源をご利用ください。
+Not yet: RTSP, DASH, fragmented MP4 (CMAF) HLS. Never: DRM protected streams (Widevine, PlayReady, FairPlay); OnAir SDR tells you and stops.	未対応: RTSP、DASH、フラグメント MP4 (CMAF) の HLS。非対応: DRM で保護されたストリーム (Widevine、PlayReady、FairPlay)。OnAir SDR はその旨を通知して停止します。
+OnAir SDR comes with no channels. You are responsible for what you open; use sources you may watch.	OnAir SDR にはチャンネルが含まれていません。開くものはご自身の責任で選び、視聴が許可されている情報源をご利用ください。
 Free public channels: the community project iptv-org (github.com/iptv-org/iptv) keeps playlists of publicly available streams. This is a text pointer, nothing is fetched from it.	無料の公開チャンネル: コミュニティプロジェクト iptv-org (github.com/iptv-org/iptv) が、公開されているストリームの再生リストを管理しています。これは文字によるリンクで、ここから何かを取得することはありません。
 If a stream says 403 or refuses to play, Advanced has User-Agent, Referer and headers. Details: docs/IPTV.md.	ストリームが 403 を返す場合や再生を拒否する場合は、詳細設定に User-Agent、Referer、ヘッダーがあります。詳細: docs/IPTV.md。
 A playlist address is added to your lists and its channels shown on the right. A single stream (HLS .m3u8, MPEG-TS over http, udp:// or rtp://, also multicast) starts playing.	再生リストのアドレスは一覧に追加され、そのチャンネルが右側に表示されます。単一のストリーム（HLS .m3u8、http の MPEG-TS、udp:// または rtp://、マルチキャストを含む）は、ただちに再生されます。
 Matched to the channels by their tvg-id. The playlist often names its own guide; it is filled in for you.	チャンネルは tvg-id で照合されます。再生リストには独自の番組表が指定されていることが多く、自動的に入力されます。
 One per line, Name: value. For example Authorization or Cookie, if your provider gives you one.	1 行に 1 つ、名前: 値 の形式で入力します。例: 提供元から指定された場合の Authorization や Cookie。
-By default OnAir refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	初期設定では、証明書を検証できない https サーバー（自己署名、期限切れ、名前の不一致）を OnAir は拒否し、理由を表示します。チェックを入れると、そのまま開きます。
+By default OnAir SDR refuses an https server whose certificate does not verify (self-signed, expired, wrong name) and shows the reason. Tick this to open it anyway.	初期設定では、証明書を検証できない https サーバー（自己署名、期限切れ、名前の不一致）を OnAir SDR は拒否し、理由を表示します。チェックを入れると、そのまま開きます。
 Pick a channel in the list on the right, or add a playlist or a stream address above.	右側の一覧からチャンネルを選ぶか、上で再生リストまたはストリームのアドレスを追加してください。
 Press the ? button for what is supported and where to find free public channels.	? ボタンを押すと、対応している形式と無料の公開チャンネルの探し方が表示されます。
 No channels yet. Add a playlist on the left.	まだチャンネルがありません。左側で再生リストを追加してください。
@@ -6707,7 +6707,7 @@ This cannot be undone.	この操作は元に戻せません。
 Delete ALL voice keys?	すべての音声の鍵を削除しますか？
 Every key is removed from this computer. Export them first if you want a copy.	このコンピューターからすべての鍵が削除されます。コピーが必要な場合は、先に書き出してください。
 Delete all keys	すべての鍵を削除
-This is an OnAir export locked with a passphrase. Type it to see what is inside.	これはパスフレーズでロックされた OnAir の書き出しファイルです。中身を見るには入力してください。
+This is an OnAir SDR export locked with a passphrase. Type it to see what is inside.	これはパスフレーズでロックされた OnAir SDR の書き出しファイルです。中身を見るには入力してください。
 to import	インポート対象
 already there	既に存在
 problems	問題
@@ -6729,9 +6729,9 @@ protected by a passphrase	パスフレーズで保護されています
 protected by the 	保護方式: 
 If you reset or wiped the keychain, the old key file cannot be opened any more. You can move it aside (it is kept as keys.oavk.discarded) and start a new store.	キーチェーンをリセットまたは消去した場合、古い鍵ファイルは開けなくなります。鍵ファイルを脇に移動し（keys.oavk.discarded として保存されます）、新しい保存先を作成できます。
 Move the old key file aside	古い鍵ファイルを脇に移動
-OnAir decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir never searches for a key.	OnAir は、ここに追加した鍵でのみ通話を復号します。鍵 ID を指定した通話は、その ID の鍵のみを使います。指定がない通話は、そのプロトコルで有効な鍵を次の順で試します。OnAir が鍵を探すことはありません。
+OnAir SDR decrypts a call only with a key you add here. A call that names a key id uses only keys with that id; a call that does not is tried against your enabled keys for its protocol, in this order. OnAir SDR never searches for a key.	OnAir SDR は、ここに追加した鍵でのみ通話を復号します。鍵 ID を指定した通話は、その ID の鍵のみを使います。指定がない通話は、そのプロトコルで有効な鍵を次の順で試します。OnAir SDR が鍵を探すことはありません。
 Choose a passphrase	パスフレーズを選ぶ
-This system has no keychain OnAir can use, so your keys are locked with a passphrase you type each time OnAir starts. If you forget it the keys cannot be recovered.	このシステムには OnAir が使えるキーチェーンがないため、OnAir の起動のたびに入力するパスフレーズで鍵をロックします。パスフレーズを忘れると、鍵は復元できません。
+This system has no keychain OnAir SDR can use, so your keys are locked with a passphrase you type each time OnAir SDR starts. If you forget it the keys cannot be recovered.	このシステムには OnAir SDR が使えるキーチェーンがないため、OnAir SDR の起動のたびに入力するパスフレーズで鍵をロックします。パスフレーズを忘れると、鍵は復元できません。
 Set passphrase	パスフレーズを設定
 Add key...	鍵を追加...
 Lock now	今すぐロック
@@ -6876,9 +6876,9 @@ Skip the ones I have	既に持っているものを飛ばす
 Replace mine with the file's	自分のものをファイルのもので置き換える
 Fill in what mine is missing	自分のものに不足している分を補う
 Could not read 	読み込めませんでした 
-Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	OnAir のメモリー（JSON または CSV）、SDR++ の周波数マネージャー、SDR# の周波数リスト、CHIRP の CSV、単純な周波数の CSV、または 'frequency,name' 形式の行を読み込みます。追加する前に、新しいものと既に持っているものが表示されます。
+Reads OnAir SDR memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added.	OnAir SDR のメモリー（JSON または CSV）、SDR++ の周波数マネージャー、SDR# の周波数リスト、CHIRP の CSV、単純な周波数の CSV、または 'frequency,name' 形式の行を読み込みます。追加する前に、新しいものと既に持っているものが表示されます。
 Export as...	形式を選んで書き出す...
-Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything.	オンになっているリストのメモリーを書き出します。CHIRP と SDR# のファイルではリピーターのオフセット、トーン、復調方式が保持されます。OnAir のファイルではすべて保持されます。
+Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir SDR files keep everything.	オンになっているリストのメモリーを書き出します。CHIRP と SDR# のファイルではリピーターのオフセット、トーン、復調方式が保持されます。OnAir SDR のファイルではすべて保持されます。
 lines had no frequency and are left out	周波数のない行があったため除外されました
 Same frequency and mode	同じ周波数とモード
 Tick all	すべてにチェック
@@ -6913,7 +6913,7 @@ new node within (km, 0 off)##mw	新規ノードの範囲 (km、0 でオフ)##mw
 %zu nodes watched. The alerts are the automations Mesh node silent, Mesh node battery low and New mesh node near me (off until you switch them on).	%zu 台のノードを監視中。通知は自動化「Mesh node silent」「Mesh node battery low」「New mesh node near me」で行われます（オンにするまでオフ）。
 LoRaWAN packet forwarder (receive only)	LoRaWAN パケット転送（受信のみ）
 Forward LoRaWAN uplinks to my network server##lwf	LoRaWAN のアップリンクを自分のネットワークサーバーへ転送##lwf
-Semtech UDP packet forwarder: the uplinks OnAir hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech UDP パケットフォワーダー: OnAir が受信したアップリンクを、ChirpStack または The Things Network にあるご自身のゲートウェイ登録へ送ります（下の EUI でゲートウェイを登録してください）。ダウンリンクが送信されることはありません。
+Semtech UDP packet forwarder: the uplinks OnAir SDR hears go to your own gateway entry on ChirpStack or The Things Network (register a gateway with the EUI below). Downlinks are never transmitted.	Semtech UDP パケットフォワーダー: OnAir SDR が受信したアップリンクを、ChirpStack または The Things Network にあるご自身のゲートウェイ登録へ送ります（下の EUI でゲートウェイを登録してください）。ダウンリンクが送信されることはありません。
 gateway EUI, 16 hex digits	ゲートウェイ EUI、16 桁の 16 進数
 %llu sent, %llu acknowledged, keep-alive %llu / %llu%s%s	%llu 送信、%llu 確認応答、キープアライブ %llu / %llu%s%s
 queued	待機中
@@ -6926,15 +6926,15 @@ The name in your adverts and in front of your channel messages	広告とチャ�
 key	鍵
 Your public key (the first byte is your path hash):	公開鍵（先頭のバイトは経路ハッシュ）:
 Arm transmit	送信を有効化
-Nothing goes on the air until this is on. It is off at every start of OnAir.	これがオンになるまで電波は送信されません。OnAir の起動のたびにオフになります。
+Nothing goes on the air until this is on. It is off at every start of OnAir SDR.	これがオンになるまで電波は送信されません。OnAir SDR の起動のたびにオフになります。
 with	使用
 half duplex: the receiver pauses while it sends	半二重: 送信中は受信を一時停止します
 the receiver keeps listening	受信機は受信を続けます
 Airtime, last hour	電波の使用時間（過去 1 時間）
-Counted by OnAir since it started; the limit is the band's, not OnAir's. Nothing is blocked.	OnAir の起動後から集計しています。上限はバンドごとの規定によるもので、OnAir のものではありません。送信を遮断することはありません。
+Counted by OnAir SDR since it started; the limit is the band's, not OnAir SDR's. Nothing is blocked.	OnAir SDR の起動後から集計しています。上限はバンドごとの規定によるもので、OnAir SDR のものではありません。送信を遮断することはありません。
 over the duty-cycle limit of this band: stop sending	このバンドのデューティサイクル上限を超えています: 送信を停止してください
 Airtime, last hour:	電波の使用時間（過去 1 時間）:
- (no duty-cycle limit for this frequency in OnAir's table: check your local rules)	 (OnAir の表にはこの周波数のデューティサイクル上限がありません。お住まいの地域の規則を確認してください)
+ (no duty-cycle limit for this frequency in OnAir SDR's table: check your local rules)	 (OnAir SDR の表にはこの周波数のデューティサイクル上限がありません。お住まいの地域の規則を確認してください)
 , receiver paused	、受信は一時停止中
 frames waiting: arm transmit to send them	フレームが待機中: 送信するには送信を有効化してください
 Advanced##mcadv	詳細設定##mcadv
@@ -7111,7 +7111,7 @@ Really reset	本当にリセットしますか
 Back to the bundled data: 	同梱データに戻す: 
 Reset to bundled	同梱データにリセット
 Updates (off by default)	更新（初期設定ではオフ）
-OnAir never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir はデータセットを自動で取得することはありません。この設定をオンにすると、下のボタンが、一覧に登録された情報源からのみ小さなマニフェスト（manifest.json）を取得します。各ファイルは、インストール前にマニフェストの sha256 とサイズで検証されます。ご自身でインポートしたデータが、ご自身のクリックなしに置き換えられることはありません。
+OnAir SDR never fetches datasets by itself. With this switched on, the buttons below fetch a small manifest (manifest.json) from the sources you list, and only from them. Each file is checked against the sha256 and size in the manifest before it is installed. The data you imported yourself is never replaced without your click.	OnAir SDR はデータセットを自動で取得することはありません。この設定をオンにすると、下のボタンが、一覧に登録された情報源からのみ小さなマニフェスト（manifest.json）を取得します。各ファイルは、インストール前にマニフェストの sha256 とサイズで検証されます。ご自身でインポートしたデータが、ご自身のクリックなしに置き換えられることはありません。
 Allow update checks (my click only)	更新の確認を許可（クリックした時のみ）
 Offline mode	オフラインモード
 When this is on, the amateur radio contacts you decode (FT8, FT4, WSPR) and the QSOs you log are sent to map.on-air.dev for the public map: the callsigns of both stations, the mode, the band and frequency, the time, and where each station is as the centre of its locator square (4 characters, about 110 x 55 km, unless you choose 6). Your own station is drawn at your locator square, never at an exact location. Logbook notes, signal reports, your QRZ or other account details and your receiver location are not sent. Callsigns are public information, but this is your choice: it needs "Send data to map server" to be on as well, repeats are sent once, and you can turn it off at any time in the Server menu.	オンにすると、デコードしたアマチュア無線の交信（FT8、FT4、WSPR）とご自身が記録したQSOが、公開マップ map.on-air.dev に送信されます。送られるのは両局のコールサイン、モード、バンドと周波数、時刻、そして各局の位置（ロケーターの正方形の中心。4文字で約110 x 55 km、6文字を選んだ場合はより詳細）です。ご自身の局は、正確な位置ではなくロケーターの正方形の上に表示されます。ログブックのメモ、信号レポート、QRZなどのアカウント情報、受信地の位置は送信されません。コールサインは公開情報ですが、送信するかどうかはご自身の選択です。「Send data to map server」もオンにする必要があり、同じ交信は一度だけ送られます。サーバーメニューからいつでもオフにできます。
@@ -7127,7 +7127,7 @@ offline mode is on	オフラインモードがオンです
 Install	インストール
 Ignored (address outside your sources):	無視されたもの（登録された情報源以外のアドレス）:
 Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	マニフェスト形式（JSON）: {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
-The reference data OnAir uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	OnAirが使う参照データです。データセットの上に重ねたご自身のファイルは、同梱版より優先されます（リストはキー単位）。「同梱版に戻す」で取り消せます。ダウンロードした地図タイル、衛星軌道要素、局リストは「表示 > データパック」にあります。
+The reference data OnAir SDR uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	OnAir SDRが使う参照データです。データセットの上に重ねたご自身のファイルは、同梱版より優先されます（リストはキー単位）。「同梱版に戻す」で取り消せます。ダウンロードした地図タイル、衛星軌道要素、局リストは「表示 > データパック」にあります。
 Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	各データセットのクレジットとライセンスは「ヘルプ > クレジット」（THIRD_PARTY.md）にあります。インポートしたデータはご自身のコンピューター内に残ります。
 Datasets	データセット
 Huffman table loaded	ハフマンテーブルを読み込みました
@@ -7264,7 +7264,7 @@ Brings in the frequencies of a US county (with your own RadioReference account) 
 Fetching...	Fetching...
 Get the county's frequencies	Get the county's frequencies
 Load CSV...	Load CSV...
-Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.	Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.
+Needs your own RadioReference premium account and your own application key from RadioReference. OnAir SDR does not include a key. They stay in OnAir SDR's settings on this computer and are sent only to RadioReference.	Needs your own RadioReference premium account and your own application key from RadioReference. OnAir SDR does not include a key. They stay in OnAir SDR's settings on this computer and are sent only to RadioReference.
 No frequencies found in that file.	No frequencies found in that file.
 Nothing found for that ZIP code.	Nothing found for that ZIP code.
 RadioReference...	RadioReference...

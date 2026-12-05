@@ -20,7 +20,7 @@ Replace the file's content with this when 3.0 is published (the version drives t
 
 | File | Meaning | GitHub address | Mirror address |
 |---|---|---|---|
-| `OnAir-3.0.0-windows-x64-setup.exe` | Windows installer | `https://github.com/adswill/OnAir/releases/download/v3.0.0/OnAir-3.0.0-windows-x64-setup.exe` | `https://mirror.on-air.dev/https://github.com/adswill/OnAir/releases/download/v3.0.0/OnAir-3.0.0-windows-x64-setup.exe` |
+| `OnAir-3.0.0-windows-x64-setup.exe` | Windows installer | `https://github.com/adswill/OnAir-SDR/releases/download/v3.0.0/OnAir-3.0.0-windows-x64-setup.exe` | `https://mirror.on-air.dev/https://github.com/adswill/OnAir-SDR/releases/download/v3.0.0/OnAir-3.0.0-windows-x64-setup.exe` |
 | `OnAir-3.0.0-windows-x64.zip` | Windows portable | same pattern | same pattern |
 | `OnAir-3.0.0-macos-arm64.dmg` | macOS, Apple silicon | same pattern | same pattern |
 | `OnAir-3.0.0-macos-x86_64.dmg` | macOS, Intel | same pattern | same pattern |
@@ -67,7 +67,7 @@ Insert this first in `NOTES`. It uses only what is merged today; add the items o
 
 Use the "In short" list from docs/CHANGELOG-3.0.md. Suggested page text:
 
-> **OnAir 3.0**
+> **OnAir SDR 3.0**
 >
 > Ten new modes: NFC / RFID, SBAS, ASTERIX, Argos, Sigfox, Marine VHF voice, ISDB-S, P25 Phase 2, LoRaWAN and LoRa satellites. A Mode Builder and a Signal Lab for protocols that have no mode yet.
 >
@@ -83,7 +83,7 @@ Screenshots for this page are placeholders (nothing was captured): status strip,
 
 ## 5. "What changed" page
 
-Build it from docs/CHANGELOG-3.0.md, section by section, in this order: In short, New modes, Better decoding (tables only once their branches are merged), Faster and lighter, Spectrum and tuning, Using OnAir, Voice, Radios and platforms, Network, KAAL, Issues from GitHub, Thanks, Known limits. Do not copy "For maintainers" or "Not in this build yet". Keep the plain tone and the "measured on generated signals" wording. The issue table can link each number to `https://github.com/adswill/OnAir/issues/<n>`.
+Build it from docs/CHANGELOG-3.0.md, section by section, in this order: In short, New modes, Better decoding (tables only once their branches are merged), Faster and lighter, Spectrum and tuning, Using OnAir, Voice, Radios and platforms, Network, KAAL, Issues from GitHub, Thanks, Known limits. Do not copy "For maintainers" or "Not in this build yet". Keep the plain tone and the "measured on generated signals" wording. The issue table can link each number to `https://github.com/adswill/OnAir-SDR/issues/<n>`.
 
 ## 6. Pages that name old facts (check before publishing)
 

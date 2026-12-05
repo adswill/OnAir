@@ -41,7 +41,7 @@ bool mirrorEnabled(const MirrorConfig& c);
 // characters, is longer than 400 characters, or when `url` is not one of the project's own GitHub addresses (the mirror is never asked for
 // anything else).
 std::string mirrorUrl(const std::string& tmpl, const std::string& url, bool allowHttp = false);
-bool isOfficialUrl(const std::string& url);   // api.github.com/repos/adswill/OnAir/... or github.com/adswill/OnAir/releases/...
+bool isOfficialUrl(const std::string& url);   // api.github.com/repos/adswill/OnAir-SDR/... or github.com/adswill/OnAir-SDR/releases/...
 // The checksum of `name` in the text of a SHA256SUMS file ("<64 hex>  name" per line, also "*name"); "" if absent.
 std::string checksumFor(const std::string& sums, const std::string& name);
 
@@ -153,7 +153,7 @@ private:
     std::string current_, api_, exe_;
     MirrorConfig mirror_;
     bool insecure_ = false, confirmed_ = false;
-    std::string dlBase_ = "https://github.com/adswill/OnAir/releases/download/";
+    std::string dlBase_ = "https://github.com/adswill/OnAir-SDR/releases/download/";
     int fetch(const std::string& url, std::string* body, const std::string& outFile, int maxTime, uint64_t maxBytes, const std::function<void()>& tick = {});
     int fetchWithFallback(const std::string& url, std::string* body, const std::string& outFile, int maxTime, uint64_t maxBytes, bool* usedMirror, const std::function<void()>& tick = {});
     bool confirmOfficial(ReleaseInfo& r);

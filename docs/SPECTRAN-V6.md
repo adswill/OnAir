@@ -3,7 +3,7 @@
 **Experimental: written from Aaronia's public documentation. The V6 ECO part has since run on a real device (a V6 ECO 150XA-6, see
 "Measured on a V6 ECO" below); the full-size V6 has only run against a fake RTSA API. Reports are welcome (issue #482).**
 
-OnAir drives the SPECTRAN V6 and the V6 ECO through Aaronia's **RTSA API**, the C library that comes with the **RTSA-Suite PRO**.
+OnAir SDR drives the SPECTRAN V6 and the V6 ECO through Aaronia's **RTSA API**, the C library that comes with the **RTSA-Suite PRO**.
 OnAir does not ship it; it is loaded at run time when it is installed. Receive and transmit both go through it.
 
 ## Install

@@ -1,9 +1,9 @@
 # USERLIBS (3.8): optional libraries documented, listed in the app, codecs folder for radio drivers
 
-Issue #472 (adswill/OnAir). Branch `feat38-userlibs`.
+Issue #472 (adswill/OnAir-SDR). Branch `feat38-userlibs`.
 
 ## What changed
-- **Search path:** the radio-driver loader (`libNames` in `core/src/source/native_common.h`: rtlsdr, airspy, airspyhf, bladeRF, fobos_sdr, hydrasdr, LimeSuite, libiio, UHD) only looked in the program folder and the system. It now also looks in the OnAir codecs folders (user folder, extra folder, `ONAIR_CODEC_DIR`, `codecs` next to the program), after the program folder on Windows, first on Linux, next to Frameworks on macOS. So `fobos_sdr.dll` in `%LOCALAPPDATA%\OnAir\codecs\` works and survives an update; the old place still works. The SDRplay API stays installer-only (it needs its service).
+- **Search path:** the radio-driver loader (`libNames` in `core/src/source/native_common.h`: rtlsdr, airspy, airspyhf, bladeRF, fobos_sdr, hydrasdr, LimeSuite, libiio, UHD) only looked in the program folder and the system. It now also looks in the OnAir SDR codecs folders (user folder, extra folder, `ONAIR_CODEC_DIR`, `codecs` next to the program), after the program folder on Windows, first on Linux, next to Frameworks on macOS. So `fobos_sdr.dll` in `%LOCALAPPDATA%\OnAir\codecs\` works and survives an update; the old place still works. The SDRplay API stays installer-only (it needs its service).
 - **Already searched in the codecs folders before:** libfaad2 (DAB+), LAME (MP3), libfdk-aac, mbelib / mbelib-neo, codec2, HDC FAAD2, DRA+, FFmpeg add-ons (AC-4, AVS+), voice codec plug-ins.
 - **Complete list** from grepping LoadLibrary / dlopen: also found but not user-added: Windows system DLLs (avrt, setupapi, d3d11, dxgi, vulkan-1), libasound, libsecret, MoltenVK/Vulkan; those are not in the list. OnAir plug-ins load from the plugins folder (named in the doc).
 - **Doc:** `docs/OPTIONAL-LIBRARIES.md` (folders per OS, file names, official sources, malware warning), linked from `docs/CODECS.md`, `README.md`, the **?** codec help popup and the Voice codecs window.

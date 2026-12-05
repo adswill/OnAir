@@ -518,10 +518,10 @@ void Watcher::sendTest() {
     h.list = "Test";
     h.kind = "test";
     h.matched = "test";
-    h.summary = "This is a test alert from OnAir.";
+    h.summary = "This is a test alert from OnAir SDR.";
     au::Event ev("plugin.test");
     ev.at(h.time, "OnAir", 0);
-    h.result = p_->deliver(sk, s, h, ev, "OnAir watchlist test", h.summary, true);
+    h.result = p_->deliver(sk, s, h, ev, "OnAir SDR watchlist test", h.summary, true);
     h.delivered = true;
     std::lock_guard<std::mutex> lk(p_->mu);
     p_->history.push_back(h);

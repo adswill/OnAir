@@ -168,7 +168,7 @@ hackrf_transfer -r thuraya.cs8 -f 1540015625 -s 10000000 -a 1 -l 32 -g 20 -n 600
 ```
 
 This takes 60 s at 10 Msps, centred half a channel above 1540 MHz so that the radio's DC spike falls between two carriers. Then open the
-file in OnAir with the file source and set the dial frequency to 1540.015625 MHz.
+file in OnAir SDR with the file source and set the dial frequency to 1540.015625 MHz.
 
 A frequency error over about 15 kHz (10 ppm at 1.5 GHz, common on a HackRF without a TCXO) cannot be told apart from a whole channel
 step by the spectrum alone: the carriers are still found and decoded, but at first their numbers are one or more off. The first channel

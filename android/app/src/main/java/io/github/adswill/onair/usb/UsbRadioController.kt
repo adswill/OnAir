@@ -155,12 +155,12 @@ class UsbRadioController(
     }
 
     companion object {
-        const val MSG_DENIED = "Android did not give OnAir access to this radio. Tap it to ask again, or unplug it and plug it in again."
-        const val MSG_CANNOT_ASK = "OnAir could not ask Android for access to this radio: unplug it and plug it in again."
+        const val MSG_DENIED = "Android did not give OnAir SDR access to this radio. Tap it to ask again, or unplug it and plug it in again."
+        const val MSG_CANNOT_ASK = "OnAir SDR could not ask Android for access to this radio: unplug it and plug it in again."
         const val MSG_OPEN_FAILED = "Android could not open the radio. Another app may be using it (an rtl_tcp driver, another SDR app): " +
             "close that app, then unplug the radio and plug it in again."
-        const val MSG_CORE_REFUSED = "The radio opened but OnAir's driver could not use it. Unplug it, plug it in again, and share the log if it happens again."
-        const val MSG_NO_DRIVER = "%s is recognised, but this build of OnAir has no driver for it yet (see the USB notes in the help)."
+        const val MSG_CORE_REFUSED = "The radio opened but OnAir SDR's driver could not use it. Unplug it, plug it in again, and share the log if it happens again."
+        const val MSG_NO_DRIVER = "%s is recognised, but this build of OnAir SDR has no driver for it yet (see the USB notes in the help)."
         /** A session was using a radio that was unplugged. */
         const val MSG_UNPLUGGED = "The radio was unplugged (or lost power). Check the cable and the OTG adapter; a powered hub helps radios that draw a lot."
     }

@@ -1,7 +1,7 @@
 # Flipper Zero Sub-GHz chat
 
 Talk to Flipper Zero devices that run the **Enhanced Sub-GHz Chat** app ([twisted-pear/esubghz_chat](https://github.com/twisted-pear/esubghz_chat)) or the
-firmware's own CLI Sub-GHz chat. OnAir receives with any radio and sends through a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF).
+firmware's own CLI Sub-GHz chat. OnAir SDR receives with any radio and sends through a radio that can transmit (HackRF, PlutoSDR, LimeSDR, USRP, bladeRF).
 The mode is in the *IoT & sensors* group, and its screen is **Flipper chat**.
 
 ## Using it

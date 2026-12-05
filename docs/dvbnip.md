@@ -1,10 +1,10 @@
 # DVB-NIP (native IP over DVB-S2)
 
 DVB-NIP (ETSI TS 103 876) sends IP multicast over a DVB-S2 or DVB-S2X satellite carrier, in GSE-Lite (GSE-HEM and plain GSE are read too), instead of
-an MPEG transport stream. OnAir receives it; it does not transmit it. Set the carrier in the tuning bar; the symbol rate is found from the spectrum
+an MPEG transport stream. OnAir SDR receives it; it does not transmit it. Set the carrier in the tuning bar; the symbol rate is found from the spectrum
 (Auto) or set by hand, the same as for DVB-S/S2.
 
-## What OnAir decodes
+## What OnAir SDR decodes
 
 * the physical layer: everything DVB-S/S2/S2X mode does (symbol rate, MODCOD, S2X, input stream selection),
 * GSE-Lite, GSE-HEM and GSE de-encapsulation, the IP and UDP headers,

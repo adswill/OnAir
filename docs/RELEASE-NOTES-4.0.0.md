@@ -1,4 +1,4 @@
-# OnAir 4.0
+# OnAir SDR 4.0
 
 OnAir 4.0 adds 52 new receivers: 388 entries in MODES.md in total, 386 in the app's mode list (it has no row for Plugins or Mode Builder). 3.9 had 336 rows, not the 333 its notes said: the list generator skipped KLW, TDCS and Horus balloons, which were in the app all along. It brings a new General receiver screen, a Workspace layout, one Ham station screen, new transmit screens, a propagation calculator on ITU-R models, a satellite tracker with a world map, a sharper zoomed waterfall, a community plugin marketplace, better sensitivity in many decoders, and fixes from your reports.
 

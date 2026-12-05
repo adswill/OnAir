@@ -319,7 +319,7 @@ void sideToolsBody(App& a) {
     tool("Data feeds...", a.feedsOpen, "Send decoded data to other programs and services");
     tool("EchoLink...", a.echolinkOpen, N_("Talk to EchoLink stations, links, repeaters and conferences over the Internet"));
     tool("Wireshark...", a.wiresharkOpen, N_("Packets of a mode in Wireshark: capture interface, pcapng files and GSMTAP"));
-    tool("LAN swarm...", a.swarmOpen, "See and cooperate with other OnAir programs on this network (opt-in)");
+    tool("LAN swarm...", a.swarmOpen, "See and cooperate with other OnAir SDR programs on this network (opt-in)");
     tool("Messages...", a.msgdbOpen, N_("Every decoded message in one searchable database, with filters and export"));
     tool("Protocol lab...", a.protolabOpen, N_("Work out an unknown digital signal: modulation, baud rate, sync word, CRC and fields, with an export"));
     tool("nRF24 / ESP32 radio...", a.esp32Open, N_("An ESP32 board (with an nRF24L01+ module) on USB: receive nRF24 packets, Bluetooth LE and WiFi networks; transmit behind the Arm switch"));
@@ -331,7 +331,7 @@ void sideToolsBody(App& a) {
     tool("Conversations...", a.ssbConvOpen, N_("Finds SSB voice on the span and organises it into conversations you can just listen to: auto-listen, record, timeline"));
     tool("Watchlists...", a.watchlistOpen, N_("Alerts when listed aircraft, ships, call signs, frequencies or words are heard: notification, sound, ntfy, Telegram or webhook"));
     tool("Automations...", a.automationOpen, N_("Rules and scripts: when something is decoded, notify, record, tune or call a webhook"));
-    tool("Plugins...", a.pluginsOpen, N_("Add decoders and actions without rebuilding OnAir: install, enable and set up plugins"));
+    tool("Plugins...", a.pluginsOpen, N_("Add decoders and actions without rebuilding OnAir SDR: install, enable and set up plugins"));
     tool("Memory...", a.memoryOpen, "The frequencies you keep, with mode and settings (Ctrl+M)");
     tool("Datasets...", a.datasetsOpen, N_("Reference data (frequency lists, airports, band plans): source, licence, your own files over the bundled ones, opt-in updates"));
     tool("Data packs...", a.packsOpen, N_("Download map tiles, satellite elements and airports once, to work without internet"));
@@ -809,7 +809,7 @@ static void viewMenu(App& a) {
                 ImGui::SameLine();
                 ImGui::TextDisabled("(?)");
                 if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-                    ImGui::SetTooltip("%s", tr(have ? "Shows on your Discord profile that you are using OnAir, the mode and the frequency. Needs the Discord desktop app running." : "Discord application ID not set in this build"));
+                    ImGui::SetTooltip("%s", tr(have ? "Shows on your Discord profile that you are using OnAir SDR, the mode and the frequency. Needs the Discord desktop app running." : "Discord application ID not set in this build"));
             }
             ImGui::EndMenu();
         }
@@ -845,7 +845,7 @@ static bool discordButton() {
     ImDrawList* dl = ImGui::GetWindowDrawList();
     if (hov) dl->AddRectFilled(p, ImVec2(p.x + sz.x, p.y + sz.y), IM_COL32(88, 101, 242, 255), 2.f * gUi);
     icons::draw(Ic::Discord, ImVec2(p.x + sz.x * 0.5f, p.y + sz.y * 0.5f), h * 0.72f, hov ? IM_COL32(255, 255, 255, 255) : IM_COL32(150, 165, 245, 255), dl);
-    if (hov) ImGui::SetTooltip("%s", tr("Join the OnAir Discord"));
+    if (hov) ImGui::SetTooltip("%s", tr("Join the OnAir SDR Discord"));
     ImGui::PopID();
     return clicked;
 }
@@ -1006,7 +1006,7 @@ static void fullMenus(App& a) {
         if (ImGui::MenuItem(tr("Voice codecs"))) a.voiceCodecsOpen = true;
         if (ImGui::MenuItem(tr("Voice monitor"))) voiceui::open();
         if (ImGui::MenuItem(tr("Website"))) dect2::openUrl("https://on-air.dev/");
-        if (ImGui::MenuItem(tr("Join the OnAir Discord"))) dect2::openUrl(appcodec::discordInviteUrl());
+        if (ImGui::MenuItem(tr("Join the OnAir SDR Discord"))) dect2::openUrl(appcodec::discordInviteUrl());
         if (ImGui::MenuItem(tr("Credits and licences"))) { a.creditsOpen = true; a.creditsTab = 1; }
         ImGui::Separator();
         if (ImGui::MenuItem(tr("Report a problem"), "Ctrl+D")) debugReportRequest();

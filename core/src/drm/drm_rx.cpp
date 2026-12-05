@@ -1173,7 +1173,7 @@ struct DrmReceiver::Impl {
             DIAG_DEBUG(513441, "The DRM FAC failed in %d frames in a row outside fades, so the lock is dropped and the search restarts.", facBadRun - fadedRun);
             restartSearch("the FAC is lost");
         } else if (facBadRun >= 60 * k) {
-            DIAG_DEBUG(940012, "The DRM FAC has failed for %d frames (24 s) without recovering, so OnAir gives up the lock and searches again.", facBadRun);
+            DIAG_DEBUG(940012, "The DRM FAC has failed for %d frames (24 s) without recovering, so OnAir SDR gives up the lock and searches again.", facBadRun);
             restartSearch("no signal for 24 s");
         }
     }

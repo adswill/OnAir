@@ -59,7 +59,7 @@ Every result here comes from simulated signals only. No recording of a real on-a
   - noise alone
 - Simulated only.
 
-## Already in OnAir (not rebuilt)
+## Already in OnAir SDR (not rebuilt)
 
 - **G3RUH 9600 packet:** the APRS / Packet mode already decodes 9600 baud G3RUH (`core/src/packet/packet_rx.cpp`: two slicers, the x^17 + x^12 + 1 descrambler and NRZI). Its generator also sends 9600 baud frames (`packet_gen.cpp`).
 - **PSK63, PSK125, PSK250, QPSK31, QPSK63:** already modulations of the PSK mode (BPSK31/63/125/250, QPSK31/63/125).

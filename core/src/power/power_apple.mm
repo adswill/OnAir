@@ -35,7 +35,7 @@ id gActivity = nil;
 void activityBegin() {
     std::lock_guard<std::mutex> lk(gMu);
     if (gActivity) return;
-    gActivity = [[NSProcessInfo processInfo] beginActivityWithOptions:NSActivityUserInitiatedAllowingIdleSystemSleep reason:@"OnAir is receiving"];
+    gActivity = [[NSProcessInfo processInfo] beginActivityWithOptions:NSActivityUserInitiatedAllowingIdleSystemSleep reason:@"OnAir SDR is receiving"];
 }
 void activityEnd() {
     std::lock_guard<std::mutex> lk(gMu);

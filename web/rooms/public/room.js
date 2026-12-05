@@ -37,7 +37,7 @@ function addItem(ul, parts, seq) {
 }
 function meta(m) {
   $("title").textContent = m.title;
-  document.title = m.title + " - OnAir Live room";
+  document.title = m.title + " - OnAir SDR Live room";
   $("sub").textContent = [m.mode, m.freq ? m.freq + " MHz" : "", m.transcript ? "" : "decoded text not shared"].filter(Boolean).join("  |  ");
   $("viewers").textContent = m.viewers != null ? m.viewers + " watching" : "";
 }

@@ -707,7 +707,7 @@ std::vector<std::pair<size_t, Match>> Library::rank(const Features& f, const Mat
 }
 
 std::string Library::toText() const {
-    std::string s = "# OnAir RF fingerprints v1\n";
+    std::string s = "# OnAir SDR RF fingerprints v1\n";
     for (const Entry& e : items) s += e.name + "|" + e.note + "|" + std::to_string(e.created) + "|" + featuresToText(e.f) + "\n";
     return s;
 }

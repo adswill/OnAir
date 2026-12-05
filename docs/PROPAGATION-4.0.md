@@ -19,7 +19,7 @@ Read from `core/src/prop/prop.cpp`, `prop_terrain.cpp`, `prop_scenario.cpp`, `ap
   N-units/km in Northern Europe, 50-70 over the Gulf), and anomalous propagation (super-refraction and ducting, the reason the Gulf hears
   Iran and India on VHF/UHF in summer) was not modelled at all.
 - **Troposcatter with N0 = 325 only, at 50 % only.**
-- **Terrain only from files the user already had**; no way to get them from inside OnAir. Without them the map silently used a smooth
+- **Terrain only from files the user already had**; no way to get them from inside OnAir SDR. Without them the map silently used a smooth
   earth, with only the model name in the Models tab to tell the difference.
 - **No profile view.** The terrain profile, the line of sight and the first Fresnel zone, the first thing a radio amateur looks at for a
   point-to-point link, were never drawn.

@@ -9,7 +9,7 @@ noise and interference applied by the new test, run on GitHub's Linux runners. N
 
 ## Real recordings
 
-- Issue #484 (ATSC 3.0, channels 19 and 21, 3.9.0) links two IQ recordings on Google Drive. They were made with OnAir
+- Issue #484 (ATSC 3.0, channels 19 and 21, 3.9.0) links two IQ recordings on Google Drive. They were made with OnAir SDR
   (`onair_atsc3_503.000MHz_10Msps_20261109-134033.cs16` and `onair_atsc3_515.000MHz_10Msps_20261109-134450.cs16`, 10 Msps, 16-bit, 2.0 GB
   each, with SigMF metadata). They were **not downloaded**: the worker rules need the owner's OK to download files, and the laptop had
   15 GB free on battery. The ATSC 3.0 signalling fixes below were made from the A/331 text and the symptoms in the issue, and need

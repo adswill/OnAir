@@ -1,6 +1,6 @@
 # Codec install screens: Discord button (3.8)
 
-Every codec install screen or notice has a **Join the Discord to get access to built codecs** button that opens https://discord.gg/ptxkzCuzR in the browser. It only opens a web page: OnAir still never downloads or bundles a codec, and the existing install-it-yourself steps stay next to it.
+Every codec install screen or notice has a **Join the Discord to get access to built codecs** button that opens https://discord.gg/ptxkzCuzR in the browser. It only opens a web page: OnAir SDR still never downloads or bundles a codec, and the existing install-it-yourself steps stay next to it.
 
 ## One place
 `appcodec::discordInviteUrl()`, `discordCodecLabel()` and `discordCodecButton(bool small)` in app/codec/speech_codec_ui.{h,cpp}. The label and tooltip go through tr(); the menu-bar Discord chip (ui2_shell.cpp) uses the same URL function. Catalog entries added to all 14 languages (machine translations, listed in app/i18n/unreviewed).

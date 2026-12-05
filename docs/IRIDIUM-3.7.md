@@ -9,7 +9,7 @@ IBC / MSG, IDA de-interleave + CRC, ACARS/SBD assembly, voice byte order (first 
 
 Gaps found:
 1. **Voice slots carry more than speech.** The toolkit tests a voice slot in this order: CRC24 (IP data, was done), RS(52,10) over 6-bit symbols
-   (VO6), RS(55,31)/8 over bytes (VOD), zero-sum (VOZ); only the rest is "VOC", the only thing the vocoder may see. OnAir sent VO6/VOD/VOZ
+   (VO6), RS(55,31)/8 over bytes (VOD), zero-sum (VOZ); only the rest is "VOC", the only thing the vocoder may see. OnAir SDR sent VO6/VOD/VOZ
    frames to the user's codec plug-in. Plug-ins then output concealment (silence) for them and the call looked silent. Fixed (below).
 2. **Lost bursts shortened the call.** A missed 90 ms frame left no hole in the WAV, so speech was time-compressed. Fixed: holes of up to
    11 frames (never more than 1 s) are filled with silence of the codec's frame length.

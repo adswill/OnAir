@@ -11,7 +11,7 @@ Nothing connects anywhere until the user asks for it: a source table is fetched 
 
 ## Free casters
 
-Many national CORS networks give free access after a free registration, and RTK2go (rtk2go.com) is a free community caster. Use the caster's plain TCP port, usually 2101: OnAir has no TLS stack, so casters that only accept TLS are not supported. Pick a mountpoint close to you (a reference station within about 20 km works best), and one that sends MSM4 or MSM7 observations (the older 1004 and 1012 messages are not decoded).
+Many national CORS networks give free access after a free registration, and RTK2go (rtk2go.com) is a free community caster. Use the caster's plain TCP port, usually 2101: OnAir SDR has no TLS stack, so casters that only accept TLS are not supported. Pick a mountpoint close to you (a reference station within about 20 km works best), and one that sends MSM4 or MSM7 observations (the older 1004 and 1012 messages are not decoded).
 
 ## Privacy
 

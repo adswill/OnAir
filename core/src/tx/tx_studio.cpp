@@ -166,7 +166,7 @@ std::string onairFields(const StudioWriteInfo& in, const StudioSignal& s, Studio
     std::string o;
     auto kv = [&](const std::string& k, const std::string& v, bool last = false) { o += std::string(indent) + "\"" + k + "\": " + v + (last ? "\n" : ",\n"); };
     auto str = [&](const std::string& v) { return "\"" + jesc(v) + "\""; };
-    kv("onair:tool", str("OnAir TX studio"));
+    kv("onair:tool", str("OnAir SDR TX studio"));
     kv("onair:created_utc", str(utcNow()));
     if (in.mode) { kv("onair:mode", str(in.mode->id)); kv("onair:mode_name", str(in.mode->name)); kv("onair:generator", str(in.mode->generator)); }
     kv("onair:format", str(studioFormatName(f)));
@@ -291,7 +291,7 @@ bool studioWrite(const std::string& base, const StudioSignal& s, StudioFormat f,
     const std::string fields = onairFields(info, s, f, f == StudioFormat::SigMF ? "    " : "  ");
     if (f == StudioFormat::SigMF) {
         j = "{\n  \"global\": {\n    \"core:datatype\": \"cf32_le\",\n    \"core:sample_rate\": " + num(s.rateHz) + ",\n    \"core:version\": \"1.0.0\",\n" +
-            "    \"core:description\": \"" + jesc(std::string("OnAir TX studio: ") + (info.mode ? info.mode->id : "")) + "\",\n    \"core:recorder\": \"OnAir TX studio\",\n" + fields +
+            "    \"core:description\": \"" + jesc(std::string("OnAir SDR TX studio: ") + (info.mode ? info.mode->id : "")) + "\",\n    \"core:recorder\": \"OnAir SDR TX studio\",\n" + fields +
             "  },\n  \"captures\": [{\"core:sample_start\": 0" + (info.centerHz > 0 ? ", \"core:frequency\": " + num(info.centerHz) : std::string()) + ", \"core:datetime\": \"" + utcNow() + "\"}],\n  \"annotations\": []\n}\n";
     } else {
         const char* dt = f == StudioFormat::Cu8 ? "cu8" : f == StudioFormat::Cs8 ? "cs8" : f == StudioFormat::Cs16 ? "cs16" : f == StudioFormat::Cf32 ? "cf32" : "wav-mono-16";

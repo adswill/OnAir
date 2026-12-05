@@ -6,7 +6,7 @@ Branch kaal-phy-030, started 2026-10-22. Section 1 is the state before this work
 ## 0. Bandwidth: what "the same bandwidth as now" is
 
 The old scratchpad KAAL-SPEC-v0.1.md / KAAL-BRIEF.md describe a 500 kHz UHF video system. That idea was dropped before any code; the KAAL
-in OnAir is a voice mode: **about 10 kHz wide at 8 ksym/s** (12 / 16 kbit/s voice) and **about 20 kHz wide at 16 ksym/s** (24 / 32 kbit/s,
+in OnAir SDR is a voice mode: **about 10 kHz wide at 8 ksym/s** (12 / 16 kbit/s voice) and **about 20 kHz wide at 16 ksym/s** (24 / 32 kbit/s,
 in 0.2.8). "The same bandwidth as now" is therefore taken as the 20 kHz channel of the 16 ksym/s profile (RRC roll-off 0.25: 16 x 1.25 =
 20 kHz). Version 4 uses exactly that channel. Nothing here needs 500 kHz; the same frame scaled to 500 kHz would be 400 ksym/s (25x the
 numbers below) if that is ever wanted.

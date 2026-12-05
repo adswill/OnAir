@@ -114,7 +114,7 @@ void mqttTab() {
     ig::MqttSettings& m = S.set.mqtt;
     bool ch = false;
     ch |= ImGui::Checkbox(tr("Publish to an MQTT broker"), &m.enabled);
-    ImGui::TextWrapped("%s", tr("OnAir connects only to the broker you type here, and only while this is ticked. There is no default server."));
+    ImGui::TextWrapped("%s", tr("OnAir SDR connects only to the broker you type here, and only while this is ticked. There is no default server."));
     ch |= field(tr("Broker address"), "host", S.host, sizeof S.host, m.host, 260, tr("e.g. 192.168.1.20 or broker.example.org"));
     ImGui::SetNextItemWidth(100 * gUi);
     if (ImGui::InputInt(tr("Port##mqtt"), &m.port, 0, 0)) { m.port = std::max(1, std::min(65535, m.port)); ch = true; }
@@ -184,7 +184,7 @@ void saveTab() {
         if (a.enabled && a.folder.empty()) { a.folder = plat::dataDir() + "/messages"; copyTo(S.arcFolder, sizeof S.arcFolder, a.folder); }
         ch = true;
     }
-    ImGui::TextWrapped("%s", tr("Every message OnAir decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields."));
+    ImGui::TextWrapped("%s", tr("Every message OnAir SDR decodes, in every mode, is appended to a file in the folder below: one file per day per mode (for example onair-Inmarsat-C-2026-10-31.jsonl). Each record has the UTC time, mode, sender / id, frequency, signal quality and the message text with all decoded fields."));
     ch |= field(tr("Folder"), "arcdir", S.arcFolder, sizeof S.arcFolder, a.folder, 380, tr("a folder you can write to"));
     ImGui::SameLine();
     if (ImGui::SmallButton(tr("Use the default"))) { a.folder = plat::dataDir() + "/messages"; copyTo(S.arcFolder, sizeof S.arcFolder, a.folder); ch = true; }
@@ -223,13 +223,13 @@ void statusTab() {
     ImGui::Text("JSON-lines: %llu %s", (unsigned long long)s.jsonlLines, tr("lines"));
     ImGui::Text("%s %llu, %s %llu", tr("Dropped (queue full):"), (unsigned long long)s.dropped, tr("over the rate limit:"), (unsigned long long)s.rateDropped);
     ImGui::Separator();
-    ImGui::TextWrapped("%s", tr("The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir map by this window."));
+    ImGui::TextWrapped("%s", tr("The password and tokens are stored in the integrations folder of your data folder (readable by you only). They are never put into a log, a message or this window. Nothing is sent to the OnAir SDR map by this window."));
 }
 
 void windowPanel(App& a) {
     firstWindowSize(640 * gUi, 560 * gUi);
     if (!ImGui::Begin(trw("Integrations"), &a.integrationsOpen)) { ImGui::End(); return; }
-    ImGui::TextWrapped("%s", tr("Send what OnAir decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address."));
+    ImGui::TextWrapped("%s", tr("Send what OnAir SDR decodes to other programs: MQTT (Home Assistant, Node-RED ...), a webhook or a file. Everything is off until you tick it and type the address."));
     if (!S.note.empty()) ImGui::TextDisabled("%s", S.note.c_str());
     if (ImGui::BeginTabBar("igtabs")) {
         if (ImGui::BeginTabItem(trw("Save messages"))) { saveTab(); ImGui::EndTabItem(); }

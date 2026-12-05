@@ -11,7 +11,7 @@ namespace bugreport {
 
 // the version in the first line of a crash report ("OnAir <version> crashed: ..."), or "" when it is not one
 inline std::string crashVersion(const std::string& text) {
-    static const std::string head = "OnAir ";
+    static const std::string head = "OnAir SDR ";
     if (text.compare(0, head.size(), head) != 0) return {};
     const size_t end = text.find(" crashed", head.size());
     const size_t nl = text.find('\n');

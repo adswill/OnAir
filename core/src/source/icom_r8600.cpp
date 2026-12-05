@@ -322,7 +322,7 @@ bool importFirmwareBytes(const std::vector<uint8_t>& file, std::vector<FwRecord>
     if (!bad.empty()) { err = "this does not look like the IC-R8600 firmware: " + bad; recs.clear(); return false; }
     std::string sha;
     if (!recordsVerified(recs, &sha)) {
-        err = "this firmware differs from the one OnAir was written for (the IC-R8600 USB I/Q package of Icom, firmware 1.01). Its SHA-256 is " + sha +
+        err = "this firmware differs from the one OnAir SDR was written for (the IC-R8600 USB I/Q package of Icom, firmware 1.01). Its SHA-256 is " + sha +
               ". Install Icom's \"USB I/Q Package for HDSDR\" and import the file from it; if it is the package from Icom's site, tell us the hash above.";
         recs.clear();
         return false;
@@ -379,7 +379,7 @@ bool importFirmwareFile(const std::string& path, std::string& where, std::string
     std::string json;
     if (!importFirmwareBytes(bytes, recs, json, err)) return false;
     where = firmwareStorePath();
-    if (where.empty()) { err = "OnAir has no folder for the firmware on this computer"; return false; }
+    if (where.empty()) { err = "OnAir SDR has no folder for the firmware on this computer"; return false; }
     std::error_code ec;
     std::filesystem::create_directories(std::filesystem::path(reinterpret_cast<const char8_t*>(where.c_str())).parent_path(), ec);
     const std::string tmp = where + ".tmp";

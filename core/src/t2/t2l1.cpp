@@ -507,7 +507,7 @@ L1Result decodeL1Post(const std::vector<cf32>& y, float n0, const L1Pre& pre, in
     L1Result r;
     const int mod = pre.l1Mod;
     if (mod < 0 || mod > 3 || pre.l1Cod != 0 || pre.l1Fec != 0) { // only rate 1/2, short FEC frames
-        DIAG_DEBUG_EVERY(572136, 5, "The DVB-T2 L1-post uses modulation %d, code rate %d and FEC type %d, which OnAir cannot decode, so this frame has no L1-post.", mod, (int)pre.l1Cod, (int)pre.l1Fec);
+        DIAG_DEBUG_EVERY(572136, 5, "The DVB-T2 L1-post uses modulation %d, code rate %d and FEC type %d, which OnAir SDR cannot decode, so this frame has no L1-post.", mod, (int)pre.l1Cod, (int)pre.l1Fec);
         return r;
     }
     const int ksig = pre.postInfoSize + 32;

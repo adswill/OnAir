@@ -52,7 +52,7 @@ struct CpuGate {
     CpuGate() {
         __builtin_cpu_init();
         if (__builtin_cpu_supports("avx2") && __builtin_cpu_supports("fma")) return;
-        plat::showFatalError("OnAir", "This version of OnAir needs a processor with AVX2 and FMA instructions (Intel from the 2013 \"Haswell\" "
+        plat::showFatalError("OnAir SDR", "This version of OnAir SDR needs a processor with AVX2 and FMA instructions (Intel from the 2013 \"Haswell\" "
                                       "generation on, AMD from about 2015). This computer's processor does not have them.");
         std::_Exit(1);
     }
@@ -429,7 +429,7 @@ static int appMain(int argc, char** argv) {
 #ifndef __EMSCRIPTEN__
     dect2::crash::install();   // first: a crash from here on leaves a report
 #if defined(__linux__) && !defined(__EMSCRIPTEN__)
-    if (geteuid() == 0) fprintf(stderr, "OnAir: running as root is not needed; see docs for udev rules\n");
+    if (geteuid() == 0) fprintf(stderr, "OnAir SDR: running as root is not needed; see docs for udev rules\n");
 #endif
     // a log file next to the settings (the old one is kept as onair-prev.log). Windows: standard error goes there (no console); everywhere the
     // program log is copied there (debug_report.cpp), so the log of a run that crashed is still there at the next start
@@ -438,15 +438,15 @@ static int appMain(int argc, char** argv) {
         std::string report;
         if (dect2::crash::lastRunCrashed(report)) {
 #ifdef _WIN32
-            gCrashNote = "The last run of OnAir crashed; the report is in " + report + " - please send it with onair-prev.log";
+            gCrashNote = "The last run of OnAir SDR crashed; the report is in " + report + " - please send it with onair-prev.log";
 #else
-            gCrashNote = "The last run of OnAir crashed; the report is in " + report + " - please send it";
+            gCrashNote = "The last run of OnAir SDR crashed; the report is in " + report + " - please send it";
 #endif
             fprintf(stderr, "%s\n", gCrashNote.c_str());
         }
     }
     if (!dect2::cpuSupportsBuild()) {
-        plat::showFatalError("OnAir", "This version of OnAir needs a processor with AVX2 and FMA instructions (any Intel or AMD processor from about 2013 on).");
+        plat::showFatalError("OnAir SDR", "This version of OnAir SDR needs a processor with AVX2 and FMA instructions (any Intel or AMD processor from about 2013 on).");
         return 1;
     }
 #endif
@@ -463,7 +463,7 @@ static int appMain(int argc, char** argv) {
     if (!gfxBackend) {
         fprintf(stderr, "could not start the graphics back end (%s)\n", gfx::levelName());
 #ifndef __EMSCRIPTEN__
-        plat::showFatalError("OnAir", "OnAir could not start its graphics (the OpenGL functions it needs are missing or the shaders failed).\n\n"
+        plat::showFatalError("OnAir SDR", "OnAir SDR could not start its graphics (the OpenGL functions it needs are missing or the shaders failed).\n\n"
             "On a Raspberry Pi or another board with a Mesa driver, try:\nMESA_GL_VERSION_OVERRIDE=3.3 MESA_GLSL_VERSION_OVERRIDE=330 onair");
 #endif
         return 1;

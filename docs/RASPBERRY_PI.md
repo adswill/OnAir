@@ -1,4 +1,4 @@
-# OnAir on a Raspberry Pi
+# OnAir SDR on a Raspberry Pi
 
 **Status: untested on real hardware.** OnAir ships Linux arm64 builds that pass the automated tests on a GitHub arm64 runner, but nobody on the team owns a Raspberry Pi. Everything below is expected to work, not known to work. If you try it, please report what happened (issue tracker).
 

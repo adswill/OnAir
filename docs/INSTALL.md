@@ -2,11 +2,11 @@
 
 Short version: [README, Download and install](../README.md#download-and-install). The details are here.
 
-Download the file for your system from the **[latest release](https://github.com/adswill/OnAir/releases/latest)**. There is nothing to compile.
+Download the file for your system from the **[latest release](https://github.com/adswill/OnAir-SDR/releases/latest)**. There is nothing to compile.
 
 | System | Download | How to install |
 |---|---|---|
-| **macOS** 15 or later | `OnAir-…-macos-arm64.dmg` (Apple silicon)<br>`OnAir-…-macos-x86_64.dmg` (Intel) | Open the `.dmg` and drag OnAir to Applications. The app is not signed with a developer certificate yet, so on the first launch right-click it and choose *Open*. Intel Macs need a CPU with AVX2 (2013 or newer). |
+| **macOS** 15 or later | `OnAir-…-macos-arm64.dmg` (Apple silicon)<br>`OnAir-…-macos-x86_64.dmg` (Intel) | Open the `.dmg` and drag OnAir SDR to Applications. The app is not signed with a developer certificate yet, so on the first launch right-click it and choose *Open*. Intel Macs need a CPU with AVX2 (2013 or newer). |
 | **Windows** 10 / 11, 64-bit | `OnAir-…-windows-x64-setup.exe`<br>or `OnAir-…-windows-x64.zip` | Run the installer, or unpack the zip and start `OnAir.exe`. Windows may warn about an unknown publisher because the installer is not code-signed. Needs a CPU with AVX2 (Intel or AMD from about 2013 on). |
 | **Linux** x86-64 and arm64 | `onair_…_amd64.deb` / `onair_…_arm64.deb`<br>`OnAir-…-linux-<arch>.AppImage`<br>or `onair-…-portable.tar.gz` | Debian / Ubuntu / Linux Mint / LMDE: `sudo apt install ./onair_<version>_<arch>.deb`, then start OnAir from the menu or with `onair`. If nothing opens, run `onair` in a terminal to see why (the reason is also kept in `~/.config/onair/startup-error.txt`); Linux Mint steps: [docs/LINUX-MINT-4.0.md](LINUX-MINT-4.0.md). The `.deb` carries its own video decoder, so it does not depend on your system's FFmpeg. Other distributions: make the AppImage executable and run it (it updates itself in place, no root), or unpack the portable archive and run `bin/onair`. |
 | **Android** 9+, arm64 | `OnAir-…-android.apk` | Sideload the APK, see [Android app](INSTALL.md#android-app). |
@@ -23,15 +23,15 @@ Download the file for your system from the **[latest release](https://github.com
 The repository is a flake (x86_64-linux and aarch64-linux). Details, the module options and what is verified: [docs/NIXOS.md](NIXOS.md).
 
 ```
-nix run github:adswill/OnAir                    # the GUI
-nix run github:adswill/OnAir#onair-server       # the headless server
+nix run github:adswill/OnAir-SDR                    # the GUI
+nix run github:adswill/OnAir-SDR#onair-server       # the headless server
 ```
 
 As a flake input with the NixOS module (udev rules, the TV-driver blacklist, an optional server service):
 
 ```nix
 {
-  inputs.onair.url = "github:adswill/OnAir";
+  inputs.onair.url = "github:adswill/OnAir-SDR";
   inputs.onair.inputs.nixpkgs.follows = "nixpkgs";
   outputs = { nixpkgs, onair, ... }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
@@ -63,7 +63,7 @@ OnAir for Android is the desktop decoder core (the same C++ code, built as `libo
 - **Results:** per-mode results (cards and tables), an OpenStreetMap map (tiles are only fetched after you agree), and FM with RDS.
 - **Modes:** the mode list has every row of the desktop list (388 in 4.0; the 3.7 audit found 3 that cannot be used on a phone). Results cards and tables are generated for 107 more modes than before. This was checked on an Android 15 emulator against the built-in test signal, not on a phone or with a real radio ([docs/ANDROID-3.7.md](ANDROID-3.7.md)).
 - **Use it:** pick a source on the Receiver tab, a mode on the Mode tab, press play. Tap the spectrum to tune, drag to move, pinch to zoom (double tap resets).
-- **Install:** download `OnAir-…-android.apk` from the [release](https://github.com/adswill/OnAir/releases/latest), copy it to the phone, open it and allow installs from unknown sources for the app you opened it with. The APK is signed with the project's own key, not a Play Store key; updating later needs the same key.
+- **Install:** download `OnAir-…-android.apk` from the [release](https://github.com/adswill/OnAir-SDR/releases/latest), copy it to the phone, open it and allow installs from unknown sources for the app you opened it with. The APK is signed with the project's own key, not a Play Store key; updating later needs the same key.
 - **Limits:** arm64-v8a only, Android 9 (API 28) or newer. Direct USB works for RTL-SDR radios (new in 0.2.7); HackRF and Airspy USB are not supported yet, so use rtl_tcp or SpyServer for those. No vocoder voice (DMR, P25, NXDN, D-STAR, TETRA), no TV video or sound, and no images yet (the satellite pictures and the SSTV / fax pictures). Wide modes (DVB, ATSC, ISDB, DTMB) will usually not keep up on a typical phone. No channel scan and no import screen for voice codec plug-ins.
 </details>
 
@@ -72,4 +72,4 @@ OnAir for Android is the desktop decoder core (the same C++ code, built as `libo
 Fixes and new features land on the `main` branch first, before they go into a release. To try them early, [build OnAir from source](BUILD.md) from the latest `main`.
 
 > [!WARNING]
-> The development version is **not tested like a release**. It can contain bugs, unfinished features or changes that stop parts of the app (or the whole app) from working. Use the [latest release](https://github.com/adswill/OnAir/releases/latest) for everyday use, and if something breaks in a development build, please say so on [Discord](https://discord.gg/ptxkzCuzR) or in [GitHub Issues](https://github.com/adswill/OnAir/issues), mentioning the commit you built.
+> The development version is **not tested like a release**. It can contain bugs, unfinished features or changes that stop parts of the app (or the whole app) from working. Use the [latest release](https://github.com/adswill/OnAir-SDR/releases/latest) for everyday use, and if something breaks in a development build, please say so on [Discord](https://discord.gg/ptxkzCuzR) or in [GitHub Issues](https://github.com/adswill/OnAir-SDR/issues), mentioning the commit you built.

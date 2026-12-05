@@ -109,7 +109,7 @@ std::unique_ptr<TxGenerator> makeEsubghzTxGenerator(const TxRequest& r, double r
     if (rateHz < 4 * esubghz::kBaud) { err = "the Flipper chat transmitter needs a sample rate of at least 40 ksps"; return nullptr; }
     std::vector<uint8_t> msg;
     if (!r.payload.empty()) msg.assign(r.payload.begin(), r.payload.end());
-    else msg = esubghz::encodePlain(r.text.empty() ? std::string("OnAir: hello") : r.text);
+    else msg = esubghz::encodePlain(r.text.empty() ? std::string("OnAir SDR: hello") : r.text);
     if (msg.size() > esubghz::kMaxMessage) { err = "the message is longer than a Flipper takes in (1024 octets)"; return nullptr; }
     const double ifHz = r.o("esubghz.ifHz", 0);
     if (std::fabs(ifHz) + 2 * esubghz::kDeviationHz > 0.45 * rateHz) { err = "the transmit IF does not fit in the sample rate"; return nullptr; }

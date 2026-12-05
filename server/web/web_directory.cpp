@@ -308,7 +308,7 @@ private:
             const std::string infoNow = info_ ? info_() : std::string();
             if (info_ && infoNow.empty()) {
                 o.code = "local";
-                o.message = "The OnAir web server on this computer does not answer, so there is nothing to list.";
+                o.message = "The OnAir SDR web server on this computer does not answer, so there is nothing to list.";
                 o.advice = "Start sharing first (or wait a few seconds if it is just starting).";
             } else if (!dirBuildRecord(c_, infoNow, nowSec(), id_, pub_, r, err)) {
                 o.code = "local";
@@ -414,7 +414,7 @@ void directoryCheck(const DirectoryConfig& c, int localPort, const std::function
                 o = DirOutcome{};
                 o.code = "other";
                 o.http = 200;
-                o.message = "The address answered, but it is not an OnAir directory.";
+                o.message = "The address answered, but it is not an OnAir SDR directory.";
                 o.advice = "Check the directory address (the default is https://web.on-air.dev).";
             } else if (o.ok) {
                 o.message = "The directory " + t.host + " answers (" + std::to_string(h.ms) + " ms).";
@@ -427,11 +427,11 @@ void directoryCheck(const DirectoryConfig& c, int localPort, const std::function
     if (localPort > 0) {   // 2. the local web server
         const Http h = viaCurl("GET", "http://127.0.0.1:" + std::to_string(localPort) + "/web/v1/info", "", 5, "", true, cancel, ua);
         DirOutcome o;
-        if (h.status == 200 && h.body.find("\"proto\"") != std::string::npos) { o.ok = true; o.http = 200; o.code = "ok"; o.message = "The OnAir web server on this computer answers."; }
+        if (h.status == 200 && h.body.find("\"proto\"") != std::string::npos) { o.ok = true; o.http = 200; o.code = "ok"; o.message = "The OnAir SDR web server on this computer answers."; }
         else {
             o.code = "local";
             o.http = h.status;
-            o.message = "The OnAir web server on this computer (port " + std::to_string(localPort) + ") does not answer.";
+            o.message = "The OnAir SDR web server on this computer (port " + std::to_string(localPort) + ") does not answer.";
             o.advice = "Start sharing first. If it was started, it may still be starting, or another program uses port " + std::to_string(localPort) + ".";
         }
         emit(stepLine("local", o, h.ms, false, 0));

@@ -28,7 +28,7 @@ export const LEGEND = [
     ["aprs_wx", "APRS weather"], ["aprs_digi", "APRS digipeater"], ["aprs_balloon", "APRS balloon"], ["aprs_ship", "APRS boat"], ["aprs", "APRS other"],
   ]],
   ["Radio", [
-    ["ham", "Amateur station"], ["ham_qso", "Amateur contact"], ["station", "OnAir station"], ["cell", "Base station"], ["tower", "Tower"],
+    ["ham", "Amateur station"], ["ham_qso", "Amateur contact"], ["station", "OnAir SDR station"], ["cell", "Base station"], ["tower", "Tower"],
     ["pager", "Pager"], ["wx", "Weather"],
   ]],
   ["Sky and space", [["sonde", "Radiosonde"], ["sat", "Satellite"], ["sat_gnss", "GNSS satellite"]]],

@@ -1,6 +1,6 @@
-> Historical: the plan of the 0.2.6 app, kept for reference. The 0.3.0 rework (android/ in the OnAir repo) is described in ARCHITECTURE.md.
+> Historical: the plan of the 0.2.6 app, kept for reference. The 0.3.0 rework (android/ in the OnAir SDR repo) is described in ARCHITECTURE.md.
 
-# OnAir for Android: state and plan (0.2.6)
+# OnAir SDR for Android: state and plan (0.2.6)
 
 Not part of the OnAir git repo; never pushed. Receive only: no transmit code, no map-server upload.
 

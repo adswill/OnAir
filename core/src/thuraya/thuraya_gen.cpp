@@ -255,7 +255,7 @@ std::vector<uint8_t> pack7(const std::string& s, int nOct) {
 }
 
 std::vector<uint8_t> cbchPage(int page, int pages) {
-    std::string text = page == 1 ? "OnAir Thuraya test signal: cell broadcast page one. Nothing here is real."
+    std::string text = page == 1 ? "OnAir SDR Thuraya test signal: cell broadcast page one. Nothing here is real."
                                  : "Page two of the test cell broadcast. Weather: clear skies, 31 C.";
     text.resize(93, '\r');
     std::vector<uint8_t> p(88, 0);

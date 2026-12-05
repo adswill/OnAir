@@ -94,7 +94,7 @@ void startFetch() {
     std::string url = plat::prefs().getS("hfdlLiveUrl", kDefaultUrl);
     if (url.empty()) url = kDefaultUrl;
     { std::lock_guard<std::mutex> lk(F.mu); F.triedSec = nowUnix(); }
-    const std::string ua = std::string("OnAir/") + ONAIR_VERSION + " (HFDL ground-station list; +https://github.com/adswill/OnAir)";
+    const std::string ua = std::string("OnAir/") + ONAIR_VERSION + " (HFDL ground-station list; +https://github.com/adswill/OnAir-SDR)";
     std::thread([url, ua] {
         Feed& G = feed();
         const plat::HttpResult r = plat::httpRequest("GET", url, "", ua, 15);
@@ -235,7 +235,7 @@ void panel(App& a) {
     if (ImGui::Checkbox("Live list from hfdl.observer##hfdllive", &on)) { plat::prefs().setB("hfdlLiveOn", on); plat::prefs().flush(); }
     ImGui::EndDisabled();
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-        ImGui::SetTooltip("Off (default): only the squitters this receiver hears. On: OnAir asks hfdl.observer for its list of active ground-station\n"
+        ImGui::SetTooltip("Off (default): only the squitters this receiver hears. On: OnAir SDR asks hfdl.observer for its list of active ground-station\n"
                           "frequencies (one HTTPS request at most every few minutes, only while this view is open or a band choice is automatic).\n"
                           "The site sees your IP address and the app version, nothing else. Also in Settings > Privacy. Off in Offline mode.");
     ImGui::SameLine(0, 14 * gUi);

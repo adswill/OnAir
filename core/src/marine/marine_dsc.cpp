@@ -514,7 +514,7 @@ void DscDecoder::onSymbol(int s, float conf, unsigned raw) {
 void DscDecoder::tryFinish() {
     const size_t N = slots_.size();
     if (N > 12 + 2 * 140) {
-        DIAG_DEBUG_EVERY(304086, 5.0, "A DSC call ran past %zu symbol places without an end of sequence, so it is dropped and OnAir listens for the next call.", N);
+        DIAG_DEBUG_EVERY(304086, 5.0, "A DSC call ran past %zu symbol places without an end of sequence, so it is dropped and OnAir SDR listens for the next call.", N);
         abortLock();
         return;
     }

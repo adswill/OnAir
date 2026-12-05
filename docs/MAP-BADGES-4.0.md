@@ -8,7 +8,7 @@ Nothing is deployed. The owner's setup steps are at the end.
 
 ## One sign-in for the app, the website and the plugin marketplace
 
-- **One GitHub app**, called "OnAir" (owner adswill, Client ID `Ov23li3cNdYJUxpl572P`), serves both Workers.
+- **One GitHub app**, called "OnAir SDR" (owner adswill, Client ID `Ov23li3cNdYJUxpl572P`), serves both Workers.
   - It has two redirect URIs: `https://map.on-air.dev/auth/` and `https://plugins.on-air.dev/`.
   - Device flow is on. The app asks for no scopes.
 - **In the app**, sign-in is the plugin marketplace's device flow (`core/src/pstore/market.cpp`, unchanged). It writes

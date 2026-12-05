@@ -1,4 +1,4 @@
-# OnAir 4.5
+# OnAir SDR 4.5
 
 OnAir 4.5 adds an airband scanner that needs no channel list, a video enhancer and a letterbox option for analog TV, many QO-100 improvements, sonde uploads that run only while a sonde is decoded, DRM sound on Android, and fixes for the bugs reported on Discord and GitHub since 4.4. Most of it was tested on generated signals only: read **Known limits** at the end.
 

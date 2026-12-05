@@ -205,7 +205,7 @@ Rows are paced by the samples (the requested `fps` of signal time), each bin kee
 
 Frames are 40 ms. Every ADPCM frame carries its decoder state, so a lost or dropped frame never breaks the next one. The ADPCM is the standard IMA step table (the same as WAV `0x11` / DVI). A listener that falls behind loses the oldest audio first (after its spectrum rows).
 
-No patented codec is used. Opus is not in OnAir's dependencies; if it is added later it gets a new codec number and is offered only when the server has it.
+No patented codec is used. Opus is not in OnAir SDR's dependencies; if it is added later it gets a new codec number and is offered only when the server has it.
 
 ## Limits
 

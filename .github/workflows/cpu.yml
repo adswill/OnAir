@@ -1,7 +1,7 @@
 # CPU per second of signal for every mode (4.1, docs/CPU-4.1.md): test_qa_sweep --cpu in shards on Linux x86-64 and macOS arm64.
 # Each mode's test signal at its default sample rate, then noise alone, through the Engine; CPU s per s of signal for all threads and for
 # the busiest thread. With `compare`, the same measuring program is also built over that ref's sources and run after it on the same runner.
-#   gh workflow run cpu.yml -R adswill/OnAir --ref <branch> [-f modes=atsc3,t2] [-f compare=integ-41] [-f os=linux] [-f shards=6]
+#   gh workflow run cpu.yml -R adswill/OnAir-SDR --ref <branch> [-f modes=atsc3,t2] [-f compare=integ-41] [-f os=linux] [-f shards=6]
 # Until this file is on the default branch (workflow_dispatch needs it there), a branch asks for a run by pushing a change to
 # tools/perf/cpu-request.env (the same names in capitals: MODES=, COMPARE=, OS=, SHARDS=, SECONDS=, PERF=).
 name: CPU

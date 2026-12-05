@@ -1,6 +1,6 @@
 # Diagnostic codes
 
-Every failure or notable condition in OnAir carries a unique six-digit code next to a specific message:
+Every failure or notable condition in OnAir SDR carries a unique six-digit code next to a specific message:
 
 ```
 [E352413] Writing the WAV recording /home/me/onair/radio_2026-11-13.wav failed (the disk may be full), so the recording stops.

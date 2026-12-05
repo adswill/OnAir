@@ -12,7 +12,7 @@ direct sampling I/Q incl. the automatic switch below 24 MHz, offset tuning), I2C
 ## Source and licence
 
 A translation of the RTL-SDR Blog fork of librtlsdr 1.3.6 (`src/librtlsdr.c`, `src/tuner_r82xx.c`, `src/tuner_e4k.c`), itself derived from osmocom rtl-sdr.
-**GPL-2.0-or-later**, so the crate is under the same terms (compatible with OnAir's GPL-3). Notices of the original files, kept in the module headers:
+**GPL-2.0-or-later**, so the crate is under the same terms (compatible with OnAir SDR's GPL-3). Notices of the original files, kept in the module headers:
 
 * `librtlsdr.c`: Copyright (C) 2012-2014 Steve Markgraf <steve@steve-m.de>, Copyright (C) 2012 Dimitri Stolnikov <horiz0n@gmx.net>; AUTHORS file: Steve Markgraf,
   Dimitri Stolnikov, Hoernchen <la@tfc-server.de>, Kyle Keen <keenerd@gmail.com>; RTL-SDR Blog changes (V4 support, auto direct sampling, bias-T hacks).

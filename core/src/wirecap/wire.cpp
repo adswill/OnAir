@@ -180,7 +180,7 @@ struct Hub::Impl {
             fl.f.open(p, std::ios::binary | std::ios::trunc);
             if (!fl.f) { std::lock_guard<std::mutex> lk(mu); st[c].error = "cannot create the file in " + wc.dir; fl.error = st[c].error; return; }
             const Bytes shb = pcapngSectionHeader("OnAir");
-            const Bytes idb = pcapngInterface(kChans[c].linktype, std::string("onair_") + kChans[c].id, std::string("OnAir: ") + kChans[c].display);
+            const Bytes idb = pcapngInterface(kChans[c].linktype, std::string("onair_") + kChans[c].id, std::string("OnAir SDR: ") + kChans[c].display);
             fl.f.write((const char*)shb.data(), (std::streamsize)shb.size());
             fl.f.write((const char*)idb.data(), (std::streamsize)idb.size());
             fl.open = true; fl.written = shb.size() + idb.size();
@@ -401,7 +401,7 @@ InstallResult installIntoWireshark(const std::string& program, const std::string
     if (home.empty()) { r.error = "the home folder is not known"; return r; }
     const fs::path src = fs::u8path(program);
     std::error_code ec;
-    if (!fs::is_regular_file(src, ec)) { r.error = "the extcap program was not found next to OnAir: " + program; return r; }
+    if (!fs::is_regular_file(src, ec)) { r.error = "the extcap program was not found next to OnAir SDR: " + program; return r; }
 #ifdef _WIN32
     const fs::path base = fs::u8path(home) / "Wireshark";
 #else

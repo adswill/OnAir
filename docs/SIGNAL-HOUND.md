@@ -1,7 +1,7 @@
 # Signal Hound BB60, SP145, SM200 and VSG60A
 
 **Experimental. Receive: tried on a real BB60D and a real SP145 (see "Measured" below). The SM200 / SM435 have their own API
-library of the same shape: they are listed, but nobody has tried them with OnAir, and their part of the driver was written from the
+library of the same shape: they are listed, but nobody has tried them with OnAir SDR, and their part of the driver was written from the
 manuals of Signal Hound's SDK. Transmit: the VSG60A / VSG200 vector signal generators, tried on a real VSG60A; the VSG200 is untested.
 Reports are welcome (the checklist at the end).**
 

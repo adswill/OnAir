@@ -1,7 +1,7 @@
 # Tektronix RSA306, RSA306B, RSA500A and RSA600A
 
 **Experimental, receive only. Tried on a real RSA306 (see "Measured on an RSA306" below); the RSA306B, RSA500A and RSA600A use the same
-API and are listed, but nobody has tried them with OnAir.**
+API and are listed, but nobody has tried them with OnAir SDR.**
 
 OnAir drives Tektronix's USB real-time spectrum analysers through Tektronix's **RSA API**, the C library that Tektronix offers for
 them. OnAir does not ship it; it is loaded at run time when it is installed.

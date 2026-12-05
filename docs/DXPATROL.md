@@ -1,8 +1,8 @@
 # DXpatrol SDR
 
-The DXpatrol SDR (MK4 and older units, https://dxpatrol.pt/produto/dxpatrol-sdr/) is a USB receiver, 100 kHz to 2 GHz, built on the RTL2832U (the RTL-SDR family). OnAir drives it through the RTL-SDR driver.
+The DXpatrol SDR (MK4 and older units, https://dxpatrol.pt/produto/dxpatrol-sdr/) is a USB receiver, 100 kHz to 2 GHz, built on the RTL2832U (the RTL-SDR family). OnAir SDR drives it through the RTL-SDR driver.
 
-## What OnAir does
+## What OnAir SDR does
 
 - **Detection.** A radio whose USB manufacturer or product string contains "DXpatrol" (any case) is listed as `DXpatrol SDR (RTL2832U) <serial>`. If yours shows up under a generic RTL name, open its radio settings and tick **Treat as DXpatrol SDR**; it takes effect on the next start.
 - **HF input.** The shortwave antenna input is sampled directly by the RTL2832U (Q branch). With **HF input (direct sampling)** on Auto (the default), OnAir uses it below 28 MHz and the tuner above. On forces the HF input below 28 MHz, Off uses the tuner only (from 24 MHz). It is not an RTL-SDR Blog V4: there is no upconverter, so the V4 handling is not used.

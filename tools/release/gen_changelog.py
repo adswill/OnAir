@@ -77,7 +77,7 @@ def load_issue_authors(path):
         data = json.load(open(path))
     else:
         try:
-            r = subprocess.run(['gh', 'issue', 'list', '--repo', 'adswill/OnAir', '--state', 'all', '--limit', '500',
+            r = subprocess.run(['gh', 'issue', 'list', '--repo', 'adswill/OnAir-SDR', '--state', 'all', '--limit', '500',
                                 '--json', 'number,author'], capture_output=True, text=True, timeout=60)
             data = json.loads(r.stdout) if r.returncode == 0 else None
         except Exception:

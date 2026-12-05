@@ -48,13 +48,13 @@ void exitGuard(App& a) {
         glfwSetWindowShouldClose(gWindow, GLFW_FALSE);
         gExitAsk = true;
     }
-    const char* id = trw("Quit OnAir?##exitask");
+    const char* id = trw("Quit OnAir SDR?##exitask");
     if (gExitAsk) { ImGui::OpenPopup(id); gExitAsk = false; }
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
     if (ImGui::BeginPopupModal(id, nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-        if (a.engine.recordingStats().active || a.engine.player().recording().active) ImGui::TextUnformatted(tr("A recording is running: it ends when OnAir quits."));
+        if (a.engine.recordingStats().active || a.engine.player().recording().active) ImGui::TextUnformatted(tr("A recording is running: it ends when OnAir SDR quits."));
         else if (a.engine.running()) ImGui::TextUnformatted(tr("The receiver is running."));
-        ImGui::TextUnformatted(tr("Quit OnAir?"));
+        ImGui::TextUnformatted(tr("Quit OnAir SDR?"));
         ImGui::TextDisabled("%s", tr("Settings > General > Confirm before quitting"));
         if (ImGui::Button(tr("Quit"), ImVec2(110 * gUi, 0))) { gExitOk = true; ImGui::CloseCurrentPopup(); if (gWindow) glfwSetWindowShouldClose(gWindow, GLFW_TRUE); }
         ImGui::SameLine();

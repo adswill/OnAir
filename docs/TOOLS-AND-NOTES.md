@@ -22,7 +22,7 @@ Cell towers broadcast who they are but not where they stand. The Cells mode can 
 
 1. Sign up (free) at https://opencellid.org and confirm your e-mail.
 2. Log in and copy your API token from your account page.
-3. In OnAir, open Cells → Map and paste it into **OpenCelliD API key**.
+3. In OnAir SDR, open Cells → Map and paste it into **OpenCelliD API key**.
 
 Lookups need internet and run at most once a second; only the cell identity (MCC, MNC, TAC, cell id) and your key are sent. Answers are cached on disk, so the map also works offline afterwards. A CSV downloaded from OpenCelliD works too (Load tower file). Tower data © OpenCelliD, CC BY-SA 4.0.
 </details>

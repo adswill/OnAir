@@ -2,7 +2,7 @@
 
 Off by default. By default your station is anonymous: the map shows what was heard, not who heard it.
 
-In OnAir, Server > Your name on the map lets you type a name. Nothing is sent until you type it and press "Use this name"; OnAir never takes it from your computer's user name. "Stay anonymous" removes it again.
+In OnAir SDR, Server > Your name on the map lets you type a name. Nothing is sent until you type it and press "Use this name"; OnAir never takes it from your computer's user name. "Stay anonymous" removes it again.
 
 What the name does, in plain words:
 - It is public. Anyone can see it.

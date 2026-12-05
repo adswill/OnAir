@@ -150,7 +150,7 @@ class RadioRepository(
         val l = usb.radios.value
         return when {
             l.isEmpty() -> "No USB radio is plugged in. Connect it through a USB OTG adapter (USB-C or micro-USB to USB-A)."
-            else -> l.first().message.ifEmpty { "The radio is not ready yet: tap it and allow OnAir to use it." }
+            else -> l.first().message.ifEmpty { "The radio is not ready yet: tap it and allow OnAir SDR to use it." }
         }
     }
 

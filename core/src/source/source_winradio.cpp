@@ -269,7 +269,7 @@ protected:
     bool openDevice(const TuneSettings& s, std::string& err) override {
         if (!famOk(f_)) {
             DIAG_ERROR(731921, "The WiNRADiO %s library (%s) could not be loaded, so the radio cannot be opened.", famName(f_), famLib(f_));
-            err = std::string("WiNRADiO ") + famName(f_) + ": the radio's library (" + famLib(f_) + ") is missing. Install WiNRADiO's application for it, or copy the library next to OnAir (DEVICES.md).";
+            err = std::string("WiNRADiO ") + famName(f_) + ": the radio's library (" + famLib(f_) + ") is missing. Install WiNRADiO's application for it, or copy the library next to OnAir SDR (DEVICES.md).";
             openFailure_ = OpenFailure::Final;
             return false;
         }

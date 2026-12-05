@@ -100,7 +100,7 @@
           for (let i = 0; i < 8; i++) fr.push({ t: t - (8 - i) * 14, from: ["LY1ABC-9", "LY2XY", "OH2RDP", "SP3WR", "LY5G-7", "DL1XYZ", "LY1BWB", "LY3B"][i], to: "APRS", path: "WIDE1-1", type: "position", summary: "Lat 54." + (600 + i * 31) + "N Lon 25." + (200 + i * 17) + "E, 12 km/h", baud: 1200 });
           this.reply({ type: "event", decoder: key, data: { v: 1, kind: "aprs", type: "packets", state: "running", snr_db: 14, frames_ok: 88, frames_bad: 3, frames_1200: 88, frames_9600: 0, frames: fr, stations: [] } });
         } else if (kind === "rds") {
-          this.reply({ type: "event", decoder: key, data: { v: 1, kind: "rds", type: "rds", state: "running", pi: "A1B2", ps: "DEMO FM ", radiotext: "OnAir demo receiver: simulated signals only" } });
+          this.reply({ type: "event", decoder: key, data: { v: 1, kind: "rds", type: "rds", state: "running", pi: "A1B2", ps: "DEMO FM ", radiotext: "OnAir SDR demo receiver: simulated signals only" } });
         }
       }
       void first;

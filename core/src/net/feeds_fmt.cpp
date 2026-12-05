@@ -156,7 +156,7 @@ std::string aprsIsLine(const std::string& from, const std::string& to, const std
 }
 
 std::string aprsIsLogin(const std::string& call, const std::string& pass) {
-    return "user " + upper(call) + " pass " + pass + " vers OnAir " ONAIR_VERSION "\r\n";
+    return "user " + upper(call) + " pass " + pass + " vers OnAir SDR " ONAIR_VERSION "\r\n";
 }
 
 // ---------------------------------------------------------------- ACARS / VDL2

@@ -1,6 +1,6 @@
 # Idle and background power use
 
-Why: OnAir drained Mac batteries. This page covers what the app does when no radio runs, or when the window is minimised, and what was changed.
+Why: OnAir SDR drained Mac batteries. This page covers what the app does when no radio runs, or when the window is minimised, and what was changed.
 Scope of 0.3.0 work item `perf-power-030`. The drawing loop and the DSP kernels are covered elsewhere.
 
 ## Policy (core/include/dect2/power/power.h)

@@ -7,7 +7,7 @@ Branch `issue-bugs-030` (from `integ-30`, which already holds `fix-gl31-030`). R
 | 284 | No waterfall on Pi CM5 (Trixie) | waterfall empty, GL_INVALID_VALUE 8192x512 | fixed now | 1f1c82b41 (tex_shrink, maxImageSize, CI llvmpipe GL 3.1 run), b55fc1945 docs | real V3D / Pi | 284-waterfall-4096.md |
 | 246 | Waterfall not refreshing (Android) | spectrum/waterfall only move on touch | done before | Android 3.0 rework (704c4a236, 171f36905) | real phone | 246-android-waterfall.md |
 | 270 | Waterfall misalignment | waterfall vs spectrum offset | done before | cf3cbec20 | - | 270-waterfall-align.md |
-| 228 | SoapyRemote hangs OnAir (macOS) | no hang; later: gain tops out, no lock | done before (hang, 252362614) + fixed now (bug report: the list entry kept gain/rate "unknown", slider 0..1 dB = the RSP's least gain; the ranges are taken over once the radio runs) | 84e96e823 | RSP1B over SoapyRemote | 228-soapyremote.md |
+| 228 | SoapyRemote hangs OnAir SDR (macOS) | no hang; later: gain tops out, no lock | done before (hang, 252362614) + fixed now (bug report: the list entry kept gain/rate "unknown", slider 0..1 dB = the RSP's least gain; the ranges are taken over once the radio runs) | 84e96e823 | RSP1B over SoapyRemote | 228-soapyremote.md |
 | 226 | OnAir cannot run | i5 2nd gen, no AVX2 | done before (ggml baseline) + fixed now (plain-words SIGILL message) | 9822317da, 9ae1616aa | a no-AVX2 PC; Android CDR part | 226-no-avx2.md |
 | 201 | Android crash on stream start | freeze after ~5 s, broken pipe | done before | 5161882f7, aec57e521, Android 3.0 rework | real phone + rtl_tcp driver | 201-android-freeze.md |
 | 219 | RSP1 weird tuning on click | clicked frequency off by ~250 kHz | done before | bc04d6202 | real RSP | 219-sdrplay-click.md |

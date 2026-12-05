@@ -241,7 +241,7 @@ void decoderStrip(App& a) {
     // decoders that need something from the user
     std::string needs;
     for (int i = 0; i < n; i++) if (tab[i].needs) needs += (needs.empty() ? "" : "; ") + std::string(tab[i].name) + " needs " + tab[i].needs;
-    if (!needs.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("Decoders available: %d. %s. OnAir does not ship it; see docs/CODECS.md.", n, needs.c_str()); ImGui::PopTextWrapPos(); }
+    if (!needs.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("Decoders available: %d. %s. OnAir SDR does not ship it; see docs/CODECS.md.", n, needs.c_str()); ImGui::PopTextWrapPos(); }
 }
 
 void advanced(App& a) {

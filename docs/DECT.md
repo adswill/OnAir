@@ -1,6 +1,6 @@
 # DECT bands
 
-OnAir listens to DECT base-station beacons (identity, system information, bursts). Pick the band in the **Band** list of the tuner, then a carrier, or use **Scan band** to step through the carriers (1.5 s each, it stays on one while bursts are heard). Europe is the default. The radio must reach the band: a RTL-SDR (R820T, about 24-1700 MHz) cannot tune 1.9 GHz and the tuner then says so, using the radio's own range (and the converter, if one is set). HackRF, PlutoSDR, LimeSDR and BladeRF reach it.
+OnAir SDR listens to DECT base-station beacons (identity, system information, bursts). Pick the band in the **Band** list of the tuner, then a carrier, or use **Scan band** to step through the carriers (1.5 s each, it stays on one while bursts are heard). Europe is the default. The radio must reach the band: a RTL-SDR (R820T, about 24-1700 MHz) cannot tune 1.9 GHz and the tuner then says so, using the radio's own range (and the converter, if one is set). HackRF, PlutoSDR, LimeSDR and BladeRF reach it.
 
 All DECT carriers lie on one raster 1.728 MHz apart, 1.152 Mbit/s GFSK (ETSI EN 300 175-2, clause 5.2 and annex F, V2.7.1).
 

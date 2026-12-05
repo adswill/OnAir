@@ -241,7 +241,7 @@ std::vector<std::string> recTags(const App& a, double hz) {
     char t[96];
     snprintf(t, sizeof t, "TITLE=%.4f MHz %s", hz / 1e6, dect2::generalDemodName(S.demod));
     (void)a;
-    return {t, std::string("DATE=") + ts, "COMMENT=Recorded with OnAir"};
+    return {t, std::string("DATE=") + ts, "COMMENT=Recorded with OnAir SDR"};
 }
 
 void startRecording(App& a) {

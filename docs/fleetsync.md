@@ -1,6 +1,6 @@
 # Kenwood FleetSync (family 347)
 
-Receive only. FleetSync is the data burst Kenwood radios send on an analog FM voice channel when the key is pressed. OnAir follows every FM carrier of
+Receive only. FleetSync is the data burst Kenwood radios send on an analog FM voice channel when the key is pressed. OnAir SDR follows every FM carrier of
 the capture (like MDC-1200, family 345, which this mode is modelled on) and decodes the burst on each.
 
 ## What is decoded

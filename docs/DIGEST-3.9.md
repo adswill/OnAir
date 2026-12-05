@@ -2,7 +2,7 @@
 
 Round-4 item 25 (scratchpad r4-per-mode list). Branch feat39-r4.
 
-- Once a day at a set local time (21:00 by default, setting `digestMinute` in minutes after midnight), OnAir sends a **session.digest** event. Its text has one line from every mode that heard something today:
+- Once a day at a set local time (21:00 by default, setting `digestMinute` in minutes after midnight), OnAir SDR sends a **session.digest** event. Its text has one line from every mode that heard something today:
   - ADS-B: aircraft, of them new ever, the farthest
   - AIS: vessels, new ones, the farthest
   - HF digital and CW: new DXCC heard, with the first countries

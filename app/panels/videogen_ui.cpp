@@ -41,7 +41,7 @@ const int kSampleRates[] = {32000, 44100, 48000};
 const char* const kSourceNames[] = {N_("Camera"), N_("Still picture"), N_("Video file"), N_("Test generator"), N_("RTMP server (OBS Studio)")};
 const char* const kPatternNames[] = {N_("Test card"), N_("Colour bars"), N_("Grey ramp")};
 const char* const kAudioNames[] = {N_("Silence"), N_("Test tone (1 kHz)"), N_("Sound of the video file / stream"), N_("Microphone"), N_("Your own sound file / folder")};
-const char* const kOutputNames[] = {N_("MPEG-TS file (.ts)"), N_("UDP stream"), N_("RTP stream"), N_("Transmitter (OnAir TX)")};
+const char* const kOutputNames[] = {N_("MPEG-TS file (.ts)"), N_("UDP stream"), N_("RTP stream"), N_("Transmitter (OnAir SDR TX)")};
 const char* const kFitNames[] = {N_("Stretch"), N_("Letterbox"), N_("Crop")};
 const char* const kContentNames[] = {N_("Video only"), N_("Video + audio"), N_("Video + multiple audio tracks")};
 const char* const kRcNames[] = {N_("CBR"), N_("Constrained VBR"), N_("VBR / CRF")};
@@ -61,7 +61,7 @@ const ParamGroup kGroups[] = {
 // The "(?)" text of each settings row, by its English label (docs/VIDEO-GENERATOR.md says the same at more length)
 struct RowHelp { const char* label; const char* help; };
 const RowHelp kRowHelp[] = {
-    {N_("Input"), N_("What is encoded. Camera: a webcam or an HDMI / SDI capture card, opened only when you press Start. Still picture: one image sent as a continuous stream (a test card, a slide). Video file: any file FFmpeg can read, played from the start and looped when the length is longer. Test generator: a copy of the transmitter's own moving test picture (the test transport stream the DVB-T2 T2Generator carries in its real PLP). RTMP server: OBS Studio, on this PC or another one on the network, streams its picture and sound to OnAir; nothing else needs to be installed. Put a callsign or other text on it with the Preview tab.")},
+    {N_("Input"), N_("What is encoded. Camera: a webcam or an HDMI / SDI capture card, opened only when you press Start. Still picture: one image sent as a continuous stream (a test card, a slide). Video file: any file FFmpeg can read, played from the start and looped when the length is longer. Test generator: a copy of the transmitter's own moving test picture (the test transport stream the DVB-T2 T2Generator carries in its real PLP). RTMP server: OBS Studio, on this PC or another one on the network, streams its picture and sound to OnAir SDR; nothing else needs to be installed. Put a callsign or other text on it with the Preview tab.")},
     {N_("Camera"), N_("The cameras and capture cards found when this window opened. Press Refresh after plugging one in.")},
     {N_("Picture"), N_("A PNG, JPEG, BMP or other picture. It is scaled to the resolution below with the picture fit you choose.")},
     {N_("Video file"), N_("The length below follows the file when you choose it. Picture and sound are decoded in step, so a file is encoded faster than real time when the output is a .ts file.")},
@@ -618,7 +618,7 @@ void encoderNotice(const std::vector<EncoderInfo>& venc) {
     }
     for (Codec cd : missing) {
         ImGui::Spacing();
-        ImGui::Text(tr("No %s encoder works here: the FFmpeg OnAir is built with has none for this computer. The bundled LGPL build has no H.264 or H.265 software encoder (x264 and x265 are GPL)."), codecName(cd));
+        ImGui::Text(tr("No %s encoder works here: the FFmpeg OnAir SDR is built with has none for this computer. The bundled LGPL build has no H.264 or H.265 software encoder (x264 and x265 are GPL)."), codecName(cd));
     }
     ImGui::PopTextWrapPos();
     ImGui::EndTooltip();

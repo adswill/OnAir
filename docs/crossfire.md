@@ -1,6 +1,6 @@
 # TBS Crossfire (identification only)
 
-Crossfire is a long range radio-control link on 868 MHz (Europe) and 915 MHz (America, Australia). Its over-the-air frame format is not published, so OnAir
+Crossfire is a long range radio-control link on 868 MHz (Europe) and 915 MHz (America, Australia). Its over-the-air frame format is not published, so OnAir SDR
 **identifies and measures it; it does not decode any packet**. The CRSF serial protocol that is published is the wired protocol between a receiver and a
 flight controller, not the radio one.
 
@@ -10,7 +10,7 @@ RC link receiver (`RcLinkReceiver`) with only the Crossfire identifier on, so it
 packet rate, hop channels heard, spread, signal level) and the measurements behind each. Below 6 Msps too few of the hop channels are inside the capture to see the
 pattern, so the mode refuses lower rates. Receive only; identification and measurements only.
 
-## What OnAir shows
+## What OnAir SDR shows
 A "TBS Crossfire" link line (protocol bit `rclink::Crossfire`) with: packet rate (about 150 Hz), number of channels used and the span they cover, FSK shift,
 burst length, signal strength, the band (when the radio's centre frequency is known) and whether the uplink and downlink bursts are both seen.
 

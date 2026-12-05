@@ -53,7 +53,7 @@ export function buildEmbed(s, { shotAgeSec, note, mapUrl = "https://map.on-air.d
   const parts = [now.toISOString().replace("T", " ").slice(0, 16) + " UTC", mapUrl.replace(/^https?:\/\//, "")];
   if (shotAgeSec != null && shotAgeSec >= 1) parts.splice(1, 0, `cached ${shotAgeSec} s ago`);
   const embed = {
-    title: "OnAir live map",
+    title: "OnAir SDR live map",
     url: mapUrl,
     color: 0x2f81f7,
     fields: statsFields(s),

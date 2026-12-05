@@ -1,6 +1,6 @@
 # Voice decryption keys
 
-OnAir can decrypt digital-voice calls **only with keys you import yourself** — for example to listen to friends on a private
+OnAir SDR can decrypt digital-voice calls **only with keys you import yourself** — for example to listen to friends on a private
 encrypted channel you are authorised to monitor. There is no automatic decrypter.
 
 > **Use only on channels you are authorised to listen to.** OnAir never recovers, guesses, searches for or cracks a key, never

@@ -63,7 +63,7 @@ export default {
         bans.t = 0;
         return json({ ok: true });
       }
-      return text(200, 'OnAir relay\n');
+      return text(200, 'OnAir SDR relay\n');
     }
 
     if (!label) {

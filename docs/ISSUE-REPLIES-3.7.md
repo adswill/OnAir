@@ -131,7 +131,7 @@ scan reaches the outer channels now. if morse micro still isn't recognised send 
 ## [unverified, check before replying] #201 Android app crashing upon starting SDR stream
 rtl_tcp fix is in. please try the latest apk and send the log if it still freezes on start
 
-## [unverified, check before replying] #210 OnAir 0.2.7 (and 0.2.6) crash when using DAB+ on RTL-SDR v3 dongle
+## [unverified, check before replying] #210 OnAir SDR 0.2.7 (and 0.2.6) crash when using DAB+ on RTL-SDR v3 dongle
 the crash is fixed. the dropped frames on rtl-sdr v3 on macs are the usb fifo overflow, there's a fix waiting (pr 447)
 
 ## [unverified, check before replying] #213 Feature requests: FM audio options, C-QUAM AM stereo, VHF-DSC, and sat
@@ -155,7 +155,7 @@ accented latin, cyrillic and greek are in the modulator. cjk fonts are still to 
 ## [unverified, check before replying] #226 Onair software cannot run
 3.0.0 builds for plain x86-64 and says so in plain words if the cpu is too old. try the newest build on the i5
 
-## [unverified, check before replying] #228 MacOS SoapyRemote hangs OnAir till Force Quit
+## [unverified, check before replying] #228 MacOS SoapyRemote hangs OnAir SDR till Force Quit
 open gives up after 20 s instead of hanging. try the newest build
 
 ## [unverified, check before replying] #229 Decoder request LORa Satellite
@@ -230,7 +230,7 @@ codec search covers non default install folders now (and the appdata folder)
 ## [unverified, check before replying] #281 Additional functionality for Iridium
 iridium acars, packet dump and pager views are in; voice plays with a codec you install
 
-## [unverified, check before replying] #283 OnAir silently exiting on lauch under Debian Trixie on Raspberry CM5
+## [unverified, check before replying] #283 OnAir SDR silently exiting on lauch under Debian Trixie on Raspberry CM5
 works since 3.0.0 as you confirmed
 
 ## [unverified, check before replying] #284 No waterfall under Debian Trixie on raspberry CM5

@@ -7,7 +7,7 @@ Recognise an individual NFM, WFM or AM transmitter by its RF fingerprint, also w
 ## Use
 1. Tune to the station and start the receiver. Type is chosen from the mode (FM radio: WFM, airband: AM, everything else: NFM); change it in the window if needed.
 2. Press **Watch this channel**. Every transmission on the channel is logged with time, length, carrier-only or modulated, the carrier offset and the best match in your library.
-3. Press **Capture now** while a signal is on (or **Use** on a log row) to see its fingerprint, type a name and **Save fingerprint**. Saved prints live in `rf_fingerprints.txt` in the OnAir data folder.
+3. Press **Capture now** while a signal is on (or **Use** on a log row) to see its fingerprint, type a name and **Save fingerprint**. Saved prints live in `rf_fingerprints.txt` in the OnAir SDR data folder.
 4. New captures and log rows are matched against the library (0..100 %). Hover a match to see which features agreed.
 5. **Export CSV** writes the log to `rf_fingerprint_log.csv`.
 

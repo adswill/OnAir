@@ -12,7 +12,7 @@ The mode **e-Czas (225 kHz, Poland)** (Weather & Science group) decodes it and c
   (state of the transmitter), 3 Reed-Solomon bytes, and a CRC-8 (polynomial 0x07) over the five data bytes after the scrambling with `0A 47 55 4D 2B` ("\nGUM+").
 - Other slots carry other packets (they are shown in the frame log as "other slots"). Real recordings show time packets in many slots of the minute, not only in slot 0.
 
-OnAir checks the sync word, the header, the marker and the CRC-8. A frame with a wrong check byte is dropped; the Reed-Solomon bytes are not used yet.
+OnAir SDR checks the sync word, the header, the marker and the CRC-8. A frame with a wrong check byte is dropped; the Reed-Solomon bytes are not used yet.
 Once two packets agree with each other and with the elapsed signal time the time counts as confirmed, and a later packet that disagrees is kept apart until a second one confirms it
 (one damaged frame in 256 passes an 8-bit check by chance).
 

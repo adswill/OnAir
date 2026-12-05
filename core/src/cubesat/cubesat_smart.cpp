@@ -601,7 +601,7 @@ std::string exportSatnogsJson(const std::vector<SmartPacket>& v, const std::stri
         o += "{\"noradID\":" + std::to_string(p.norad) + ",\"source\":\"" + jsonEsc(call.empty() ? "OnAir" : call) + "\",\"timestamp\":\"" + isoTime(p.wallTime) + "\",\"frame\":\"" + hexOf(p.data) + "\",\"locator\":\"longLat\",";
         snprintf(b, sizeof b, "\"latitude\":%.4f,\"longitude\":%.4f,", lat, lon);
         o += b;
-        o += "\"version\":\"OnAir Smart CubeSat\",\"framing\":\"" + jsonEsc(p.framing) + "\"}\n";
+        o += "\"version\":\"OnAir SDR Smart CubeSat\",\"framing\":\"" + jsonEsc(p.framing) + "\"}\n";
     }
     return o;
 }
@@ -624,7 +624,7 @@ std::string sidsForm(const SmartPacket& p, const std::string& call, double lat, 
     char la[32], lo[32];
     snprintf(la, sizeof la, "%.4f%c", std::fabs(lat), lat >= 0 ? 'N' : 'S');
     snprintf(lo, sizeof lo, "%.4f%c", std::fabs(lon), lon >= 0 ? 'E' : 'W');
-    return "noradID=" + std::to_string(p.norad) + "&source=" + enc(call) + "&timestamp=" + enc(ts) + "&frame=" + hexUp + "&locator=longLat&longitude=" + enc(lo) + "&latitude=" + enc(la) + "&version=" + enc("OnAir 3.9");
+    return "noradID=" + std::to_string(p.norad) + "&source=" + enc(call) + "&timestamp=" + enc(ts) + "&frame=" + hexUp + "&locator=longLat&longitude=" + enc(lo) + "&latitude=" + enc(la) + "&version=" + enc("OnAir SDR 3.9");
 }
 
 std::string exportCsv(const std::vector<SmartPacket>& v) {

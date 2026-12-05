@@ -1,6 +1,6 @@
 # Drag on the spectrum tunes, like SDR++ (3.8)
 
-Branch `feat38-dragtune`. Setting: Settings > Radio > **Drag on spectrum**: *Tune (like SDR++)* (the default) or *Pan (old OnAir)*.
+Branch `feat38-dragtune`. Setting: Settings > Radio > **Drag on spectrum**: *Tune (like SDR++)* (the default) or *Pan (old OnAir SDR)*.
 The same choice is in the Spectrum menu, above the click options. Key `specDrag` (0 tune, 1 pan).
 
 ## What changed

@@ -74,7 +74,7 @@ void webStoreInit(std::function<void()> ready) {
         });
         window.addEventListener('pagehide', function () { _onairWebStoreHidden(); });
     });
-    std::fprintf(stderr, "OnAir: settings are kept in the browser store (%s, %s)\n", webstore::kConfigDir, webstore::kDataDir);
+    std::fprintf(stderr, "OnAir SDR: settings are kept in the browser store (%s, %s)\n", webstore::kConfigDir, webstore::kDataDir);
 }
 
 void webStoreFlush() {

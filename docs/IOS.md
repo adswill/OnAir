@@ -1,4 +1,4 @@
-# OnAir for iPhone (4.8, unpublished)
+# OnAir SDR for iPhone (4.8, unpublished)
 
 A native SwiftUI app on the same receiver core as the desktop and Android apps. It is not on the App Store: you build it yourself and install it with Xcode.
 

@@ -4,7 +4,7 @@ Mode list: **WEATHER & SCIENCE > SSDV pictures**. Receive only.
 
 SSDV (Slow Scan Digital Video) is the picture format of high-altitude balloons and some amateur satellites: a baseline JPEG cut into 256-byte
 packets (sync 0x55, type 0x66 with Reed-Solomon (255,223) or 0x67 without, callsign, image id, packet number, picture size, the entropy-coded
-data, CRC-32 and 32 parity bytes). OnAir receives the packets from an FM / FSK channel, builds the picture while it arrives, and saves it.
+data, CRC-32 and 32 parity bytes). OnAir SDR receives the packets from an FM / FSK channel, builds the picture while it arrives, and saves it.
 
 ## What it does
 

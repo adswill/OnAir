@@ -50,7 +50,7 @@ void startApp(App& app, int argc, char** argv) {
     std::string guardNote;
     if (failedStarts >= 2) {
         const std::string kept = plat::prefs().setAside();
-        guardNote = "OnAir did not finish starting " + std::to_string(failedStarts) + " times in a row, so it starts with the default settings this time. "
+        guardNote = "OnAir SDR did not finish starting " + std::to_string(failedStarts) + " times in a row, so it starts with the default settings this time. "
                   + (kept.empty() ? std::string("The old settings could not be kept.") : "The old settings are kept in " + kept + ".");
     }
     stationloc::migrate();   // #453: the older per-screen positions fold into the one station location before any screen reads them
@@ -58,7 +58,7 @@ void startApp(App& app, int argc, char** argv) {
     modeVisibilityLoad(app);   // Modes shown has a file of its own that settings.conf resets do not touch
     if (failedStarts == 1) {
         app.newUi = !app.newUi;
-        guardNote = std::string("OnAir did not finish starting last time, so it opens with the ") + (app.newUi ? "new" : "classic")
+        guardNote = std::string("OnAir SDR did not finish starting last time, so it opens with the ") + (app.newUi ? "new" : "classic")
                   + " interface this time. The other one is under View (new interface) or the \"New interface\" button (classic).";
     }
     if (!guardNote.empty()) {
@@ -98,7 +98,7 @@ void startApp(App& app, int argc, char** argv) {
     }
     app.tune.synth.demoTv = true;   // the synthetic DVB-T / ATSC signal carries a test-card programme
     if (const char* ws = getenv("DECT2_WIZSTEP")) wizEnter(app, atoi(ws));
-    app.engine.log("OnAir started");
+    app.engine.log("OnAir SDR started");
     if (!gCrashNote.empty()) app.engine.log(gCrashNote);
     refreshDevices(app);
     bool safeStart = false;   // --safe-start: do not pick or open a radio by itself (a saved network radio that hangs the start-up)

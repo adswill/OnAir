@@ -79,7 +79,7 @@ bool save(const std::string& dir, const Store& s) {
     const auto path = std::filesystem::path(dir) / fileName();
     std::ofstream f(path, std::ios::trunc);
     if (!f) return false;
-    f << "# OnAir recording tags and notes: file name, tags, note (tab separated)\n";
+    f << "# OnAir SDR recording tags and notes: file name, tags, note (tab separated)\n";
     for (const auto& kv : s) {
         if (kv.second.tags.empty() && kv.second.note.empty()) continue;
         f << esc(kv.first) << '\t' << joinTags(kv.second.tags) << '\t' << esc(kv.second.note) << '\n';

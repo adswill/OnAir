@@ -157,11 +157,11 @@ std::string httpUrlProblem(const std::string& u0) {
 std::vector<HaSensor> haSensors(const MqttSettings& m) {
     struct Def { const char* key; const char* name; const char* family; const char* icon; };
     static const Def defs[] = {
-        {"adsb", "OnAir last aircraft", "adsb", "mdi:airplane"},
-        {"ais", "OnAir last vessel", "ais", "mdi:ferry"},
-        {"aprs", "OnAir last APRS station", "aprs", "mdi:radio-tower"},
-        {"pager", "OnAir last pager message", "pager", "mdi:message-text"},
-        {"sonde", "OnAir last radiosonde", "sonde", "mdi:balloon"},
+        {"adsb", "OnAir SDR last aircraft", "adsb", "mdi:airplane"},
+        {"ais", "OnAir SDR last vessel", "ais", "mdi:ferry"},
+        {"aprs", "OnAir SDR last APRS station", "aprs", "mdi:radio-tower"},
+        {"pager", "OnAir SDR last pager message", "pager", "mdi:message-text"},
+        {"sonde", "OnAir SDR last radiosonde", "sonde", "mdi:balloon"},
     };
     std::vector<HaSensor> v;
     for (const Def& d : defs) {
@@ -292,7 +292,7 @@ std::vector<HaSensor> haSensorEntities(const MqttSettings& m, const automation::
         d.set("identifiers", ids);
         d.set("name", js::Value::string(devName));
         d.set("model", js::Value::string(evText(ev, "model")));
-        d.set("manufacturer", js::Value::string("Sub-GHz sensor (OnAir)"));
+        d.set("manufacturer", js::Value::string("Sub-GHz sensor (OnAir SDR)"));
         d.set("via_device", js::Value::string("onair"));
         c.set("device", d);
         s.configJson = js::dump(c);
@@ -622,7 +622,7 @@ struct Hub::Impl {
             if (!s.anyEnabled()) { std::lock_guard<std::mutex> lk(qmu); q.clear(); continue; }
             if (test) {
                 au::Event t("signal.test");
-                t.at(clock(), "OnAir", 0).str("text", "Test message from OnAir Integrations");
+                t.at(clock(), "OnAir", 0).str("text", "Test message from OnAir SDR Integrations");
                 deliver(s, t, true);
             }
             if (have) deliver(s, ev);

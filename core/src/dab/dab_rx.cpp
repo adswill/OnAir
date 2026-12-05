@@ -1020,7 +1020,7 @@ struct DabReceiver::Impl {
             L.ucs2 = g.ucs2;
             L.total = g.total;
             if (!g.valid) {
-                DIAG_DEBUG_EVERY(367094, 30.0, "The first segment of FIG 2 label %s announces %d segments in an encoding OnAir does not read, so the FIG 1 label stays.", key.c_str(), g.total);
+                DIAG_DEBUG_EVERY(367094, 30.0, "The first segment of FIG 2 label %s announces %d segments in an encoding OnAir SDR does not read, so the FIG 1 label stays.", key.c_str(), g.total);
                 return;
             }
         }
@@ -1059,7 +1059,7 @@ struct DabReceiver::Impl {
         selDmb = isDmb;
         DIAG_DEBUG(109615, "Sub-channel %d is selected as %s at %d kbit/s (start CU %d, %d CUs)%s.", sel,
                    isDmb ? "DMB video" : selPktAddr >= 0 ? "packet data" : plus ? "DAB+ audio" : "DAB audio", selSub.bitrate, selSub.start, selSub.size,
-                   selCa ? ", scrambled with conditional access, so OnAir does not play it" : "");
+                   selCa ? ", scrambled with conditional access, so OnAir SDR does not play it" : "");
         mainDec.reset();
         dmb.reset();
         demux.setAddress(selPktAddr);

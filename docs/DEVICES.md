@@ -1,4 +1,4 @@
-# Which radios can transmit in OnAir
+# Which radios can transmit in OnAir SDR
 
 Transmit is only possible through the Arm + licence confirmation + band-plan check, whatever the radio. This table says which radios have a transmit path at all.
 
@@ -29,7 +29,7 @@ list and work in every mode that takes raw samples; DVB-T and DVB-T2 are decoded
 separate demodulator chip of the DVB-T2/C models) is **not** used. On Linux the kernel DVB driver may grab the stick first: blacklist `dvb_usb_rtl28xxu`.
 Sticks with another id: report the `lsusb` line. Needs a user test on the DVB-T2/C model.
 
-## SDRplay RSP1 and Mirics MSi2500 sticks: OnAir's own driver (issue 503), untested on hardware
+## SDRplay RSP1 and Mirics MSi2500 sticks: OnAir SDR's own driver (issue 503), untested on hardware
 
 The original SDRplay RSP1 (USB id 1df7:2500, also its clones) is a Mirics MSi2500 USB bridge with an MSi001 tuner. OnAir drives it itself
 (`core/src/source/mirics_usb.cpp`), on Android straight over USB (no RSP-TCP, no SDRplay API, which does not exist for Android) and on Linux,

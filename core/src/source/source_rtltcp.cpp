@@ -341,7 +341,7 @@ DeviceInfo rtlTcpDevice(const std::string& host, int port) {
     d.gainMinDb = 0; d.gainMaxDb = 49.6;
     d.hasBiasTee = true;   // rtl_tcp of the RTL-SDR Blog library (command 0x0e); other servers ignore it
     d.settings = {choiceSetting("server", "Server radio",
-                                "The radio behind this rtl_tcp server. A real RTL-SDR drops samples above 2.56 Msps, so OnAir holds it there and\n"
+                                "The radio behind this rtl_tcp server. A real RTL-SDR drops samples above 2.56 Msps, so OnAir SDR holds it there and\n"
                                 "picks its gains from the tuner's list. Auto (the default): the same, but if a mode needs more than 2.56 Msps the\n"
                                 "rate is allowed up to 20 Msps (samples may drop if the server is a real RTL-SDR). RTL-SDR: always held at\n"
                                 "2.56 Msps, nothing above 3.2 Msps. Other radio: an rtl_tcp-compatible server of another radio (rsp_tcp for\n"

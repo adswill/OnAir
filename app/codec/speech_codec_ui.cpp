@@ -102,7 +102,7 @@ bool discordCodecButton(bool compact) {
     const bool clicked = compact ? ImGui::SmallButton(discordCodecLabel()) : ImGui::Button(discordCodecLabel());
     ImGui::PopID();
     if (ImGui::IsItemHovered())   // the second line: where the files are (owner, 4.0); the first line keeps its existing translations
-        ImGui::SetTooltip("%s\n%s", tr("Opens the OnAir Discord in your browser. OnAir itself never downloads or includes a codec."),
+        ImGui::SetTooltip("%s\n%s", tr("Opens the OnAir SDR Discord in your browser. OnAir SDR itself never downloads or includes a codec."),
                           tr("The Dropbox link with the ready-built codec files is posted in the Discord: download the files for your system, put them in the codecs folder and press Look again."));
     if (clicked) dect2::openUrl(discordInviteUrl());
     return clicked;
@@ -118,7 +118,7 @@ bool openCodecFolderButtons() {
     for (const auto& d : dirs) {
         if (d.source != "program") continue;
         ImGui::SameLine();
-        if (ImGui::Button("Open folder next to OnAir")) openFolder(d.path);
+        if (ImGui::Button("Open folder next to OnAir SDR")) openFolder(d.path);
         if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s\n(made if it does not exist)", d.path.c_str());
         break;
     }
@@ -170,7 +170,7 @@ bool speechCodecGate(const char* id, std::unique_ptr<dect2::codec::SpeechCodec>&
         ImGui::TextWrapped("%s", r.message.c_str());
         openCodecFolderButtons();
         ImGui::SameLine();
-        if (ImGui::Button("Full instructions")) dect2::openUrl("https://github.com/adswill/OnAir/blob/main/docs/CODECS.md");
+        if (ImGui::Button("Full instructions")) dect2::openUrl("https://github.com/adswill/OnAir-SDR/blob/main/docs/CODECS.md");
         return false;
     }
 
@@ -265,7 +265,7 @@ void codecFoldersList(const std::string& codec) {
     }
     if (hits.size() > 1) {
         ImGui::PushTextWrapPos(0);
-        ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.3f, 1), "Warning: %s is in %d folders. OnAir uses the one in %s and ignores the others. Delete the extra copy to avoid confusion.",
+        ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.3f, 1), "Warning: %s is in %d folders. OnAir SDR uses the one in %s and ignores the others. Delete the extra copy to avoid confusion.",
                            file.c_str(), (int)hits.size(), hits[0].path.c_str());
         ImGui::PopTextWrapPos();
     }
@@ -279,9 +279,9 @@ void codecArchLines(bool buildTip) {
         ImGui::PushTextWrapPos(0);
         ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.3f, 1), "%s", cd::rosettaNotice().c_str());
         ImGui::PopTextWrapPos();
-        if (ImGui::SmallButton("Open download page")) dect2::openUrl("https://github.com/adswill/OnAir/releases/latest");
+        if (ImGui::SmallButton("Open download page")) dect2::openUrl("https://github.com/adswill/OnAir-SDR/releases/latest");
     }
-    ImGui::TextDisabled("OnAir runs as %s.", cd::processArch());
+    ImGui::TextDisabled("OnAir SDR runs as %s.", cd::processArch());
 #if defined(__APPLE__)
     if (buildTip)
         ImGui::TextDisabled("Build plug-ins for %s (uname -m in a Terminal shows the Mac's own), or universal: add -arch arm64 -arch x86_64 to the cc line.", cd::processArch());
@@ -312,7 +312,7 @@ void codecInstallHelper(const char* id) {
     codecFoldersList(codec);
     openCodecFolderButtons();
     ImGui::SameLine();
-    if (ImGui::Button("Build steps")) dect2::openUrl("https://github.com/adswill/OnAir/blob/main/docs/CODECS.md#speech-codec-plug-ins-voice-modes");
+    if (ImGui::Button("Build steps")) dect2::openUrl("https://github.com/adswill/OnAir-SDR/blob/main/docs/CODECS.md#speech-codec-plug-ins-voice-modes");
     ImGui::SameLine();
     if (ImGui::Button("Rescan for plug-in")) speechCodecRescan(id);
     ImGui::TextDisabled("Upstream mbelib project page: https://github.com/lwvmobile/mbelib. OnAir downloads nothing for you.");
@@ -340,10 +340,10 @@ static void codecSetupAssistant() {
     ImGui::SetNextItemOpen(!done, ImGuiCond_Once);
     if (!ImGui::CollapsingHeader(("Codec setup: " + vv::setupSummary(items) + "###codecsetup").c_str())) return;
     ImGui::PushTextWrapPos(0);
-    ImGui::TextUnformatted("Voice for DMR, P25, NXDN, dPMR, D-STAR, Yaesu Fusion and TETRA is silent until the codec plug-ins are installed. The calls, IDs and data work without them. OnAir does not include, download or build these codecs: a small helper script you run yourself does it, on this computer.");
+    ImGui::TextUnformatted("Voice for DMR, P25, NXDN, dPMR, D-STAR, Yaesu Fusion and TETRA is silent until the codec plug-ins are installed. The calls, IDs and data work without them. OnAir SDR does not include, download or build these codecs: a small helper script you run yourself does it, on this computer.");
     ImGui::PopTextWrapPos();
     if (ImGui::BeginTable("##csetup", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_Borders | ImGuiTableFlags_SizingFixedFit)) {
-        ImGui::TableSetupColumn("Codec"); ImGui::TableSetupColumn("File OnAir looks for"); ImGui::TableSetupColumn("Status", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("Codec"); ImGui::TableSetupColumn("File OnAir SDR looks for"); ImGui::TableSetupColumn("Status", ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableHeadersRow();
         for (const auto& it : items) {
             ImGui::TableNextRow();
@@ -366,7 +366,7 @@ static void codecSetupAssistant() {
     ImGui::SameLine();
     if (ImGui::Button("Copy build command")) ImGui::SetClipboardText(vv::setupBuildCommand(vv::currentSetupOs()).c_str());
     ImGui::SameLine();
-    if (ImGui::Button("Open build helper page")) dect2::openUrl("https://github.com/adswill/OnAir/blob/main/docs/CODECS-BUILD-HELPER.md");
+    if (ImGui::Button("Open build helper page")) dect2::openUrl("https://github.com/adswill/OnAir-SDR/blob/main/docs/CODECS-BUILD-HELPER.md");
     ImGui::Spacing();
     ImGui::TextUnformatted("How to install (the steps for your computer first):");
     const vv::SetupOs mine = vv::currentSetupOs();
@@ -437,7 +437,7 @@ void optionalLibrariesSection() {
     const double now = ImGui::GetTime();
     if (libs.empty() || now - stamp > 5.0) { libs = cd::optionalLibraries(); stamp = now; }   // a copy dropped into a folder shows up within seconds
     ImGui::PushTextWrapPos(0);
-    ImGui::TextUnformatted(tr("Libraries OnAir can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware."));
+    ImGui::TextUnformatted(tr("Libraries OnAir SDR can use when you add them. Put the file in the codecs folder; it survives updates. Get each one only from its official page below: a DLL from an unofficial site can be malware."));
     ImGui::PopTextWrapPos();
     int shown = 0;
     for (const char* g : {"Sound and codecs", "Radio drivers", "Plug-ins"}) {
@@ -463,7 +463,7 @@ void optionalLibrariesSection() {
     ImGui::SameLine();
     if (ImGui::Button(tr("Look again##optlibs"))) libs = cd::optionalLibraries();
     ImGui::SameLine();
-    if (ImGui::Button(tr("Full list and where to get them"))) dect2::openUrl("https://github.com/adswill/OnAir/blob/main/docs/OPTIONAL-LIBRARIES.md");
+    if (ImGui::Button(tr("Full list and where to get them"))) dect2::openUrl("https://github.com/adswill/OnAir-SDR/blob/main/docs/OPTIONAL-LIBRARIES.md");
 }
 
 void voiceCodecsWindow(App& a) {
@@ -472,7 +472,7 @@ void voiceCodecsWindow(App& a) {
     if (!ImGui::Begin("Voice codecs", &a.voiceCodecsOpen)) { ImGui::End(); return; }
     for (const char* id : {"ambe2", "ambe", "imbe", "tetrapol"}) voiceCodecTick(id);
     ImGui::PushTextWrapPos(0);
-    ImGui::TextUnformatted("OnAir never ships a patented voice codec. Patented codecs are loaded at run time from a plug-in (or library) that you install yourself in the codecs folder; open codecs need nothing. Encrypted calls are never decoded. Check the patent and radio rules where you live.");
+    ImGui::TextUnformatted("OnAir SDR never ships a patented voice codec. Patented codecs are loaded at run time from a plug-in (or library) that you install yourself in the codecs folder; open codecs need nothing. Encrypted calls are never decoded. Check the patent and radio rules where you live.");
     ImGui::PopTextWrapPos();
     codecArchLines(false);
     ImGui::Spacing();
@@ -494,7 +494,7 @@ void voiceCodecsWindow(App& a) {
                 std::string p, v;
                 if (std::string(ci.name) == "Codec 2") {
                     if (dect2::hfdigFreedvLibrary(&p, &v)) ImGui::TextColored(ImVec4(0.5f, 0.9f, 0.6f, 1), "loaded: %s", p.c_str());
-                    else ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.3f, 1), "libcodec2 missing: reinstall OnAir");
+                    else ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.3f, 1), "libcodec2 missing: reinstall OnAir SDR");
                 } else ImGui::TextUnformatted(ci.note);
             } else if (ci.kind == cd::CodecKind::Unsupported) {
                 ImGui::TextWrapped("%s", ci.note);
@@ -516,7 +516,7 @@ void voiceCodecsWindow(App& a) {
                     if (!arch.empty()) {
                         const bool fits = arch.find(cd::processArch()) != std::string::npos;
                         if (fits) ImGui::TextDisabled("built for %s", arch.c_str());
-                        else ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.3f, 1), "built for %s, OnAir runs as %s: it cannot load", arch.c_str(), cd::processArch());
+                        else ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.3f, 1), "built for %s, OnAir SDR runs as %s: it cannot load", arch.c_str(), cd::processArch());
                     }
                 }
 #endif
@@ -563,7 +563,7 @@ void voiceCodecsWindow(App& a) {
     if (ImGui::CollapsingHeader("Optional libraries and codecs###optlibs")) optionalLibrariesSection();
     ImGui::TextDisabled("Folders searched, in this order (the first one that has a plug-in wins)");
     for (const auto& d : codecSearchFolders()) ImGui::BulletText("%s  [%s]", d.path.c_str(), d.source.c_str());
-    ImGui::TextDisabled("Also: set ONAIR_CODEC_DIR to a folder before starting OnAir, or type an extra folder below.");
+    ImGui::TextDisabled("Also: set ONAIR_CODEC_DIR to a folder before starting OnAir SDR, or type an extra folder below.");
     static char extraBuf[1024];
     static bool extraInit = false;
     if (!extraInit) { extraInit = true; snprintf(extraBuf, sizeof extraBuf, "%s", plat::basePrefs().getS("codec_extra_dir", "").c_str()); }
@@ -573,7 +573,7 @@ void voiceCodecsWindow(App& a) {
     if (ImGui::Button("Apply##codecextra")) setExtraFolder(extraBuf);
     openCodecFolderButtons();
     ImGui::SameLine();
-    if (ImGui::Button("Instructions")) dect2::openUrl("https://github.com/adswill/OnAir/blob/main/docs/CODECS.md");
+    if (ImGui::Button("Instructions")) dect2::openUrl("https://github.com/adswill/OnAir-SDR/blob/main/docs/CODECS.md");
     ImGui::End();
 }
 

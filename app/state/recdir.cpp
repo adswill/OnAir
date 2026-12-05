@@ -24,7 +24,7 @@ std::string recordingsDir() {
     std::lock_guard<std::mutex> lk(m);
     bool fb = false;
     const std::string r = recdir::resolve(plat::basePrefs().getS("recordingsDir", ""), defaultRecordingsDir(), &fb);
-    if (fb && !warned) { warned = true; fprintf(stderr, "OnAir: the chosen recordings folder cannot be written; using %s\n", r.c_str()); }
+    if (fb && !warned) { warned = true; fprintf(stderr, "OnAir SDR: the chosen recordings folder cannot be written; using %s\n", r.c_str()); }
     return r;
 }
 

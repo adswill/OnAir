@@ -247,7 +247,7 @@ void wideAllWindow(App& a) {
     if (!ImGui::Begin(trw("Everything in view"), &a.wideAllOpen)) { ImGui::End(); return; }
     WideSession& ws = a.engine.wideAllSession();
     const bool on = a.engine.wideAll();
-    ImGui::TextWrapped("%s", tr("One capture, every signal in it. OnAir finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand."));
+    ImGui::TextWrapped("%s", tr("One capture, every signal in it. OnAir SDR finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand."));
     ImGui::Spacing();
     wideAllButton(a);
     if (on && !a.engine.running()) { ImGui::SameLine(); ImGui::TextDisabled("%s", tr("Start the receiver to begin.")); }

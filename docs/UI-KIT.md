@@ -1,4 +1,4 @@
-# OnAir UI kit (app/ui/kit)
+# OnAir SDR UI kit (app/ui/kit)
 
 A small set of components on top of Dear ImGui (ImGui stays). One theme file, one set of components, so a layout fix lands everywhere.
 

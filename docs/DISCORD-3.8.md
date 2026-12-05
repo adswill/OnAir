@@ -1,6 +1,6 @@
 # Discord reports, 3.8 (branch feat38-discord)
 
-## 1. Airspy HF+ / HF+ Discovery: "the gain slider does nothing", "OnAir keeps saying raise the gain"
+## 1. Airspy HF+ / HF+ Discovery: "the gain slider does nothing", "OnAir SDR keeps saying raise the gain"
 
 Cause. The driver mapping was right: the slider (0 to 48) sets the attenuator in 6 dB steps (`set_hf_att` 8 .. 0), the preamp comes on in the top 6 dB (Preamp = Auto), and the radio's AGC stays off unless Radio AGC is set. A new test against the fake libairspyhf sweeps every slider position (0 to 48 in 1 dB steps, live retune) and checks each one reaches the attenuator, monotonic, with the preamp only above 42 and the AGC off.
 

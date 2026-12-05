@@ -1,6 +1,6 @@
 # Internet TV (IPTV)
 
-OnAir can play television that is streamed over the internet, next to the antenna modes. Pick **Internet TV (IPTV)** in the mode list (TV group). No radio is needed.
+OnAir SDR can play television that is streamed over the internet, next to the antenna modes. Pick **Internet TV (IPTV)** in the mode list (TV group). No radio is needed.
 
 **OnAir is a player only.** It comes with no channels and no channel addresses. You add a playlist or a stream address you are allowed to use, and you are responsible for what you open. OnAir does not open DRM protected streams (Widevine, PlayReady, FairPlay, SAMPLE-AES and the like): it says so and stops, it never tries to get around the protection.
 
@@ -32,7 +32,7 @@ Give the address (or file) of an XMLTV guide, or leave it: a playlist that names
 
 OnAir never ends in a bare "failed". It shows the real reason (for example *403 Forbidden*, *404 Not Found*, *certificate problem*, *no data for 10 seconds*) and tries again by itself with growing waits (1, 2, 3, 6, ... up to 15 seconds), the picture carries on when a single segment is missing, and the screen says "reconnecting" with the attempt number. If a provider wants a particular player name or a login, set **Advanced**: User-Agent, Referer, extra headers. **Ignore certificate errors** is off by default and is never turned on by itself.
 
-## HTTPS and the FFmpeg inside OnAir
+## HTTPS and the FFmpeg inside OnAir SDR
 
 The FFmpeg that OnAir ships (`tools/package/build_ffmpeg.sh`) is built with `--disable-network` and `--disable-everything` plus a short list of transport stream decoders. It contains no network code and no TLS, on purpose: it keeps the licence simple (LGPL-2.1-or-later, no OpenSSL, GnuTLS or other library inside it) and the attack surface small. OnAir therefore fetches the bytes itself (`core/src/tv/iptv_*.cpp`) and gives the player an MPEG transport stream, exactly like a recording. No patented codec is added: the video and audio are decoded by the same decoders as for the antenna.
 

@@ -237,7 +237,7 @@ struct RemoteApiServer::Impl {
         }
         if (p == "/api/v1" || p == "/api/v1/") {
             getOnly([] {
-                std::string o = "{\"name\":\"OnAir remote API\",\"version\":1,\"endpoints\":[";
+                std::string o = "{\"name\":\"OnAir SDR remote API\",\"version\":1,\"endpoints\":[";
                 bool first = true;
                 for (const std::string& e : apipol::endpointList()) { if (!first) o += ','; first = false; o += "\"" + e + "\""; }
                 return o + "]}";

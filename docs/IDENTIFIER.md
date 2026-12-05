@@ -1,6 +1,6 @@
 # Signal identifier
 
-Click or drag over a signal on the spectrum or the waterfall (the Identify tool, key **I**, or Shift+drag) and OnAir says what it most likely
+Click or drag over a signal on the spectrum or the waterfall (the Identify tool, key **I**, or Shift+drag) and OnAir SDR says what it most likely
 is: a ranked list of modes, each with a calibrated confidence, the evidence for it, whether that mode's own detectors confirmed it, and an
 **Open** button that switches to the mode, tuned. **Identify all signals** does the same for every signal in the view.
 

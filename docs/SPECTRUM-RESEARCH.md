@@ -20,7 +20,7 @@
 log-averaged power with exponential averaging, rows decoupled from the FFT rate, max (peak) reduction per pixel, dark floor to bright peaks palette with fine steps (LUT of 256+ entries, interpolated), 1 px crisp grid snapped to pixels, trace + translucent fill, big readable axis labels on their own strip.
 
 ## Our code vs SDR++ (before this branch)
-| | OnAir (classic) | SDR++ / SDRoxide |
+| | OnAir SDR (classic) | SDR++ / SDRoxide |
 |-|-|-|
 | bins to pixels | min/max envelope, drawn per frame | max per pixel column |
 | waterfall rows | one row per drawn frame | row = peak since last row |

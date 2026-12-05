@@ -90,7 +90,7 @@ fun AboutContent(
                 Text(stringResource(R.string.about_text, version), color = p.text, fontFamily = LocalTextFamily.current, fontSize = TypeScale.BODY_LARGE.sp)
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    PanelButton(stringResource(R.string.about_source)) { onLink("https://github.com/adswill/OnAir") }
+                    PanelButton(stringResource(R.string.about_source)) { onLink("https://github.com/adswill/OnAir-SDR") }
                     PanelButton(stringResource(R.string.about_support)) { onLink("https://ko-fi.com/adswill") }
                 }
             }

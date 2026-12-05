@@ -1,7 +1,7 @@
 # MFSK text and pictures (Shortwave Radiogram)
 
 Shortwave Radiogram (Kim Andrew Elliott, WRMI and others, 30 minutes a week) sends text and pictures in MFSK. The programme starts in MFSK32,
-switches between MFSK32 and MFSK64 and uses others now and then. OnAir's MFSK decoder (HF digital, mode "MFSK") follows fldigi's `mfsk.cxx`.
+switches between MFSK32 and MFSK64 and uses others now and then. OnAir SDR's MFSK decoder (HF digital, mode "MFSK") follows fldigi's `mfsk.cxx`.
 The code is `core/src/hfdig/hfdig_kbd_mfsk.cpp`; fldigi (W1HKJ and contributors, GPL-3.0) is credited in THIRD_PARTY.md.
 
 ## Modes

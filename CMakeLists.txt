@@ -4176,7 +4176,7 @@ if(DECT2_BUILD_APP AND NOT APPLE AND NOT EMSCRIPTEN)   # Linux and Windows packa
   set(CPACK_PACKAGE_CONTACT "OnAir <adswill@users.noreply.github.com>")
   set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "DVB-T2, DVB-T and ATSC receiver for HackRF and other SDR radios")
   set(CPACK_PACKAGE_DESCRIPTION "Open-source digital TV receiver: DVB-T2, DVB-T and ATSC 1.0 (8-VSB) with live spectrum, constellations, quality and multipath analysis, video and audio playback, and a direction finder for the antenna. OnAir name and logo (c) 2026 Kristijonas Adomaitis, all rights reserved; the logo is not covered by the GPL licence of the source code.")
-  set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/adswill/OnAir")
+  set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/adswill/OnAir-SDR")
   set(CPACK_GENERATOR "DEB")   # the portable .tar.gz comes from tools/package/make_portable_linux.sh (a CPack TGZ cannot hold the /etc files)
   set(CPACK_DEBIAN_FILE_NAME DEB-DEFAULT)
   set(CPACK_DEBIAN_PACKAGE_SECTION hamradio)

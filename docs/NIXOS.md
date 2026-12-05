@@ -1,4 +1,4 @@
-# OnAir on NixOS and Nix
+# OnAir SDR on NixOS and Nix
 
 > **Status.** There is no Nix on the maintainer's machine. The `nix` GitHub workflow (`.github/workflows/nix.yml`, started by hand from the Actions tab; part of the release checklist) runs `nix flake check` (builds both packages and evaluates a NixOS configuration with the module) and `nix build .#onair .#onair-server` on x86_64-linux and aarch64-linux, then checks the installed files. Only what that run covers is verified. Running the program with a real radio on NixOS is not. macOS is not a flake system (the package is Linux-only).
 
@@ -7,8 +7,8 @@ The repository has a `flake.nix` (packages `onair` and `onair-server`, a NixOS m
 ## Try it
 
 ```
-nix run github:adswill/OnAir              # the GUI
-nix run github:adswill/OnAir#onair-server # the headless server (docs/headless-server.md)
+nix run github:adswill/OnAir-SDR              # the GUI
+nix run github:adswill/OnAir-SDR#onair-server # the headless server (docs/headless-server.md)
 ```
 
 This does not give your user access to the USB radio: for that use the NixOS module below, which installs the udev rules (`packaging/linux/install-udev-rules.sh` writes into `/etc` and does not suit NixOS).
@@ -42,7 +42,7 @@ nixpkgs.overlays = [ onair.overlays.default ];   # then pkgs.onair and pkgs.onai
 ```nix
 # flake.nix
 {
-  inputs.onair.url = "github:adswill/OnAir";
+  inputs.onair.url = "github:adswill/OnAir-SDR";
   inputs.onair.inputs.nixpkgs.follows = "nixpkgs";   # optional
 
   outputs = { nixpkgs, onair, ... }: {

@@ -1,4 +1,4 @@
-# Contributing to OnAir
+# Contributing to OnAir SDR
 
 Thank you for helping! Bug reports, test results from your radio and pull requests are all welcome.
 

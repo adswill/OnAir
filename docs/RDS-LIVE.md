@@ -2,7 +2,7 @@
 
 The FM transmitter's RDS data can change **while it transmits**: station name (PS), radio text (RT), PI, programme type (PTY), TP, TA, music/speech and the clock time (CT). A change is sent with the next RDS group (a cycle is five groups, about half a second); nothing restarts. Each new radio text flips the A/B flag, so receivers clear the old text.
 
-Policy: warnings only. OnAir refuses nothing here (the usual transmit rule); you are responsible for what you send.
+Policy: warnings only. OnAir SDR refuses nothing here (the usual transmit rule); you are responsible for what you send.
 
 Four ways in, all ending at the same encoder state:
 

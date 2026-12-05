@@ -67,7 +67,7 @@ private fun lastLocation(ctx: Context): Pair<Double, Double>? = try {
 
 // ---- OpenStreetMap raster tiles: on demand for the visible area only, disk cache >= 7 days, 2 downloads at a time ----
 
-private val TILE_UA = "OnAir-Android/" + io.github.adswill.onair.BuildConfig.VERSION_NAME + " (+https://github.com/adswill/OnAir)"
+private val TILE_UA = "OnAir-Android/" + io.github.adswill.onair.BuildConfig.VERSION_NAME + " (+https://github.com/adswill/OnAir-SDR)"
 private const val MIN_AGE_MS = 7L * 24 * 3600 * 1000
 
 private object TileStore {

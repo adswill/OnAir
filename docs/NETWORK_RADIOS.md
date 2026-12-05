@@ -1,6 +1,6 @@
 # Network radios
 
-A radio on another computer, a Raspberry Pi in the loft, or a receiver on the internet: OnAir takes its IQ samples over the network and
+A radio on another computer, a Raspberry Pi in the loft, or a receiver on the internet: OnAir SDR takes its IQ samples over the network and
 decodes them like a radio on USB. Add one with **Radio list > Add network radio…** (also on the first-run screen), pick the type, type the
 address, press **Connect**. It is then in the Radio list with the others and is remembered.
 

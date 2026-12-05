@@ -74,7 +74,7 @@ std::string clipMeta(const ClipInfo& info) {
     snprintf(b, sizeof b, "    \"core:sample_rate\": %.0f,\n", info.rateHz);
     m += b;
     m += "    \"core:version\": \"1.0.0\",\n";
-    m += "    \"core:description\": \"" + jsonEsc("OnAir failed-signal clip, mode " + info.modeId + (info.note.empty() ? "" : ": " + info.note)) + "\"\n  },\n";
+    m += "    \"core:description\": \"" + jsonEsc("OnAir SDR failed-signal clip, mode " + info.modeId + (info.note.empty() ? "" : ": " + info.note)) + "\"\n  },\n";
     snprintf(b, sizeof b, "  \"captures\": [ { \"core:sample_start\": 0, \"core:frequency\": %.0f } ],\n", info.freqHz);
     m += b;
     m += "  \"annotations\": []\n}\n";

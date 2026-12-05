@@ -462,10 +462,10 @@ public:
     FmSynth(const SynthConfig& c, double rate) : rate_(rate) {
         FmGenConfig g;
         g.rate = rate; g.cnrDb = c.snrDb >= 40 ? 200 : c.snrDb + 10; g.cfoHz = c.cfoHz;
-        g.ps = "ONAIR FM"; g.rt = "OnAir FM test signal: 1 kHz left, 3 kHz right";
+        g.ps = "ONAIR FM"; g.rt = "OnAir SDR FM test signal: 1 kHz left, 3 kHz right";
         if (auto a = synthMediaAudioFor(c, kSynthMediaMaxSoundSeconds)) {   // Synthetic content: the user's sound is the programme
             a->setPeak(0.7f);
-            g.rt = "OnAir FM: your sound file";
+            g.rt = "OnAir SDR FM: your sound file";
             g.pull48k = [a](float* st, int n) { a->read(st, n); };
         }
         gen_ = std::make_unique<FmGenerator>(g);

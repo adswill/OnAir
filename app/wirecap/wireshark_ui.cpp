@@ -94,8 +94,8 @@ void wiresharkWindow(App& a) {
     if (!ImGui::Begin(trw("Wireshark"), &a.wiresharkOpen, ImGuiWindowFlags_NoCollapse)) { ImGui::End(); return; }
     auto& hub = wire::Hub::get();
     bool changed = false;
-    ImGui::TextWrapped("%s", tr("Turn a mode on to get its packets in Wireshark: as a capture interface (\"OnAir: ...\" in Wireshark's list) and as a pcapng file. Packets are passed on as received: what is encrypted on the air stays encrypted. Everything stays on this computer."));
-    if (ImGui::Button(tr("Add OnAir to Wireshark"))) {
+    ImGui::TextWrapped("%s", tr("Turn a mode on to get its packets in Wireshark: as a capture interface (\"OnAir SDR: ...\" in Wireshark's list) and as a pcapng file. Packets are passed on as received: what is encrypted on the air stays encrypted. Everything stays on this computer."));
+    if (ImGui::Button(tr("Add OnAir SDR to Wireshark"))) {
         const wire::InstallResult r = wire::installIntoWireshark(extcapProgram(), wiresharkHome());
         gInstallOk = r.ok;
         gInstall = r.ok ? std::string(tr("Done. Restart Wireshark, or press F5 in its interface list. Installed: ")) + r.extcapPath : r.error;

@@ -10,8 +10,8 @@ action only the owner can take. Nothing here pushes main, pushes a tag or publis
 | Nix flake | `gh workflow run nix.yml --ref <branch>` green on the release commit (x86_64 and aarch64; `release.sh` warns when there is no green run); version comes from CMake, nothing to bump |
 | Version and credits checks | `tools/release/check_versions.sh <version> [--final]` |
 | The release script | `tools/release/release.sh <version> [options]` (builds, collects, makes a DRAFT; `--publish` makes it public) |
-| macOS arm64 + x86_64, Linux x86_64 + arm64 | `.github/workflows/release.yml` in adswill/OnAir (started by hand on the branch, no tag needed); Linux has a smoke test |
-| Android APK | `.github/workflows/android.yml` in adswill/OnAir |
+| macOS arm64 + x86_64, Linux x86_64 + arm64 | `.github/workflows/release.yml` in adswill/OnAir-SDR (started by hand on the branch, no tag needed); Linux has a smoke test |
+| Android APK | `.github/workflows/android.yml` in adswill/OnAir-SDR |
 | Source tarball, Windows zip + installer | `package.yml` in the private adswill/OnAir-ci (Windows: MinGW cross build on a GitHub Ubuntu runner from the prefix in `win-prefix/`) |
 | Release notes | `docs/CHANGELOG-3.0.md` |
 
@@ -29,8 +29,8 @@ action only the owner can take. Nothing here pushes main, pushes a tag or publis
    from CMake), credits table in step with `THIRD_PARTY.md`, every `third_party/` folder named, changelog title no longer says "draft".
    Anything new in 3.0 that is a library, data set or ported code needs a row in `tools/credits_data.tsv` (then `python3 tools/gen_credits.py`).
    Known gap at the time of writing: "Mercury" and the KAAL modulation have no row in `THIRD_PARTY.md` (searched the tree: no third-party code
-   under those names; if third-party code is in, add rows, if it is OnAir's own design nothing is needed). **[OWNER]** confirms.
-3. CI green on the final commit: `gh workflow run ci.yml --repo adswill/OnAir --ref integ-30`, plus the laptop worker with the full test list.
+   under those names; if third-party code is in, add rows, if it is OnAir SDR's own design nothing is needed). **[OWNER]** confirms.
+3. CI green on the final commit: `gh workflow run ci.yml --repo adswill/OnAir-SDR --ref integ-30`, plus the laptop worker with the full test list.
    `release.sh` refuses to continue without a green `ci.yml` run on the commit (`--skip-ci-check` overrides).
 4. **[OWNER] Android signing.** The CI has no signing secrets, so its APK is unsigned and `release.sh` stops on it. Either add the four
    repository secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`; android/README.md
@@ -38,7 +38,7 @@ action only the owner can take. Nothing here pushes main, pushes a tag or publis
    with the keystore in `android/keystore.properties`, copy `android/app/build/outputs/apk/release/*.apk` and pass `--apk <file>`.
    Same key as 0.2.8 / 0.2.9, otherwise users cannot update.
 5. **[OWNER] Mirror and website.** The website project (`~/onair-website-new`): `tools/config.json` version `3.0.0` and the date, the changelog from
-   `docs/CHANGELOG-3.0.md`, download page file list (printed by `check_versions.sh`). Mirror links: `https://mirror.on-air.dev/https://github.com/adswill/OnAir/releases/download/v3.0.0/<file>`
+   `docs/CHANGELOG-3.0.md`, download page file list (printed by `check_versions.sh`). Mirror links: `https://mirror.on-air.dev/https://github.com/adswill/OnAir-SDR/releases/download/v3.0.0/<file>`
    (the Cloudflare Worker in `web/mirror-worker` forwards only the project's own releases, nothing to change).
    Deploy only after the release is public: `sh tools/make_dist.sh && npx wrangler deploy`.
 

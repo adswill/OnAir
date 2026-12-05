@@ -380,7 +380,7 @@ export class MapHub {
     // optional public name (body.by): checked here, never logged; a bad one is dropped (the data is still taken) and the reply says why
     let byCheck = validateBy(typeof body.by === "string" ? body.by.slice(0, 80) : null);
     if (byCheck.ok && byCheck.name && this.badges && !this.badges.byAllowed(byCheck.name, acct ? acct.uid : 0)) {
-      byCheck = { ok: false, message: "That name is linked to an OnAir account. Sign in with that account to use it." };
+      byCheck = { ok: false, message: "That name is linked to an OnAir SDR account. Sign in with that account to use it." };
     }
     const by = byCheck.ok ? byCheck.name : "";
     const bb = acct ? this.badges.showcaseFor(acct.uid, by) : "";

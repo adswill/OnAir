@@ -1,4 +1,4 @@
-# BBC Red Button (UK MHEG-5 interactive TV) in OnAir
+# BBC Red Button (UK MHEG-5 interactive TV) in OnAir SDR
 
 Status: stages 1 to 4 done (design, synthetic test app, interpreter core, Red Button controls in the Carousels view); stage 5 (impairments, GUI screenshot) partly done. Nothing here has been run on a real UK broadcast: no public UK stream is available (see "What cannot be tested").
 
@@ -37,7 +37,7 @@ UK key codes: 1 up, 2 down, 3 left, 4 right, 5-14 digits 0-9, 15 select/OK, 16 c
 ### Carousel acquisition and caching
 UK start-up: the PMT carries an Application Information / data broadcast ID (the exact `data_broadcast_id` and component tag values of UK MHEG are taken from ES 202 184 and ETSI TS 101 812 and are unverified on air) and a `carousel_id`; the DSI/service gateway gives the root. The engine opens `startup` (BBC uses `//startup` or `~//a`). Objects are fetched on demand by their path (`DSM:` / `~/` / `//` / `rec://` is not supported), cached in memory by module id and version, and invalidated when the DII module version changes (a version change raises EngineEvent so a running app can reload). Missing content: the object is "unavailable"; Preload and ContentAvailable events are used; a bounded retry wait (carousel cycle up to ~30 s) then the app is told the content failed. No file or network access outside the carousel.
 
-## Architecture in OnAir
+## Architecture in OnAir SDR
 
 ```
 TS packets (live demux, already in TV engine)

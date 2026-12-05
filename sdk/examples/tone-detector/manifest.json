@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "author": "OnAir contributors",
   "license": "CC0-1.0",
-  "homepage": "https://github.com/adswill/OnAir",
+  "homepage": "https://github.com/adswill/OnAir-SDR",
   "description": "Finds the strongest tone in the channel and reports its offset in Hz and its level. A minimal example of an IQ plugin.",
   "kind": "mode",
   "abi_version": 1,

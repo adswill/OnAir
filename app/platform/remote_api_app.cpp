@@ -59,7 +59,7 @@ std::string txApiWarnings(const DeviceInfo* d, double hz, double gainDb, bool am
         if (d && (gainDb < d->txGainMinDb - 1e-9 || (d->txGainMaxDb > d->txGainMinDb && gainDb > d->txGainMaxDb + 1e-9))) w.push_back("The TX gain is outside the radio's range.");
         if (amp) w.push_back("The amplifier is on: overdriving can damage the radio.");
         w.push_back("Connect an antenna, an attenuator or a dummy load, and a band filter for the band.");
-        w.push_back("While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir map server.");
+        w.push_back("While you transmit, and for 10 minutes after, nothing is uploaded to the OnAir SDR map server.");
     }
     std::string o = "[";
     for (size_t i = 0; i < w.size(); i++) o += (i ? "," : "") + std::string("\"") + jsonEscape(w[i]) + "\"";
@@ -85,8 +85,8 @@ struct Host : RemoteApiHost {
     uint64_t telSeq = 0;
 
     bool run(const std::function<bool(App&, std::string&)>& fn, std::string& err) {
-        if (shutdown) { DIAG_DEBUG(597189, "A remote control request arrived while OnAir is closing, so it was refused."); err = "the application is closing"; return false; }
-        if (steadyNow() - lastTick > 1.5) { DIAG_DEBUG(515742, "A remote control request was refused because the OnAir window has not updated for 1.5 seconds."); err = "the application is not responding (is its window minimised or busy?)"; return false; }
+        if (shutdown) { DIAG_DEBUG(597189, "A remote control request arrived while OnAir SDR is closing, so it was refused."); err = "the application is closing"; return false; }
+        if (steadyNow() - lastTick > 1.5) { DIAG_DEBUG(515742, "A remote control request was refused because the OnAir SDR window has not updated for 1.5 seconds."); err = "the application is not responding (is its window minimised or busy?)"; return false; }
         auto j = std::make_shared<Job>();
         j->fn = fn;
         { std::lock_guard<std::mutex> lk(qMu); if (q.size() > 64) { DIAG_DEBUG(993766, "More than 64 remote control requests are waiting, so a new one was refused."); err = "too many requests waiting"; return false; } q.push_back(j); }
@@ -95,7 +95,7 @@ struct Host : RemoteApiHost {
             if (!j->running) { j->cancelled = true; DIAG_DEBUG(160769, "A remote control request waited 3 seconds without starting, so it was cancelled."); err = "the application is busy, try again"; return false; }
             j->cv.wait(lk, [&] { return j->done; });   // it has started: wait for its result rather than report a failure for something that happens
         }
-        if (!j->done) { DIAG_DEBUG(876362, "A remote control request was dropped because OnAir closed before it finished."); err = "the application is closing"; return false; }
+        if (!j->done) { DIAG_DEBUG(876362, "A remote control request was dropped because OnAir SDR closed before it finished."); err = "the application is closing"; return false; }
         err = j->err;
         return j->ok;
     }

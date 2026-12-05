@@ -76,8 +76,8 @@ struct AppHost : SwarmHost {
     std::string statusLine = "not ready";
 
     bool run(const std::function<bool(App&, std::string&)>& fn, std::string& err) {
-        if (shutdown) { DIAG_DEBUG(620674, "A swarm request arrived while OnAir is closing, so it was refused."); err = "the application is closing"; return false; }
-        if (steadyNow() - lastTick > 1.5) { DIAG_DEBUG(800174, "A swarm request was refused because the OnAir window has not updated for 1.5 seconds."); err = "the application is not responding"; return false; }
+        if (shutdown) { DIAG_DEBUG(620674, "A swarm request arrived while OnAir SDR is closing, so it was refused."); err = "the application is closing"; return false; }
+        if (steadyNow() - lastTick > 1.5) { DIAG_DEBUG(800174, "A swarm request was refused because the OnAir SDR window has not updated for 1.5 seconds."); err = "the application is not responding"; return false; }
         auto j = std::make_shared<Job>();
         j->fn = fn;
         { std::lock_guard<std::mutex> lk(qMu); if (q.size() > 32) { DIAG_DEBUG(947749, "More than 32 swarm requests are waiting, so a new one was refused."); err = "too many requests waiting"; return false; } q.push_back(j); }
@@ -86,7 +86,7 @@ struct AppHost : SwarmHost {
             if (!j->running) { j->cancelled = true; DIAG_DEBUG(885977, "A swarm request waited without starting, so it was cancelled."); err = "the application is busy"; return false; }
             j->cv.wait(lk, [&] { return j->done; });
         }
-        if (!j->done) { DIAG_DEBUG(534917, "A swarm request was dropped because OnAir closed before it finished."); err = "the application is closing"; return false; }
+        if (!j->done) { DIAG_DEBUG(534917, "A swarm request was dropped because OnAir SDR closed before it finished."); err = "the application is closing"; return false; }
         err = j->err;
         return j->ok;
     }
@@ -462,7 +462,7 @@ void swarmWindow(App& a) {
     ImGui::SetNextWindowSize(ImVec2(640 * gUi, 0), ImGuiCond_Appearing);
     if (!ImGui::Begin(trw("LAN swarm"), &a.swarmOpen, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_AlwaysAutoResize)) { ImGui::End(); return; }
     ImGui::PushTextWrapPos(620 * gUi);
-    ImGui::TextDisabled("%s", tr("Finds other OnAir programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached."));
+    ImGui::TextDisabled("%s", tr("Finds other OnAir SDR programs on this local network and lists what they are doing. Off until you switch it on. Stays on this network (nothing goes to the internet) and sends no IQ and no audio. Controlling another node needs a one-time pairing; transmit and the voice keys can never be reached."));
     ImGui::PopTextWrapPos();
 
     if (!s.on) {

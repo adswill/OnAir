@@ -98,13 +98,13 @@ struct IioApi {
         else snprintf(b, sizeof b, "%s", strerror(e));
         return std::string(b) + " (" + std::to_string(e) + ")";
     }
-    static constexpr const char* kV1Msg = "libiio 1.x found: OnAir needs libiio 0.23-0.26 for now";
+    static constexpr const char* kV1Msg = "libiio 1.x found: OnAir SDR needs libiio 0.23-0.26 for now";
 };
 #if defined(__APPLE__)
 constexpr const char* kNoIioMsg = "PlutoSDR: libiio is not installed. Install libiio 0.26 (Analog Devices' macOS package, which puts iio.framework in "
                                   "/Library/Frameworks, or Homebrew), then start OnAir again";
 #else
-constexpr const char* kNoIioMsg = "PlutoSDR: libiio is not installed (OnAir needs libiio 0.23-0.26)";
+constexpr const char* kNoIioMsg = "PlutoSDR: libiio is not installed (OnAir SDR needs libiio 0.23-0.26)";
 #endif
 IioApi& iio() { static IioApi a; return a; }
 
@@ -291,7 +291,7 @@ public:
 
 protected:
     bool openDevice(const TuneSettings& s, std::string& err) override {
-        if (iio().v1) { DIAG_ERROR(320896, "The installed libiio is version 1.x, which OnAir does not support, so the PlutoSDR cannot be opened."); err = IioApi::kV1Msg; openFailure_ = OpenFailure::Final; return false; }
+        if (iio().v1) { DIAG_ERROR(320896, "The installed libiio is version 1.x, which OnAir SDR does not support, so the PlutoSDR cannot be opened."); err = IioApi::kV1Msg; openFailure_ = OpenFailure::Final; return false; }
         std::lock_guard<std::recursive_mutex> lk(gPlutoMu);
         // Address-based entries can exist even when libiio is missing.
         if (!iio().ok) { DIAG_ERROR(132719, "The libiio library could not be loaded, so the PlutoSDR cannot be opened."); err = kNoIioMsg; openFailure_ = OpenFailure::Final; return false; }
@@ -394,7 +394,7 @@ protected:
             if (wantsFir(s.sampleRate) && radioFlag(s, "lowratefir")) {
                 // 2.048 Msps: the converter at twice that, the FIR (loaded and switched on there) halves it
                 if (setFirRate(s.sampleRate)) want = s.sampleRate;
-                else { DIAG(406811, "The PlutoSDR did not accept the decimating filter, so it runs at 2.1 Msps and OnAir resamples in software."); fprintf(stderr, "PlutoSDR: the radio did not accept the decimating FIR: running at 2.1 Msps, resampled in software\n"); fflush(stderr); }
+                else { DIAG(406811, "The PlutoSDR did not accept the decimating filter, so it runs at 2.1 Msps and OnAir SDR resamples in software."); fprintf(stderr, "PlutoSDR: the radio did not accept the decimating FIR: running at 2.1 Msps, resampled in software\n"); fflush(stderr); }
             }
             if (!firOn_ && !radio_->tx) {
                 int r = iio().channel_attr_write_longlong(rxCh_, "sampling_frequency", (long long)std::llround(want));
@@ -824,7 +824,7 @@ DeviceInfo plutoEntry(const std::string& uri, const std::string& desc, bool prob
                               "Receive 2.048 Msps directly through the hardware FIR. RX only: disable this to share the radio with TX.\n"
                               "Off by default: use at least 2.1 Msps (or the running TX rate), with software resampling in the receiver.", false, true),
                   choiceSetting("gainmode", "Gain mode",
-                                "Manual: the gain slider (and OnAir's AGC) set the AD9361's gain (the default).\n"
+                                "Manual: the gain slider (and OnAir SDR's AGC) set the AD9361's gain (the default).\n"
                                 "Slow / fast attack: the AD9361's own AGC sets it (fast attack for bursts); the gain slider then has no effect.",
                                 {"manual", "slow_attack", "fast_attack"}, {"Manual", "Radio AGC, slow attack", "Radio AGC, fast attack"}, "manual"),
                   // the second SMA ports of a Pluto+ (or a Pluto with the second channel enabled); a Pluto with one channel refuses RX2 / TX2 when it opens, saying so

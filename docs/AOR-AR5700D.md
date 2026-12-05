@@ -8,9 +8,9 @@ Status: **file playback and sound-card input work; live USB I/Q streaming is NOT
 - I/Q output: 1.125 Msps, 64 bits per sample (I and Q as 32-bit values, 9 MB/s, USB 2.0 isochronous), about 0.9 MHz usable bandwidth around the tuned frequency.
 - The I/Q USB device is a Cypress FX2 that needs a firmware download after every power-on (AOR ships `fx2fw.hex`, `iqwr.sh`); afterwards it shows as USB `08d0:a001`, "AOR, LTD. DIGI-RECEIVER".
 - Windows: AOR's "IQ drivers for all Windows versions" zip plus AR-IQ3 software (needs the USB licence dongle). Linux: AOR's `rel_210601` package (`ariq_rcv`, GPLv3) writes `iqdatIQ.bin`, float32 interleaved I/Q at 1.125 Msps.
-- AOR does not publish the USB streaming protocol outside that GPL source and the (inaccessible to us) "I/Q digital output details for developers" manual chapter, so OnAir has no native driver. We did not copy or download AOR's code.
+- AOR does not publish the USB streaming protocol outside that GPL source and the (inaccessible to us) "I/Q digital output details for developers" manual chapter, so OnAir SDR has no native driver. We did not copy or download AOR's code.
 
-## What works in OnAir today
+## What works in OnAir SDR today
 
 1. **Recorded I/Q files.** Record with AOR's `ariq_rcv` (Linux) or AR-IQ3 export. A file called `iqdatIQ*.bin` opens in File mode as cf32 at 1.125 Msps automatically (`guessFormat` / `guessSampleRate`). Set the centre frequency to the one you tuned the receiver to. Other file names: choose cf32 and 1.125 Msps by hand.
 2. **Sound-card source** (`source_audio.cpp`, see `core/src/source/README.md`): feed the receiver's audio or IF output into a sound card / USB audio device and use the Sound card source for the narrow modes. Not a replacement for the I/Q stream.

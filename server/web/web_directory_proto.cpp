@@ -291,12 +291,12 @@ DirOutcome dirClassifyHttp(int status, const std::string& body, long long skewSe
     } else if (status == 401) {
         o.code = "key";
         o.message = "The directory could not verify this server's signature.";
-        o.advice = "The key file in OnAir's webshare folder (web_directory.key) may be damaged. Use 'Remove from directory', delete that key file and list again.";
+        o.advice = "The key file in OnAir SDR's webshare folder (web_directory.key) may be damaged. Use 'Remove from directory', delete that key file and list again.";
     } else if (status == 403) {
         o.code = "blocked";
         o.message = "The directory refused this server" + (why.empty() ? std::string(".") : ": " + why + ".");
         o.advice = lw.find("another key") != std::string::npos ? "This id is already listed with another key. Restore the old key file, or wait about 15 minutes for the old entry to expire and list again."
-                                                               : "This server or its address is on the directory's block list. If you think that is a mistake, ask on the OnAir Discord.";
+                                                               : "This server or its address is on the directory's block list. If you think that is a mistake, ask on the OnAir SDR Discord.";
     } else if (status == 404) {
         o.code = "not_found";
         o.message = "The directory address answered 'not found'.";
@@ -305,16 +305,16 @@ DirOutcome dirClassifyHttp(int status, const std::string& body, long long skewSe
         o.code = "conflict";
         o.message = "The directory refused a duplicate" + (why.empty() ? std::string(".") : ": " + why + ".");
         o.retrySoon = lw.find("ts is not newer") != std::string::npos;
-        o.advice = o.retrySoon ? "Two copies of this server may be sending at once. OnAir tries again by itself." : "Another server is listed with this address. Stop the other one, or share again to get a new public address.";
+        o.advice = o.retrySoon ? "Two copies of this server may be sending at once. OnAir SDR tries again by itself." : "Another server is listed with this address. Stop the other one, or share again to get a new public address.";
     } else if (status == 422) {
         o.code = "resolving";
         o.retrySoon = true;
         o.message = "The directory cannot find your public address in DNS yet.";
-        o.advice = "A new tunnel address can take up to a minute to appear. OnAir keeps trying by itself; if it still fails after 5 minutes, stop sharing and share again.";
+        o.advice = "A new tunnel address can take up to a minute to appear. OnAir SDR keeps trying by itself; if it still fails after 5 minutes, stop sharing and share again.";
     } else if (status == 429) {
         o.code = "rate";
         o.message = "The directory says there were too many tries" + (why.empty() ? std::string(".") : ": " + why + ".");
-        o.advice = "Wait a few minutes. OnAir will try again by itself; do not press the button repeatedly.";
+        o.advice = "Wait a few minutes. OnAir SDR will try again by itself; do not press the button repeatedly.";
     } else if (status == 503 && lw.find("full") != std::string::npos) {
         o.code = "full";
         o.message = "The directory is full right now.";
@@ -322,7 +322,7 @@ DirOutcome dirClassifyHttp(int status, const std::string& body, long long skewSe
     } else if (status >= 500) {
         o.code = "server";
         o.message = "The directory has a problem on its side (error " + std::to_string(status) + ").";
-        o.advice = "Nothing is wrong with your setup. OnAir tries again by itself.";
+        o.advice = "Nothing is wrong with your setup. OnAir SDR tries again by itself.";
     } else {
         o.code = "other";
         o.message = "The directory answered " + std::to_string(status) + (why.empty() ? std::string(".") : ": " + why + ".");
@@ -336,12 +336,12 @@ DirOutcome dirClassifyNet(const std::string& cls, const std::string& detail, con
     o.code = cls;
     const std::string d = detail.size() > 160 ? detail.substr(0, 160) : detail;
     if (cls == "dns") { o.message = "This computer cannot look up " + host + " (DNS)."; o.advice = "Check that the internet works (open a web page). If it does, a VPN, firewall or DNS filter may block " + host + "; try another network."; o.retrySoon = true; }
-    else if (cls == "refused") { o.message = "The connection to " + host + " was refused."; o.advice = "A firewall or proxy is blocking outgoing HTTPS (port 443). Allow OnAir, or try another network."; }
-    else if (cls == "timeout") { o.message = "No answer from " + host + " in time."; o.advice = "The network is slow or blocks the connection. Check the internet; OnAir tries again by itself."; o.retrySoon = true; }
+    else if (cls == "refused") { o.message = "The connection to " + host + " was refused."; o.advice = "A firewall or proxy is blocking outgoing HTTPS (port 443). Allow OnAir SDR, or try another network."; }
+    else if (cls == "timeout") { o.message = "No answer from " + host + " in time."; o.advice = "The network is slow or blocks the connection. Check the internet; OnAir SDR tries again by itself."; o.retrySoon = true; }
     else if (cls == "tls_cert") { o.message = "The certificate of " + host + " is not trusted by this computer."; o.advice = "A proxy or antivirus that inspects HTTPS, a wrong system clock, or a wrong directory address can cause this. Check the date and time, and the directory address."; }
     else if (cls == "tls") { o.message = "The secure (TLS) connection to " + host + " failed."; o.advice = "Try again. If it keeps failing, a proxy or firewall is interfering with HTTPS."; }
-    else if (cls == "no_curl") { o.message = "This build has no TLS library and the 'curl' program was not found."; o.advice = "Install curl (Windows 10 and later, macOS and most Linux systems have it), or use a OnAir build with TLS."; }
-    else if (cls == "no_tls") { o.message = "This build has no TLS support."; o.advice = "Install curl, or use an OnAir build with TLS."; }
+    else if (cls == "no_curl") { o.message = "This build has no TLS library and the 'curl' program was not found."; o.advice = "Install curl (Windows 10 and later, macOS and most Linux systems have it), or use a OnAir SDR build with TLS."; }
+    else if (cls == "no_tls") { o.message = "This build has no TLS support."; o.advice = "Install curl, or use an OnAir SDR build with TLS."; }
     else if (cls == "proto") { o.message = host + " did not answer like a web server."; o.advice = "Check the directory address."; }
     else { o.code = "other"; o.message = "Could not reach " + host + (d.empty() ? std::string(".") : ": " + d + "."); o.advice = "Check the internet connection and try again."; }
     return o;
@@ -356,11 +356,11 @@ DirOutcome dirClassifyPublic(int status, bool bodyOk, const std::string& cls, co
         o.message = "Your public address " + url + " does not answer" + (cls.empty() ? std::string(".") : " (" + cls + ").");
         o.advice = "If you use the built-in tunnel: stop sharing and share again to get a fresh address. If you use your own address: your router or firewall blocks the port. Use the built-in tunnel, UPnP, or forward the port by hand (docs/ONAIR-WEB.md, 'Port forwarding').";
     } else if (status == 502 || status == 503 || status == 530 || status == 1033) {
-        o.message = "Your public address " + url + " is up, but the OnAir web server behind it does not answer (error " + std::to_string(status) + ").";
+        o.message = "Your public address " + url + " is up, but the OnAir SDR web server behind it does not answer (error " + std::to_string(status) + ").";
         o.advice = "The web server may still be starting or has stopped. Wait a few seconds and test again; if it stays, stop sharing and start again.";
     } else {
         o.message = "Your public address " + url + " answered " + std::to_string(status) + (status == 200 ? ", but not like an OnAir Web server." : ".");
-        o.advice = "Check that this address leads to the OnAir web server, not to another program on the same port.";
+        o.advice = "Check that this address leads to the OnAir SDR web server, not to another program on the same port.";
     }
     return o;
 }

@@ -38,7 +38,7 @@ function redirect(to, cookies = []) {
   return new Response(null, { status: 302, headers: h });
 }
 function page(status, text) {
-  return new Response(`<!doctype html><meta charset="utf-8"><title>OnAir sign-in</title><body style="font:16px system-ui;padding:2em;background:#0b1220;color:#dde">` +
+  return new Response(`<!doctype html><meta charset="utf-8"><title>OnAir SDR sign-in</title><body style="font:16px system-ui;padding:2em;background:#0b1220;color:#dde">` +
     `<p>${text.replace(/[<>&]/g, "")}</p><p><a style="color:#8cf" href="/">Back to the map</a></p>`, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
 
@@ -74,7 +74,7 @@ export class BadgeService {
     let c = this.tokCache.get(h);
     if (!c || c.until < nowMs) {
       const sess = await readToken(this.secret, tok, nowSec);
-      if (!sess) return { error: "Your OnAir sign-in has expired or is not valid. Sign in with GitHub again." };
+      if (!sess) return { error: "Your OnAir SDR sign-in has expired or is not valid. Sign in with GitHub again." };
       c = { sess, until: nowMs + TOKEN_CACHE_MS };
       if (this.tokCache.size > 5000) this.tokCache.clear();
       this.tokCache.set(h, c);
@@ -228,7 +228,7 @@ export class BadgeService {
       const v = validateBy(body.by.slice(0, 80));
       if (!v.ok) return jres({ error: v.message }, 400);
       const owner = v.name ? this.claims.get(fold(v.name)) : 0;
-      if (owner && owner !== who.uid) return jres({ error: "That name is linked to another OnAir account. Please choose another." }, 409);
+      if (owner && owner !== who.uid) return jres({ error: "That name is linked to another OnAir SDR account. Please choose another." }, 409);
       ch.by = v.name;
     }
     const u = this.book.user(who.uid, who.login);
@@ -271,7 +271,7 @@ export class BadgeService {
     if (!uid) uid = this.db.findLogin(lc);
     const who = await this.caller(req);
     const mine = who && !who.error && who.uid === uid;
-    if (!uid) return jres({ error: "No OnAir profile with that name." }, 404);
+    if (!uid) return jres({ error: "No OnAir SDR profile with that name." }, 404);
     const u = this.book.user(uid);
     if (!mine && (!u.public || !u.badges || u.hidden)) return jres({ error: "This profile is private." }, 404);
     return jres({ ...publicProfile(u, this.now()), mine: !!mine, public: u.public, badgesOn: u.badges });

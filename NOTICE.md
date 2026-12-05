@@ -1,7 +1,7 @@
 <!-- DRAFT for review by the owner's lawyer. This is not legal advice. -->
 # OnAir notice
 
-OnAir, https://github.com/adswill/OnAir and https://on-air.dev
+OnAir, https://github.com/adswill/OnAir-SDR and https://on-air.dev
 Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 OnAir is free software under the GNU General Public License, version 3 or later ([LICENSE](LICENSE)), with the additional attribution term in [ADDITIONAL-TERMS.md](ADDITIONAL-TERMS.md) (GPL section 7(b)) for the parts it covers. This file only collects, in one place, what those documents already say. It adds no licence term.
@@ -17,7 +17,7 @@ If you convey OnAir, or a work that contains part of its code, keep:
 
    > Based on OnAir by Kristijonas Adomaitis - https://on-air.dev
 
-   and, from OnAir 4.1 on, a credit for the OnAir contributors in the same place: the people in [CONTRIBUTORS.md](CONTRIBUTORS.md), or the line "OnAir contributors: https://github.com/adswill/OnAir/blob/main/CONTRIBUTORS.md".
+   and, from OnAir 4.1 on, a credit for the OnAir contributors in the same place: the people in [CONTRIBUTORS.md](CONTRIBUTORS.md), or the line "OnAir contributors: https://github.com/adswill/OnAir-SDR/blob/main/CONTRIBUTORS.md".
 
 The GPL also asks you to offer the corresponding source of what you convey, under the same licence.
 
@@ -27,7 +27,7 @@ OnAir is protected by ARGUS, our code-provenance system: it scans public code fo
 
 ## A request, not a requirement
 
-We would appreciate it if derived projects also mention in their README that they use OnAir code, with a link to https://github.com/adswill/OnAir. This is a polite request only. It is not a condition of the licence, and nothing in the licence depends on it.
+We would appreciate it if derived projects also mention in their README that they use OnAir code, with a link to https://github.com/adswill/OnAir-SDR. This is a polite request only. It is not a condition of the licence, and nothing in the licence depends on it.
 
 ## Name and logo
 

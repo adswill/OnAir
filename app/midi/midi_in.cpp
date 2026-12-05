@@ -143,7 +143,7 @@ bool Input::open(const PortInfo& pi) {
     const ItemCount idx = (ItemCount)idxL;
     if (idx >= MIDIGetNumberOfSources()) { p_->err = "The MIDI port is gone."; return false; }
     if (MIDIClientCreate(CFSTR("OnAir"), nullptr, nullptr, &p_->client) != noErr ||
-        MIDIInputPortCreate(p_->client, CFSTR("OnAir in"), &Impl::readProc, &p_->q, &p_->port) != noErr) { p_->err = "CoreMIDI could not open an input."; close(); return false; }
+        MIDIInputPortCreate(p_->client, CFSTR("OnAir SDR in"), &Impl::readProc, &p_->q, &p_->port) != noErr) { p_->err = "CoreMIDI could not open an input."; close(); return false; }
     p_->src = MIDIGetSource(idx);
     if (MIDIPortConnectSource(p_->port, p_->src, nullptr) != noErr) { p_->err = "The MIDI port could not be connected."; close(); return false; }
     p_->id = pi.id; p_->err.clear();
@@ -170,7 +170,7 @@ bool Output::open(const PortInfo& in) {
         const bool same = cfString(nm) == in.name;
         if (nm) CFRelease(nm);
         if (!same) continue;
-        if (MIDIClientCreate(CFSTR("OnAir out"), nullptr, nullptr, &p_->client) != noErr || MIDIOutputPortCreate(p_->client, CFSTR("OnAir out"), &p_->port) != noErr) { close(); return false; }
+        if (MIDIClientCreate(CFSTR("OnAir SDR out"), nullptr, nullptr, &p_->client) != noErr || MIDIOutputPortCreate(p_->client, CFSTR("OnAir SDR out"), &p_->port) != noErr) { close(); return false; }
         p_->dst = e;
         return true;
     }

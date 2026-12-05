@@ -62,7 +62,7 @@ bool fileThere(const std::string& p) { try { std::error_code ec; return std::fil
 std::string winLoadError(DWORD e) {
     switch (e) {
     case ERROR_MOD_NOT_FOUND: return "a DLL it needs is missing (put the DLLs that came with it, e.g. libgcc_s_seh-1.dll, libwinpthread-1.dll, libstdc++-6.dll, in the same folder)";
-    case ERROR_BAD_EXE_FORMAT: return "wrong kind of DLL (a 32-bit build: OnAir needs the 64-bit libfdk-aac)";
+    case ERROR_BAD_EXE_FORMAT: return "wrong kind of DLL (a 32-bit build: OnAir SDR needs the 64-bit libfdk-aac)";
     case ERROR_ACCESS_DENIED: return "access denied (blocked by the antivirus or the file's permissions)";
     default: return "Windows error " + std::to_string((unsigned long)e);
     }

@@ -7,7 +7,7 @@
 ## 1. What it is
 
 A *radio group* is 2 to 5 ordinary radios (for example five RTL-SDRs), tuned side by side so that each one covers a slice of the band
-and neighbouring slices overlap a little. OnAir lines the slices up and joins them into **one wide stream**. In the radio list the group
+and neighbouring slices overlap a little. OnAir SDR lines the slices up and joins them into **one wide stream**. In the radio list the group
 is one entry ("Group: name (5 radios)"), so the spectrum, waterfall, wide bank, channelizer, scanner and every other mode treat it as one
 wide radio.
 

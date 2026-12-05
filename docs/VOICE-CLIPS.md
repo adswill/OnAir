@@ -9,7 +9,7 @@ Each row has the time, the source (frequency and direction, or talkgroup and ID)
 
 | Button | What it does |
 |---|---|
-| Play / Stop | Plays the clip inside OnAir, on the normal volume and mute of the app |
+| Play / Stop | Plays the clip inside OnAir SDR, on the normal volume and mute of the app |
 | Keep (tick) | Stars the clip: it is never deleted by the limits below |
 | Save as... | Copies the WAV to a place you choose |
 | Show | Opens the folder |

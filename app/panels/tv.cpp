@@ -746,7 +746,7 @@ void rightPanel(App& a) {
             }
             if (avsUndecodable) {
                 char b[260]; const std::string fam = avsFamilyName(vType, avsProf);
-                snprintf(b, sizeof b, tr("Video: %s (OnAir cannot decode this video) — audio, subtitles and data still work"), fam.c_str());
+                snprintf(b, sizeof b, tr("Video: %s (OnAir SDR cannot decode this video) — audio, subtitles and data still work"), fam.c_str());
                 t += b;
             }
             if (!t.empty()) ImGui::SetTooltip("%s", t.c_str());
@@ -800,7 +800,7 @@ void rightPanel(App& a) {
             if (!ps.audioNote.empty()) { codecHelpButton(CodecHelp::Dra); ImGui::SameLine(); ImGui::PushTextWrapPos(0); ImGui::TextColored(pal::warnAmber(), "%s", ps.audioNote.c_str()); ImGui::PopTextWrapPos(); }
             {   // ATSC 3.0 sound in AC-4 and no decoder library: say why there is no sound
                 const dect2::Ac4Status a4 = dect2::ac4Status();
-                if (a4.seen && a4.dropped && !a4.hasDecoder) { codecHelpButton(CodecHelp::Ac4); ImGui::SameLine(); ImGui::PushTextWrapPos(0); ImGui::TextColored(pal::warnAmber(), tr("This service's sound is AC-4 (Dolby). OnAir needs an optional FFmpeg with an AC-4 decoder to play it.")); ImGui::PopTextWrapPos(); }
+                if (a4.seen && a4.dropped && !a4.hasDecoder) { codecHelpButton(CodecHelp::Ac4); ImGui::SameLine(); ImGui::PushTextWrapPos(0); ImGui::TextColored(pal::warnAmber(), tr("This service's sound is AC-4 (Dolby). OnAir SDR needs an optional FFmpeg with an AC-4 decoder to play it.")); ImGui::PopTextWrapPos(); }
             }
             if (pl.hasSavableAudio()) {   // the raw DRA (else MPEG audio) stream to a file FFmpeg can play
                 static std::string savedTo, saveErr;

@@ -8,7 +8,7 @@ and the other way round.
 ## What it does
 
 PACTOR-II, -III and -IV are protocols of SCS (Special Communications Systems). SCS publishes technical descriptions of PACTOR-2, PACTOR-3 and the
-PACTOR-2/3/4 compression (https://www.scs-pactor.com/assets/downloads/). From those OnAir decodes the text of **PACTOR-II packets (and PACTOR-III
+PACTOR-2/3/4 compression (https://www.scs-pactor.com/assets/downloads/). From those OnAir SDR decodes the text of **PACTOR-II packets (and PACTOR-III
 level 1, the same signal)**: convolutional code K = 9 with the published polynomials and puncturing, the block interleaver, the CRC-16, the status byte
 (packet counter, data type, flags) and the ASCII / Huffman / PMC decompression, in the standard (1.25 s) and the data (3.75 s) cycle, speed levels 1 to 4 in the frame library (levels 1 and 2 reach it from a live signal).
 The Text view shows the decoded text with the header fields of the newest packet.

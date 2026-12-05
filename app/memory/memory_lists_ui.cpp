@@ -100,7 +100,7 @@ void importButton(MemoryBank& b) {
             else beginPreview(b, t, p, "");
         }
     }
-    if (ImGui::IsItemHovered()) wrapTooltip(380 * gUi, tr("Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added."));
+    if (ImGui::IsItemHovered()) wrapTooltip(380 * gUi, tr("Reads OnAir SDR memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added."));
 }
 
 void previewMemories(const MemoryBank& b, const std::vector<Memory>& v, const std::string& name) {
@@ -124,7 +124,7 @@ void exportAs(MemoryBank& b) {
             say(spit(p, dect2::writeList(v, f)) ? std::string(tr("Exported to ")) + p : std::string(tr("Could not write ")) + p, false);
         }
     }
-    if (ImGui::IsItemHovered()) wrapTooltip(380 * gUi, tr("Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir files keep everything."));
+    if (ImGui::IsItemHovered()) wrapTooltip(380 * gUi, tr("Writes the memories of the lists that are switched on. CHIRP and SDR# files keep repeater offsets, tones and the demodulator; OnAir SDR files keep everything."));
 }
 
 // the preview popup; call every frame

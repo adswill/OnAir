@@ -310,7 +310,7 @@ void sharedView(App& a) {
         else vw.country = countryIndex(plat::prefs().getS("scanDbCountry", ""));
     }
     static std::vector<std::string> countries = countryItems();
-    { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("Channels other OnAir users received, by country and city (%s). Public list at github.com/%s.", mode.c_str(), kRepoName); ImGui::PopTextWrapPos(); }
+    { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("Channels other OnAir SDR users received, by country and city (%s). Public list at github.com/%s.", mode.c_str(), kRepoName); ImGui::PopTextWrapPos(); }
     if (filterCombo("country##sd", vw.country >= 0 ? countries[(size_t)vw.country].c_str() : "choose a country", countries, vw.country, vw.flt, sizeof vw.flt, 320 * gUi)) { vw.consent = false; vw.job.reset(); vw.rows.clear(); vw.shownFor.clear(); }
     ImGui::SameLine();
     bool ask = plat::prefs().getB("scanDbAsk", true);

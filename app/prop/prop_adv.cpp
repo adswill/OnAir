@@ -122,7 +122,7 @@ void signalSection(State& S, pr::Scenario& s) {
             if (ImGui::Selectable(m.name, cm == &m)) s.decodeMode = m.id;
         ImGui::EndCombo();
     }
-    ImGui::SetItemTooltip("%s", "Pick an OnAir mode: the SNR it needs (measured by OnAir's own sensitivity sweep, docs/SENSITIVITY.md) and its bandwidth "
+    ImGui::SetItemTooltip("%s", "Pick an OnAir SDR mode: the SNR it needs (measured by OnAir SDR's own sensitivity sweep, docs/SENSITIVITY.md) and its bandwidth "
                                 "replace the two fields below, so the map and the margin answer 'will this mode decode here?'.");
     if (cm) {
         enumCombo("Channel", &s.decodeCondition, "clean (white noise)\0real radio (offsets, echo, phase noise)\0mobile fading (TU6)\0",
@@ -328,7 +328,7 @@ void terrainSection(State& S, pr::Scenario& s) {
     if (ImGui::SmallButton("Download elevation tiles")) startTileDownload(S, s);
     ImGui::EndDisabled();
     ImGui::SetItemTooltip("%s", "Downloads the public 'Terrain Tiles' (SRTM-based, 1 arc-second, open data on Amazon Web Services; about 3 to 15 MB a tile) "
-                                "into OnAir's data folder (terrain/), kept for next time. Only when you press this button; nothing is sent but the tile names.");
+                                "into OnAir SDR's data folder (terrain/), kept for next time. Only when you press this button; nothing is sent but the tile names.");
     { std::lock_guard<std::mutex> lk(S.dlMu); if (!S.dlMsg.empty()) { ImGui::SameLine(); ImGui::TextDisabled("%s", S.dlMsg.c_str()); } }
     ImGui::TextDisabled("Elevation data: Terrain Tiles (Mapzen), NASA SRTM and contributors.");
     if (ImGui::SmallButton("Add elevation file...")) {
@@ -444,7 +444,7 @@ void exportCsv(const Result& r) {
     const auto a = pr::budget(r.p[0], qa);
     std::vector<pr::BudgetRow> b;
     if (r.compare) { budgetPoint(r, 1, qb, wb); b = pr::budget(r.p[1], qb); }
-    std::string s = "# OnAir propagation: link budget at " + wa + "\n" + pr::budgetCsv(a, r.compare ? &b : nullptr);
+    std::string s = "# OnAir SDR propagation: link budget at " + wa + "\n" + pr::budgetCsv(a, r.compare ? &b : nullptr);
     if (r.sweeps) {
         for (int i = 0; i < (r.compare ? 2 : 1); i++) {
             s += std::string("\n# sweeps") + (r.compare ? (i ? " B" : " A") : "") + "\n";

@@ -7,7 +7,7 @@ Family 790, engine standard 792, active standard 791, poll slot 790. Its own mod
 
 ## What it does
 
-Several OnAir stations with radios time the same sferic. One station acts as the server: it collects the time-stamped detections and finds
+Several OnAir SDR stations with radios time the same sferic. One station acts as the server: it collects the time-stamped detections and finds
 the strike by time difference of arrival (TDOA). Each station shows which timing source it uses and the error it estimates. The server
 draws strikes on the map, coloured by age (white < 1 min, yellow < 5, orange < 15, red < 30), each with its 95 % error ellipse.
 

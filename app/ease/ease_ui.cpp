@@ -227,7 +227,7 @@ void repeaterPicker(App& a, const char* mode) {
     if (!gRep.msg.empty()) ImGui::TextDisabled("%s", gRep.msg.c_str());
     if (gRep.rows.empty()) {
         ImGui::PushTextWrapPos(380 * gUi);
-        ImGui::TextDisabled("%s", tr("OnAir ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer."));
+        ImGui::TextDisabled("%s", tr("OnAir SDR ships no repeater list. Download one from Open Repeater with your own free API key, or export a CSV from a repeater directory you use (columns for the output frequency and the position) and import it here. It stays on this computer."));
         ImGui::PopTextWrapPos();
     } else if (!receiverLocationSet()) {
         ImGui::TextDisabled("%s", tr("Set your position (View > Map) to see the ones near you."));

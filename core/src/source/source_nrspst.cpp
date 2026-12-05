@@ -293,7 +293,7 @@ protected:
     }
     void closeDevice() override {
         if (ws_.sock() != kBadSock) {
-            wstrace::line("--", "OnAir stops: closing the connection");
+            wstrace::line("--", "OnAir SDR stops: closing the connection");
             ws_.sendClose();
             sockShutdown(ws_.sock());
             sockClose(ws_.sock());

@@ -18,7 +18,7 @@
 namespace {
 
 std::wstring target(const std::string& account) {
-    const std::string full = "OnAir voice keys/" + account;
+    const std::string full = "OnAir SDR voice keys/" + account;
     const int n = MultiByteToWideChar(CP_UTF8, 0, full.c_str(), (int)full.size(), nullptr, 0);
     std::wstring w((size_t)n, L'\0');
     MultiByteToWideChar(CP_UTF8, 0, full.c_str(), (int)full.size(), w.data(), n);

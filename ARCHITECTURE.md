@@ -1,4 +1,4 @@
-# How OnAir is put together
+# How OnAir SDR is put together
 
 OnAir is a C++20 program in two layers: a **receiver library** (`core/`) that knows nothing about windows, and a **graphical app** (`app/`) that draws what the library reports. The command-line tools in `tools/` use the same library.
 
