@@ -229,6 +229,7 @@ case 42: {
     cardIf(o, "Peak Db", t.peakDb);
     cardIf(o, "Peak Offset Hz", t.peakOffsetHz);
     cardIf(o, "Power Db", t.powerDb);
+    { Table tb({"Lo Hz", "Hi Hz", "Bursts Per Sec", "Duty Pct", "Peak Db", "Avg Db", "Floor Db", "Windows"}); int n = 0; for (auto it = t.uplink.rbegin(); it != t.uplink.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.loHz), cell(e.hiHz), cell(e.burstsPerSec), cell(e.dutyPct), cell(e.peakDb), cell(e.avgDb), cell(e.floorDb), cell(e.windows)}); } if (n) addTable(o, "Uplink", tb); }
     break;
 }
 case 43: {

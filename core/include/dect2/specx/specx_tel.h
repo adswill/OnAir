@@ -3,6 +3,7 @@
 
 // What the spectrum explorer reports (RxTelemetry::specx, standard 42).
 #pragma once
+#include "dect2/specx/uplink_activity.h"
 #include <cstdint>
 #include <vector>
 
@@ -20,6 +21,7 @@ struct SpecxTelemetry {
     float floorDb = -200, peakDb = -200;
     double peakOffsetHz = 0;       // of the strongest bin, from the centre
     double powerDb = -200;         // total input power, dBFS
+    std::vector<UplinkBandStat> uplink;   // cellular uplink activity per band in the span (empty while the watch is off)
 };
 
 } // namespace dect2
