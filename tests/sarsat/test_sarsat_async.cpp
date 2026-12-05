@@ -9,6 +9,7 @@
 #include "dect2/sarsat/sarsat_tel.h"
 #include <algorithm>
 #include <chrono>
+#include <ctime>
 #include <cstdio>
 #include <set>
 #include <string>
@@ -32,9 +33,11 @@ static void run(double rate, bool wide, bool async, double& worstMs, std::set<st
     worstMs = 0;
     auto pump = [&](bool gen) {
         if (gen) syn->generate(buf.data(), buf.size()); else std::fill(buf.begin(), buf.end(), cf32(0, 0));
-        const auto t0 = std::chrono::steady_clock::now();
+        // CPU time of this thread, not wall time: a busy CI runner can park the thread for 100 ms in the middle of a feed, which says nothing about the code
+        const auto cpu = [] { timespec ts; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts); return ts.tv_sec * 1e3 + ts.tv_nsec * 1e-6; };
+        const double t0 = cpu();
         rx.feed(buf.data(), buf.size());
-        worstMs = std::max(worstMs, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count());
+        worstMs = std::max(worstMs, cpu() - t0);
         SarsatTelemetry n;
         if (rx.telemetry(n, seq)) { seq = n.seq; t = n; }
     };
@@ -54,7 +57,7 @@ int main() {
             for (const sarsat::Spec& w : sarsat::testBeacons()) { std::vector<uint8_t> b = sarsat::encode(w); sarsat::Beacon r; sarsat::decode(b, r); known.insert(r.hexId); }
             for (const auto& i : ids) want += known.count(i);
             printf("rate %.0f wide %d: longest feed %.1f ms, %zu beacons\n", rate, wide ? 1 : 0, worst, want);
-            CHECK(worst < 40.0, "rate %.0f wide %d: a feed took %.1f ms (the search must not run in feed())", rate, wide ? 1 : 0, worst);
+            CHECK(worst < 25.0, "rate %.0f wide %d: a feed took %.1f ms (the search must not run in feed())", rate, wide ? 1 : 0, worst);
             CHECK(want >= 3, "rate %.0f wide %d: only %zu test beacons decoded", rate, wide ? 1 : 0, want);
         }
     }
