@@ -2719,3 +2719,6 @@ New mode Thuraya (Satellites; family 911, standard 913): receive only, every car
   channel samples the x^12 line stayed at 4.7 (floor ratio) even at 30 dB, while a synthetic RRC signal gives it at 10 dB; not chased
   (likely the channel filter's ISI, which x^12 magnifies). The note is found from 8 dB. A voice carrier read as rate plus comb with no
   phase line, so a comb at the GMR-1 rate counts as GMR-1. Tests: packet carrier noted, whole beam alone not; 16APSK unit case.
+  Follow-up: symbol-spaced, differential x^12 (u^12 conj(previous u^12), insensitive to the tracking's frequency jitter): packet carrier
+  0.24 against pi/4-QPSK carriers' 0.23-0.26 (told apart by the same x^4 statistic, 0.03 against 0.36-0.43) at 30 dB, but at noise
+  level (0.012) by 12 dB. Naming APSK outright needs about 20 dB in the receiver's samples; the missing-line rule stays.
