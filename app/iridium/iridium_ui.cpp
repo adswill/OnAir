@@ -49,6 +49,10 @@ struct State {
     char netHost[64] = "127.0.0.1";
     int netPort = 4242;
     std::string netErr;
+    char unkName[256] = "iridium_unknown.txt";   // unknown-burst log, in the recordings folder unless a full path is typed
+    std::string unkErr;
+    bool unkOn = false, unkClips = true, unkTried = false;
+    int unkCapMb = 450;
 };
 State S;
 
@@ -67,6 +71,11 @@ void loadState() {
     S.netTcp = d.getI("iridiumNetTcp", 0) != 0;
     S.fileAuto = d.getI("iridiumBitsOn", 0) != 0;
     S.netPort = (int)d.getI("iridiumNetPort", 4242);
+    const std::string un = d.getS("iridiumUnkName", "iridium_unknown.txt");
+    snprintf(S.unkName, sizeof S.unkName, "%s", un.empty() ? "iridium_unknown.txt" : un.c_str());
+    S.unkOn = d.getI("iridiumUnkOn", 0) != 0;
+    S.unkClips = d.getI("iridiumUnkClips", 1) != 0;
+    S.unkCapMb = (int)std::max<int64_t>(1, d.getI("iridiumUnkCapMb", 450));
     const std::string nh = d.getS("iridiumNetHost", "127.0.0.1");
     snprintf(S.netHost, sizeof S.netHost, "%s", nh.empty() ? "127.0.0.1" : nh.c_str());
 }
@@ -793,6 +802,58 @@ void toolkitSave(App& a) {
     if (!S.netErr.empty()) ImGui::TextColored(ImVec4(1, 0.4f, 0.4f, 1), "%s", S.netErr.c_str());
 }
 
+// Unknown bursts: a text line (and optionally a clip of the samples) for every burst OnAir cannot read, for research and bug reports.
+void unknownBursts(App& a) {
+    dect2::IridiumReceiver& r = a.engine.iridium();
+    const bool on = r.unknownLogOpen();
+    ImGui::Spacing();
+    ImGui::TextDisabled("UNKNOWN BURSTS");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("Bursts OnAir finds but cannot read: one text line each (time, frequency, length, level),\nwith the samples of the burst in a .cs8 file next to it if IQ clips is on.\nFor research on bursts OnAir cannot decode yet.");
+    ImGui::BeginDisabled(on);
+    ImGui::SetNextItemWidth(std::min(160 * gUi, ImGui::GetContentRegionAvail().x));
+    if (ImGui::InputText("##irunkname", S.unkName, sizeof S.unkName)) plat::prefs().setS("iridiumUnkName", S.unkName);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("File name in the recordings folder, or a full path.");
+    if (ImGui::Checkbox("IQ clips##irunkclips", &S.unkClips)) plat::prefs().setI("iridiumUnkClips", S.unkClips ? 1 : 0);
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("Also save the samples of each burst (500 kHz, 8 bit) to a .cs8 file with the same name.");
+    ImGui::SameLine(0, 8 * gUi);
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextDisabled("max MB"); ImGui::SameLine(0, 4 * gUi);
+    ImGui::SetNextItemWidth(70 * gUi);
+    if (ImGui::InputInt("##irunkcap", &S.unkCapMb, 0, 0)) { S.unkCapMb = std::max(1, S.unkCapMb); plat::prefs().setI("iridiumUnkCapMb", S.unkCapMb); }
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("The clip file stops growing at this size; the text lines go on.");
+    ImGui::EndDisabled();
+    auto pathFor = [&]() {
+        const std::string name = S.unkName[0] ? S.unkName : "iridium_unknown.txt";
+        return name.find_first_of("/\\") != std::string::npos ? name : recordingsDir() + "/" + name;
+    };
+    auto start = [&]() {
+        S.unkErr.clear();
+        if (!r.startUnknownLog(pathFor(), S.unkClips, (uint64_t)S.unkCapMb << 20, &S.unkErr) && S.unkErr.empty()) S.unkErr = "cannot write the file";
+    };
+    // settings persist: what was on when the app closed starts again with the receiver
+    if (!S.unkTried && a.engine.running()) {
+        S.unkTried = true;
+        if (S.unkOn && !r.unknownLogOpen()) start();
+    }
+    ImGui::BeginDisabled(!a.engine.running() && !on);
+    if (ImGui::Button(on ? "Stop##irunk" : "Start##irunk")) {
+        if (on) { r.stopUnknownLog(); S.unkOn = false; }
+        else { start(); S.unkOn = S.unkErr.empty(); }
+        plat::prefs().setI("iridiumUnkOn", S.unkOn ? 1 : 0);
+    }
+    ImGui::EndDisabled();
+    ImGui::SameLine(0, 8 * gUi);
+    ImGui::AlignTextToFramePadding();
+    ImGui::Text("%llu lines", (unsigned long long)r.unknownLines());
+    if (S.unkClips || r.unknownClipBytes()) {
+        ImGui::SameLine(0, 8 * gUi);
+        ImGui::Text("%.1f MB", (double)r.unknownClipBytes() / (1024.0 * 1024.0));
+    }
+    if (r.unknownClipsFull()) { ImGui::SameLine(0, 8 * gUi); ImGui::TextColored(pal::warnAmber(), "clips full"); }
+    ImGui::TextDisabled("%s", (on ? r.unknownPath() : pathFor()).c_str());
+    if (!S.unkErr.empty()) ImGui::TextColored(pal::badRed(), "%s", S.unkErr.c_str());
+}
+
 void decoder(App& a, bool&) {
     loadState();
     ImGui::TextDisabled("THRESHOLD"); ImGui::SameLine(0, 5 * gUi);
@@ -800,6 +861,7 @@ void decoder(App& a, bool&) {
     if (ImGui::SliderFloat("##irthr", &S.thrDb, 8.f, 24.f, "%.0f dB")) plat::prefs().setD("iridiumThr", S.thrDb);
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Burst level over the noise floor needed to demodulate a burst. Lower finds weaker bursts but costs more CPU on noise.");
     toolkitSave(a);
+    unknownBursts(a);
 }
 
 void synth(App& a, bool& changed) {

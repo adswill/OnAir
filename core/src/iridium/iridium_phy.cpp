@@ -152,6 +152,8 @@ void BurstDetector::finish(const Active& a, std::vector<DetectedBurst>& out) {
     b.end = (a.lastFrame + 1) * (uint64_t)fft_ + post;
     b.freqHz = a.freqHz;
     b.peakDb = a.peakDb;
+    b.core0 = s > (uint64_t)fft_ ? s - (uint64_t)fft_ : 0;   // detected up to two skipped frames late: half of that back
+    b.core1 = (a.lastFrame + 2) * (uint64_t)fft_;
     out.push_back(b);
 }
 
