@@ -99,6 +99,7 @@ struct DrmTxConfig {
     int dataBadCrcEvery = 0;             // > 0: every n-th packet is sent with a wrong CRC-16
     int dataOtherIdEvery = 0;            // > 0: every n-th packet slot carries a packet of another Packet Id (an unrelated application)
     std::string dataLabel = "OnAir Data";
+    bool dataFirst = false;              // the data service is short id 0 on stream 0 and the audio service short id 1 on stream 1 (equal error protection only)
 };
 
 // The content of the audio stream: the frames of each audio super frame
