@@ -88,6 +88,11 @@ inline std::string spokenFrequency(double mhz) {
 // A screen reader is running (macOS: VoiceOver; Windows: the screen reader flag; Linux: always false). Platform code in a11y_speech.cpp / a11y_speech_cocoa.mm.
 bool systemScreenReaderRunning();
 
+// Speech speed (0.5 to 2, 1 normal) and volume (0 to 100), from Settings > Accessibility; read by speak() in the platform files.
+struct SpeechParams { float speed = 1.f, volume = 100.f; };
+inline SpeechParams& speechParams() { static SpeechParams p; return p; }
+inline void setSpeech(float speed, float volume) { speechParams().speed = speed; speechParams().volume = volume; }
+
 // Platform speech (a11y_speech.cpp / a11y_speech_cocoa.mm). interrupt: cut off what is being said. Returns false when no speech is available.
 bool speak(const std::string& text, bool interrupt = true);
 

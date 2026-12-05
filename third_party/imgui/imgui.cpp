@@ -3881,7 +3881,7 @@ void ImGui::RenderNavCursor(const ImRect& bb, ImGuiID id, ImGuiNavRenderCursorFl
     float rounding = (flags & ImGuiNavRenderCursorFlags_NoRounding) ? 0.0f : g.Style.FrameRounding;
     ImRect display_rect = bb;
     display_rect.ClipWith(window->ClipRect);
-    const float thickness = 2.0f;
+    const float thickness = ImGuiNavCursorThickness;
     if (flags & ImGuiNavRenderCursorFlags_Compact)
     {
         window->DrawList->AddRect(display_rect.Min, display_rect.Max, GetColorU32(ImGuiCol_NavCursor), rounding, 0, thickness);
@@ -11833,6 +11833,7 @@ bool ImGui::BeginItemTooltip()
 
 float ImGuiTouchRowMin = 0.0f;
 bool ImGuiSliderWheel = true;
+float ImGuiNavCursorThickness = 2.0f;
 void (*ImGuiA11yHook)(ImGuiID id, const char* label, int status_flags) = NULL;
 bool (*ImGuiTouchTooltipGate)() = NULL;
 void (*ImGuiTouchPlaceWindow)(ImGuiWindow*) = NULL;

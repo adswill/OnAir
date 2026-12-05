@@ -4,6 +4,7 @@
 // What Settings does outside its own window (4.0, docs/SETTINGS-4.0.md): the start-up frequency and mode, starting the receiver at launch,
 // the crash-restore choice, Confirm before quitting, the IQ recording's split size and free-space guard, and the Record IQ key.
 // Every value is read from the preferences keys of the Settings rows (settings_table.h), so nothing here has a switch of its own.
+#include "a11y_options.h"
 #include "../app.h"
 #include "../i18n/i18n.h"
 #include "../platform/platform.h"
@@ -124,12 +125,15 @@ static void screenReaderFrame(App& a) {
     ImGuiA11yHook = on ? a11yHook : nullptr;
     // keyboard navigation (Tab, arrows, Space, Enter) and a visible focus ring only while the screen reader support is on
     ImGuiIO& io = ImGui::GetIO();
-    if (on) io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard; else io.ConfigFlags &= ~ImGuiConfigFlags_NavEnableKeyboard;
-    io.ConfigNavCursorVisibleAlways = on;
+    const bool nav = a11y::keyboardNav((int)plat::prefs().getI("a11yKeyboard", 0), on);   // Settings > Accessibility > Keyboard control
+    if (nav) io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard; else io.ConfigFlags &= ~ImGuiConfigFlags_NavEnableKeyboard;
+    io.ConfigNavCursorVisibleAlways = nav;
+    ImGuiNavCursorThickness = a11y::focusRingThickness((int)plat::prefs().getI("a11yFocusRing", 0), gUi);
+    a11y::setSpeech((float)plat::prefs().getD("a11ySpeechSpeed", 1.0), (float)plat::prefs().getD("a11ySpeechVolume", 100.0));
     if (!on) { gFocus = A11yFocus(); gSpokenFocus = A11yFocus(); gA11yFamily = -1; a11y::messageQueue().pending.clear(); return; }
     const double now = ImGui::GetTime();
     // the focus: the hook of the last frame saw the focused item (gFocus.id != 0)
-    if (gFocus.id && gFocus.id != gSpokenFocus.id) {
+    if (gFocus.id && gFocus.id != gSpokenFocus.id && a11y::speakFocus(on, plat::prefs().getB("a11ySpeakFocus", true))) {
         using K = a11y::Kind;
         const int f = gFocus.flags;
         K k = (f & (1 << 22)) ? K::Checkbox : (f & (1 << 20)) ? K::Tree : (f & (1 << 24)) ? K::Input : K::Button;   // ImGuiItemStatusFlags_Checkable / Openable / Inputable
@@ -170,7 +174,7 @@ static void screenReaderFrame(App& a) {
     }
     // the newest decoded message, at most one per 3 s (msglog_ui::bar offers them)
     std::string msg;
-    if (a11y::messageQueue().due(now, msg)) a11y::speak(msg, false);
+    if (a11y::messageQueue().due(now, msg) && plat::prefs().getB("a11ySpeakDecodes", true)) a11y::speak(msg, false);
 }
 
 void settingsFrame(App& a) {

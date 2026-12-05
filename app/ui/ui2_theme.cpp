@@ -8,6 +8,7 @@
 #include "ui2_internal.h"
 #include "palette_data.h"
 #include "ui_preview.h"
+#include "a11y_options.h"
 
 using namespace ui2;
 
@@ -193,7 +194,8 @@ void themeChoice(App& a, bool menu) {
 // High contrast: black panes, white text and rules, yellow for what is selected or focused, 2 px outlines on everything, a 3 px tab
 // overline. Dim text drawn from hard-coded greys is lifted to 7:1 on black when the frame is drawn (main.cpp, contrast.h).
 static void applyHighContrast() {
-    const ImVec4 black(0, 0, 0, 1), white(1, 1, 1, 1), yellow(1.f, 0.90f, 0.f, 1), grey(0.07f, 0.07f, 0.07f, 1), hov(0.22f, 0.22f, 0.22f, 1), act(0.05f, 0.05f, 0.55f, 1);
+    auto v4 = [](contrast::Rgb c) { return ImVec4(c.r, c.g, c.b, 1.f); };   // the colours are in ui/a11y_options.h, where the contrast test reads them
+    const ImVec4 black = v4(a11y::kHcBlack), white = v4(a11y::kHcWhite), yellow = v4(a11y::kHcYellow), grey = v4(a11y::kHcGrey), hov = v4(a11y::kHcHover), act(0.05f, 0.05f, 0.55f, 1);
     ImGuiStyle& s = ImGui::GetStyle();
     s.WindowBorderSize = s.FrameBorderSize = s.ChildBorderSize = s.PopupBorderSize = s.TabBarBorderSize = std::max(2.f, 2.f * gUi);
     s.TabBarOverlineSize = std::max(3.f, 3.f * gUi);
@@ -208,7 +210,7 @@ static void applyHighContrast() {
     c[ImGuiCol_SliderGrab] = yellow; c[ImGuiCol_SliderGrabActive] = white; c[ImGuiCol_CheckMark] = yellow;
     c[ImGuiCol_ScrollbarBg] = black; c[ImGuiCol_ScrollbarGrab] = ImVec4(0.8f, 0.8f, 0.8f, 1); c[ImGuiCol_ScrollbarGrabHovered] = yellow; c[ImGuiCol_ScrollbarGrabActive] = white;
     c[ImGuiCol_ResizeGrip] = ImVec4(1.f, 0.90f, 0.f, 0.6f); c[ImGuiCol_ResizeGripHovered] = yellow; c[ImGuiCol_ResizeGripActive] = white;
-    c[ImGuiCol_Text] = white; c[ImGuiCol_TextDisabled] = ImVec4(0.78f, 0.78f, 0.78f, 1); c[ImGuiCol_TextSelectedBg] = ImVec4(0.05f, 0.05f, 0.55f, 1);
+    c[ImGuiCol_Text] = white; c[ImGuiCol_TextDisabled] = v4(a11y::kHcDimText); c[ImGuiCol_TextSelectedBg] = ImVec4(0.05f, 0.05f, 0.55f, 1);
     c[ImGuiCol_TableHeaderBg] = ImVec4(0.14f, 0.14f, 0.14f, 1); c[ImGuiCol_TableBorderStrong] = white; c[ImGuiCol_TableBorderLight] = ImVec4(0.6f, 0.6f, 0.6f, 1);
     c[ImGuiCol_TableRowBgAlt] = ImVec4(1, 1, 1, 0.08f);
     c[ImGuiCol_NavCursor] = yellow; c[ImGuiCol_NavWindowingHighlight] = yellow;
