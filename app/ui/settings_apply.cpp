@@ -79,7 +79,7 @@ void recordingGuard(App& a) {
             a.engine.stopRecording();
             const std::string msg = std::string(tr("IQ recording stopped: the disk is almost full")) + " (" + folderOf(st.path) + ")";
             a.engine.log(msg);
-            automationapp::alertNow(a, "OnAir", msg, false);
+            automationapp::alertNow(a, "OnAir SDR", msg, false);
             return;
         }
     }

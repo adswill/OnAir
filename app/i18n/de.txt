@@ -8537,9 +8537,9 @@ With Speak the interface on, the name and state of the control the keyboard move
 Say new decoded messages	Neue dekodierte Meldungen vorlesen
 With Speak the interface on, a new decoded message is read out, at most one every 3 seconds. Ctrl+Alt+R always reads the last one.	Bei eingeschalteter Sprachausgabe wird eine neue dekodierte Meldung vorgelesen, höchstens eine alle 3 Sekunden. Strg+Alt+R liest immer die letzte.
 Speech speed	Sprechgeschwindigkeit
-How fast OnAir speaks. 1 is the voice's normal speed.	Wie schnell OnAir spricht. 1 ist die normale Geschwindigkeit der Stimme.
+How fast OnAir SDR speaks. 1 is the voice's normal speed.	Wie schnell OnAir SDR spricht. 1 ist die normale Geschwindigkeit der Stimme.
 Speech volume (%)	Sprachlautstärke (%)
-How loud OnAir speaks, as a share of the system voice volume.	Wie laut OnAir spricht, als Anteil der Systemlautstärke der Stimme.
+How loud OnAir SDR speaks, as a share of the system voice volume.	Wie laut OnAir SDR spricht, als Anteil der Systemlautstärke der Stimme.
 The read-out keys and the main keys for use without a mouse.	Die Vorlese-Tasten und die wichtigsten Tasten für die Bedienung ohne Maus.
 Help for screen reader and keyboard users	Hilfe für Screenreader- und Tastaturnutzer
 What works with VoiceOver, NVDA, Narrator and Orca, and how to report a problem.	Was mit VoiceOver, NVDA, Narrator und Orca funktioniert und wie man ein Problem meldet.

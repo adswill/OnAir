@@ -180,7 +180,7 @@ accesskit_tree_update* fullUpdate(bool withInfo) {
     std::lock_guard<std::mutex> l(gMu);
     if (gSnap.empty()) {   // nothing drawn yet: the bare root
         gSnap.emplace_back();
-        gSnap[0].id = a11y::kRootId; gSnap[0].role = a11y::Role::Window; gSnap[0].name = "OnAir";
+        gSnap[0].id = a11y::kRootId; gSnap[0].role = a11y::Role::Window; gSnap[0].name = "OnAir SDR";
         gSnapFocus = a11y::kRootId;
     }
     accesskit_tree_update* u = accesskit_tree_update_with_capacity_and_focus(gSnap.size(), gSnapFocus);
@@ -352,7 +352,7 @@ void treeFrame(GLFWwindow* window) {
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;   // the screen reader moves with Tab and the arrow keys
     windowState();
     // this frame's items -> nodes
-    std::vector<Node> nodes = buildTree(gWins, "OnAir", messageQueue().last, io.DisplaySize.x, io.DisplaySize.y);
+    std::vector<Node> nodes = buildTree(gWins, "OnAir SDR", messageQueue().last, io.DisplaySize.x, io.DisplaySize.y);
     const uint32_t nav = GImGui->NavId;
     const uint64_t focus = focusNode(nodes, nav);
     if (!gTooltip.empty()) {   // the tooltip shown: the description of the item it belongs to

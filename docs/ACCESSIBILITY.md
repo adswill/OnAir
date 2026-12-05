@@ -1,12 +1,12 @@
 # Accessibility
 
-OnAir can be used without a mouse and with a screen reader or large, high-contrast text. All options are in **Settings > Accessibility**.
+OnAir SDR can be used without a mouse and with a screen reader or large, high-contrast text. All options are in **Settings > Accessibility**.
 
 ## Screen readers
 
 | System | Screen reader | What works |
 |---|---|---|
-| Windows | NVDA, Narrator, JAWS | OnAir turns on "Speak the interface" when it finds a running screen reader (you can switch it off). The screen reader tree (new in 5.1) lets the reader see every control; where it does not, the built-in speech reads the control you reach. |
+| Windows | NVDA, Narrator, JAWS | OnAir SDR turns on "Speak the interface" when it finds a running screen reader (you can switch it off). The screen reader tree (new in 5.1) lets the reader see every control; where it does not, the built-in speech reads the control you reach. |
 | macOS | VoiceOver | Same: "Speak the interface" switches on with VoiceOver; the screen reader tree is new in 5.1. |
 | Linux | Orca | Speech goes through speech-dispatcher (install it if you hear nothing); the screen reader tree is new in 5.1. |
 

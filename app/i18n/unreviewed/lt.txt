@@ -894,7 +894,7 @@ Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).
 Simple layout
 Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.
 Speak the interface (screen reader)
-OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.
+OnAir SDR says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.
 Reduce motion
 Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.
 Light or high contrast
@@ -5240,9 +5240,9 @@ With Speak the interface on, the name and state of the control the keyboard move
 Say new decoded messages
 With Speak the interface on, a new decoded message is read out, at most one every 3 seconds. Ctrl+Alt+R always reads the last one.
 Speech speed
-How fast OnAir speaks. 1 is the voice's normal speed.
+How fast OnAir SDR speaks. 1 is the voice's normal speed.
 Speech volume (%)
-How loud OnAir speaks, as a share of the system voice volume.
+How loud OnAir SDR speaks, as a share of the system voice volume.
 The read-out keys and the main keys for use without a mouse.
 Help for screen reader and keyboard users
 What works with VoiceOver, NVDA, Narrator and Orca, and how to report a problem.

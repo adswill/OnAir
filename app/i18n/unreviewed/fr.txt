@@ -864,7 +864,7 @@ Terminal, Instrument, Mono, Dev A (graphite) or Dev B (terminal green).
 Simple layout
 Fewer menus: Listen, Decode, Record, Settings and Help, larger buttons, everything else under More. Off by default; nothing else changes.
 Speak the interface (screen reader)
-OnAir says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.
+OnAir SDR says the item you reach with the Tab and arrow keys, the mode and the frequency out loud through the system voice (Windows speech, VoiceOver voice on macOS, speech-dispatcher on Linux). Works together with the keyboard: Tab, the arrow keys, Space and Enter. Off by default.
 Reduce motion
 Indicators that pulse (the transmit lamp, the direction finder, the guided tour) stay steady instead.
 Light or high contrast
