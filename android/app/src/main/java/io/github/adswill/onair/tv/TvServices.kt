@@ -179,7 +179,8 @@ fun playabilityNotes(service: TvService, audio: TvStream?, cat: DecoderCatalog):
     if (audio == null) {
         if (service.audio.isEmpty()) out += "This service has no sound track." else out += "None of the sound tracks of ${service.title} can be played on this phone."
     } else when (val p = audioPlayability(audio, cat)) {
-        is Playability.NoDecoder -> out += "This phone has no ${p.codecLabel} sound decoder, so there is no sound." +
+        is Playability.NoDecoder -> out += if (p.mime == "audio/dra") notHandledNote(p.codecLabel, audio.streamType, video = false)   // DRA: only the add-on plays it
+            else "This phone has no ${p.codecLabel} sound decoder, so there is no sound." +
             (if (p.mime == "audio/ac3" || p.mime == "audio/eac3") " Dolby decoders come with some phones only." else "")
         is Playability.NotHandled -> out += notHandledNote(p.codecLabel, audio.streamType, video = false)
         Playability.Scrambled -> out += "The sound of ${service.title} is scrambled: no sound."
