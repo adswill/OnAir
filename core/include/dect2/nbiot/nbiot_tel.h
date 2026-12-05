@@ -21,6 +21,7 @@ struct NbCell {
     int pci = 0;
     bool hasMib = false;          // the NPBCH decoded at least once (else the cell is known from NPSS / NSSS only)
     bool hasSib1 = false;
+    bool ntn = false;             // an IoT NTN cell (band 249, TDD, one 90 ms cycle): MIB-NB only, SIB1-NB is not read in this mode
     int mode = -1;                // 0 in-band same PCI, 1 in-band other PCI, 2 guard band, 3 standalone (MIB-NB)
     int ports = 0;                // NRS antenna ports
     int sfn = 0, hsfnLsb = 0, sched = 0, valueTag = 0;
@@ -77,6 +78,9 @@ inline const char* nbiotModeName(int m) {
     default: return "?";
     }
 }
+
+// The cell panel's line for the cycle of an NTN cell (36.211 clause 4.4): "" for a terrestrial cell
+inline std::string nbiotCellModeText(const NbCell& c) { return c.ntn ? "NTN, 90 ms cycle" : ""; }
 
 inline std::string nbiotSummary(const NbiotTelemetry& t) {
     if (t.state == 0) return "waiting for samples";

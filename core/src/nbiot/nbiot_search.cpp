@@ -44,16 +44,17 @@ std::vector<cf32> toBase240(const cf32* x, size_t n, double fs, double shiftHz) 
 struct Det { double hHz = 0; int phi = 0; float score = 0; };
 
 // The folded NPSS metric of a 240 ksps stream over the carrier offset hypotheses
-Det detect240(const std::vector<cf32>& y, double rangeHz) {
+// period: the fold length in samples at 240 ksps, 2400 (one NPSS per 10 ms frame) or 21600 (IoT NTN: one NPSS per 90 ms cycle, 36.211 clause 4.4)
+Det detect240(const std::vector<cf32>& y, double rangeHz, int period = 2400) {
     Det best;
     const Tmpl& T = tm();
     const int N = (int)y.size();
     const int o13 = T.o240[13];
-    if (N < 2 * 2400 + o13 + 32) return best;
+    if (N < 2 * period + o13 + 32) return best;
     std::vector<double> pw((size_t)N + 1, 0.0);
     for (int i = 0; i < N; i++) pw[(size_t)i + 1] = pw[(size_t)i] + (double)std::norm(y[(size_t)i]);
     std::vector<cf32> Z((size_t)N - 15), tpl(16);
-    std::vector<float> F(2400);
+    std::vector<float> F((size_t)period);
     const int nh = (int)(rangeHz / kHyp);
     std::vector<float> peaks((size_t)(2 * nh + 1), 0.f);
     std::vector<int> phis((size_t)(2 * nh + 1), 0);
@@ -74,12 +75,12 @@ Det detect240(const std::vector<cf32>& y, double rangeHz) {
             cf32 s(0, 0);
             for (int l = 3; l < 13; l++) s += (float)T.g[l] * Z[(size_t)(n + T.o240[l])] * std::conj(Z[(size_t)(n + T.o240[l + 1])]);
             const double p = pw[(size_t)(n + o13 + 16)] - pw[(size_t)n];
-            F[(size_t)(n % 2400)] += (float)(std::abs(s) / (p + 1e-20));
+            F[(size_t)(n % period)] += (float)(std::abs(s) / (p + 1e-20));
         }
         int pk = 0;
-        for (int i = 1; i < 2400; i++) if (F[(size_t)i] > F[(size_t)pk]) pk = i;
+        for (int i = 1; i < period; i++) if (F[(size_t)i] > F[(size_t)pk]) pk = i;
         double sum = 0; int cnt = 0;
-        for (int i = 0; i < 2400; i++) { int d = std::abs(i - pk); d = std::min(d, 2400 - d); if (d > 10) { sum += F[(size_t)i]; cnt++; } }
+        for (int i = 0; i < period; i++) { int d = std::abs(i - pk); d = std::min(d, period - d); if (d > 10) { sum += F[(size_t)i]; cnt++; } }
         const float sc = (float)(F[(size_t)pk] / (sum / std::max(1, cnt) + 1e-20));
         peaks[(size_t)(hi + nh)] = sc; phis[(size_t)(hi + nh)] = pk;
         if (sc > bestScore) { bestScore = sc; bestIdx = hi + nh; }
@@ -99,7 +100,9 @@ Det detect240(const std::vector<cf32>& y, double rangeHz) {
 struct Aligned {
     std::vector<cf32> buf;          // 16 samples of padding, the frames, 16 samples of padding
     int frames = 0;
+    int cyc = 1, ph = 0;            // NTN: the NPSS is in frame f when (f + ph) % cyc == 0 (cyc 9), else in every frame
     double cfoHz = 0, clockPpm = 0;
+    bool hasNpss(int f) const { return (f + ph) % cyc == 0; }
     cf32* y() { return buf.data() + 16; }
     const cf32* sub(int f, int sf) const { return buf.data() + 16 + (size_t)f * kFrame + (size_t)sf * kSubframe; }
 };
@@ -120,7 +123,8 @@ float npssMetric(const cf32* y, size_t n, long s) {
     return std::abs(acc);
 }
 
-bool align(const std::vector<cf32>& y240, const Det& d, Aligned& out) {
+bool align(const std::vector<cf32>& y240, const Det& d, Aligned& out, int cyc = 1) {
+    const double U = (double)kFrame * cyc;   // the spacing of the NPSS: one frame, or the 90 ms NTN cycle
     // the carrier offset removed, then 8 times the rate
     std::vector<cf32> z = y240;
     cell::mixDown(z.data(), z.size(), d.hHz, kF240);
@@ -130,11 +134,11 @@ bool align(const std::vector<cf32>& y240, const Det& d, Aligned& out) {
     const size_t N1 = y1.size();
     // the timing of the NPSS in every frame: windows of 8 frames, a line through their peaks
     const long p0 = (long)d.phi * 8 + 4;
-    double a0 = (double)p0, L = (double)kFrame;
+    double a0 = (double)p0, L = U;
     std::vector<std::pair<double, double>> pts;   // frame index, position
-    const int maxFrames = (int)((double)(N1 - (size_t)p0) / kFrame);
-    if (maxFrames < 4) return false;
-    const int W = 8;
+    const int maxFrames = (int)((double)(N1 - (size_t)p0) / U);
+    if (maxFrames < (cyc > 1 ? 3 : 4)) return false;
+    const int W = cyc > 1 ? 4 : 8;   // NPSS per timing window: eight frames, or four 90 ms cycles
     for (int j0 = 0; j0 + 2 <= maxFrames; j0 += W) {
         const int jn = std::min(W, maxFrames - j0);
         // the NPSS metric summed over the window's frames at offsets -R .. R from the predicted positions
@@ -186,16 +190,19 @@ bool align(const std::vector<cf32>& y240, const Det& d, Aligned& out) {
             const double n = (double)pts.size(), den = n * sxx - sx * sx;
             if (den > 1e-9) {
                 double l = (n * sxy - sx * sy) / den;
-                l = std::max(kFrame * (1 - 300e-6), std::min(kFrame * (1 + 300e-6), l));
+                l = std::max(U * (1 - 300e-6), std::min(U * (1 + 300e-6), l));
                 L = l; a0 = (sy - L * sx) / n;
             }
         } else a0 = pts[0].second - L * jc;
     }
     if (pts.empty()) return false;
-    const double scale = L / kFrame;
+    const double scale = L / U;
+    const double Lf = kFrame * scale;
     double A = a0 - 5.0 * kSubframe * scale;   // frame 0 starts five subframes before its NPSS
-    while (A < 24) A += L;
-    const int nF = (int)std::floor(((double)N1 - 40.0 - A) / L);
+    int skipped = 0;
+    while (A < 24) { A += Lf; skipped++; }
+    out.cyc = cyc; out.ph = skipped % cyc;      // the first NPSS frame is the one the loop started from: frame j has it when (j + skipped) % cyc == 0
+    const int nF = (int)std::floor(((double)N1 - 40.0 - A) / Lf);
     if (nF < 4) return false;
     out.frames = nF;
     out.clockPpm = (scale - 1.0) * 1e6;   // input samples per output sample: > 1 means the input clock runs fast... reported as the frame length error
@@ -212,6 +219,7 @@ double refineCfo(Aligned& al) {
     const int nF = al.frames;
     std::vector<std::array<cf32, 14>> Z((size_t)nF);
     for (int f = 0; f < nF; f++) {
+        if (!al.hasNpss(f)) continue;
         const cf32* s = al.sub(f, 5);
         for (int l = 3; l < 14; l++) {
             cf32 a(0, 0);
@@ -224,7 +232,8 @@ double refineCfo(Aligned& al) {
     for (int lag : {1, 5, 10}) {
         cf32 acc(0, 0);
         double tsum = 0; int tn = 0;
-        for (int f = 0; f < nF; f++)
+        for (int f = 0; f < nF; f++) {
+            if (!al.hasNpss(f)) continue;
             for (int l = 3; l + lag < 14; l++) {
                 const double t0 = symUseful(l) / (double)kFs, t1 = symUseful(l + lag) / (double)kFs;
                 const cf32 z0 = Z[(size_t)f][(size_t)l] * std::polar(1.f, (float)(-2 * M_PI * total * t0));
@@ -232,6 +241,7 @@ double refineCfo(Aligned& al) {
                 acc += (float)(npssCover(l) * npssCover(l + lag)) * z0 * std::conj(z1);
                 tsum += t1 - t0; tn++;
             }
+        }
         if (!tn || std::abs(acc) <= 0) continue;
         total += -std::arg(acc) / (2 * M_PI * (tsum / tn));
     }
@@ -259,6 +269,7 @@ NsssResult findNsss(const Aligned& al) {
     static const cf32 rot[4] = {cf32(1, 0), cf32(0, 1), cf32(-1, 0), cf32(0, -1)};   // e^{+j 2 pi m / 4}
     cf32 Ym[4][132];
     for (int f = 0; f < nF; f++) {
+        if (!al.hasNpss(f)) continue;   // NTN: sf9 carries the NSSS only in a window frame (and then only when n_f is even)
         Grid g;
         demodSubframe(al.sub(f, 9), g);
         cf32 Y[132];
@@ -297,13 +308,14 @@ float dbOf(double p) { return (float)(10.0 * std::log10(std::max(p, 1e-20))); }
 
 } // namespace
 
-std::vector<Probe> probe(const cf32* x, size_t n, double fs, const std::vector<double>& offsetsHz, double maxCfoHz, float minScore) {
+std::vector<Probe> probe(const cf32* x, size_t n, double fs, const std::vector<double>& offsetsHz, double maxCfoHz, float minScore, bool ntn) {
     std::vector<Probe> out;
-    const size_t m = std::min(n, (size_t)(0.08 * fs));
-    if (m < (size_t)(0.05 * fs)) return out;
+    const double look = ntn ? 0.45 : 0.08;   // NTN: five 90 ms cycles, one NPSS each
+    const size_t m = std::min(n, (size_t)(look * fs));
+    if (m < (size_t)(look * 0.625 * fs)) return out;
     for (double off : offsetsHz) {
         const std::vector<cf32> y = toBase240(x, m, fs, off);
-        const Det d = detect240(y, maxCfoHz);
+        const Det d = detect240(y, maxCfoHz, ntn ? 21600 : 2400);
         if (d.score >= minScore) out.push_back({off, d.score});
     }
     return out;
@@ -313,10 +325,11 @@ std::vector<CellResult> searchDecode(const cf32* x, size_t n, double fs, double 
     std::vector<CellResult> res;
     const float minNpss = o.minNpss > 0 ? o.minNpss : kMinNpssDefault;
     const std::vector<cf32> y240 = toBase240(x, n, fs, offsetHz);
-    const Det d = detect240(y240, o.maxCfoHz);
+    const int cyc = o.ntn ? 9 : 1;
+    const Det d = detect240(y240, o.maxCfoHz, 2400 * cyc);
     if (d.score < minNpss) return res;
     Aligned al;
-    if (!align(y240, d, al)) return res;
+    if (!align(y240, d, al, cyc)) return res;
     const double dcfo = refineCfo(al);
     cell::mixDown(al.buf.data(), al.buf.size(), dcfo, (double)kFs);
     al.cfoHz += dcfo;
@@ -330,12 +343,14 @@ std::vector<CellResult> searchDecode(const cf32* x, size_t n, double fs, double 
     cr.found.nsssScore = ns.score;
     cr.found.nfMod8 = ns.j0;
     cr.frames = al.frames;
+    cr.ntn = o.ntn;
     const int pci = ns.pci, nF = al.frames, J0 = ns.j0;
     // ---- NPBCH: subframe 0 of every frame, both antenna port hypotheses
     const std::vector<std::pair<int, int>> pbRes = npbchRes(pci);
     std::vector<std::array<std::vector<float>, 2>> L((size_t)nF);   // LLRs per frame for 1 and 2 ports
     double rsrpAcc = 0, nvAcc = 0; int nm = 0;
     for (int f = 0; f < nF; f++) {
+        if (o.ntn && (f < 1 || !al.hasNpss(f - 1))) continue;   // NTN: sf0 is sent only as the last subframe of a window (the frame after the NPSS frame)
         Grid g;
         demodSubframe(al.sub(f, 0), g);
         for (int P = 1; P <= 2; P++) {
@@ -347,6 +362,43 @@ std::vector<CellResult> searchDecode(const cf32* x, size_t n, double fs, double 
     }
     if (nm) { cr.meas.levelDb = dbOf(rsrpAcc / nm * 12.0); cr.meas.snrDb = dbOf(rsrpAcc / std::max(nvAcc, 1e-20)); }
     const Bits scr = cell::gold((uint32_t)pci, 1600);
+    if (o.ntn) {
+        // NPBCH over windows (36.211 clause 10.2.4.4: the sub-block of an 80 ms group is repeated in its 8 frames, one sf0 per frame): a window gives
+        // one sf0 per 90 ms, so a 640 ms period (n_f mod 64 = 0 at its start) collects at most 8 of its 8 sub-blocks, usually 7; the rate-matched code
+        // (1600 bits for 50 coded information bits) decodes with the missing ones left at zero. The segment of a frame is (n_f mod 64) / 8 and n_f of
+        // frame 0 is 8 * i0 + J0 mod 64 (J0 from the NSSS), so the 8 values of i0 are tried, each for every 640 ms period the block touches.
+        // every hypothesis that passes the CRC is kept; the one with the most sub-blocks behind it wins (a wrong segment alignment can pass on a
+        // sparse period by chance)
+        int bestUsed = 0;
+        for (int P = 1; P <= 2; P++)
+            for (int i0 = 0; i0 < 8; i0++) {
+                const int n0 = 8 * i0 + J0;
+                const int tti1 = (n0 + nF - 1) / 64;
+                for (int t = 0; t <= tti1; t++) {
+                    std::vector<float> full(1600, 0.f);
+                    int used = 0;
+                    for (int f = 0; f < nF; f++) {
+                        const auto& v = L[(size_t)f][(size_t)(P - 1)];
+                        if (v.size() != 200 || (n0 + f) / 64 != t) continue;
+                        const int seg = ((n0 + f) % 64) / 8;
+                        for (int k = 0; k < 200; k++) { const size_t q = (size_t)(200 * seg + k); full[q] += scr[q] ? -v[(size_t)k] : v[(size_t)k]; }
+                        used++;
+                    }
+                    if (used < 4 || used <= bestUsed) continue;
+                    const std::vector<float> d3 = cell::convRateRecover(full.data(), 1600, 50);
+                    Bits b = cell::viterbiTb(d3.data(), 50);
+                    if (!cell::checkCrc(b, cell::kCrc16, 16, P == 2 ? 0xFFFFu : 0u)) continue;
+                    b.resize(34);
+                    Mib mb;
+                    if (!mibParse(b, mb)) continue;
+                    bestUsed = used;
+                    cr.mib.ok = true; cr.mib.mib = mb; cr.mib.ports = P;
+                    cr.mib.sfn = (((mb.sfnMsb * 64 + n0 - 64 * t) % 1024) + 1024) % 1024;   // n_f of frame 0
+                }
+            }
+        res.push_back(cr);
+        return res;   // no SIB1-NB in NTN mode (see SearchOpts)
+    }
     // groups of 8 frames from a multiple of 80 ms
     std::vector<int> groups;
     for (int j = (8 - J0) % 8; j + 8 <= nF; j += 8) groups.push_back(j);

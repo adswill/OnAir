@@ -132,14 +132,20 @@ struct CellResult {
     Meas meas;
     int sib1Tries = 0;
     int frames = 0;              // whole frames searched
+    bool ntn = false;            // found by the IoT NTN (TDD, band 249) search: one 90 ms cycle, MIB-NB only
 };
-struct SearchOpts { double maxCfoHz = 15000; bool wantSib1 = true; float minNpss = 0; };
+// ntn: the IoT NTN TDD cycle of 36.211 clause 4.4 / 36.300 (band 249, 36.102 Table 5.4A.2-1): normal NB-IoT downlink signals sent in a window of 8
+// subframes (sf3 .. sf9 of frame f and sf0 of frame f + 1), repeated every 9 radio frames (90 ms). NPSS is detected by integrating over the windows
+// (one per 90 ms), NSSS is read in the windows whose frame is even, the MIB-NB sub-blocks are gathered across windows. SIB1-NB is not read: how it
+// maps onto the 90 ms cycle and onto the window frame numbers is not defined in the public specifications.
+struct SearchOpts { double maxCfoHz = 15000; bool wantSib1 = true; float minNpss = 0; bool ntn = false; };
 // Search a block (rate fs, the candidate carrier at offsetHz from 0 Hz) for an NB-IoT cell and decode what it broadcasts.
 // One carrier is 180 kHz, so there is at most one cell; the vector is empty or holds one.
 std::vector<CellResult> searchDecode(const cf32* x, size_t n, double fs, double offsetHz, const SearchOpts& o);
 // A quick NPSS-only look at each offset (about 80 ms): the offsets where a PSS stands out, with its strength
 struct Probe { double offsetHz = 0; float score = 0; };
-std::vector<Probe> probe(const cf32* x, size_t n, double fs, const std::vector<double>& offsetsHz, double maxCfoHz = 15000, float minScore = 0);
+// ntn: looks at 0.45 s instead (five 90 ms cycles)
+std::vector<Probe> probe(const cf32* x, size_t n, double fs, const std::vector<double>& offsetsHz, double maxCfoHz = 15000, float minScore = 0, bool ntn = false);
 
 // ---------------------------------------------------------------- test signal (nbiot_gen.cpp)
 struct GenCfg {
@@ -152,6 +158,7 @@ struct GenCfg {
     int sfn0 = 0;                // n_f of the first frame
     float port1Gain = 0.8f, port1Phase = 0.6f;   // the channel of antenna port 1 against port 0 (2 ports)
     double amp = 0.3;
+    bool ntn = false;            // IoT NTN TDD cycle (36.211 clause 4.4): transmit only inside the 8-subframe window every 9 frames, silent elsewhere
     bool loadOther = true;       // fill the rest of the downlink subframes with random QPSK (other users' data) and NRS
     uint32_t seed = 1;
 };

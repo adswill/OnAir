@@ -54,6 +54,8 @@ const std::vector<LteBand>& lteBands() {
         {73, 460, 465, 68986, false, "450 APAC"},     {74, 1475, 1518, 69036, false, "L-band"},    {75, 1432, 1517, 69466, false, "L-band SDL"},
         {76, 1427, 1432, 70316, false, "L-band SDL-"}, {85, 728, 746, 70366, false, "Lower 700 A"}, {87, 420, 425, 70546, false, "410 MHz"},
         {88, 422, 427, 70596, false, "410 MHz"},
+        // 36.102 v19.0.0 Table 5.2-1 / 5.4A.2-1: satellite band 249, NB-IoT only, TDD, 1616 - 1626.5 MHz, N_Offs-DL 196607 (channels 196607 .. 196711)
+        {249, 1616, 1626.5, 196607, true, "NB-IoT NTN L-band"},
     };
     return t;
 }

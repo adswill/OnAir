@@ -16,6 +16,7 @@ namespace dect2::nbiot {
 struct Generator::Impl {
     GenCfg c;
     int nf = 0;
+    int ntnCount = 0;    // frames since the start: the NTN cycle is 9 frames (test choice: the first frame is a window frame, whatever its n_f)
     std::mt19937 rng;
     // the NPBCH codeword of the 640 ms period being sent
     int ttiIndex = -1;
@@ -142,7 +143,13 @@ struct Generator::Impl {
                 for (int i = 0; i < kSyms * kSc; i++) tot.v[i] += gain * g[(size_t)p].v[i];
             }
             modulateSubframe(tot, out + sf * kSubframe);
+            // NTN (36.211 clause 4.4): the window is sf3 .. sf9 of the frame with ntnCount % 9 == 0 and sf0 of the next; the rest of the 90 ms is silent
+            if (c.ntn) {
+                const int ph = ntnCount % 9;
+                if (!((ph == 0 && sf >= 3) || (ph == 1 && sf == 0))) std::fill(out + sf * kSubframe, out + (sf + 1) * kSubframe, cf32(0, 0));
+            }
         }
+        ntnCount++;
         nf = (nf + 1) & 1023;
     }
 };
@@ -166,8 +173,9 @@ nbiot::GenCfg nbiotTestCell(int scene, NbTestTruth* truth, int pciOverride) {
         {17, 2, kInbandSame, 0, 3, 0x3C4D, 0x0345678, 1},
         {400, 1, kInbandDiff, 4, 20, 0x4D5E, 0x0456789, 3},
     };
-    const S& s = sc[std::max(0, std::min(3, scene))];
+    const S& s = sc[scene >= 4 ? 0 : std::max(0, std::min(3, scene))];   // scene 4: the standalone cell in the IoT NTN 90 ms cycle
     GenCfg g;
+    g.ntn = scene == 4;
     g.pci = pciOverride >= 0 ? pciOverride : s.pci;
     g.ports = s.ports;
     g.mib.mode = s.mode;
@@ -189,7 +197,7 @@ nbiot::GenCfg nbiotTestCell(int scene, NbTestTruth* truth, int pciOverride) {
     g.sib1.pMax = 23;
     g.sib1.hsfnMsb = 3;
     g.seed = 5 + (uint32_t)g.pci;
-    g.sfn0 = 37 * (scene + 1);
+    g.sfn0 = 37 * (std::min(scene, 3) + 1);
     if (truth) {
         truth->pci = g.pci; truth->ports = s.ports; truth->mode = s.mode; truth->mcc = 1; truth->mnc = 1; truth->band = s.band; truth->sched = s.sched;
         truth->tac = s.tac; truth->cellId = s.cellId;

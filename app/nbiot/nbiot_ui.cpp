@@ -19,7 +19,7 @@
 
 namespace {
 
-constexpr int kMaxBands = 18;
+constexpr int kMaxBands = 19;
 
 struct State {
     int view = 0;                 // 0 cells, 1 log
@@ -27,6 +27,7 @@ struct State {
     bool bands[kMaxBands] = {true, true, true, false, false};   // B20, B8, B3
     bool custom = false;          // a custom range instead of (with) the bands
     float customLo = 790, customHi = 830;   // MHz
+    int ntn = 0;                  // IoT NTN 90 ms cycle (band 249): 0 automatic, 1 always, 2 never
     bool scanning = false;
     std::vector<double> plan;     // centres, MHz
     size_t step = 0;
@@ -73,6 +74,10 @@ void scanBar(App& a) {
         ImGui::Checkbox(l, &S.bands[i]);
         if (ImGui::IsItemHovered()) if (const dect2::LteBand* b = dect2::lteBandInfo(list[(size_t)i])) ImGui::SetTooltip("Band %d: %.0f - %.0f MHz (%s)", b->band, b->dlLowMhz, b->dlHighMhz, b->region);
     }
+    flowNext(10 * gUi);
+    ImGui::SetNextItemWidth(90 * gUi);
+    ImGui::Combo("NTN cycle##nbn", &S.ntn, "Auto\0On\0Off\0");
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("IoT NTN cells (band 249, Iridium NTN Direct) send in one 8 ms window every 90 ms. Auto: used when the radio is tuned inside band 249 (1616 - 1626.5 MHz). Only the MIB-NB is read in this mode.");
     flowNext(10 * gUi);
     ImGui::Checkbox("Custom##nbc", &S.custom);
     if (ImGui::IsItemHovered()) ImGui::SetTooltip("Also scan a range of your own, start and end in MHz, on the 100 kHz raster");
@@ -148,6 +153,7 @@ void detail(App& a) {
         va_list ap; va_start(ap, fmt); vsnprintf(b, sizeof b, fmt, ap); va_end(ap);
         ImGui::PushFont(a.mono, 0); ImGui::PushTextWrapPos(0); ImGui::TextUnformatted(b); ImGui::PopTextWrapPos(); ImGui::PopFont();
     };
+    if (c.ntn) row("cycle", "%s", dect2::nbiotCellModeText(c).c_str());
     row("cell", "PCI %d at %.1f MHz%s, %+.1f kHz from the raster", c.pci, c.freqHz / 1e6, c.earfcn >= 0 ? (" (EARFCN " + std::to_string(c.earfcn) + ")").c_str() : "", c.offsetKhz);
     if (c.hasMib) row("operating mode", "%s, %d NRS port%s, SFN %d, SIB1 schedule %d, value tag %d%s", dect2::nbiotModeName(c.mode), c.ports, c.ports == 1 ? "" : "s", c.sfn, c.sched, c.valueTag, c.ab ? ", access barring on" : "");
     else row("operating mode", "not read yet (the MIB-NB takes about 640 ms of a clear signal)");
@@ -158,7 +164,8 @@ void detail(App& a) {
         row("area / cell", "TAC %u, cell identity %u (eNB %u, sector %d)", c.tac, c.cellId, c.enb, c.sector);
         row("access", "%s%s, band %d, q-RxLevMin %d dBm%s", c.barred ? "barred" : "not barred", c.reservedOp ? ", reserved for operator use" : "", c.band, c.qRxLevMinDbm,
             c.pMaxDbm > -99 ? (", p-Max " + std::to_string(c.pMaxDbm) + " dBm").c_str() : "");
-    } else row("operator", "not read yet (SIB1-NB repeats over 2.56 s)");
+    } else if (c.ntn) row("operator", "SIB1 not read in NTN mode");
+    else row("operator", "not read yet (SIB1-NB repeats over 2.56 s)");
     row("signal", "level %.1f dBFS, SNR %.1f dB, offset %+.1f kHz, clock %+.1f ppm, detection %.1f", c.levelDb, c.snrDb, c.cfoHz / 1e3, c.clockPpm, c.npssScore);
 }
 
@@ -185,6 +192,7 @@ void tick(App& a) {
 }
 
 void tab(App& a) {
+    a.engine.nbiot().setNtnMode(S.ntn);
     scanBar(a);
     ImGui::PushTextWrapPos(0);
     ImGui::TextDisabled("Receive only: the public information every NB-IoT cell broadcasts to all devices (cell id, operating mode, operator, band). Nothing addressed to a device "
