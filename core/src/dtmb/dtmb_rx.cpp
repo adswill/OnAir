@@ -174,6 +174,7 @@ struct DtmbReceiver::Impl {
     std::atomic<int> computeMode{2};                      // 0 CPU, 1 GPU, 2 auto
     uint64_t pktTotal = 0;
     ChainStats lastStats;
+    int64_t fecRecheckAt = 0;
     int64_t lastGoodAt = (std::numeric_limits<int64_t>::min() / 2);
     std::function<void(const uint8_t*, size_t, double)> pktCb;
     std::function<void(const std::string&)> logCb;
@@ -269,6 +270,7 @@ struct DtmbReceiver::Impl {
         if (chain) chain->reset();
         chain.reset();
         lastStats = ChainStats();
+        fecRecheckAt = 0;
         pktTotal = 0;
         lastGoodAt = (std::numeric_limits<int64_t>::min() / 2);
         cells.clear(); cir.clear();
@@ -374,6 +376,7 @@ struct DtmbReceiver::Impl {
     void loseLock(const char* why) {
         log(std::string("frame lock lost: ") + why);
         state = 0; haveA = false;
+        fecRecheckAt = 0;
         resetSi();
         if (chain) chain->reset();
         chain.reset();
@@ -732,7 +735,13 @@ struct DtmbReceiver::Impl {
         if (bestM < 0) return false;
         if (newS == S2 && bestM == 0) return false;   // the header is where it should be, only weak: not a gap
         // erase the frame that held the gap and the frames lost with it
-        if (chain && siOk) for (int k = 0; k <= bestM; k++) chain->skipFrame();
+        if (chain && siOk) {
+            for (int k = 0; k <= bestM; k++) chain->skipFrame();
+            // Fixed PN cannot reveal a whole-frame loss. Give the damaged symbols time to
+            // clear the deinterleaver before checking the existing two-frame alignment.
+            if (!rotates && chain->aligned() && framesPerGroup(profile.map) == 2 && !fecRecheckAt)
+                fecRecheckAt = newS + (int64_t)(symRate * 0.50);
+        }
         char b[160];
         snprintf(b, sizeof b, "samples lost: frame grid moved by %lld symbols, %d frame(s) erased", (long long)(newS - S2 - (int64_t)bestM * Lf), bestM + 1);
         log(b);
@@ -774,6 +783,7 @@ struct DtmbReceiver::Impl {
             if (change && profileFromSi(idx, p)) {
                 siOk = true; siIndex = idx; profile = p; carriers = mode; siLost = 0;
                 chain.reset();
+                fecRecheckAt = 0;
                 char b[200];
                 snprintf(b, sizeof b, "system information: %s, rate %s, interleaver mode %d (index %d), %s", mappingName(p.map), rateName(p.rate), p.mode2 ? 2 : 1, siIndex, mode == 1 ? "single carrier" : "multi-carrier");
                 log(b);
@@ -839,6 +849,14 @@ struct DtmbReceiver::Impl {
 
     void pollChain() {
         if (!chain) return;
+        if (fecRecheckAt && produced() >= fecRecheckAt) {
+            fecRecheckAt = 0;
+            if (produced() - lastGoodAt >= (int64_t)(symRate * 0.125)) {
+                chain->reset();
+                lastGoodAt = std::numeric_limits<int64_t>::min() / 2;
+                log("DTMB: reacquiring FEC alignment after lost samples");
+            }
+        }
         chain->setComputeMode(computeMode.load());
         chain->poll([this](const uint8_t* p, size_t n, double secs) {
             pktTotal += n;
