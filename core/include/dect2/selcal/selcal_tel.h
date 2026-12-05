@@ -12,7 +12,7 @@ namespace dect2 {
 
 constexpr size_t kSelcalCallsMax = 300;
 
-// One SELCAL call: two pairs of tones, e.g. "AM-CP" (ARINC 714 plan, 16 tones, 312.6 - 1479.1 Hz)
+// One SELCAL call: two pairs of tones, e.g. "AM-CP" (ARINC 714 plan, 16 tones, 312.6 - 1479.1 Hz) or "T1-9K" (SELCAL 32, 16 added tones up to 1557.8 Hz)
 struct SelcalCall {
     uint64_t serial = 0;
     int64_t utc = 0;             // computer clock, UTC seconds

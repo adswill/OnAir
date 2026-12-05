@@ -54,10 +54,15 @@ extern const int kSeqSetN;
 // every distinct tone of all sets, ascending
 const std::vector<double>& seqPool();
 
-// ---- SELCAL (aviation): 16 tones, two pairs of two tones, each pair 1 s, 0.2 s apart
+// ---- SELCAL (aviation): 16 tones (ARINC 714), two pairs of two tones, each pair 1 s, 0.2 s apart. SELCAL 32 adds 16 tones T .. 9 (329.2 - 1557.8 Hz)
+// that sit half a step between the 16: idx 0 .. 15 are the letters A B C D E F G H J K L M P Q R S, idx 16 .. 31 are T U V W X Y Z 1 2 3 4 5 6 7 8 9
 constexpr int kSelcalN = 16;
-double selcalHz(int idx);                 // idx 0 .. 15 for the letters A B C D E F G H J K L M P Q R S
+constexpr int kSelcal32N = 32;
+double selcalHz(int idx);                 // idx 0 .. 31
 char selcalLetter(int idx);
+int selcalIndex(char c);                  // letter or digit -> idx 0 .. 31, -1 when it is no SELCAL designator
+// 16 when every tone of the code is in the 16-tone plan, 32 when one is from the added set (T .. 9); 0 for a code that is not four designators
+int selcalToneSet(const std::string& code);
 
 } // namespace tones
 } // namespace dect2

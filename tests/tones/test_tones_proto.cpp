@@ -63,6 +63,13 @@ int main() {
     // SELCAL: 16 tones, letters without I, N, O
     CHECK(selcalLetter(0) == 'A' && selcalLetter(8) == 'J' && selcalLetter(12) == 'P' && selcalLetter(15) == 'S', "selcal letters");
     for (int i = 1; i < kSelcalN; i++) CHECK(selcalHz(i) > selcalHz(i - 1), "selcal ascending");
+    // SELCAL 32: 16 added tones T .. 9, each half a step above one of the 16 (ratio about 1.0531), letters and digits all distinct
+    CHECK(kSelcal32N == 32 && selcalLetter(16) == 'T' && selcalLetter(22) == 'Z' && selcalLetter(23) == '1' && selcalLetter(31) == '9', "selcal 32 letters");
+    CHECK(std::fabs(selcalHz(16) - 329.2) < 1e-9 && std::fabs(selcalHz(31) - 1557.8) < 1e-9, "selcal 32 ends");
+    for (int i = 0; i < kSelcalN; i++) { const double r = selcalHz(16 + i) / selcalHz(i); CHECK(r > 1.050 && r < 1.056, "selcal 32 tone %d ratio %.4f", i, r); }
+    for (int i = 0; i < kSelcal32N; i++) for (int j = i + 1; j < kSelcal32N; j++) CHECK(selcalLetter(i) != selcalLetter(j) && selcalHz(i) != selcalHz(j), "selcal unique %d %d", i, j);
+    CHECK(selcalIndex('T') == 16 && selcalIndex('I') == -1 && selcalIndex('0') == -1 && selcalIndex('N') == -1, "selcal index");
+    CHECK(selcalToneSet("AM-CP") == 16 && selcalToneSet("T1-9K") == 32 && selcalToneSet("AMCP") == 16 && selcalToneSet("AM-C") == 0 && selcalToneSet("AI-CP") == 0, "selcal tone set");
     if (failures) { std::printf("%d failures\n", failures); return 1; }
     std::printf("tones proto: ok\n");
     return 0;

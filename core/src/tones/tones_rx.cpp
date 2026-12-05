@@ -29,6 +29,7 @@ constexpr size_t kRing1k = 2048;
 constexpr int kDtmfN = 205, kDtmfHop = 80;
 constexpr int kSeqN = 128, kSeqHop = 64;
 constexpr int kSelN = 800, kSelHop = 400;
+constexpr int kSel32N = 1600;   // SELCAL 32: tones down to 16 Hz apart need a 0.2 s window (5 Hz bins)
 constexpr int kLongN = 512, kLongHop = 256;
 constexpr int kCtcssWin = 1000, kCtcssHop = 100;
 constexpr int kDcsBits = 69, kDcsHop = 64;
@@ -212,7 +213,7 @@ struct TonesReceiver::Impl {
     int64_t n8 = 0, n1k = 0;
     Biquad lp1, lp2, hpListen;
     int decimCnt = 0;
-    std::vector<float> win, tmp, tmp2;
+    std::vector<float> win, tmp, tmp2, win32, tmp32;
     std::vector<double> hann1000, hann800, hann512;
     double sumsq = 0; int64_t cntsq = 0;
     float audioDb = -200;
@@ -574,7 +575,30 @@ struct TonesReceiver::Impl {
         addEvent(TkSeq, c[0].digits, detail, audioDb, false, (double)s.size() * med / 1000.0);
     }
 
-    // ---- SELCAL
+    // ---- SELCAL (16 tones and SELCAL 32)
+    // Best pair among the first `nTones` tones of the plan in the windowed block; returns i1 * 32 + i2 (i1 < i2) or -1
+    int selcalPair(const float* x, int n, double ew, int nTones, int maxShift) const {
+        const double nf = 3.0 / n;
+        double f[tones::kSelcal32N] = {};
+        double bestTop = -1;
+        for (int step = 0; step <= 2 * maxShift / 5; step++) {
+            const int d = step == 0 ? 0 : (step % 2 ? 1 : -1) * ((step + 1) / 2) * 5;   // 0, +5, -5, +10, -10 ...
+            double g[tones::kSelcal32N], t1 = 0, t2 = 0;
+            for (int k = 0; k < nTones; k++) {
+                g[k] = nf * goertzel(x, n, tones::selcalHz(k) + d, kRate) / ew;
+                if (g[k] > t1) { t2 = t1; t1 = g[k]; } else if (g[k] > t2) t2 = g[k];
+            }
+            if (t1 + t2 > bestTop * (step == 0 ? 1.0 : 1.05)) { bestTop = t1 + t2; std::copy(g, g + nTones, f); }   // an off-tune shift must win clearly
+        }
+        int i1 = 0;
+        for (int k = 1; k < nTones; k++) if (f[k] > f[i1]) i1 = k;
+        int i2 = i1 == 0 ? 1 : 0;
+        for (int k = 0; k < nTones; k++) if (k != i1 && f[k] > f[i2]) i2 = k;
+        double third = 0;
+        for (int k = 0; k < nTones; k++) if (k != i1 && k != i2) third = std::max(third, f[k]);
+        if (f[i1] + f[i2] >= 0.65 && f[i2] >= 0.15 && f[i2] >= 0.2 * f[i1] && third <= 0.25 * f[i2]) return std::min(i1, i2) * 32 + std::max(i1, i2);
+        return -1;
+    }
     void selcalHop() {
         if (n8 < kSelN) return;
         win.resize(kSelN); tmp.resize(kSelN);
@@ -583,36 +607,29 @@ struct TonesReceiver::Impl {
         for (int i = 0; i < kSelN; i++) { tmp[(size_t)i] = (float)(win[(size_t)i] * hann800[(size_t)i]); ew += (double)tmp[(size_t)i] * tmp[(size_t)i]; }
         int pair = -1;
         if (now() > dtmfOtherUntil && ew / kSelN >= 12.0 * 12.0) {
-            const double nf = 3.0 / kSelN;
-            double f[tones::kSelcalN];
             // SSB: a mistuned radio moves every tone by the same few Hz; the shift (within +-25 Hz) where the two strongest tones are strongest
             const int maxShift = !audioIn && (demod == TonesUsb || demod == TonesLsb) ? 25 : 0;
-            double bestTop = -1;
-            for (int d = -maxShift; d <= maxShift; d += 5) {
-                double g[tones::kSelcalN], t1 = 0, t2 = 0;
-                for (int k = 0; k < tones::kSelcalN; k++) {
-                    g[k] = nf * goertzel(tmp.data(), kSelN, tones::selcalHz(k) + d, kRate) / ew;
-                    if (g[k] > t1) { t2 = t1; t1 = g[k]; } else if (g[k] > t2) t2 = g[k];
-                }
-                if (t1 + t2 > bestTop) { bestTop = t1 + t2; std::copy(g, g + tones::kSelcalN, f); }
+            // SELCAL 32 first, on a longer window (its tones are as close as 16 Hz); the 16-tone plan on the short window is the fallback
+            if (n8 >= kSel32N) {
+                win32.resize(kSel32N); tmp32.resize(kSel32N);
+                tail(ring, n8, kSel32N, win32.data());
+                double ew32 = 0;
+                for (int i = 0; i < kSel32N; i++) { tmp32[(size_t)i] = (float)(win32[(size_t)i] * (0.5 - 0.5 * std::cos(2 * kPi * (i + 0.5) / kSel32N))); ew32 += (double)tmp32[(size_t)i] * tmp32[(size_t)i]; }
+                if (ew32 > 0) pair = selcalPair(tmp32.data(), kSel32N, ew32, tones::kSelcal32N, maxShift);
             }
-            int i1 = 0;
-            for (int k = 1; k < tones::kSelcalN; k++) if (f[k] > f[i1]) i1 = k;
-            int i2 = i1 == 0 ? 1 : 0;
-            for (int k = 0; k < tones::kSelcalN; k++) if (k != i1 && f[k] > f[i2]) i2 = k;
-            double third = 0;
-            for (int k = 0; k < tones::kSelcalN; k++) if (k != i1 && k != i2) third = std::max(third, f[k]);
-            if (f[i1] + f[i2] >= 0.65 && f[i2] >= 0.15 && f[i2] >= 0.2 * f[i1] && third <= 0.25 * f[i2]) pair = std::min(i1, i2) * 16 + std::max(i1, i2);
+            if (pair < 0) pair = selcalPair(tmp.data(), kSelN, ew, tones::kSelcalN, maxShift);
         }
         if (pair == slCur) { slRun++; slPend = -2; slPendRun = 0; }
         else if (pair == slPend) {
             if (++slPendRun >= 2) {
                 if (slCur >= 0 && slRun >= 11) {   // at least about 0.55 s
-                    const std::string p = std::string(1, tones::selcalLetter(slCur / 16)) + tones::selcalLetter(slCur % 16);
+                    const std::string p = std::string(1, tones::selcalLetter(slCur / 32)) + tones::selcalLetter(slCur % 32);
                     const double end = now() - 0.1;
                     if (!slFirst.empty() && end - (double)slRun * 0.05 - slFirstEnd < 0.8 && p != slFirst) {
-                        addEvent(TkSelcal, slFirst + "-" + p, fmt("%.1f / %.1f / %.1f / %.1f Hz", tones::selcalHz(letterIdx(slFirst[0])), tones::selcalHz(letterIdx(slFirst[1])),
-                                                                  tones::selcalHz(letterIdx(p[0])), tones::selcalHz(letterIdx(p[1]))), audioDb, false, 2.2);
+                        const std::string code = slFirst + "-" + p;
+                        addEvent(TkSelcal, code, fmt("%s, %.1f / %.1f / %.1f / %.1f Hz", tones::selcalToneSet(code) == 32 ? "SELCAL 32 (32 tones)" : "16-tone SELCAL",
+                                                      tones::selcalHz(letterIdx(slFirst[0])), tones::selcalHz(letterIdx(slFirst[1])),
+                                                      tones::selcalHz(letterIdx(p[0])), tones::selcalHz(letterIdx(p[1]))), audioDb, false, 2.2);
                         slFirst.clear();
                     } else { slFirst = p; slFirstEnd = end; }
                 }
@@ -621,7 +638,7 @@ struct TonesReceiver::Impl {
         } else { slPend = pair; slPendRun = 1; }
         if (!slFirst.empty() && now() - slFirstEnd > 3.0) slFirst.clear();
     }
-    static int letterIdx(char c) { for (int i = 0; i < tones::kSelcalN; i++) if (tones::selcalLetter(i) == c) return i; return 0; }
+    static int letterIdx(char c) { return std::max(0, tones::selcalIndex(c)); }
 
     // ---- long tones: the spectrum, the strongest pure tone and the two-tone sequential detector
     void longHop() {

@@ -64,7 +64,7 @@ inline std::vector<ToneSystemGuess> identifyToneSystem(const std::vector<HeardTo
         }
         // SELCAL: four tones in two pairs 1 s long (a pair is simultaneous)
         int sel = 0;
-        for (const auto& x : t) { bool m = false; for (int i = 0; i < kSelcalN; i++) if (std::fabs(x.hz - selcalHz(i)) <= 3.0) m = true; if (m && x.lenMs >= 700) sel++; }
+        for (const auto& x : t) { bool m = false; for (int i = 0; i < kSelcal32N; i++) if (std::fabs(x.hz - selcalHz(i)) <= 3.0) m = true; if (m && x.lenMs >= 700) sel++; }
         if (sel == 4) v.push_back({"SELCAL", "four tones of the SELCAL plan", 0.9});
     }
     std::stable_sort(v.begin(), v.end(), [](const ToneSystemGuess& a, const ToneSystemGuess& b) { return a.score > b.score; });

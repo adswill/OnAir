@@ -40,6 +40,7 @@ int main() {
     }
     double hz[4];
     CHECK(selcalCodeTones("AM-CP", hz) && hz[0] > 312 && !selcalCodeTones("AM-C", hz) && !selcalCodeTones("AI-CP", hz), "code to tones");
+    CHECK(selcalCodeTones("T1-9K", hz) && hz[0] == 329.2 && hz[1] == 680.0 && hz[2] == 1557.8 && hz[3] == 794.3 && selcalCodeSet("T1-9K") == 32 && selcalCodeSet("AM-CP") == 16 && !selcalCodeTones("T0-9K", hz), "SELCAL 32 code to tones");
     if (fails) return 1;
     printf("ok\n");
     return 0;
