@@ -113,6 +113,35 @@ int main() {
         printf("  noise: %zu sounders, %llu hits\n", t.sounders.size(), (unsigned long long)t.hits);
         CHECK(t.sounders.empty() && t.timeline.empty(), "noise gave %zu sounders", t.sounders.size());
     }
+    {   // issue 791: an 8 Msps radio at 15 MHz on a busy band (RSP1A recording): standing carriers that flicker from frame to frame, a
+        // comb of them 32 kHz apart, gave false 500 kHz/s sounders; no sweep was in that recording, so none must be reported
+        const double fs8 = 8e6, fc8 = 15e6;
+        iono::Processor p;
+        p.configure(fs8, fc8, 0);
+        const double offs[] = {-3.348e6, -3.316e6, -3.284e6, -3.066e6, 1.88e6, 2.5e6, 2.7e6};
+        uint32_t rng = 12345;
+        auto rnd = [&]() { rng = rng * 1664525u + 1013904223u; return (rng >> 8) / 16777216.0; };
+        std::vector<cf32> b(65536);
+        std::vector<double> ph(7, 0.0);
+        std::vector<double> amp(7, 0.0);
+        uint64_t n = 0;
+        for (double t = 0; t < 40; t += b.size() / fs8) {
+            for (size_t i = 0; i < b.size(); i++, n++) {
+                if (n % 16000 == 0) for (int c = 0; c < 7; c++) amp[(size_t)c] = rnd() < 0.5 ? 1.0 : 0.0;   // 2 ms on or off
+                double re = 0.2 * (rnd() + rnd() + rnd() - 1.5) * 2, im = 0.2 * (rnd() + rnd() + rnd() - 1.5) * 2;
+                for (int c = 0; c < 7; c++) {
+                    ph[(size_t)c] += 2 * M_PI * offs[c] / fs8;
+                    re += 0.5 * amp[(size_t)c] * std::cos(ph[(size_t)c]); im += 0.5 * amp[(size_t)c] * std::sin(ph[(size_t)c]);
+                }
+                b[i] = cf32((float)re, (float)im);
+            }
+            p.feed(b.data(), b.size());
+        }
+        IonoTelemetry t;
+        p.fill(t);
+        printf("  8 Msps busy band: %zu sounders, %llu hits\n", t.sounders.size(), (unsigned long long)t.hits);
+        CHECK(t.sounders.empty() && t.timeline.empty(), "flickering carriers gave %zu sounders", t.sounders.size());
+    }
     printf(fails ? "iono dsp: %d FAILED\n" : "iono dsp: all passed\n", fails);
     return fails ? 1 : 0;
 }

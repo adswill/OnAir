@@ -24,6 +24,9 @@ constexpr int kM = 256;                 // dechirped FFT (decimated samples): kM
 constexpr double kKey = 0.01;           // start-time cells of the detector, s
 constexpr int kPeaks = 8;               // strongest bins per detector FFT
 constexpr double kThrDb = 11;           // detector bin over the mean noise
+constexpr float kCarrierDecay = 0.985f;   // per detector frame (about 0.27 s at 4 ms): the memory of the standing-carrier map
+constexpr float kCarrierLimit = 8;        // peaks within +-2 bins that recent: a standing carrier, not a sweep (a sweep of 100 kHz/s or more
+                                          // leaves a 5-bin neighbourhood in 3 frames, a carrier keeps hitting its bins)
 constexpr double kWinLo = -0.012, kWinHi = 0.040;   // hits within this of a sweep's start (delay spread and timing error) belong to it
 
 struct Acc { int count = 0, frames = 0; uint64_t lastFrame = ~0ull; double w = 0, wtz = 0, last = -1e300, snr = 0; };
@@ -70,7 +73,7 @@ struct Processor::Impl {
     std::unique_ptr<Fft> fft, fftM;
     std::vector<float> win, winM;
     std::vector<cf32> buf, tmp, tmpM;
-    std::vector<float> pw, scratch;
+    std::vector<float> pw, scratch, carrier;   // carrier: decayed count of detector peaks per bin
     double frameDur = 0;
     std::unordered_map<int64_t, Acc> acc[kNumRates];
     double minSpan[kNumRates] = {};
@@ -93,7 +96,7 @@ struct Processor::Impl {
         win.resize((size_t)N);
         for (int i = 0; i < N; i++) win[(size_t)i] = (float)(0.5 - 0.5 * std::cos(2 * M_PI * i / N));
         buf.clear(); buf.reserve((size_t)N);
-        tmp.resize((size_t)N); pw.resize((size_t)N);
+        tmp.resize((size_t)N); pw.resize((size_t)N); carrier.assign((size_t)N, 0.0f);
         fftM = std::make_unique<Fft>(kM);
         winM.resize(kM);
         for (int i = 0; i < kM; i++) winM[(size_t)i] = (float)(0.5 - 0.5 * std::cos(2 * M_PI * i / kM));
@@ -381,8 +384,13 @@ struct Processor::Impl {
             int mi = 0; for (int q = 1; q < kPeaks; q++) if (pk[q].first < pk[mi].first) mi = q;
             if (v > pk[mi].first) pk[mi] = {v, j};
         }
+        for (int j = lo; j < hi; j++) carrier[(size_t)j] *= kCarrierDecay;
         for (int q = 0; q < np; q++) {
             const int j = pk[q].second;
+            float recent = 0;
+            for (int d = std::max(0, j - 2); d <= std::min(N - 1, j + 2); d++) recent += carrier[(size_t)d];
+            carrier[(size_t)j] += 1;
+            if (recent > kCarrierLimit) continue;   // a fixed or flickering carrier (it made false 500 kHz/s sounders on a busy band)
             const double a = pw[(size_t)j - 1], b = pw[(size_t)j], c = pw[(size_t)j + 1];
             const double den = a - 2 * b + c;
             const double dl = den != 0 ? std::clamp(0.5 * (a - c) / den, -0.5, 0.5) : 0.0;
