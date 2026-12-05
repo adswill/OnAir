@@ -6861,3 +6861,16 @@ rotate	girar
 90 right##faxrr	90 a la derecha##faxrr
 Turn the picture 90 degrees clockwise (key ]). Applies to the picture on the screen and to the PNGs saved from now on; the setting is remembered.	Gira la imagen 90 grados en sentido horario (tecla ]). Se aplica a la imagen de la pantalla y a los PNG que se guarden desde ahora; el ajuste se recuerda.
 90 left##faxrl	90 a la izquierda##faxrl
+Application key	Application key
+Brings in the frequencies of a US county (with your own RadioReference account) or a UK list from a CSV file. You see them in a list first and pick what to keep.	Brings in the frequencies of a US county (with your own RadioReference account) or a UK list from a CSV file. You see them in a list first and pick what to keep.
+Could not read 	Could not read 
+Fetching...	Fetching...
+Get the county's frequencies	Get the county's frequencies
+Load CSV...	Load CSV...
+Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.	Needs your own RadioReference premium account and your own application key from RadioReference. OnAir does not include a key. They stay in OnAir's settings on this computer and are sent only to RadioReference.
+No frequencies found in that file.	No frequencies found in that file.
+Nothing found for that ZIP code.	Nothing found for that ZIP code.
+RadioReference...	RadioReference...
+Save the list from radioreferenceuk.co.uk as a CSV file, then load it here.	Save the list from radioreferenceuk.co.uk as a CSV file, then load it here.
+User name	User name
+ZIP code	ZIP code

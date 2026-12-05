@@ -229,8 +229,11 @@ void table(App& a, MemoryBank& b, float h) {
 void importExport(MemoryBank& b) {
     memui::importButton(b);   // memory_lists_ui.cpp: opens a preview of what a file holds before anything is added
     ImGui::SameLine();
+    memui::radioReferenceButton();
+    ImGui::SameLine();
     memui::exportAs(b);
     memui::importPopup(b);
+    memui::radioReferencePopup(b);
 }
 
 // the memory scan: the Scanner steps through the flagged memories (frequency, mode and dwell) and stops on activity; it is the one that knows

@@ -24,6 +24,11 @@ bool memoryListEnabled(const std::string& group);   // false: the list of that g
 void importButton(dect2::MemoryBank& b);
 void exportAs(dect2::MemoryBank& b);
 void importPopup(dect2::MemoryBank& b);
+// opens the import preview for memories already in hand (RadioReference); `name` heads the preview
+void previewMemories(const dect2::MemoryBank& b, const std::vector<dect2::Memory>& v, const std::string& name);
+// radioreference_ui.cpp: the "RadioReference..." button and its window (draw the popup every frame, after the import popup)
+void radioReferenceButton();
+void radioReferencePopup(dect2::MemoryBank& b);
 void listsSection(dect2::MemoryBank& b);
 void statusLine();
 

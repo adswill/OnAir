@@ -103,6 +103,10 @@ void importButton(MemoryBank& b) {
     if (ImGui::IsItemHovered()) wrapTooltip(380 * gUi, tr("Reads OnAir memories (JSON or CSV), SDR++ Frequency Manager, SDR# frequency lists, CHIRP CSV, plain frequency CSV files or 'frequency,name' lines. You see what is new and what you have already before anything is added."));
 }
 
+void previewMemories(const MemoryBank& b, const std::vector<Memory>& v, const std::string& name) {
+    beginPreview(b, dect2::writeList(v, ListFormat::OnAirJson), name, "");
+}
+
 // "Export as": a format and a button
 void exportAs(MemoryBank& b) {
     ImGui::SetNextItemWidth(190 * gUi);
