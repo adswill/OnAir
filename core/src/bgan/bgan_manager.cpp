@@ -100,6 +100,8 @@ struct Manager::Impl {
     bool detReady = false;
     std::vector<std::unique_ptr<Chan>> chans;
     std::unique_ptr<lora::FdChannelizer> chz;
+    std::vector<int> chzIds;                       // the channel ids the channelizer was built for, in its order (the plan can add and drop channels between rebuilds)
+    lora::ChanBuf sink;                            // takes the output of a channelizer channel whose carrier has been dropped since
     uint64_t lastSearches = 0;
     double nextRebuild = 0;
     bool needRebuild = false;
@@ -130,7 +132,7 @@ struct Manager::Impl {
         d.edgeFraction = 0.48;
         d.maxWidthHz = 260000;
         det.configure(d);
-        chans.clear(); chz.reset();
+        chans.clear(); chz.reset(); chzIds.clear();
         lastSearches = 0;
         detReady = c.rate >= 300000;
     }
@@ -138,8 +140,10 @@ struct Manager::Impl {
     void rebuildChannelizer() {
         std::vector<lora::FdChannelizer::Spec> specs;
         for (auto& c : chans) specs.push_back({ c->offsetHz, std::max(c->widthHz * 1.25, 6000.0) });
-        if (specs.empty()) { chz.reset(); return; }
+        if (specs.empty()) { chz.reset(); chzIds.clear(); return; }
         chz = std::make_unique<lora::FdChannelizer>(cfg.rate, specs);
+        chzIds.clear();
+        for (auto& c : chans) chzIds.push_back(c->id);
         for (size_t i = 0; i < chans.size(); i++) {
             chans[i]->outRate = chz->outRate(i);
             chans[i]->buf.clear(0);
@@ -269,10 +273,12 @@ struct Manager::Impl {
         det.feed(x, n);
         if (det.searches() != lastSearches) { lastSearches = det.searches(); plan(); }
         if (chz) {
+            // one output per channelizer channel, by id: channels the plan added since the rebuild get nothing yet, dropped ones go to the sink
             std::vector<lora::ChanBuf*> out;
-            out.reserve(chans.size());
-            for (auto& c : chans) out.push_back(&c->buf);
+            out.reserve(chzIds.size());
+            for (int id : chzIds) { Chan* c = find(id); out.push_back(c ? &c->buf : &sink); }
             chz->process(x, n, out);
+            sink.clear(0);
             for (auto& c : chans) {
                 const int64_t e = c->buf.end();
                 if (c->cursor < c->buf.begin()) c->cursor = c->buf.begin();
@@ -363,7 +369,7 @@ void Manager::configure(const ManagerConfig& c) { p_->configure(c); }
 bool Manager::ready() const { return p_->detReady; }
 void Manager::reset() {
     for (auto& c : p_->chans) p_->archiveRow(*c);
-    p_->chans.clear(); p_->chz.reset(); p_->det.reset(); p_->lastSearches = 0; p_->lastPublish = -1;
+    p_->chans.clear(); p_->chz.reset(); p_->chzIds.clear(); p_->det.reset(); p_->lastSearches = 0; p_->lastPublish = -1;
 }
 void Manager::clearResults() {
     p_->archive.clear(); p_->beams.clear(); p_->log.clear(); p_->data.clear();

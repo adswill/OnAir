@@ -83,6 +83,38 @@ int main() {
     int gmr = 0;
     for (auto& r : t2.rows) { std::printf("gmr test: %.4f MHz width %.0f kind %d state %d\n", r.freqHz / 1e6, r.widthHz, r.kind, r.state); if (r.kind == 2) gmr++; }
     CHECK(gmr >= 1 || t2.identifiedGmr >= 1, "GMR-2 class carrier not identified");
+
+    // carriers that appear and vanish after the first search: the channelizer is rebuilt up to 3 s after the plan changes, and in between the
+    // channel list and the channelizer disagreed (heap overflow / crash about 2 s after start)
+    for (double rate : { 2000000.0, 2048000.0 }) {
+        Manager m3;
+        ManagerConfig c3; c3.rate = rate; c3.centerHz = 1545e6;
+        m3.configure(c3);
+        std::mt19937 rng3(11);
+        std::normal_distribution<float> n3(0, 0.002f);
+        const size_t ch3 = size_t(rate * 0.05);
+        std::vector<cf32> b3(ch3);
+        uint32_t seed3 = 100;
+        for (int i = 0; i < 700; i++) {                       // 35 s: the lost carriers are dropped 20 s after the detector lets go of them
+            std::fill(b3.begin(), b3.end(), cf32(0, 0));
+            const double ts = i * 0.05;
+            addOqpsk(b3, rate, -300000, 0.05, seed3++);
+            if (ts >= 1.4 && ts < 2.6) addOqpsk(b3, rate, 300000, 0.05, seed3++);
+            if (ts >= 2.4 && ts < 3.6) addOqpsk(b3, rate, 80000, 0.05, seed3++);
+            for (auto& v : b3) v += cf32(n3(rng3), n3(rng3));
+            m3.feed(b3.data(), ch3);
+        }
+        BganTelemetry t3;
+        CHECK(m3.snapshot(t3, 0), "late carriers snapshot at %.0f", rate);
+    }
+    // empty and tiny input
+    {
+        Manager m4; ManagerConfig c4; c4.rate = 2000000; m4.configure(c4);
+        m4.feed(nullptr, 0);
+        cf32 one(0, 0); m4.feed(&one, 1);
+        Manager m5; ManagerConfig c5; c5.rate = 100000; m5.configure(c5);
+        std::vector<cf32> z(5000); m5.feed(z.data(), z.size());
+    }
     std::printf(fails ? "bgan manager: %d FAILED\n" : "bgan manager: all passed\n", fails);
     return fails ? 1 : 0;
 }
