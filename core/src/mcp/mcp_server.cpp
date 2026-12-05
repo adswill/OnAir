@@ -324,7 +324,7 @@ struct Server::Impl {
             r.setStr("protocolVersion", use);
             r.set("capabilities", caps);
             r.set("serverInfo", info);
-            r.setStr("instructions", "OnAir drives a software-defined radio. Read the onair://guide resource first. Typical: get_status, then auto_decode {frequency_mhz, mode}. All your calls are shown to the user.");
+            r.setStr("instructions", "OnAir SDR drives a software-defined radio. Read the onair://guide resource first. Typical: get_status, then auto_decode {frequency_mhz, mode}. All your calls are shown to the user.");
             {
                 std::lock_guard<std::mutex> lk(mu);
                 clientAt = steadyNow();

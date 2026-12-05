@@ -220,7 +220,7 @@ static std::vector<Pt> points(const Table& t) {
 }
 
 std::string toKml(const Table& t) {
-    std::string o = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<kml xmlns=\"http://www.opengis.net/kml/2.2\">\n<Document>\n<name>OnAir</name>\n";
+    std::string o = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<kml xmlns=\"http://www.opengis.net/kml/2.2\">\n<Document>\n<name>OnAir SDR</name>\n";
     for (const Pt& p : points(t)) {
         o += "<Placemark><name>" + xmlEsc(p.name) + "</name>";
         if (!p.desc.empty()) o += "<description>" + xmlEsc(p.desc) + "</description>";

@@ -109,15 +109,15 @@ std::vector<std::string> setupSteps(SetupOs os) {
     switch (os) {
     case SetupOs::MacOS:
         s.push_back("Install the build tools once: run  xcode-select --install  and  brew install cmake git  in Terminal.");
-        s.push_back("Get the OnAir source (git clone https://github.com/adswill/OnAir-SDR, or the Download ZIP button) and open Terminal in that folder.");
+        s.push_back("Get the OnAir SDR source (git clone https://github.com/adswill/OnAir-SDR, or the Download ZIP button) and open Terminal in that folder.");
         break;
     case SetupOs::Windows:
         s.push_back("Install MSYS2 from msys2.org. In its MINGW64 shell run  pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-make git");
-        s.push_back("Get the OnAir source (git clone https://github.com/adswill/OnAir-SDR, or the Download ZIP button) and open PowerShell in that folder.");
+        s.push_back("Get the OnAir SDR source (git clone https://github.com/adswill/OnAir-SDR, or the Download ZIP button) and open PowerShell in that folder.");
         break;
     default:
         s.push_back("Install the build tools once, for example  sudo apt install git cmake build-essential  (or your distribution's equivalent).");
-        s.push_back("Get the OnAir source (git clone https://github.com/adswill/OnAir-SDR, or the Download ZIP button) and open a terminal in that folder.");
+        s.push_back("Get the OnAir SDR source (git clone https://github.com/adswill/OnAir-SDR, or the Download ZIP button) and open a terminal in that folder.");
         break;
     }
     s.push_back("Run  " + setupBuildCommand(os) + "  then type  all  (or the ids you want) and read the patent and licence notice.");

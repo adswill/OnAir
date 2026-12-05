@@ -52,7 +52,7 @@ const char* kHelp = N_(
     "A Sigfox device sends each message as one frame or three (ranks 1, 2 and 3) on different frequencies inside a 200 kHz channel, each about 100 Hz wide "
     "(100 bit/s D-BPSK; 600 bit/s in RC2 and RC4). A frame holds a frame type (it names the size and the rank), a length indicator, the downlink request flag, "
     "a 12 bit message counter, the 32 bit device ID, 0 to 12 payload bytes (or a single bit), 2 to 5 bytes of authentication code and a CRC-16. The second and "
-    "third ranks are the same content under a convolution code.\n\nOnAir only receives. The CRC is checked; the authentication code needs the device's secret key "
+    "third ranks are the same content under a convolution code.\n\nOnAir SDR only receives. The CRC is checked; the authentication code needs the device's secret key "
     "and is never checked, and payloads are often encrypted by the application, so they are shown as hex.");
 
 void kvRow(const App& a, const char* k, const char* fmt, ...) {

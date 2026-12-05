@@ -583,7 +583,7 @@ void recordingUi(App& a) {
     ImGui::BeginDisabled(!dect2::GeneralReceiver::mp3Available());
     if (ImGui::Checkbox("MP3", &S.mp3)) { plat::prefs().setB("genMp3", S.mp3); grx(a).setRecordMp3(S.mp3); }
     ImGui::EndDisabled();
-    tip(dect2::GeneralReceiver::mp3Available() ? "Save recordings as MP3 (64 kbit/s mono, small files); wins over FLAC" : "MP3 needs the LAME library (libmp3lame): install it (brew install lame, apt install libmp3lame0, or put libmp3lame.dll in the OnAir codecs folder, %LOCALAPPDATA%\\OnAir\\codecs, which updates do not touch). OnAir does not ship it.");
+    tip(dect2::GeneralReceiver::mp3Available() ? "Save recordings as MP3 (64 kbit/s mono, small files); wins over FLAC" : "MP3 needs the LAME library (libmp3lame): install it (brew install lame, apt install libmp3lame0, or put libmp3lame.dll in the OnAir SDR codecs folder, %LOCALAPPDATA%\\OnAir\\codecs, which updates do not touch). OnAir SDR does not ship it.");
     {   // one file per transmission, for the voice modes
         nxt(8);
         if (ImGui::Checkbox("One file per transmission", &S.txRec)) {

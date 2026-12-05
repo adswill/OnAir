@@ -288,7 +288,7 @@ bool registryPanel(App& a, dp::Manager& mgr, const std::function<void(const std:
 
     // the registry address and key: another registry, or a local folder for testing
     if (ImGui::CollapsingHeader(trw("Advanced: registry address and key"))) {
-        ImGui::TextWrapped("%s", tr("The registry is a folder of files on an https:// address (or a local folder). Its list is signed; OnAir only accepts a list signed with the key below (64 hex digits). Do not use a registry whose key you did not get from its owner."));
+        ImGui::TextWrapped("%s", tr("The registry is a folder of files on an https:// address (or a local folder). Its list is signed; OnAir SDR only accepts a list signed with the key below (64 hex digits). Do not use a registry whose key you did not get from its owner."));
         ImGui::SetNextItemWidth(-1);
         ImGui::InputText("##sru", S.urlBuf, sizeof S.urlBuf);
         ImGui::SetNextItemWidth(-1);

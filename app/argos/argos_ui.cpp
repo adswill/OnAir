@@ -58,7 +58,7 @@ const char* kHelp = N_(
     "field, the 28 bit platform ID and 24 to 248 bits of data. The satellite locates the PTT from the Doppler shift of its bursts. Newer formats (A3, ZE, Argos-4) "
     "use other modulations whose specifications are not public: OnAir SDR lists those bursts without decoding them.\n\nThe satellites (MetOp-B, MetOp-C) also send a "
     "downlink on 465.9875 MHz: a 400 bit/s Manchester signal carrying HDLC frames, with a Doppler shift of up to about 10 kHz during a pass. What the frames hold is "
-    "not public; they are shown as hex.\n\nOnAir only receives.");
+    "not public; they are shown as hex.\n\nOnAir SDR only receives.");
 
 void kvRow(const App& a, const char* k, const char* fmt, ...) {
     ImGui::TextDisabled("%s", k); kvColumn(130 * gUi);

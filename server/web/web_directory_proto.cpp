@@ -300,7 +300,7 @@ DirOutcome dirClassifyHttp(int status, const std::string& body, long long skewSe
     } else if (status == 404) {
         o.code = "not_found";
         o.message = "The directory address answered 'not found'.";
-        o.advice = "Check the directory address (the default is https://web.on-air.dev). It must be the address of an OnAir directory.";
+        o.advice = "Check the directory address (the default is https://web.on-air.dev). It must be the address of an OnAir SDR directory.";
     } else if (status == 409) {
         o.code = "conflict";
         o.message = "The directory refused a duplicate" + (why.empty() ? std::string(".") : ": " + why + ".");

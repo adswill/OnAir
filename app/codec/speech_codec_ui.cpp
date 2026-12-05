@@ -315,7 +315,7 @@ void codecInstallHelper(const char* id) {
     if (ImGui::Button("Build steps")) dect2::openUrl("https://github.com/adswill/OnAir-SDR/blob/main/docs/CODECS.md#speech-codec-plug-ins-voice-modes");
     ImGui::SameLine();
     if (ImGui::Button("Rescan for plug-in")) speechCodecRescan(id);
-    ImGui::TextDisabled("Upstream mbelib project page: https://github.com/lwvmobile/mbelib. OnAir downloads nothing for you.");
+    ImGui::TextDisabled("Upstream mbelib project page: https://github.com/lwvmobile/mbelib. OnAir SDR downloads nothing for you.");
 }
 
 

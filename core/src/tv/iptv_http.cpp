@@ -25,7 +25,7 @@ bool httpsAvailable() {
     return tls::available();
 #endif
 }
-const char* httpsMissingText() { return "This build of OnAir has no TLS support, so https:// streams cannot be opened. http:// and udp:// streams work. See docs/IPTV.md."; }
+const char* httpsMissingText() { return "This build of OnAir SDR has no TLS support, so https:// streams cannot be opened. http:// and udp:// streams work. See docs/IPTV.md."; }
 
 static std::string lc(std::string s) { for (auto& c : s) c = (char)std::tolower((unsigned char)c); return s; }
 

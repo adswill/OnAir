@@ -1408,9 +1408,9 @@ Saves the sound you hear, in any mode, to a file (before the volume slider, so t
 MP3 needs the LAME library (libmp3lame), which is not installed	MP3にはLAMEライブラリ(libmp3lame)が必要ですが、インストールされていません
 WAV: 16-bit, large. FLAC: lossless, about half the size. MP3: small (needs libmp3lame). FM stereo is kept as stereo.	WAV: 16ビット、大きい。FLAC: ロスレスで約半分のサイズ。MP3: 小さい(libmp3lameが必要)。FMステレオはステレオのまま保存します。
 One file per transmission: a new file starts after 3 s of silence	送信ごとに1ファイル：3秒の無音の後に新しいファイルを開始します
-The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR, and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	このOnAir SDRにはSoapyRemoteモジュールが含まれていないため、リモートのラジオに接続できません。OnAir SDRを再インストールしてください。再発する場合はご報告ください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
-The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR (or run brew install soapyremote), and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	このOnAir SDRにはSoapyRemoteモジュールが含まれていないため、リモートのラジオに接続できません。OnAir SDRを再インストールしてください(またはbrew install soapyremoteを実行)。再発する場合はご報告ください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
-SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; other systems: github.com/pothosware/SoapyRemote), then restart OnAir SDR. The radio's computer must run SoapySDRServer --bind.	このSoapySDRにはSoapyRemoteクライアントモジュールがないため、リモートのラジオに接続できません。インストールして(Debian/Ubuntu: sudo apt install soapysdr-module-remote、その他: github.com/pothosware/SoapyRemote)、OnAir SDRを再起動してください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
+The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR, and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	このOnAir SDR SDRにはSoapyRemoteモジュールが含まれていないため、リモートのラジオに接続できません。OnAir SDR SDRを再インストールしてください。再発する場合はご報告ください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
+The SoapyRemote module is missing from this installation of OnAir SDR, so it cannot reach a remote radio. Reinstall OnAir SDR (or run brew install soapyremote), and please report it if it happens again. The radio's computer must run SoapySDRServer --bind.	このOnAir SDR SDRにはSoapyRemoteモジュールが含まれていないため、リモートのラジオに接続できません。OnAir SDR SDRを再インストールしてください(またはbrew install soapyremoteを実行)。再発する場合はご報告ください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
+SoapySDR here has no SoapyRemote client module, so it cannot reach a remote radio. Install it (Debian/Ubuntu: sudo apt install soapysdr-module-remote; other systems: github.com/pothosware/SoapyRemote), then restart OnAir SDR. The radio's computer must run SoapySDRServer --bind.	このSoapySDRにはSoapyRemoteクライアントモジュールがないため、リモートのラジオに接続できません。インストールして(Debian/Ubuntu: sudo apt install soapysdr-module-remote、その他: github.com/pothosware/SoapyRemote)、OnAir SDR SDRを再起動してください。ラジオのコンピューターでSoapySDRServer --bindを実行しておく必要があります。
 # frequency database
 %zu built in, %zu yours	内蔵 %zu 件、自分の %zu 件
 Add entry...	項目を追加...
@@ -1646,7 +1646,7 @@ Hides tone-only pages and pages whose text could not be decoded.	トーンのみ
 hidden	非表示
 # LBJ (Chinese railway train warning)
 What LBJ carries	LBJが伝える内容
-LBJ is the Chinese railway train approach warning on about 821.2375 MHz. Every locomotive sends 1200 bit/s POCSAG numeric pages: a short message every few seconds with the train number, the speed (km/h) and the kilometre post, and longer messages with the locomotive type and number and the route.\n\nOnAir decodes the pages itself (receive only). A value that is blank had damaged digits; a row in grey had errors that were corrected, so check it against the next message of the same train.	LBJは中国の列車接近警報で、約821.2375 MHzで送信されます。各機関車は1200 bit/sのPOCSAG数字ページを送ります。数秒ごとに列車番号・速度(km/h)・キロ程を含む短いメッセージと、機関車の形式と番号・路線を含む長いメッセージです。\n\nOnAir自身がページを復号します(受信のみ)。空欄の値は桁が壊れていたものです。灰色の行は誤りを訂正したものなので、同じ列車の次のメッセージと照合してください。
+LBJ is the Chinese railway train approach warning on about 821.2375 MHz. Every locomotive sends 1200 bit/s POCSAG numeric pages: a short message every few seconds with the train number, the speed (km/h) and the kilometre post, and longer messages with the locomotive type and number and the route.\n\nOnAir SDR decodes the pages itself (receive only). A value that is blank had damaged digits; a row in grey had errors that were corrected, so check it against the next message of the same train.	LBJは中国の列車接近警報で、約821.2375 MHzで送信されます。各機関車は1200 bit/sのPOCSAG数字ページを送ります。数秒ごとに列車番号・速度(km/h)・キロ程を含む短いメッセージと、機関車の形式と番号・路線を含む長いメッセージです。\n\nOnAir SDR自身がページを復号します(受信のみ)。空欄の値は桁が壊れていたものです。灰色の行は誤りを訂正したものなので、同じ列車の次のメッセージと照合してください。
 tune to about 821.2375 MHz and start the receiver	約821.2375 MHzに合わせて受信を開始してください
 FM, 1200 bit/s FSK, %.2f Msps	FM、1200 bit/s FSK、%.2f Msps
 %llu messages, %llu sync words, %llu blank, %llu failed checks	メッセージ%llu件、同期ワード%llu件、空%llu件、検査失敗%llu件
@@ -2014,7 +2014,7 @@ Timeshift	タイムシフト
 Play	再生
 behind live	ライブより遅れ
 Live	ライブ
-Recordings run only while OnAir SDR is open and the computer is awake; a sleeping computer records nothing. Scrambled services are recorded as they arrive and are not decoded. For personal use only.	録画はOnAir SDRが開いていてコンピューターが動作している間のみ行われ、スリープ中は何も録画されません。スクランブルされたサービスは受信したまま記録され、復号されません。個人利用に限ります。
+Recordings run only while OnAir SDR is open and the computer is awake; a sleeping computer records nothing. Scrambled services are recorded as they arrive and are not decoded. For personal use only.	録画はOnAir SDR SDRが開いていてコンピューターが動作している間のみ行われ、スリープ中は何も録画されません。スクランブルされたサービスは受信したまま記録され、復号されません。個人利用に限ります。
 Scheduled	予約済み
 recording	録画中
 conflict	競合
@@ -2804,7 +2804,7 @@ Tone decoders	トーンデコーダー
 The test signal repeats every 40 s: CTCSS 123.0 Hz under speech-like noise, DCS D023N, DTMF 159#, a ZVEI1 call 12345, SELCAL AM-CP and a two-tone page.	テスト信号は40秒ごとに繰り返されます。音声に似た雑音の下のCTCSS 123.0 Hz、DCS D023N、DTMF 159#、ZVEI1呼び出し12345、SELCAL AM-CP、2トーン呼び出し。
 CTCSS, DCS, DTMF, selcall	CTCSS・DCS・DTMF・選択呼出
 # COSPAS-SARSAT 406 MHz
-A 406 MHz distress beacon (EPIRB on a boat, ELT in an aircraft, PLB carried by a person) sends a burst of about half a second every 50 seconds: an unmodulated carrier, then 112 or 144 bits at 400 bit/s. The message holds a 15 digit hex ID that is unique to the beacon, the country, the kind of beacon, and often a position (rounded to 15 minutes in a short message, to 4 seconds in a long one). Two BCH checks protect the message; up to three damaged bits in the first field are repaired.\n\nOnAir only receives. Test beacons and self-test bursts are marked. If you think you heard a real one, tell the rescue coordination centre of your country; do not rely on this program for safety.	406 MHz 遭難ビーコン(船のEPIRB、航空機のELT、個人が携行するPLB)は、約50秒ごとに約0.5秒のバーストを送信します。無変調の搬送波に続いて、400 bit/sで112または144ビットが送られます。メッセージには、ビーコン固有の15桁の16進ID、国、ビーコンの種類、多くの場合位置(短いメッセージでは15分単位、長いメッセージでは4秒単位に丸め)が含まれます。2つのBCHチェックがメッセージを保護し、最初のフィールドの最大3ビットの誤りが修復されます。\n\nOnAirは受信のみを行います。テストビーコンと自己テストのバーストには印が付きます。本物を受信したと思われる場合は、お住まいの国の救助調整センターに連絡してください。安全のためにこのプログラムに頼らないでください。
+A 406 MHz distress beacon (EPIRB on a boat, ELT in an aircraft, PLB carried by a person) sends a burst of about half a second every 50 seconds: an unmodulated carrier, then 112 or 144 bits at 400 bit/s. The message holds a 15 digit hex ID that is unique to the beacon, the country, the kind of beacon, and often a position (rounded to 15 minutes in a short message, to 4 seconds in a long one). Two BCH checks protect the message; up to three damaged bits in the first field are repaired.\n\nOnAir SDR only receives. Test beacons and self-test bursts are marked. If you think you heard a real one, tell the rescue coordination centre of your country; do not rely on this program for safety.	406 MHz 遭難ビーコン(船のEPIRB、航空機のELT、個人が携行するPLB)は、約50秒ごとに約0.5秒のバーストを送信します。無変調の搬送波に続いて、400 bit/sで112または144ビットが送られます。メッセージには、ビーコン固有の15桁の16進ID、国、ビーコンの種類、多くの場合位置(短いメッセージでは15分単位、長いメッセージでは4秒単位に丸め)が含まれます。2つのBCHチェックがメッセージを保護し、最初のフィールドの最大3ビットの誤りが修復されます。\n\nOnAir SDRは受信のみを行います。テストビーコンと自己テストのバーストには印が付きます。本物を受信したと思われる場合は、お住まいの国の救助調整センターに連絡してください。安全のためにこのプログラムに頼らないでください。
 EPIRB (boat)	EPIRB(船)
 ELT (aircraft)	ELT(航空機)
 PLB (person)	PLB(個人)
@@ -3136,7 +3136,7 @@ start the receiver to see the codes	受信機を起動するとコードが表�
 Squawk and altitude, 1090 MHz	スコーク（スクォーク）と高度、1090 MHz
 Mode A is the squawk, Mode C the altitude in 100 ft steps. A reply does not say which of the two it is: a code shows as A/C until it can only be a squawk or is matched to a Mode S aircraft by its squawk or its altitude.	モードAはスコーク、モードCは100フィート刻みの高度です。応答だけではどちらか分かりません。スコークにしかなり得ない場合や、スコークまたは高度でモードS機に対応付けられるまでは、コードはA/Cと表示されます。
 # BLE tracker detector
-Receive only: item trackers are recognised from their public advertisements. OnAir SDR never connects to one, sends to one or reads its owner's data. Identifiers stay in memory for 30 minutes after a tracker was last heard, are shown as the last two address bytes only and are never saved.	受信専用：物品トラッカーは公開されているアドバタイズから識別します。OnAir SDRはトラッカーに接続せず、何も送信せず、所有者のデータも読みません。識別子は最後に受信してから30分間だけメモリに保持され、アドレスの下位2バイトのみ表示され、保存されることはありません。
+Receive only: item trackers are recognised from their public advertisements. OnAir SDR never connects to one, sends to one or reads its owner's data. Identifiers stay in memory for 30 minutes after a tracker was last heard, are shown as the last two address bytes only and are never saved.	受信専用：物品トラッカーは公開されているアドバタイズから識別します。OnAir SDR SDRはトラッカーに接続せず、何も送信せず、所有者のデータも読みません。識別子は最後に受信してから30分間だけメモリに保持され、アドレスの下位2バイトのみ表示され、保存されることはありません。
 your own	自分用
 following you	あなたを追跡中
 separated from its owner	持ち主から離れている
@@ -3367,7 +3367,7 @@ Looking for signals...	信号を探しています...
 Start the receiver to begin.	開始するには受信機を起動してください。
 The decoders' share of one processor core, against the limit. Above the limit the lowest ranked signals are paused.	デコーダが使うCPUコア1つ分の割合と上限の比較。上限を超えると、順位の低い信号から一時停止します。
 Find every signal in the whole capture (digital voice, TETRA, pagers, packet radio, air band, Inmarsat, TV) and decode all of them at once.	キャプチャ全体からすべての信号（デジタル音声、TETRA、ポケベル、パケット無線、航空無線、Inmarsat、TV）を見つけ、同時にデコードします。
-One capture, every signal in it. OnAir SDR finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand.	1回のキャプチャ内のすべての信号。OnAir SDRが信号を見つけ、種類を判定し、適切なデコーダを起動します。個別にオフにしたり、一時停止させたくない信号を固定したり、不明な信号に手動でモードを指定できます。
+One capture, every signal in it. OnAir SDR finds the signals, says what each one is and starts the right decoder for it. Switch one off, pin the ones that must never be paused, or give an unknown signal its mode by hand.	1回のキャプチャ内のすべての信号。OnAir SDR SDRが信号を見つけ、種類を判定し、適切なデコーダを起動します。個別にオフにしたり、一時停止させたくない信号を固定したり、不明な信号に手動でモードを指定できます。
 When the decoders take longer than this share of one core, the lowest ranked signal is paused (never a pinned one or the one you listen to) and comes back when there is room. 0: no limit.	デコーダがコア1つ分のこの割合を超えると、順位の最も低い信号が一時停止され（固定した信号や聴いている信号は対象外）、余裕ができると復帰します。0: 上限なし。
 This computer cannot keep up: %d signals are paused to save CPU. Pin the ones you need, or raise the limit.	このコンピューターでは処理が追いつきません。CPU節約のため%d個の信号を一時停止しています。必要な信号を固定するか、上限を上げてください。
 TV channels in the capture: %.0f MHz wide	キャプチャ内のTVチャンネル: 幅 %.0f MHz
@@ -3393,10 +3393,10 @@ Allow again##wsUnban	再び許可##wsUnban
 Make an invite link	招待リンクを作成
 Copy invite link	招待リンクをコピー
 Server settings	サーバー設定
-Connected to the OnAir SDR relay.	OnAir SDRリレーに接続しました。
-Connecting to the OnAir SDR relay ...	OnAir SDRリレーに接続中 ...
+Connected to the OnAir SDR relay.	OnAir SDR SDRリレーに接続しました。
+Connecting to the OnAir SDR relay ...	OnAir SDR SDRリレーに接続中 ...
 The relay link dropped (%s). Trying again in %d s.	リレーとの接続が切れました（%s）。%d 秒後に再試行します。
-The OnAir SDR relay refuses or cannot be reached: %s	OnAir SDRリレーが拒否したか、到達できません: %s
+The OnAir SDR relay refuses or cannot be reached: %s	OnAir SDR SDRリレーが拒否したか、到達できません: %s
 Blocked: %s (%d min left)	ブロック中: %s（残り %d 分）
 Processor %.0f%% of the %.0f%% limit	プロセッサ %.0f%%（上限 %.0f%%）
 Upload %.0f of %.0f kbit/s	アップロード %.0f / %.0f kbit/s
@@ -3413,7 +3413,7 @@ Password (8 characters or more)	パスワード（8文字以上）
 Apply changes	変更を適用
 What to do:	対処方法:
 Will share: %s, %s MHz, up to %d listeners, %s, %s.	共有する内容: %s、%s MHz、最大 %d 人のリスナー、%s、%s。
-through the OnAir SDR relay (no router settings needed)	OnAir SDRリレー経由（ルーター設定不要）
+through the OnAir SDR relay (no router settings needed)	OnAir SDR SDRリレー経由（ルーター設定不要）
 through a Cloudflare tunnel	Cloudflareトンネル経由
 at your own address	自分のアドレスで
 on this network only	このネットワークのみ
@@ -3604,12 +3604,12 @@ T2-Lite carries at most 4 Mbit/s for a programme (EN 302 755 annex I.10): lower 
 A code rate of T2-Lite only (EN 302 755 annex I, table I.1): set the profile to T2-Lite or Any.	T2-Lite 専用の符号化率です (EN 302 755 附属書 I、表 I.1)。プロファイルを T2-Lite または Any にしてください。
 T2-Lite carries at most	T2-Lite の上限
 The total rate of the transport stream: video, audio, tables and null packets that pad it to a constant rate. Keep it at or below the net bitrate of the DVB link, e.g. DVB-T 8 MHz, 64-QAM, code rate 2/3, guard interval 1/4 carries about 19.9 Mbit/s; QPSK 1/2 about 5 Mbit/s. For DVB-T2-Lite keep it at or below 4 Mbit/s, the most a T2-Lite programme may carry (the transmitter then says the exact rate). Auto uses the estimate on the right plus a small margin.	トランスポートストリームの合計レート: 映像、音声、テーブル、そして一定レートにするための NULL パケット。DVB リンクの正味ビットレート以下にしてください。例えば DVB-T 8 MHz、64-QAM、符号化率 2/3、ガードインターバル 1/4 は約 19.9 Mbit/s、QPSK 1/2 は約 5 Mbit/s を運びます。DVB-T2-Lite では、T2-Lite の番組が運べる最大値である 4 Mbit/s 以下にしてください (正確なレートは送信機が表示します)。Auto は右側の推定値に少し余裕を加えた値を使います。
-Enjoying OnAir SDR? A star on GitHub helps others find it. Thank you!	OnAir SDRを気に入っていただけましたか？GitHubでスターを付けると、他の人が見つけやすくなります。ありがとうございます！
+Enjoying OnAir SDR? A star on GitHub helps others find it. Thank you!	OnAir SDR SDRを気に入っていただけましたか？GitHubでスターを付けると、他の人が見つけやすくなります。ありがとうございます！
 Star on GitHub	GitHubでスターを付ける
 Maybe later	あとで
 Don't ask again	今後は表示しない
 Star reminder	スターのお願い
-Now and then a small card asks if you would star OnAir SDR on GitHub. Off: it never shows. Nothing is sent anywhere.	ときどき、GitHubでOnAir SDRにスターを付けるかどうか小さなカードで尋ねます。オフ：表示しません。何も送信されません。
+Now and then a small card asks if you would star OnAir SDR on GitHub. Off: it never shows. Nothing is sent anywhere.	ときどき、GitHubでOnAir SDR SDRにスターを付けるかどうか小さなカードで尋ねます。オフ：表示しません。何も送信されません。
 Export this session	このセッションを書き出す
 Export this session...	このセッションを書き出す…
 One zip with the decoded log (CSV, KML, GPX), a list of your recordings, settings, the radio and a text summary. Good for forum posts and bug reports. Credentials and folders are never included.	デコードしたログ (CSV, KML, GPX)、録音一覧、設定、無線機、テキスト概要を1つのzipにまとめます。フォーラム投稿や不具合報告に便利です。認証情報とフォルダは含まれません。
@@ -3618,7 +3618,7 @@ My location	自分の位置
 Snapshot of the spectrum and waterfall	スペクトルとウォーターフォールのスナップショット
 Place (optional, shown in the caption)	場所（任意、キャプションに表示）
 Save snapshot...	スナップショットを保存…
-A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir SDR version in a caption.	現在のスペクトルとウォーターフォールのPNG。周波数、モード、時刻、OnAir SDRのバージョンをキャプションに入れます。
+A PNG of what the spectrum and waterfall show now, with frequency, mode, time and the OnAir SDR version in a caption.	現在のスペクトルとウォーターフォールのPNG。周波数、モード、時刻、OnAir SDR SDRのバージョンをキャプションに入れます。
 Copy caption	キャプションをコピー
 Copied: paste it with the picture	コピーしました。画像と一緒に貼り付けてください
 Nothing to save: no waterfall yet	保存するものがありません：ウォーターフォールがまだありません
@@ -7127,7 +7127,7 @@ offline mode is on	オフラインモードがオンです
 Install	インストール
 Ignored (address outside your sources):	無視されたもの（登録された情報源以外のアドレス）:
 Manifest format (JSON): {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}	マニフェスト形式（JSON）: {"format":"onair-datasets-1","entries":[{"id","version","url","sha256","licence","size"}]}
-The reference data OnAir SDR uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	OnAir SDRが使う参照データです。データセットの上に重ねたご自身のファイルは、同梱版より優先されます（リストはキー単位）。「同梱版に戻す」で取り消せます。ダウンロードした地図タイル、衛星軌道要素、局リストは「表示 > データパック」にあります。
+The reference data OnAir SDR uses. Your own file layered over a dataset wins over the bundled one (by key for lists), and Reset to bundled removes it again. Map tiles, satellite elements and station lists that you download are in View > Data packs.	OnAir SDR SDRが使う参照データです。データセットの上に重ねたご自身のファイルは、同梱版より優先されます（リストはキー単位）。「同梱版に戻す」で取り消せます。ダウンロードした地図タイル、衛星軌道要素、局リストは「表示 > データパック」にあります。
 Credits and licences of every dataset: Help > Credits (THIRD_PARTY.md). Data you import stays on your computer.	各データセットのクレジットとライセンスは「ヘルプ > クレジット」（THIRD_PARTY.md）にあります。インポートしたデータはご自身のコンピューター内に残ります。
 Datasets	データセット
 Huffman table loaded	ハフマンテーブルを読み込みました
