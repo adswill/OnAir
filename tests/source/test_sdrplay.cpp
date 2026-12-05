@@ -67,6 +67,19 @@ int main(int argc, char** argv) {
         CHECK(state("sdrplay.biasDuo") == (port == 1 ? 1 : 0));
         CHECK(state("sdrplay.amPortDuo") == (port == 2 ? 1 : 0));
         CHECK(samples(ring)); // B has only rxChannelB and emits only StreamBCbFn
+        {   // the API's overload report reaches the gain meter: samples delivered while it is on count, none after it is corrected
+            // (a 14-bit stream after the radio's filter shows no clipping of its own, so Auto Gain cannot see an overdriven converter otherwise)
+            const uint64_t during = source->adcOverloadSamples();
+            CHECK(during > 0);
+            set("sdrplay.overloadEnd", 1);
+            const auto until = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+            while (state("sdrplay.overloadEnd") == 1 && std::chrono::steady_clock::now() < until) std::this_thread::sleep_for(std::chrono::milliseconds(2));
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+            const uint64_t after = source->adcOverloadSamples();
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+            CHECK(source->adcOverloadSamples() == after);   // clean again: the count stands still
+            ring.clear();
+        }
         const auto inits = state("sdrplay.inits");
         for (double gain : {0.0, 20.0, 40.0, 60.0, 76.0, 103.0}) {
             t.gainDb = gain;
