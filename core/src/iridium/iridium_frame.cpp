@@ -800,6 +800,18 @@ void decodeIda(const Bits& d, IridiumFrame& f) {
     }
     f.hex = hexOf(da, size_t(std::min(len, 20)));
     f.ok = zeros && f.crcOk;
+    if (len == 0 && zeros) {   // "empty" frame: read the 8-slot table it carries (IridiumIdleSlot)
+        std::vector<IridiumIdleSlot> sl;
+        bool table = true;
+        for (int k = 0; k < 8 && table; k++) {
+            const uint32_t u = rd(bs, size_t(20 + 20 * k), 20);
+            const int a = int((u >> 9) & 127), mark = int((u >> 8) & 1), b = int((u >> 4) & 15), zero = int((u >> 3) & 1), c = int(u & 7);
+            if (int((u >> 16) & 7) != k) table = false;
+            else if (u >> 19) { if (mark != 1 || zero != 0) table = false; else sl.push_back({ k, a, b, c }); }
+            else if (a != 127 || mark != 0 || b != 0 || c != 0 || zero != 0) table = false;
+        }
+        if (table && !sl.empty()) { f.idaIdle = true; f.idleSlots = std::move(sl); f.hex = hexOf(da); }
+    }
 }
 
 void decodeLw(const Bits& d, IridiumFrame& f) {
@@ -1027,7 +1039,16 @@ IridiumFrame decodeHard(const IridiumBurstBits& b, Kind& kOut) {
     case Kind::LW: decodeLw(d, f); break;
     case Kind::RA: decodeRa(d, f, ec > 0); break;
     case Kind::AQ: decodeAq(d, f); break;
-    case Kind::None: f.typeName = "unknown"; break;
+    case Kind::None:
+        f.typeName = "unknown";
+        // full-length bursts on the pager channels without the pager header (IridiumFrame::pagerData)
+        if (b.downlink && d.size() >= 860 && b.freqHz >= 1626.39e6 && b.freqHz <= 1626.50e6 && bitDiff(d, 0, kHdrMsg()) >= 8) {   // (not a pager frame with a damaged header)
+            f.pagerData = true; f.typeName = "IPD";
+            std::vector<uint8_t> by;
+            for (size_t i = 0; i + 8 <= d.size(); i += 8) by.push_back(uint8_t(rd(d, i, 8)));
+            f.hex = hexOf(by);
+        }
+        break;
     }
     return f;
 }
@@ -1236,11 +1257,15 @@ std::vector<uint8_t> iridiumBuildVoiceLike(uint32_t seed) {
 }
 
 std::vector<uint8_t> iridiumBuildIda(const std::vector<uint8_t>& payload, int ctr, bool cont) {
-    int len = int(std::min<size_t>(payload.size(), 20));
+    return iridiumBuildIdaRaw(payload, int(std::min<size_t>(payload.size(), 20)), ctr, cont);
+}
+
+std::vector<uint8_t> iridiumBuildIdaRaw(const std::vector<uint8_t>& payload, int len, int ctr, bool cont) {
+    len = std::clamp(len, 0, 20);
     Bits bs;
     wr(bs, 0, 3); bs.push_back(cont); bs.push_back(0); wr(bs, uint32_t(ctr) & 7, 3); wr(bs, 0, 3);
     wr(bs, uint32_t(len), 5); wr(bs, 0, 1); wr(bs, 0, 3);
-    for (int k = 0; k < 20; k++) wr(bs, k < len ? payload[size_t(k)] : 0, 8);
+    for (int k = 0; k < 20; k++) wr(bs, k < (int)payload.size() ? payload[size_t(k)] : 0, 8);
     Bits t(bs.begin(), bs.begin() + 20);
     for (int i = 0; i < 12; i++) t.push_back(0);
     t.insert(t.end(), bs.begin() + 20, bs.end());

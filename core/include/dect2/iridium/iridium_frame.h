@@ -31,6 +31,11 @@ struct IridiumBurstBits {
 
 enum class IridiumType { Unknown, IRA, IBC, ISY, ITL, MSG, IDA, IIP, IIQ, IIR, IIU, IMS, Voice, I38, I36, IAQ };
 
+// One used slot of the 8-slot table that "empty" IDA frames (length 0) carry instead of zeros. Found in community recordings (2026-12-05):
+// the same table goes out on many channels at once and lasts minutes, so it is network information. What A, B and C mean is not known.
+// Each slot is 20 bits: valid flag, 3-bit slot number, 7-bit A, a 1 marker, 4-bit B, a 0, 3-bit C; an unused slot is 0, its number, A = 127, zeros.
+struct IridiumIdleSlot { int slot = 0, a = 0, b = 0, c = 0; };
+
 // One channel assignment of a broadcast frame (IBC). The random id is a short number the phone picked for its request; it is not an identity.
 struct IridiumAssignment {
     bool empty = false;
@@ -61,6 +66,10 @@ struct IridiumFrame {
     bool crcOk = false;                 // IDA/IIP: the frame check sequence matches
     int idaCtr = -1, idaLen = -1;       // IDA: counter and number of payload bytes
     bool idaCont = false;               // IDA: another part follows
+    bool idaIdle = false;               // IDA: length 0, and its 20 bytes hold the 8-slot table (idleSlots; hex = the 20 bytes)
+    std::vector<IridiumIdleSlot> idleSlots;   // IDA idle table: the used slots, in slot order
+    bool pagerData = false;             // a full-length downlink burst on a pager (messaging) channel without the pager header: an unknown
+                                        // format (Global Data Broadcast is the likely candidate); hex = its bits as sent
     int msgFmt = -1;                    // MSG: 5 ASCII, 3 BCD
     int msgChecksum = -1;               // MSG: 7-bit checksum of the whole text, as sent in every part
     std::string msgRaw;                 // MSG: the 7-bit characters of this part as sent
@@ -157,6 +166,8 @@ std::vector<uint8_t> iridiumBuildIraRaw(int satId, int beamId, int x, int y, int
                                         const std::vector<IridiumPage>& pages);
 // Short burst data frame (IDA): payload up to 20 bytes, counter 0..7.
 std::vector<uint8_t> iridiumBuildIda(const std::vector<uint8_t>& payload, int ctr, bool cont);
+// The same with the length field set apart from the 20 payload bytes (len 0 with a non-zero payload = an idle-table frame).
+std::vector<uint8_t> iridiumBuildIdaRaw(const std::vector<uint8_t>& payload20, int len, int ctr, bool cont);
 // Link control word: 46 bits in the toolkit's order (ft 3 bits, lcw2 6 bits, lcw3 21 bits), then 312 payload bits. Returns the 358 bits.
 std::vector<uint8_t> iridiumBuildLcwFrame(int ft, int lcw2, int lcw3, const std::vector<uint8_t>& payload312);
 
