@@ -22,6 +22,7 @@ enum : uint8_t { kReal = 0, kLost = 1, kPreroll = 2 };
 
 struct Playout::Impl {
     double sf = 0.4;
+    double extra = 0;                  // more queue (seconds) than the default, for a receiver thread that can stall (setSlackSecs)
     bool started = false;
     // the queue: stereo frames and what each one is
     std::vector<float> q;
@@ -65,7 +66,7 @@ struct Playout::Impl {
 
     size_t qsize() const { return qf.size() - qr; }
     int sfFrames() const { return (int)std::lround(sf * kRate); }
-    int marginFrames() const { return (int)std::lround(kMarginSecs * kRate); }
+    int marginFrames() const { return (int)std::lround((kMarginSecs + extra) * kRate); }
 
     void clear() {
         started = false;
@@ -252,7 +253,7 @@ struct Playout::Impl {
         if (devQ >= 0) {
             // the device's queue at its target: about 20 s to take out an error, at most 0.4 % faster or slower (inaudible)
             lvl = lvl < 0 ? devQ : lvl + (devQ - lvl) * 0.05;
-            const double e = (lvl - kDeviceTargetFrames) / (double)kRate;
+            const double e = (lvl - (kDeviceTargetFrames + extra * kRate)) / (double)kRate;
             ratio = 1.0 - std::max(-0.004, std::min(0.004, 0.05 * e));
         } else ratio = 1.0;
         for (long i = 0; i < nf; i++) {
@@ -266,6 +267,8 @@ struct Playout::Impl {
 Playout::Playout() : p_(std::make_unique<Impl>()) { p_->clear(); }
 Playout::~Playout() = default;
 void Playout::reset() { p_->clear(); }
+void Playout::setSlackSecs(double s) { p_->extra = s > 0 ? (s < 2.0 ? s : 2.0) : 0; }
+int Playout::deviceStartFrames() const { return kDeviceStartFrames + (int)std::lround(p_->extra * kRate); }
 void Playout::setSuperFrameSecs(double s) { p_->sf = s > 0 ? s : 0.4; }
 void Playout::decoded(const float* x, size_t frames, const std::vector<std::pair<size_t, size_t>>& gaps) { p_->decoded(x, frames, gaps); }
 void Playout::advance(double sig, int devQ, std::vector<float>& out) { p_->advance(sig, devQ, out); }

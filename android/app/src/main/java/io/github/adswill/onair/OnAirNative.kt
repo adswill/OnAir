@@ -52,6 +52,8 @@ object OnAirNative {
     external fun nativeCdrListen(serviceId: Int)
     external fun nativeDrmSlide(lastSeq: Long): ByteArray
     external fun nativeDrmJournaline(objectId: Int): String
+    external fun nativeDrmServices(): String
+    external fun nativeDrmSelect(shortId: Int)
     external fun nativeCodecs(dir: String): String
     external fun nativeCodecList(dir: String): String
     external fun nativeCodecCheck(name: String, path: String, tryLoad: Boolean): String

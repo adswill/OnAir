@@ -50,7 +50,7 @@ struct Sim {
             po.advance(sig, (int)devQ, out);
             for (size_t i = 0; i < out.size(); i += 2) heard.push_back(out[i]);
             devQ += (double)out.size() / 2;
-            if (!playing && devQ >= Playout::kDeviceStartFrames) { playing = true; startedOnce = true; }
+            if (!playing && devQ >= po.deviceStartFrames()) { playing = true; startedOnce = true; }
             if (playing) {
                 const double use = dt * 48000.0 * (1 + ppm * 1e-6);
                 if (devQ < use) { underruns++; devQ = 0; playing = false; }
@@ -121,6 +121,15 @@ int main() {
         printf("queue after recovery %.3f s\n", s.po.queueSecs());
         CHECK(s.po.queueSecs() > 0.2 && s.po.queueSecs() < 0.7, "queue %.3f s after the loss", s.po.queueSecs());
         CHECK(s.underruns == 0, "outage: %d underruns", s.underruns);
+    }
+    // Android: 0.4 s of slack keeps the device queue 0.4 s deeper (so a stalled decoder call is bridged), still without underruns
+    {
+        Sim a; a.run(60);
+        Sim s; s.po.setSlackSecs(0.4); s.po.reset(); s.run(60);
+        printf("slack 0.4 s: underruns %d  device queue %.3f .. %.3f s (without slack %.3f .. %.3f s)\n", s.underruns, s.devMin / 48000, s.devMax / 48000, a.devMin / 48000, a.devMax / 48000);
+        CHECK(s.underruns == 0, "slack: %d underruns", s.underruns);
+        CHECK(s.po.deviceStartFrames() == Playout::kDeviceStartFrames + 19200, "slack: start level %d", s.po.deviceStartFrames());
+        CHECK(s.devMin > a.devMin + 0.3 * 48000 && s.devMax < 0.9 * 48000, "slack: device queue %.3f .. %.3f s", s.devMin / 48000, s.devMax / 48000);
     }
     // a 5 s outage: silence (faded), the device keeps playing, the sound comes back
     {
