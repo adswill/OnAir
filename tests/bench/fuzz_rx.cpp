@@ -26,7 +26,7 @@ static int fails = 0;
 static std::mt19937 rng(12345);
 // ONAIR_FUZZ_SHARD=k/N: every N-th case of the list below, from the k-th (the ctest entries fuzz_rx_1..4); unset: all of them
 static int shardK = 1, shardN = 1, caseNo = -1;
-static bool runCase() { return ++caseNo % shardN == shardK - 1; }
+static bool runCase() { const bool r = ++caseNo % shardN == shardK - 1; if (r) { fprintf(stderr, "fuzz case %d start\n", caseNo); fflush(stderr); } return r; }
 
 static void feedChunks(T2Receiver& rx, std::vector<cf32>& v, size_t chunk = 1 << 15) {
     for (size_t i = 0; i < v.size(); i += chunk) rx.feed(v.data() + i, std::min(chunk, v.size() - i));

@@ -346,6 +346,7 @@ Proof provePocsag(const HuntTarget& t, const cf32* iq, size_t n, double rate, do
 }
 
 static const double kNoiseShare = 0.8;   // the channel filter rolls the noise off toward the edge: less of it is in the envelope than the 5..9 kHz bins show
+static const size_t kAmMinSamples = 4096;
 static const double kAmDepthMin = 0.08;    // modulation depth (envelope spread over mean, noise share taken off) that makes a carrier speech
 Proof proveAm(const HuntTarget& t, const cf32* iq, size_t n, double rate, double offHz) {
     Proof pr;
@@ -399,8 +400,11 @@ Proof proveAm(const HuntTarget& t, const cf32* iq, size_t n, double rate, double
         if (lineEx > 0) noiseDepth = std::sqrt(std::min(1.0, kNoiseShare * pn * (double)N / (2.0 * lineEx)));
     }
     const double mod = std::sqrt(std::max(0.0, depth * depth - noiseDepth * noiseDepth));
-    pr.ok = carrier >= 0.45 && mod >= kAmDepthMin;
-    pr.pending = carrier >= 0.45 && mod < kAmDepthMin;   // a carrier with no modulation (yet): a keyed-up transmitter between words, or a birdie
+    // The depth of a short window is a noisy estimate (the proof is retried after every chunk, so a short window that is high by chance would
+    // lock on a birdie): under kAmMinSamples (about 85 ms of audio) a carrier is only pending, never proven.
+    const bool enough = z.size() >= kAmMinSamples;
+    pr.ok = enough && carrier >= 0.45 && mod >= kAmDepthMin;
+    pr.pending = carrier >= 0.45 && !pr.ok;   // a carrier with no modulation (yet): a keyed-up transmitter between words, or a birdie
     pr.score = std::min(carrier, 1.0);
     char b[96];
     snprintf(b, sizeof b, "%s carrier %.2f modulation %.2f", t.name.c_str(), carrier, mod);
