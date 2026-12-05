@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
-// PACTOR-II / -III / -IV screens (receive only, physical layer): the band presets, then three views: the signal (what the analysis found: carriers,
-// baud, clock error, speed level, frame period and sync pattern), the symbols (the newest phase steps of the first carriers) and the events.
-// The channel coding is proprietary and not decoded, so there is no text (docs/pactorhf.md).
+// PACTOR-II / -III / -IV screens (receive only, physical layer): the band presets, then four views: the signal (what the analysis found: carriers,
+// baud, clock error, speed level, frame period and sync pattern), the symbols (the newest phase steps of the first carriers) the events and, for PACTOR-II / -III, the text.
+// PACTOR-II (and PACTOR-III level 1) packets are decoded to text from the SCS protocol documents; PACTOR-III levels 2 to 6 and PACTOR-IV are physical layer only (docs/pactorhf.md).
 #include "dect2/common/time_fmt.h"
 #include "app.h"
 #include "gfx/gfx.h"
@@ -28,8 +28,8 @@ template <int V> int variant() { return V + 2; }
 
 void presets(App& a, int v) {
     ImGui::AlignTextToFramePadding();
-    ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.35f, 1), "%s", tr("Physical layer only"));
-    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("The channel coding of PACTOR-II, -III and -IV is proprietary (SCS) and not published. This mode finds the carriers, the symbol clock and the repeating frame structure and shows the symbols; it does not produce text."));
+    ImGui::TextColored(ImVec4(0.95f, 0.75f, 0.35f, 1), "%s", tr("Physical layer; PACTOR-II text unvalidated"));
+    if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", tr("PACTOR-II (and PACTOR-III level 1) packets are decoded to text from the SCS protocol documents, but some bit-order conventions are assumed and no live signal has confirmed them yet. PACTOR-III levels 2 to 6 and PACTOR-IV show the physical layer only: carriers, symbols and frame structure. The coding of those is not implemented."));
     flowNext(8 * gUi);
     ImGui::TextDisabled("%s", tr("Band"));
     flowNext(6 * gUi);
@@ -110,12 +110,31 @@ void eventsView(App& a, int) {
     if (ev.empty()) ImGui::TextDisabled("%s", tr("nothing heard yet"));
 }
 
+void textView(App& a, int v) {
+    const dect2::PactorHfTelemetry& t = a.rx.pactorhf;
+    ImGui::TextDisabled("%s", tr(v == 4 ? "No text for PACTOR-IV" : "Text of PACTOR-II packets (and PACTOR-III level 1). Bit-order details are assumed, not confirmed on a live signal."));
+    if (v == 4) return;
+    ImGui::PushFont(a.mono, 0);
+    ImGui::Text("%s %llu", tr("packets ok"), (unsigned long long)t.packetsOk);
+    ImGui::PopFont();
+    if (!t.packetInfo.empty()) { ImGui::PushTextWrapPos(0); ImGui::TextDisabled("%s", t.packetInfo.c_str()); ImGui::PopTextWrapPos(); }
+    if (t.text.empty()) { ImGui::TextDisabled("%s", tr("no packet decoded yet")); return; }
+    ImGui::BeginChild("##pahtxt", ImVec2(0, ImGui::GetContentRegionAvail().y), false);
+    ImGui::PushFont(a.mono, 0); ImGui::PushTextWrapPos(0);
+    std::string shown;
+    for (char ch : t.text) shown.push_back(ch == '\r' ? '\n' : ((unsigned char)ch < 32 && ch != '\n') ? '.' : ch);
+    ImGui::TextUnformatted(shown.c_str());
+    ImGui::PopTextWrapPos(); ImGui::PopFont();
+    if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY() - 4) ImGui::SetScrollHereY(1.0f);
+    ImGui::EndChild();
+}
+
 template <int V> void tab(App& a) {
     presets(a, variant<V>());
     ImGui::Spacing();
-    subNav(V == 0 ? "pah2v" : V == 1 ? "pah3v" : "pah4v", S[V].view, {"Signal", "Symbols", "Events"});
+    subNav(V == 0 ? "pah2v" : V == 1 ? "pah3v" : "pah4v", S[V].view, {"Signal", "Symbols", "Events", "Text"});
     if (!live<V>(a)) { ImGui::TextDisabled("%s", a.engine.running() ? tr("starting") : tr("stopped")); return; }
-    if (S[V].view == 0) signalView(a, variant<V>()); else if (S[V].view == 1) symbolsView(a, variant<V>()); else eventsView(a, variant<V>());
+    if (S[V].view == 0) signalView(a, variant<V>()); else if (S[V].view == 1) symbolsView(a, variant<V>()); else if (S[V].view == 2) eventsView(a, variant<V>()); else textView(a, variant<V>());
 }
 
 template <int V> void list(App& a) {

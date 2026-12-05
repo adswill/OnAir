@@ -16,6 +16,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <vector>
 
 namespace dect2 {
@@ -36,6 +37,13 @@ struct PactorHfGenConfig {
     int twoPath = 0;            // 1: a second path 1.5 ms later at -6 dB
     double fadeHz = 0;          // > 0: flat Rayleigh-like fading with this Doppler spread
     uint32_t seed = 1;
+    // PACTOR-II with real data frames (pactorhf_frame.h): packets of speed level `sl` (1 .. 4, sets `order`) in standard or data cycles, the tones
+    // swapped every cycle, a 9 pulse header, `text` repeated and compressed as `dataType` (a DataType: 0 ASCII, 1 Huffman, 4 PMC German, 6 PMC English)
+    bool frames = false;
+    int sl = 1;
+    bool dataMode = false;
+    int dataType = 1;
+    std::string text = "CQ CQ CQ DE DL6MAA DL6MAA PSE K ";
 };
 
 class PactorHfGenerator {

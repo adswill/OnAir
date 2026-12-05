@@ -4,6 +4,7 @@
 // PACTOR-II / -III / -IV receiver (see pactorhf_rx.h).
 #include "dect2/pactorhf/pactorhf_rx.h"
 #include "dect2/pactorhf/pactorhf_dsp.h"
+#include "dect2/pactorhf/pactorhf_frame.h"
 #include "dect2/pactorhf/pactorhf_tel.h"
 #include "dect2/marine/marine_dsp.h"
 #include "../audio/ham_listen.h"
@@ -61,6 +62,9 @@ struct PactorHfReceiver::Impl {
     int lastVariant = -1, lastCarriers = -1;
     bool changed = true;
     double lastSigTime = -1e9;
+    uint64_t packetsOk = 0;
+    std::string packetInfo, textAll;
+    std::vector<double> seenPackets;   // absolute times (s) of the packets already shown: the 40 s window is analysed every few seconds
 
     explicit Impl(int v) : wanted(v) {
         buf.assign((size_t)(kBufSec * kFs), 0.f);
@@ -122,9 +126,34 @@ struct PactorHfReceiver::Impl {
                 a.swap(jobAudio); tt = jobTime; job = false; busy = true;
             }
             pactorhf::Analysis r = pactorhf::analyse(a.data(), a.size(), 0);
+            std::vector<pactorhf::P2Packet> pk;
+            if (r.found && r.variant != 4 && r.car.size() == 2) pk = pactorhf::p2Scan(r.car[0].sym, r.car[1].sym, pactorhf::FrameHyp());
+            const double winStart = tt - (double)a.size() / kFs + r.startSec;
+            const double baud = r.baud > 0 ? r.baud : 100.0;
             {
                 std::lock_guard<std::mutex> lk(mu);
                 last = std::move(r); haveLast = true; analyses++;
+                for (const auto& p : pk) {
+                    const double at = winStart + (double)p.startPulse / baud;
+                    bool seen = false;
+                    for (double v : seenPackets) if (std::fabs(v - at) < 0.5) { seen = true; break; }
+                    if (seen) continue;
+                    seenPackets.push_back(at);
+                    if (seenPackets.size() > 400) seenPackets.erase(seenPackets.begin(), seenPackets.begin() + 100);
+                    packetsOk++;
+                    static const char* kMod[] = {"", "D-BPSK 1/2", "D-QPSK 1/2", "D-8PSK 2/3", "D-16PSK 7/8"};
+                    char h[260];
+                    snprintf(h, sizeof h, "level %d (%s), %s cycle, packet %d, %s%s%s%s%s", p.sl, kMod[p.sl], p.dataMode ? "data (3.75 s)" : "standard (1.25 s)", p.seq, pactorhf::dataTypeName(p.type),
+                             p.longCycleWanted ? ", long cycle asked" : "", p.changeover ? ", changeover request" : "", p.qrt ? ", end of link (QRT)" : "", p.swapped ? ", tones swapped" : "");
+                    packetInfo = h;
+                    textAll += p.text;
+                    if (textAll.size() > 6000) textAll.erase(0, textAll.size() - 4000);
+                    std::string line = std::string("packet: ") + h;
+                    std::string shown;
+                    for (char ch : p.text) shown.push_back((ch == '\r' || ch == '\n') ? ' ' : ((unsigned char)ch < 32 ? '.' : ch));
+                    if (!shown.empty()) line += ": " + shown;
+                    addEvent(line, tt);
+                }
                 const auto& L = last;
                 if (L.found) {
                     detections++;
@@ -206,6 +235,7 @@ struct PactorHfReceiver::Impl {
             p.blocksOk = (uint64_t)L.frame.copies;
             p.state = L.frame.found ? 2 : 1;
             p.cfoHz = L.variant == 2 ? L.centreHz - 885.0 : L.variant == 3 ? L.centreHz - 1500.0 : L.variant == 4 ? L.centreHz - 1500.0 : 0;
+            p.packetsOk = packetsOk; p.packetInfo = packetInfo; p.text = textAll;
             p.rows.clear();
             static const char* kDig = "0123456789abcdef";
             for (size_t c = 0; c < L.car.size() && c < 3; c++) {
@@ -236,7 +266,7 @@ void PactorHfReceiver::feed(const cf32* x, size_t n) {
     Impl& m = *p_;
     if (m.resetReq.exchange(false)) { m.offsetReq = false; m.resetState(); }
     if (m.offsetReq.exchange(false) && m.running) { std::lock_guard<std::mutex> lk(m.mu); m.front.setOffsetHz(m.offsetHz); }
-    if (m.clearReq.exchange(false)) { m.events.clear(); m.haveLast = false; m.lastVariant = -1; m.lastCarriers = -1; m.changed = true; }
+    if (m.clearReq.exchange(false)) { m.events.clear(); m.packetsOk = 0; m.packetInfo.clear(); m.textAll.clear(); m.haveLast = false; m.lastVariant = -1; m.lastCarriers = -1; m.changed = true; }
     if (m.curRate <= 0) return;
     m.nIn += (int64_t)n;
     if (m.running) {
