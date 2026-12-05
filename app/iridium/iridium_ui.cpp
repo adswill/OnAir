@@ -5,6 +5,7 @@
 // counters and burst rates, the ring alert list, the pager messages with a text panel, the Iridium time, and a burst scatter
 // (time against frequency) of the last 2 s.
 #include "app.h"
+#include "ui/ui_common.h"
 #include "iridium_sky.h"
 #include "ui/kit/mode_panel.h"
 #include "ui/kit/mode_frame.h"
@@ -664,6 +665,33 @@ void list(App& a) {
     satTable(a, true);
 }
 
+// The 8-slot table that "empty" data frames carry, and the pager-channel bursts in the unknown format (IRIDIUM-REPORT section 6). Network data only.
+void idleTables(App& a) {
+    const IridiumTelemetry& t = a.rx.iridium;
+    char b[96];
+    snprintf(b, sizeof b, "%llu frames, %zu tables", (unsigned long long)t.idleFrames, t.idleTables.size()); kvLine(a, "network table", b, 130);
+    snprintf(b, sizeof b, "%llu bursts, unknown format", (unsigned long long)t.pagerData); kvLine(a, "pager-channel data", b, 130);
+    if (t.idleTables.empty() || !ImGui::CollapsingHeader("Network table in empty data frames")) return;
+    if (ImGui::BeginTable("##iri_idle", 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollY, ImVec2(0, ImGui::GetTextLineHeightWithSpacing() * 9))) {
+        ImGui::TableSetupColumn("last"); ImGui::TableSetupColumn("for"); ImGui::TableSetupColumn("frames"); ImGui::TableSetupColumn("channels");
+        ImGui::TableSetupColumn("slots (A/B/C)", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableHeadersRow();
+        for (auto it = t.idleTables.rbegin(); it != t.idleTables.rend(); ++it) {
+            const IridiumIdleTableRec& r = *it;
+            std::string sl;
+            for (const IridiumIdleSlot& x : r.slots) { char c[32]; snprintf(c, sizeof c, "%s%d:%d/%d/%d", sl.empty() ? "" : "  ", x.slot, x.a, x.b, x.c); sl += c; }
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn(); ImGui::Text("%.0f s", r.last);
+            ImGui::TableNextColumn(); ImGui::Text("%.0f s", r.last - r.first);
+            ImGui::TableNextColumn(); ImGui::Text("%llu", (unsigned long long)r.frames);
+            ImGui::TableNextColumn(); ImGui::Text("%zu", r.channels.size());
+            ImGui::TableNextColumn(); ImGui::PushFont(a.mono, 0); ImGui::TextUnformatted(sl.c_str()); ImGui::PopFont();
+        }
+        ImGui::EndTable();
+    }
+    helpHint("What is this?", "Empty data frames carry this table instead of zeros. The same table goes out on many channels at once, so it is network information. What A, B and C mean is not known yet.");
+}
+
 void receiver(App& a) {
     const IridiumTelemetry& t = a.rx.iridium;
     if (!live(a)) { ImGui::TextDisabled("%s", a.engine.running() ? "starting" : "stopped"); return; }
@@ -678,6 +706,8 @@ void receiver(App& a) {
     timeBox(a);
     ImGui::Spacing();
     counters(a);
+    ImGui::Spacing();
+    idleTables(a);
     ImGui::Spacing();
     satTable(a, false);
 }

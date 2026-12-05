@@ -194,6 +194,14 @@ struct IridiumCall {                 // a voice call: the traffic frames on one 
     bool audible = false;            // played now (listen choice, mute and solo applied)
 };
 
+struct IridiumIdleTableRec {         // one distinct 8-slot table from "empty" IDA frames (IridiumIdleSlot)
+    std::vector<IridiumIdleSlot> slots;
+    std::string hex;                 // the 20 bytes as sent
+    double first = 0, last = 0;      // receiver time first and last heard
+    uint64_t frames = 0;
+    std::vector<int> channels;       // channels it was heard on (at most 64)
+};
+
 struct IridiumTelemetry {
     uint64_t seq = 0;            // grows with every report
     int state = 0;               // 0 searching, 1 signal (bursts with a unique word), 2 decoding (frames with good codes)
@@ -238,6 +246,9 @@ struct IridiumTelemetry {
     IridiumNetwork net;                        // beam load, access classes, handoffs, link quality (iridium_net.h)
     uint64_t acarsDuplicates = 0;              // retransmitted blocks dropped
     uint64_t acarsCrcBad = 0, acarsParityBad = 0;
+    uint64_t idleFrames = 0;                   // "empty" IDA frames that carried the 8-slot table
+    std::vector<IridiumIdleTableRec> idleTables;   // distinct tables, most recently heard last, at most 32
+    uint64_t pagerData = 0;                    // pager-channel bursts in the unknown format (IridiumFrame::pagerData)
 };
 
 inline std::string iridiumSummary(const IridiumTelemetry& t) {

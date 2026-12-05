@@ -75,6 +75,53 @@ int main() {
         CHECK(f.type == IridiumType::IDA && f.ok && f.crcOk && f.hex == want && f.idaLen == len && f.idaCtr == ctr && f.idaCont == bool(len & 1),
               "IDA len %d ctr %d: %s ok %d crc %d hex %s", len, ctr, f.typeName.c_str(), f.ok, f.crcOk, f.hex.c_str());
     }
+    // ---- IDA "empty" frames that carry the 8-slot table (IridiumIdleSlot) ----
+    {
+        // slots 0-5 used, 6-7 unused: valid, slot, A, marker 1, B, 0, C; unused = 0, slot, A = 127, zeros
+        const int A[6] = { 3, 44, 97, 81, 18, 70 }, B[6] = { 11, 2, 14, 0, 8, 5 }, C[6] = { 0, 2, 6, 3, 0, 5 };
+        Bits tb;
+        auto put = [&](uint32_t v, int n) { for (int i = n - 1; i >= 0; i--) tb.push_back(uint8_t((v >> i) & 1)); };
+        for (int k = 0; k < 8; k++) {
+            if (k < 6) { put(1, 1); put(uint32_t(k), 3); put(uint32_t(A[k]), 7); put(1, 1); put(uint32_t(B[k]), 4); put(0, 1); put(uint32_t(C[k]), 3); }
+            else { put(0, 1); put(uint32_t(k), 3); put(127, 7); put(0, 9); }
+        }
+        std::vector<uint8_t> pay;
+        for (size_t i = 0; i < 160; i += 8) { uint8_t v = 0; for (int j = 0; j < 8; j++) v = uint8_t(v << 1 | tb[i + j]); pay.push_back(v); }
+        IridiumFrame f = dec(iridiumBuildIdaRaw(pay, 0, 5, false));
+        CHECK(f.type == IridiumType::IDA && f.idaLen == 0 && f.idaIdle && f.idleSlots.size() == 6 && f.hex.size() == 40, "idle table: idle %d slots %zu hex %s",
+              f.idaIdle, f.idleSlots.size(), f.hex.c_str());
+        for (size_t k = 0; k < f.idleSlots.size() && k < 6; k++)
+            CHECK(f.idleSlots[k].slot == int(k) && f.idleSlots[k].a == A[k] && f.idleSlots[k].b == B[k] && f.idleSlots[k].c == C[k], "idle slot %zu: %d %d/%d/%d", k,
+                  f.idleSlots[k].slot, f.idleSlots[k].a, f.idleSlots[k].b, f.idleSlots[k].c);
+        CHECK(!f.ok, "an idle frame is not a data frame (it must stay out of SBD joining)");
+        // truly empty frames and random payloads with length 0 are not tables
+        IridiumFrame z = dec(iridiumBuildIdaRaw(std::vector<uint8_t>(20, 0), 0, 1, false));
+        CHECK(!z.idaIdle && z.idleSlots.empty(), "all-zero IDA read as a table");
+        int fake = 0;
+        for (int r = 0; r < 200; r++) { std::vector<uint8_t> p(20); for (auto& c : p) c = uint8_t(rng()); fake += dec(iridiumBuildIdaRaw(p, 0, 2, false)).idaIdle; }
+        CHECK(fake == 0, "random length-0 payloads read as tables: %d of 200", fake);
+        // a data frame with the same bytes is ordinary data
+        IridiumFrame d = dec(iridiumBuildIda(pay, 3, false));
+        CHECK(d.ok && d.crcOk && !d.idaIdle && d.idaLen == 20, "data frame with table bytes: ok %d idle %d", d.ok, d.idaIdle);
+    }
+    // ---- pager-channel bursts without the pager header (IridiumFrame::pagerData) ----
+    {
+        auto burst = [&](const Bits& b, double hz) { IridiumBurstBits x; x.bits = b; x.freqHz = hz; return decodeIridiumBurst(x); };
+        int pd = 0, elsewhere = 0, short_ = 0;
+        for (int r = 0; r < 50; r++) {
+            Bits b(864);
+            for (auto& v : b) v = uint8_t(rng() & 1);
+            b[0] = b[1] = 1; b[2] = b[3] = 1; b[4] = b[5] = 1; b[6] = b[7] = 1;   // far from the pager header 0011...
+            IridiumFrame f = burst(b, 1626.4375e6 + (r % 3) * 10e3);
+            pd += f.pagerData && f.typeName == "IPD" && f.hex.size() == 216;
+            elsewhere += burst(b, 1626.27e6).pagerData;                 // the ring alert channel: not a pager channel
+            short_ += burst(Bits(b.begin(), b.begin() + 400), 1626.4375e6).pagerData;   // too short for a pager burst
+        }
+        CHECK(pd == 50 && elsewhere == 0 && short_ == 0, "pager data: %d of 50, elsewhere %d, short %d", pd, elsewhere, short_);
+        // real pager frames on the same channel stay pager frames
+        IridiumFrame m = burst(iridiumBuildMsg(1234, 3, 0, 1, "HELLO"), 1626.4375e6);
+        CHECK(m.type == IridiumType::MSG && !m.pagerData, "pager message on a pager channel: %s pagerData %d", m.typeName.c_str(), m.pagerData);
+    }
     // ---- voice-like bursts are voice, nothing else ----
     {
         int voice = 0, other = 0;

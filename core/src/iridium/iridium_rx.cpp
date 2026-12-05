@@ -267,18 +267,31 @@ struct IridiumReceiver::Impl {
                     lastOkTime = bb.timeSec;
                     const int ch = nearestChannel(bb.freqHz);
                     t.cfoHz = bb.freqHz - channelHz(std::clamp(ch, 0, kDuplexChannels + kSimplexChannels - 1));
-                } else if (f.type != IridiumType::Voice) {
+                } else if (f.type != IridiumType::Voice && !f.idaIdle && !f.pagerData) {
                     t.blocksBad++;
                 }
+                if (f.idaIdle) {
+                    t.idleFrames++;
+                    auto it = std::find_if(t.idleTables.begin(), t.idleTables.end(), [&](const IridiumIdleTableRec& r) { return r.hex == f.hex; });
+                    IridiumIdleTableRec r;
+                    if (it != t.idleTables.end()) { r = std::move(*it); t.idleTables.erase(it); }
+                    else { r.slots = f.idleSlots; r.hex = f.hex; r.first = bb.timeSec; }
+                    r.last = bb.timeSec; r.frames++;
+                    const int ch = nearestChannel(bb.freqHz);
+                    if (r.channels.size() < 64 && std::find(r.channels.begin(), r.channels.end(), ch) == r.channels.end()) r.channels.push_back(ch);
+                    t.idleTables.push_back(std::move(r));
+                    if (t.idleTables.size() > 32) t.idleTables.erase(t.idleTables.begin());
+                }
+                if (f.pagerData) t.pagerData++;
                 if (f.type == IridiumType::IBC || f.type == IridiumType::IAQ || !f.lcwName.empty()) { netStats.feed(f, bb.timeSec); t.net = netStats.snapshot(bb.timeSec); }
-                if (f.type == IridiumType::IDA || (f.type >= IridiumType::IIP && f.type <= IridiumType::IMS) || f.type == IridiumType::I38 || f.type == IridiumType::I36 || f.type == IridiumType::ITL || f.type == IridiumType::MSG) {
+                if (f.type == IridiumType::IDA || (f.type >= IridiumType::IIP && f.type <= IridiumType::IMS) || f.type == IridiumType::I38 || f.type == IridiumType::I36 || f.type == IridiumType::ITL || f.type == IridiumType::MSG || f.pagerData) {
                     IridiumFrameRec fr;
                     fr.serial = frameTag; fr.time = bb.timeSec; fr.freqHz = bb.freqHz; fr.wall = (int64_t)wallNow(); fr.downlink = bb.downlink;
                     fr.type = (uint8_t)f.type; fr.ok = f.ok; fr.crcOk = f.crcOk; fr.corrected = f.corrected; fr.ctr = f.idaCtr; fr.cont = f.idaCont;
                     const std::string hx = f.hex.substr(0, 128);
                     fr.hex = hx;
                     fr.length = f.idaLen >= 0 ? (uint32_t)f.idaLen : (uint32_t)(f.hex.size() / 2);
-                    fr.status = !f.ok ? "code failed" : ((f.type == IridiumType::IDA || f.type == IridiumType::IIP) && !f.crcOk) ? "crc failed" : "ok";
+                    fr.status = f.idaIdle ? "idle table" : f.pagerData ? "pager-channel data" : !f.ok ? "code failed" : ((f.type == IridiumType::IDA || f.type == IridiumType::IIP) && !f.crcOk) ? "crc failed" : "ok";
                     t.frameDump.push_back(fr);
                     if (t.frameDump.size() > 600) t.frameDump.erase(t.frameDump.begin(), t.frameDump.begin() + 100);
                 }
@@ -510,6 +523,8 @@ struct IridiumReceiver::Impl {
         to.aircraft = std::move(from.aircraft); to.packets = std::move(from.packets); to.frameDump = std::move(from.frameDump);
         to.net = std::move(from.net); to.pagedTotal = from.pagedTotal; to.burstMsgs = std::move(from.burstMsgs); to.burstSerial = from.burstSerial; to.pagedBeams = std::move(from.pagedBeams); to.sbdPackets = from.sbdPackets;
         to.acarsSerial = from.acarsSerial; to.acarsDuplicates = from.acarsDuplicates; to.acarsCrcBad = from.acarsCrcBad; to.acarsParityBad = from.acarsParityBad;
+        to.idleTables = std::move(from.idleTables); to.idleFrames = from.idleFrames; to.pagerData = from.pagerData;
+        from.idleTables.clear();
         from.ringAlerts.clear(); from.ibc.clear(); from.messages.clear(); from.positions.clear(); from.acars.clear();
         from.aircraft.clear(); from.packets.clear(); from.frameDump.clear(); from.burstMsgs.clear(); from.pagedBeams.clear();
     }
@@ -523,6 +538,7 @@ struct IridiumReceiver::Impl {
         for (auto& a : t.aircraft) { a.lastHeard += dt; a.posTime += dt; }
         for (auto& a : t.packets) a.time += dt;
         for (auto& a : t.frameDump) a.time += dt;
+        for (auto& a : t.idleTables) { a.first += dt; a.last += dt; }
         for (auto& kv : sats) kv.second.lastHeard += dt;
         t.sats.clear();
         for (const auto& kv : sats) t.sats.push_back(kv.second);
@@ -530,7 +546,7 @@ struct IridiumReceiver::Impl {
     void clearLists() {          // mu held: the user's Clear
         IridiumTelemetry e;
         moveLists(e, tel);
-        tel.pagedTotal = tel.sbdPackets = 0;
+        tel.pagedTotal = tel.sbdPackets = tel.idleFrames = tel.pagerData = 0;
         tel.acarsDuplicates = tel.acarsCrcBad = tel.acarsParityBad = 0;
         sats.clear(); tel.sats.clear();
         voice.clear(); tel.calls.clear();
