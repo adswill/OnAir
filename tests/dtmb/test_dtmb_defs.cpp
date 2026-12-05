@@ -206,6 +206,25 @@ int main() {
         CHECK(q4[0].re < 0 && q4[0].im < 0 && q4[1].re > 0 && q4[1].im < 0 && q4[2].re < 0 && q4[2].im > 0, "4QAM labels");
     }
 
+    // GB 20600-2006 Fig. 4: check the on-air bit order against fixed constellation coordinates.
+    {
+        const uint8_t bits[][5] = {{0, 0, 0, 0, 1}, {1, 0, 0, 0, 0}, {1, 1, 0, 1, 0}};
+        const float scale = 1.f / std::sqrt(45.f);
+        const cf32 symbols[] = {cf32(-7.5f, -4.5f) * scale, cf32(-1.5f, -4.5f) * scale,
+                                cf32(1.5f, 4.5f) * scale};
+        for (size_t i = 0; i < std::size(symbols); i++) {
+            cf32 mapped;
+            mapSymbols(Mapping::Qam32, bits[i], 1, &mapped);
+            CHECK(std::abs(mapped - symbols[i]) < 1e-5f, "32QAM vector %zu mapper order", i);
+            const float variance = 0.01f;
+            float llr[5];
+            demapBlock(Mapping::Qam32, &symbols[i], &variance, 1, llr);
+            for (size_t b = 0; b < 5; b++) {
+                CHECK((llr[b] < 0.f) == (bits[i][b] != 0), "32QAM vector %zu demapper bit %zu", i, b);
+            }
+        }
+    }
+
     // Net bit rates: the published range of DTMB is 4.813 to 32.486 Mbit/s (PN945 4QAM 0.4 to PN420 64QAM 0.8)
     {
         Profile lo; lo.map = Mapping::Qam4; lo.rate = Rate::R04;

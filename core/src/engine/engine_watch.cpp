@@ -107,7 +107,11 @@ void Engine::catchUp() {
     const size_t skipped = ring_.dropBacklog();
     if (!skipped) return;
     rxPipeFlush();   // the gap mark comes after the blocks before it (the receiver on its own thread, 4.0)
-    if (activeStd_.load() == 0) rx_.markGap(skipped);
+    const int standard = activeStd_.load();
+    if (standard == 0) rx_.markGap(skipped);
+    // DTMB's fixed PN header cannot tell how many whole frames the ring skipped.
+    // Restart its timing and deinterleaver before the first block after the gap.
+    else if (standard == 8) rxDtmb_.reset();
     skippedSamples_ += skipped;
     skipEvents_++;
     const auto now = std::chrono::steady_clock::now();
