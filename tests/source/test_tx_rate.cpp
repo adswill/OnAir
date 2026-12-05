@@ -24,6 +24,7 @@
 #include <memory>
 #include <iostream>
 #include <thread>
+#include "dect2/ham/ham_sstv.h"
 using namespace dect2;
 static int failures = 0;
 #define CHECK(c, message) do { if (!(c)) { std::cerr << "FAIL: " << message << '\n'; ++failures; } } while (0)
@@ -199,6 +200,29 @@ static void sstvAt48k() {
         CHECK(e < 12, "SSTV mean error " << e << " at 48 kHz");
     });
 }
+// SSTV with "loop" off sends one picture (lead, VIS, image, tail) and finishes by itself; with loop on it comes round again.
+static void sstvOnePass() {
+    int best = -1; double bestT = 1e9;
+    for (int k = 0; k < sstvModeCount(); k++) { const SstvModeInfo& mi = sstvModeInfo(k); if (std::string(mi.name).find("B&W") != std::string::npos) continue;
+        const double t = mi.lineMs * (mi.width > 320 && mi.height > 300 ? mi.height / 2 : mi.height); if (t < bestT) { bestT = t; best = k; } }
+    const double pic = ham::sstvSeconds(best) + 0.4 + 1.5;   // VIS and image, plus the lead and the tail
+    TxRequest r; r.callsign = "K1ABC"; r.variant = best;
+    std::string err;
+    auto once = narrowGen("sstv", r, err);   // loop off
+    CHECK(once != nullptr, "sstv one-pass generator: " << err); if (!once) return;
+    std::vector<cf32> buf(4800); uint64_t n = 0;
+    const uint64_t cap = (uint64_t)(3 * pic * kAudioRate);
+    while (!once->finished() && n < cap) { once->generate(buf.data(), buf.size()); n += buf.size(); }
+    const double sec = (double)n / kAudioRate;
+    printf("SSTV %s one pass: finished after %.1f s (picture %.1f s)\n", sstvModeInfo(best).name, sec, pic);
+    CHECK(once->finished(), "SSTV with loop off never finished: the picture repeats");
+    CHECK(sec >= pic - 0.5 && sec <= pic * 1.1, "SSTV one pass lasted " << sec << " s, a picture with its tail is " << pic << " s");
+    TxRequest rl = r; rl.loop = true; rl.modeId = "sstv"; rl.basebandSink = true;   // narrowGen clears loop: build this one directly
+    auto again = makeTxGenerator(*txModeById("sstv"), rl, kAudioRate, err);
+    CHECK(again != nullptr, "sstv looping generator: " << err); if (!again) return;
+    for (uint64_t k = 0, need = (uint64_t)(2.2 * pic * kAudioRate); k < need; k += buf.size()) again->generate(buf.data(), buf.size());
+    CHECK(!again->finished(), "SSTV with loop on must keep repeating the picture");
+}
 static double tone(const std::vector<float>& a, double hz) {
     double re = 0, im = 0; for (size_t i = 0; i < a.size(); i++) { const double ph = 2 * M_PI * hz * (double)i / kCquamAudioRate; re += a[i] * std::cos(ph); im += a[i] * std::sin(ph); }
     return a.empty() ? 0 : 2 * std::sqrt(re * re + im * im) / (double)a.size();
@@ -258,6 +282,7 @@ int main() {
         CHECK(err.find("not the requested TX rate") != std::string::npos && s->closes == 1 && s->samples == 0,
               "different readback closes without sending: " << err);
     }
+    sstvOnePass();
     baseband("sstv", 48000, true);
     baseband("cquam", 48000, true);
     baseband("atsc", 48000, false);

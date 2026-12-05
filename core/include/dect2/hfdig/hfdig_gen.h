@@ -28,13 +28,16 @@ class HfdigTestAudio {
 public:
     virtual ~HfdigTestAudio() = default;
     virtual void generate(float* out, size_t n) = 0;
+    // A one-pass sender says when its last sample has been made (the transmit session then ends); the default is endless.
+    virtual bool finished() const { return false; }
 };
 
 // Defined in each decoder's own file (hfdig_rtty.cpp, hfdig_sstv.cpp, hfdig_freedv.cpp); nullptr = no test signal yet.
 std::unique_ptr<HfdigTestAudio> makeRttyTestAudio(const SynthConfig& cfg);
 std::unique_ptr<HfdigTestAudio> makeSstvTestAudio(const SynthConfig& cfg);
 // One picture as SSTV audio. rgb empty or the wrong size: the test picture. modeIdx as sstvModeInfo().
-std::unique_ptr<HfdigTestAudio> makeSstvTx(int modeIdx, const std::vector<uint8_t>& rgb);
+// repeat true: the picture comes round again and again; false: lead, VIS, image and tail once, then finished() and silence.
+std::unique_ptr<HfdigTestAudio> makeSstvTx(int modeIdx, const std::vector<uint8_t>& rgb, bool repeat = true);
 std::unique_ptr<HfdigTestAudio> makeFreedvTestAudio(const SynthConfig& cfg);
 // Live 8 kHz speech into freedv_tx. pull8k fills n mono samples in -1 .. 1; empty pull keeps the synthetic voice. nullptr without libcodec2.
 std::unique_ptr<HfdigTestAudio> makeFreedvTxAudio(const SynthConfig& cfg, std::function<void(float* mono, int n)> pull8k);

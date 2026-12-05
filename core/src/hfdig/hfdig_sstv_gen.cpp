@@ -116,7 +116,8 @@ public:
         const auto& sp = tab[(size_t)std::max(0, std::min((int)tab.size() - 1, c.modeOpt[1]))];
         return synthMediaPicture(c, sp.info.width, sp.info.height);
     }
-    SstvTestAudio(int modeIdx, const std::vector<uint8_t>& rgbIn, bool withVis = true, double offHz = 0, double sroPpm = 0) {
+    SstvTestAudio(int modeIdx, const std::vector<uint8_t>& rgbIn, bool withVis = true, double offHz = 0, double sroPpm = 0, bool repeat = true) {
+        repeat_ = repeat;
         const auto& tab = table();
         sp_ = &tab[(size_t)std::max(0, std::min((int)tab.size() - 1, modeIdx))];
         withVis_ = withVis;
@@ -135,7 +136,10 @@ public:
         for (size_t i = 0; i < n; i++) {
             double t = (double)pos_ * scale_;
             pos_++;
-            if (t >= cycleMs_) { pos_ = 1; t = 0; }
+            if (t >= cycleMs_) {
+                if (!repeat_) { done_ = true; out[i] = 0.f; continue; }   // one pass: the tail is over
+                pos_ = 1; t = 0;
+            }
             const double f = freqAt(t);
             if (f <= 0) { out[i] = 0.f; continue; }
             ph_ += 2 * dect2::math::kPi * (f + offHz_) / 8000.0;
@@ -144,7 +148,10 @@ public:
         }
     }
 
+    bool finished() const override { return done_; }
+
 private:
+    bool repeat_ = true, done_ = false;
     static constexpr double kLeadMs = 400, kTailMs = 1500;
 
     double visFreq(double t) const {
@@ -218,8 +225,8 @@ private:
 } // namespace
 
 std::unique_ptr<HfdigTestAudio> makeSstvTestAudio(const SynthConfig& cfg) { return std::make_unique<SstvTestAudio>(cfg); }
-std::unique_ptr<HfdigTestAudio> makeSstvTx(int modeIdx, const std::vector<uint8_t>& rgb) {
-    return std::make_unique<SstvTestAudio>(modeIdx, rgb);
+std::unique_ptr<HfdigTestAudio> makeSstvTx(int modeIdx, const std::vector<uint8_t>& rgb, bool repeat) {
+    return std::make_unique<SstvTestAudio>(modeIdx, rgb, true, 0, 0, repeat);
 }
 
 } // namespace dect2

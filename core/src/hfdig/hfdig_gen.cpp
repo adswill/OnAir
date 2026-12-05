@@ -31,6 +31,7 @@ constexpr float kNoiseSigma = 0.02f;   // per component: about -31 dBFS of noise
 
 class HfdigSynth : public ModeSynth {
 public:
+    bool finished() const override { return audio_ && audio_->finished(); }
     HfdigSynth(const SynthConfig& c, double rate, std::unique_ptr<HfdigTestAudio> audio, bool lsb, float maxAmp = 0)
         : rate_(rate), audio_(std::move(audio)), lsb_(lsb) {
         if (!audio_) return;
