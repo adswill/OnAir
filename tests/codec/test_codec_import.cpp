@@ -80,6 +80,10 @@ int main() {
     CHECK(chk("libswresample.so", arm64).id == "ffmpeg");   // the third FFmpeg file (#753, #743)
     // load order: libavutil, then libswresample, then libavcodec
     CHECK(codecLoadRank("libavutil.so") < codecLoadRank("libswresample.so") && codecLoadRank("libswresample.so.5") < codecLoadRank("libavcodec.so.61"));
+    // #743: libswresample opened on its own needs libavutil loaded first; libavcodec needs both; others nothing
+    CHECK(codecSiblingLibs("libswresample.so") == std::vector<std::string>{"libavutil.so"});
+    CHECK(codecSiblingLibs("libavcodec.so.61") == (std::vector<std::string>{"libavutil.so", "libswresample.so"}));
+    CHECK(codecSiblingLibs("libavutil.so").empty() && codecSiblingLibs("libmbe.so").empty());
     CHECK(chk("libonair_dra.so", arm64).id == "dra");
     CHECK(chk("libmbe.so", arm64).id == "mbe");
     CHECK(chk("libfaad_hdc.so", arm64).id == "hdc");

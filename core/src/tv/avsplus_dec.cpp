@@ -148,8 +148,13 @@ std::vector<std::string> searchFolders(const std::string& override) {
     return v;
 }
 
+// A search that replaces the library must not free the old one: a decoder (or a parked context) still points at it, and a freed table of function
+// pointers is a crash on the next call.
+std::vector<std::unique_ptr<Lib>>& retiredLibs() { static std::vector<std::unique_ptr<Lib>> v; return v; }
+
 void doSearch(LibState& s) {
     s.info = AvsPlusLibInfo();
+    if (s.lib) { static std::mutex rm; std::lock_guard<std::mutex> lk(rm); retiredLibs().push_back(std::move(s.lib)); }
     s.lib.reset();
     std::string anyFound, abiMsg;
     const std::string name = wantedName(s);
@@ -187,6 +192,11 @@ void doSearch(LibState& s) {
 }
 
 } // namespace
+
+bool avsPictureSane(const AvsPicture& p) {
+    // a broken decoder's picture size would make the RGBA copy ask for gigabytes (bad_alloc, an abort with no log): 16 M pixels at most
+    return p.w > 0 && p.h > 0 && p.w <= 8192 && p.h <= 8192 && (int64_t)p.w * p.h <= 16 * 1024 * 1024 && p.data[0];
+}
 
 bool avsPlusAbiOk(unsigned v) { const unsigned major = v >> 16; return major >= 59 && major <= 64; }   // FFmpeg 5.0 (59) .. 9.x (63), one more for the next
 
@@ -321,7 +331,7 @@ bool AvsPlusDecoder::receive(AvsPicture& out) {
     for (int i = 0; i < 4; i++) { out.data[i] = f->data[i]; out.linesize[i] = f->linesize[i]; }
     if (!p_->pending.empty()) { out.pts = p_->pending.begin()->first; out.key = p_->pending.begin()->second; p_->pending.erase(p_->pending.begin()); }
     pictures++;
-    return out.w > 0 && out.h > 0 && out.data[0];
+    return avsPictureSane(out);
 }
 
 // ===================================================================================================================================

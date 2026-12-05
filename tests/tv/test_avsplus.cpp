@@ -67,6 +67,15 @@ int main(int argc, char** argv) {
     fs::create_directories(tmp, ec);
 
     // ---- messages and the version check
+    {
+        AvsPicture ok, big, wide, none;
+        static uint8_t px[1];
+        ok.w = 1920; ok.h = 1088; ok.data[0] = px;
+        big = ok; big.w = 8192; big.h = 8192;
+        wide = ok; wide.w = 100000;
+        none = ok; none.data[0] = nullptr;
+        CHECK(avsPictureSane(ok) && !avsPictureSane(big) && !avsPictureSane(wide) && !avsPictureSane(none), "picture size guard");
+    }
     CHECK(avsPlusAbiOk(60u << 16) && avsPlusAbiOk(63u << 16 | 5) && !avsPlusAbiOk(57u << 16) && !avsPlusAbiOk(70u << 16), "ABI check");
     {
         AvsPlusLibInfo none, found, ok;
