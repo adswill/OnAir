@@ -117,6 +117,7 @@ void Timing::gapClusters() {
 
 double Timing::wordThresholdMs() const {
     if (dot_ <= 0) return 0;
+    if (minWordDots > 0) return minWordDots * dot_;
     if (charGap_ < 1.8 * dot_ || charGap_ > 60 * dot_) return 5.0 * dot_;   // not known, or from another speed
     return std::max(4.2 * dot_, 1.67 * charGap_);
 }
@@ -172,7 +173,7 @@ void Timing::estimate() {
     if (marks_.size() < 4) return;
     std::vector<double> m = marks_;
     std::sort(m.begin(), m.end());
-    double c1 = m[m.size() / 4], c2 = m[m.size() * 9 / 10];
+    double c1 = seedExtremes ? m.front() : m[m.size() / 4], c2 = seedExtremes ? m.back() : m[m.size() * 9 / 10];
     size_t n1 = 0, n2 = 0;
     for (int it = 0; it < 12; it++) {
         double s1 = 0, s2 = 0; n1 = n2 = 0;

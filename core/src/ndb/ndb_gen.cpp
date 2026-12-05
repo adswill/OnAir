@@ -34,10 +34,10 @@ struct NdbGenerator::Impl {
             if (code.empty()) continue;
             for (size_t i = 0; i < code.size(); i++) {
                 push(true, unit * (code[i] == '-' ? 3 : 1));
-                push(false, unit * (i + 1 == code.size() ? 3 : 1));
+                push(false, unit * (i + 1 == code.size() ? c.letterGapDots : 1));
             }
         }
-        push(false, unit * 4);            // the letter gap was 3; a word gap is 7, then the ident starts again
+        push(false, unit * 4 + (c.gapSec > 0 ? c.gapSec : 0));            // the letter gap was 3; a word gap is 7, then the ident starts again
         if (ms.empty()) ms.push_back(0);
         if (c.snrDb < 90) {
             const double n1k = (double)c.amp * c.amp / std::pow(10.0, c.snrDb / 10.0);

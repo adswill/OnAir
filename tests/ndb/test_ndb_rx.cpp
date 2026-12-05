@@ -14,14 +14,16 @@ using namespace dect2;
 
 #include "../common/test_util.h"
 
-static NdbTelemetry run(double toneHz, double secs) {
+static NdbTelemetry run(double toneHz, double secs, const char* ident = "NDB", double wpm = 7, double gapSec = 0, double letterGap = 3, double offHz = 0) {
     const ModeTuning mt = ndbTuning();
     NdbGenConfig c;
     c.rate = mt.sampleRate;
     c.dialOffsetHz = -mt.tuneOffsetHz;
-    c.toneHz = toneHz;
-    c.ident = "NDB";
-    c.wpm = 7;
+    c.ident = ident;
+    c.wpm = wpm;
+    c.gapSec = gapSec;
+    c.letterGapDots = letterGap;
+    c.toneHz = toneHz + offHz;
     c.snrDb = 28;
     c.seed = 3;
     NdbGenerator g(c);
@@ -58,6 +60,17 @@ int main() {
     const NdbTelemetry k = run(0, 36);
     CHECK(k.ident == "NDB", "keyed carrier ident '%s' text '%s' tone %d", k.ident.c_str(), k.text.c_str(), k.toneHz);
     CHECK(k.toneHz < 0, "keyed carrier path reported %d", k.toneHz);
+
+    // Discord report (December 2026): real beacons key a one or two letter ident at about 11 WPM and then stay silent for 8 s; the ident
+    // was misread (path flipped to the keyed carrier in the silence, the first dots were taken for junk, QQ with six-dot letter gaps came out as Q).
+    // Four recordings: QQ (letter gap 6 dots), G (dash dash dot), LQ, UJ; 1020 Hz tone.
+    struct Case { const char* id; double gap, lg; };
+    const Case cases[] = {{"QQ", 8.0, 6}, {"G", 8.2, 3}, {"LQ", 10.7, 3}, {"UJ", 8.2, 3}};
+    for (const Case& k2 : cases) {
+        const NdbTelemetry t = run(1020, 48, k2.id, 10.7, k2.gap, k2.lg);
+        CHECK(t.ident == k2.id, "slow-cycle ident %s read %s text %s tone %d wpm %.1f snr %.1f depth %.2f lvl %.1f", k2.id, t.ident.c_str(), t.text.c_str(), t.toneHz, t.wpm, t.snrDb, t.depth, t.levelDb);
+        CHECK(t.toneHz == 1020, "slow-cycle ident %s path %d", k2.id, t.toneHz);
+    }
 
     printf(fails ? "ndb: %d FAILED\n" : "ndb: all passed\n", fails);
     return fails ? 1 : 0;
