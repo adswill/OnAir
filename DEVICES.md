@@ -114,6 +114,20 @@ comes with the G33DDC application (install that first, or copy the DLL next to `
   (onair.log) says.
 - The radio's own DDC2 channels, demodulators and audio are not used: OnAir demodulates.
 
+# WiNRADiO G39DDCe, G69DDCe and G305e
+
+**Not tested on real hardware.** The driver (`core/src/source/source_winradio.cpp`) was written from WiNRADiO's published API documents
+(winradio.com g39ddc, g69ddc and g305 SDK pages) without the radios and without the header files. Windows only: it loads WiNRADiO's own
+`G39DDCAPI.dll`, `G69DDCAPI.dll` or `WRG305API.DLL`, which come with each radio's application (install it, or copy the DLL next to `OnAir.exe`).
+
+- G39DDCe and G69DDCe: the wide DDC1 I/Q stream; the DDC type with the smallest sample rate that is at least the one asked for is used. The gain
+  slider is the input attenuator (G39: 0 to 18 dB in 6 dB steps, G69: 0 to 21 dB in 3 dB steps; the top of the slider is no attenuation). Setting: preamplifier.
+  The G69DDCe is found on USB; network radios are not listed yet.
+- G305e: the radio has no I/Q stream. OnAir reads its IF codec samples and mixes them to baseband at an assumed 48 kHz, so the usable width is narrow.
+  The gain slider is the IF gain (0 to 100). Settings: AGC, preamplifier, attenuator. Radios are found by index.
+- The record layouts of the device lists and the order of the callback structures are read as documented: if a radio does not appear or no samples
+  arrive, that is the first place to look. Please report what the log (onair.log) says.
+
 # Fobos SDR (RigExpert)
 
 Not tested on a radio yet: the driver was written against RigExpert's library source and checked with a stand-in for the library
