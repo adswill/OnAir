@@ -99,6 +99,7 @@ int main() {
             if (e.latestRx(rx, seq)) { seq = rx.seq; for (const auto& c : rx.nbiot.cells) if (c.hasMib) got = true; }
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
+        for (const auto& c : rx.nbiot.cells) printf("  cell PCI %d freq %.0f Hz ntn %d mib %d seen %d offset %.2f kHz cfo %.0f Hz\n", c.pci, c.freqHz, c.ntn, c.hasMib, (int)c.seen, c.offsetKhz, c.cfoHz);
         CHECK(got && rx.nbiot.cells.size() == 1, "NTN cell found through the engine (%zu cells)", rx.nbiot.cells.size());
         if (got && !rx.nbiot.cells.empty()) {
             const NbCell& c = rx.nbiot.cells[0];
