@@ -4,6 +4,7 @@
 // SDRplay IF filter choice: a narrow channel tuned off the radio's centre must lie inside the filter (issue #199).
 #include "../../core/src/source/sdrplay_api_min.h"
 #include <cstdio>
+#include <string>
 using namespace dect2::sdrplay;
 static int failures = 0;
 #define CHECK(c) do { if (!(c)) { std::printf("FAIL line %d: %s\n", __LINE__, #c); ++failures; } } while (0)
@@ -32,6 +33,11 @@ int main() {
         CHECK(hdrBandwidth(1.6e6, 0, 8e6) == RspDx_HDRMODE_BW_1_700);
         CHECK(hdrBandwidth(1.6e6, 0, 1e6) == RspDx_HDRMODE_BW_0_500);   // not wider than the rate
         CHECK(hdrBandwidth(10e3, 450e3, 2e6) == RspDx_HDRMODE_BW_0_500);   // the app's filter counts
+    }
+    {   // an API older than 3.15 does not list the RSPdx-R2 (issue #790): the hint says to update it, and still says "lists none"
+        const std::string old = noRadioHint(3.11f), cur = noRadioHint(3.15f);
+        CHECK(old.find("3.15") != std::string::npos && old.find("lists none") != std::string::npos);
+        CHECK(cur.find("3.15") == std::string::npos && cur.find("lists none") != std::string::npos);
     }
     return failures ? 1 : 0;
 }

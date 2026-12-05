@@ -696,7 +696,7 @@ std::string sdrplayApiProblem(bool radioOnBus) {
     if (!api.ok || !radioOnBus) return "";
     std::lock_guard<std::mutex> lk(api.mu);
     if (!api.problem.empty()) return api.problem;
-    if (api.opened && api.listed == 0) return "SDRplay RSP plugged in but the API lists none: close SDRconnect or other SDRplay apps, then replug";
+    if (api.opened && api.listed == 0) return sp::noRadioHint(api.version);
     return "";
 }
 
