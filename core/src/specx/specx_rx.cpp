@@ -3,6 +3,7 @@
 
 #include "dect2/specx/specx_rx.h"
 #include "dect2/specx/specx_tel.h"
+#include "dect2/specx/uplink_activity.h"
 #include "dect2/dsp/fftutil.h"
 #include <algorithm>
 #include <atomic>
@@ -28,6 +29,9 @@ struct SpecxReceiver::Impl {
     uint64_t frames = 0, inSamples = 0, skip = 0, nextPub = 0;
     double power = 0; uint64_t nPower = 0;
     SpecxTelemetry pub;
+    UplinkActivityMeter up;
+    std::atomic<double> upCentre{0};   // RF Hz; 0 = off
+    double upApplied = -1, upRate = -1;
 
     void setup() {
         N = fftReq.load(); avg = avgReq.load();
@@ -70,6 +74,7 @@ struct SpecxReceiver::Impl {
         pub.peakOffsetHz = (pk - N / 2) * rate / N;
         pub.powerDb = nPower ? 10 * std::log10(std::max(1e-20, power / nPower)) : -200;
         pub.spectrum = std::move(s);
+        up.snapshot(pub.uplink);
         power = 0; nPower = 0;
     }
 };
@@ -91,12 +96,18 @@ void SpecxReceiver::setFftSize(int n) {
     if (k != p_->fftReq.load()) { p_->fftReq = k; p_->resetReq = true; }
 }
 void SpecxReceiver::setAveraging(int n) { p_->avgReq = std::max(1, std::min(100, n)); }
+void SpecxReceiver::setUplinkWatch(bool on, double centreRfHz) { p_->upCentre = on && centreRfHz > 0 ? centreRfHz : 0.0; }
 
 void SpecxReceiver::feed(const cf32* x, size_t n) {
     Impl& m = *p_;
     if (m.resetReq.exchange(false) || !m.fft) m.setup();
     m.avg = m.avgReq.load();
     if (m.rate <= 0) return;
+    {   // the uplink meter follows the watch switch, the centre and the rate; it sees every sample
+        const double c = m.upCentre.load();
+        if (c != m.upApplied || m.rate != m.upRate) { m.upApplied = c; m.upRate = m.rate; m.up.configure(c > 0 ? m.rate : 0.0, c); }
+        m.up.feed(x, n);
+    }
     // at most about 4 million samples a second go through the FFT; the rest is skipped between frames
     const uint64_t gap = m.rate > 4e6 ? (uint64_t)((double)m.N * (m.rate / 4e6 - 1)) : 0;
     for (size_t i = 0; i < n; i++) {

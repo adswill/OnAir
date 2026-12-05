@@ -34,6 +34,7 @@ public:
 
     void setFftSize(int n);              // 256 .. 65536, a power of two (default 4096)
     void setAveraging(int n);            // 1 (none) .. 100 spectra (default 4)
+    void setUplinkWatch(bool on, double centreRfHz);   // cellular uplink activity meter (energy and bursts only), for the span around centreRfHz
 
 private:
     struct Impl;
