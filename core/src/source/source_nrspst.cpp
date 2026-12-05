@@ -142,6 +142,14 @@ bool splitHostPort(const std::string& a, std::string& host, int& port) {
     return port > 0 && port < 65536;
 }
 
+// true when the antenna the user chose should be sent again: SDRconnect now reports another one active. valid is its comma list ("" = not known).
+bool nrspAntennaCorrection(const std::string& want, const std::string& valid, const std::string& active, int resends) {
+    if (want.empty() || active == want || resends >= 3) return false;
+    if (valid.empty()) return true;
+    for (const auto& a : splitComma(valid)) if (a == want) return true;
+    return false;
+}
+
 // what SDRconnect said about itself and its radio
 struct NrspInfo {
     bool known = false;
@@ -280,6 +288,7 @@ protected:
             if (lna != sentLna_) { set("lna_state", std::to_string(lna)); sentLna_ = lna; }
         }
         const std::string ant = radioOption(s, "antenna");
+        wantAntenna_ = ant; antennaResends_ = 0;
         if (!ant.empty() && ant != sentAntenna_) { set("active_antenna", ant); sentAntenna_ = ant; }
         if (!ok) { err = "nRSP-ST: the connection to " + addr_ + " dropped"; return false; }
         rate_ = (double)rate;   // until SDRconnect names the rate it really runs (device_sample_rate in the stream)
@@ -316,6 +325,14 @@ protected:
                 { std::lock_guard<std::mutex> lk(infoMu_); absorb(kv, info_); i = info_; }
                 const auto p = kv.find("property"), v = kv.find("value");
                 if (p == kv.end() || v == kv.end()) continue;
+                // SDRconnect may move the antenna by itself (a new band, a new device, or its own GUI): the port chosen here is put back
+                // (#793: on an RSPdx the port chosen for UHF was lost after the retune and the radio listened on B). It is listed in the ports
+                // SDRconnect names, and only a few times in a row so that a port the radio refuses does not make a loop.
+                if (p->second == "valid_antennas") noteInfo(addr_, i);
+                if (p->second == "active_antenna" && nrspAntennaCorrection(wantAntenna_, i.antennas, v->second, antennaResends_)) {
+                    antennaResends_++;
+                    ws_.sendText(msg("set_property", "active_antenna", wantAntenna_));
+                }
                 if (p->second == "device_sample_rate" && i.rate > 0 && std::fabs(i.rate - rate_) > 0.5) rate_ = i.rate;
                 else if (p->second == "overload" && (v->second == "true") != overload) {
                     overload = v->second == "true";
@@ -377,7 +394,8 @@ private:
     NrspInfo info_;
     long long sentFreq_ = -1, sentRate_ = -1;
     int sentLna_ = -1;
-    std::string sentAntenna_;
+    std::string sentAntenna_, wantAntenna_;
+    int antennaResends_ = 0;
     std::chrono::steady_clock::time_point lostAt_{};
     std::vector<int16_t> s16_;   // one IQ message as 16-bit pairs (aligned for the conversion)
 };

@@ -42,7 +42,7 @@ struct Fake {
     int port = 0;
     std::thread th;
     std::atomic<bool> run{true};
-    std::atomic<int> dropNow{0}, badBurst{0}, hugeFrame{0}, fragmented{0}, connections{0};
+    std::atomic<int> antennaReset{0}, dropNow{0}, badBurst{0}, hugeFrame{0}, fragmented{0}, connections{0};
     std::mutex mu;
     std::vector<std::string> log;   // "event|property|value" of each client message
     bool streaming = false;
@@ -162,6 +162,10 @@ struct Fake {
             { std::lock_guard<std::mutex> lk(mu); log.push_back(ev + "|" + pr + "|" + va); if (ev == "iq_stream_enable") streaming = va == "true"; }
             if (ev == "get_property") { const std::string a = answer(pr); if (!a.empty()) wsSend(c, 1, a); }
             else if (ev == "set_property" && pr == "device_sample_rate") wsSend(c, 1, pc("property_changed", "device_sample_rate", va));
+            else if (ev == "set_property" && pr == "device_center_frequency" && antennaReset) {   // #793: SDRconnect puts the antenna back by itself on a retune
+                wsSend(c, 1, pc("property_changed", "active_antenna", "Antenna A"));
+                antennaReset = 0;
+            }
         }
     }
     void sendBad(sock_t c) {
@@ -295,9 +299,12 @@ int main() {
     // retune live: only what changed is sent
     t.centerHz = 101e6; t.gainDb = 9;
     err.clear();
+    srv.antennaReset = 1;
     CHECK(src->retune(t, err));
     CHECK(eventually([&] { return srv.has("set_property|device_center_frequency|101000000") && srv.has("set_property|lna_state|0"); }));
-    CHECK(srv.count("set_property|device_sample_rate|4000000") == 1 && srv.count("set_property|active_antenna|Antenna B") == 1);
+    CHECK(srv.count("set_property|device_sample_rate|4000000") == 1);
+    // #793: SDRconnect reported Antenna A active after the retune; the chosen port is sent again, once (not on every later retune)
+    CHECK(eventually([&] { return srv.count("set_property|active_antenna|Antenna B") == 2; }));
     t.sampleRate = 6e6;
     CHECK(src->retune(t, err));
     CHECK(eventually([&] { return srv.has("set_property|device_sample_rate|6000000"); }));
