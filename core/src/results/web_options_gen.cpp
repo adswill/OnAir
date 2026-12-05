@@ -101,6 +101,7 @@
 #include "dect2/ssdv/ssdv_rx.h"
 #include "dect2/tetra/tetra_rx.h"
 #include "dect2/tetrapol/tetrapol_rx.h"
+#include "dect2/thuraya/thuraya_rx.h"
 #include "dect2/time/time_rx.h"
 #include "dect2/tones/tones_rx.h"
 #include "dect2/uat/uat_rx.h"
@@ -1470,6 +1471,12 @@ static bool set_910(Engine& e, const std::string& n, double v) {
     if (n == "setExpiry") { call(r, &Rx<decltype(r)>::setExpiry, v); return true; }
     return false;
 }
+static const char kOpt_912[] = R"JSON([{"n":"setMaxCarriers","k":"int","l":"Max Carriers","h":"carriers demodulated at once (default 24)","t":"s"}])JSON";
+static bool set_912(Engine& e, const std::string& n, double v) {
+    auto& r = e.thuraya();
+    if (n == "setMaxCarriers") { call(r, &Rx<decltype(r)>::setMaxCarriers, v); return true; }
+    return false;
+}
 struct OptEntry { int standard; const char* schema; bool (*set)(Engine&, const std::string&, double); };
 const OptEntry kOpt[] = {
     {7, kOpt_7, set_7},
@@ -1665,6 +1672,7 @@ const OptEntry kOpt[] = {
     {908, kOpt_908, set_908},
     {909, kOpt_909, set_909},
     {910, kOpt_910, set_910},
+    {912, kOpt_912, set_912},
 };
 } // namespace
 

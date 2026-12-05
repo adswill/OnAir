@@ -2624,3 +2624,103 @@ Cause of "video fine, sound repeating garbage": the file's packets were handed t
 
 ## 2026-12-04 - Iridium unknown-burst log with optional IQ clips (feat51-iridium-unknown)
 Iridium > Decoder has an UNKNOWN BURSTS section: bursts the detector finds but the decoder cannot read (no unique word, or a frame of unknown type) are written as `UNK:` text lines (time, absolute frequency, length, peak, SNR, reason, clip offset and length), and optionally as a clip of the burst (mixed to 0 Hz, 500 kHz, int8, 1 ms either side) in a .cs8 file next to the log, with a size cap (default 450 MB) after which the lines go on without clips. For no-unique-word bursts the detector's frequency was up to 15 kHz off, so the line and the clip use the burst's spectral centre (about 0.7 kHz on the test burst); a detection under 1 ms, or one overlapping a logged one within 60 kHz in the last 100 ms (the detector's second find of one burst), writes nothing. Settings persist (iridiumUnkName/On/Clips/CapMb) and restart with the receiver. Test: iridium_unknown (decodable burst writes no line, plain QPSK bursts at the right frequency and length, clip centred at 0 Hz, cap, clips off, log off).
+## 2026-12-04 - Thuraya (GMR-1) downlink decoder (feat51-thuraya)
+New mode Thuraya (Satellites; family 911, standard 913): receive only, every carrier of the spot beam in one capture (0.25 - 10 Msps). Written from ETSI GMR-1 (TS 101 376); osmo-gmr (AGPL) read for orientation only, no code copied.
+- Decoded: FCCH lock and frequency error; BCCH system information (network, location area, satellite position, beam centre, neighbours, CBCH, timers, power control); paging (identities counted, never shown), immediate assignments and rejects; cell broadcast texts; clear call setup and release on SDCCH, FACCH3/6/9 and TACCH (LAPSat, causes in words); the GPS broadcast channel (GPS time, satellites in view with Doppler and code phase, orbit polynomials turned into positions); the GPS almanac carried in unused paging slots (every GPS satellite's orbit, health, clock; positions at the GBCH time). Voice, SMS content and IMSI/TMSI/IMEI are never shown; ciphered blocks are only counted; no cipher work.
+- Weak signals (test signal, Es/N0 per carrier): lock about -3 dB, system information -2 dB (repeats combined), GPS satellites -1 to -2 dB (repeats combined), clear signalling 0 - 2 dB, assignments 0 dB, paging 2 dB. CRC-aided list decoding (L = 16) where a burst is clearly there; second-order timing loop (FCCH, BCCH, paging and GBCH blocks) follows sample clock errors to 100 ppm at 6 dB, 50 ppm at -1 dB; FACCH3 candidates kept by FN mod 4 before a slot is tracked.
+- Fixed on the way: a second beam's FCCH moved the frequency grid and pulled the first (locked) beam off; now only the first beam moves it.
+- Tests: thuraya_coding, thuraya_engine (two-beam, weak, clock-error, noise-only cases), thuraya_mode. docs/thuraya.md has the recording command (HackRF, 1540.015625 MHz, 10 Msps).
+- Not done: no real Thuraya recording tested yet (the GBCH half-octet bit order is a reading of the spec); BACH alerts (6PSK) not decoded.
+
+## 2026-12-04 (evening) - Thuraya: real-world robustness (feat51-thuraya)
+- Frame number taken only from a block that carries segment 2A itself (a combined block may hold an older repeat's number).
+- Carrier numbers corrected from the channel assignments: a receiver error over half a channel, or a dial frequency entered wrongly (any distance, e.g. 1 MHz = 32 channels), is caught after three agreeing assignments; the slot must carry the assigned kind of channel, and a slot that started just after the assignment wins.
+- GBCH last half octet learnt from the signal (satellites 5 and 11 carry their Doppler twice), so the spec's open bit order no longer matters.
+- Inverted spectrum (I and Q swapped): failed broadcast bursts are also tried mirrored while nothing decodes; a CRC pass that parses turns the input round in about 1.5 s; a 20 s statistic covers weak signals.
+- 10 Msps captures: the grid offset weighted channels by their excess over the floor, so weak beams lock (-2 dB: 2.3 s, before: never). The frequency error shown follows drift (tested 20 Hz/s).
+- Signal figure is now the broadcast carrier's true Es/N0 (bursts averaged in dB, decision bias calibrated out; within about 1 dB from -3 to 20 dB). The old "best burst" read 3-4 dB high when weak.
+- Checked and harmless: radio sample rates 0.25 - 20 Msps, I/Q gain/phase imbalance and DC, 8-bit samples (tiny to clipped), added tones.
+
+## 2026-12-05 (night) - Thuraya: Investigate page
+- Reject causes were read one octet early (a byte of the GPS discriminator, a value worked out from the phone's position, was shown as
+  the cause). Now per 04.008 10.1.20 / 11.5.2.56: cause in words, wait only with "lack of resources", position update values, redirect
+  target (carrier, other satellite, MSC). POSITION VERIFICATION NOTIFY decoded. Country / region names: counted, never shown (owner).
+- New Investigate page: satellites heard and the position they broadcast, position policy (segment 3I reporting required / optional /
+  off / GPS forbidden, refusals by cause), signals that are not GMR-1 carriers (width, fit; adjacent GMR-1 carriers split at the notch),
+  GBCH orbit against the paging-channel almanac, unknown broadcast segments (raw) and control message types (type only), Copy report.
+- Separate test app "OnAir Thuraya" (own bundle id and data folder) so the owner can test before 5.1.
+- Research: THURAYA-REPORT.md section 6 (MENTOR 4 / PAN, Thuraya-4 at 44.31 E, position reporting in the clear, government capacity).
+- Wide signals: found on an 8 kHz smoothed spectrum with a noise-based bar, width read at half power (= symbol rate), labelled against
+  the GMR-1 3G widths (TS 101 376-5-5 table 4.3: 2, 4, 5, 10 x 31.25 kHz; even widths 15.625 kHz above the grid). Found to ~2 dB. Tones
+  next to a carrier split out. Undecoded carriers inside a wide signal dropped (they were miscounted as GMR-1 carriers).
+- FCCH3 (3G twelve-slot chirp) searched on carriers with nothing decoded; found to ~0.5 dB over the floor, data carriers score 5 vs 14.
+- Satellite motion: broadcast position (3A latitude, radius) and frequency error tracked per satellite; an inclined satellite
+  (Thuraya-2 at 44 E is ~8-9 deg inclined, Thuraya-4 ~0.02) shows a moving latitude and a ~24 h frequency swing. Event when it moves.
+- Broadcast changes: each segment's known forms learnt for 60 s, then a new form seen twice is listed (before / after, max 6).
+- Access classes: one event per beam for a test cell, a barred beam, or phones barred but special classes open. The test signal
+  used to send 0xFFFF (everyone barred); now 0.
+- Activity per minute (pages, assignments, rejects, busy slots) with surge and silence events.
+- NB-NTN (3GPP narrowband, as Skylo uses on Thuraya-4): 160-200 kHz signals probed for the NPSS (36.211 10.2.7.1) and the NSSS
+  (10.2.7.2) at 1.92 Msps; the physical cell ID is shown. 180 kHz RRC data scores 5.9 vs 14. ID correct to ~1 dB over the floor.
+- Bug found: a strong 180 kHz carrier pulled the GMR-1 grid half a channel off, so the broadcast carrier never locked. The grid score
+  now compares the centre with the stronger edge, not the mean of both.
+- NB-NTN master block (MIB-NB) and SIB1-NB read after the cell ID, from 0.8 s: deployment mode, access barring, SI version,
+  frame number, antenna ports; then network (MCC-MNC), band (255 = satellite L-band), tracking area, cell identity, barred.
+  Found ~1.5 dB over the floor in the test signal (which now sends a real NPBCH and SIB1 for the test network 001-01).
+- Cross-checked against a public NB-IoT implementation (read only): the SIB1 scrambling seed I had read from the PDF text was wrong
+  (Release 14+: 0xFFFF*2^15 + (ID+1)((nf mod 61)+1)); the NRS seed takes the slot within the frame. Both fixed; Release 13 forms
+  (SI-RNTI seed, no NPBCH rotation) are tried as well. Self-made test signals cannot catch this kind of error: a lesson.
+- Not fixed (other mode): core/src/nbiot reads only the Release 13 forms (no NPBCH rotation, SI-RNTI SIB1 seed), so it may miss
+  Release 14+ cells. Left for a separate change.
+- Cross-check test: the NB-NTN reader decodes cells made by OnAir's own NB-IoT generator (modes 0-3, 1 and 2 ports, SNR 3 and 10).
+- Several NB carriers side by side (n = 2..8, 180 or 200 kHz apart) are named as such, and each centre is probed in turn.
+- 5G NR probe: unknown signals 3 MHz or wider, empty and seen in three scans, are searched for SS blocks on the global sync raster
+  (15 and 30 kHz subcarriers); PCI, SSB frequency and MIB shown. Test signal adds an NR cell (PCI 517 at 1542.25 MHz).
+- Blind measurement of unknown carriers (core/src/thuraya/blind.cpp): symbol rate from the |x|^2 line, modulation order from x^2 / x^4 /
+  x^8 lines, pi/4-QPSK and MSK from twin lines. Lines judged against the local spectrum, not the whole band (a shaped x^2 spectrum of
+  QPSK looked like a line against the global median). Correct for BPSK, QPSK, 8PSK, pi/4-QPSK, MSK down to 0 dB; 16QAM reads as QPSK.
+- Bug found by the new test carrier (36 kHz QPSK, 11.7 kHz off the grid, 7 dB stronger than the broadcast carrier): the grid search
+  weighted channels by power, so the strong off-grid carrier pulled the grid and the beam never locked. Each carrier now votes about
+  equally (weight capped at 3 dB, contrast (c - e) / (c + e)); the grid counts as known when the best offset beats the average one.
+- Test-signal lesson: the resampler refuses more than 4x up, so a carrier made at 144 kHz came out unresampled at 1 Msps; the blind
+  measurement read it correctly as 250 ksymbol/s, which is how it was found.
+- Blind measurement checked on the test signal's own GMR-1 broadcast carrier: it read "BPSK" from an x^2 line at 75 Hz, a comb at
+  the frame rate made by the unique words repeated in every burst. Lines with neighbours of their own strength are now a comb: the
+  frame period is shown (a 10 ms-in-40 ms burst carrier reads 40.0 ms) and the modulation is not claimed. pi/2-BPSK is told from MSK
+  by its |x|^2 line (both have twin x^2 lines).
+- Retune bug: a dial change only dropped the carriers; the averaged spectrum, the other-signal list and the probed offsets stayed, so
+  after a retune the old spectrum mixed into the new one and a carrier at an offset already probed was never probed again. Now a dial
+  change starts all of that afresh (results kept). Test: the NB-NTN cell is read again after a 5 MHz retune (fails without the fix).
+- "Sweep the band" in the Thuraya panel: steps the radio over 1525-1559 MHz (80 % of the sample rate per part, 20-300 s each); the
+  events keep what each part showed. Web schema and Android tables regenerated for the Thuraya telemetry; a TextWrapped call in a
+  results table replaced (UI ratchet).
+- Impairment sweep (harness, not a test): NB-NTN cell and the unknown carrier read correctly at frequency errors -7 to +4.5 kHz,
+  sample clock errors -15 to +25 ppm, and 2, 2.4, 4 and 10 Msps; at 0 dB test-signal SNR the master block still reads, SIB1 does not.
+- 2 antenna ports: the master block and SIB1 are now read with transmit diversity (SFBC pairs, each port's channel from its own NRS;
+  port 2001 has port 2000's two symbol shifts swapped). Before, only port 0's channel was used: the cross-check passed only because
+  the reference cell sent both ports with nearly the same channel. With port 1 stronger and turned (1.4, 2 rad) the old reading lost
+  even the master block in every deployment; now MIB and SIB1 read in all of them, and at 3 dB.
+- Wide signal beside a carrier: with the whole beam on, a 5G NR cell whose lower edge touched a GMR-1 carrier was measured at half
+  that carrier's peak, so the NR plateau fell below the bar and was never searched. Each stretch now also gets a plateau candidate
+  (half its median, when it is over 150 kHz and much wider than its peak). Test: NR found beside the whole beam at 10 Msps (fails
+  without the fix).
+- Carriers on a wide signal's skirt: beside the 5G cell 20 channels were watched as GMR-1 carriers (4 without it), all on the cell's
+  roll-off. Channels within a tenth of a wide signal's width outside it, with no block and no traffic burst in 20 s, are now dropped
+  for 5 minutes. The first version (no CRC-good block) also dropped a real voice carrier, since voice bursts carry no CRC; now any
+  traffic burst keeps a carrier. Test: at most 6 carriers and both voice carriers kept after 28 s (14 watched without the fix).
+- BACH alert bursts counted: 05.004 clause 7 (16 sequences of 18 6PSK values, each sent for 4 symbols) and 05.002 table 8.8 (three
+  2-slot bursts per frame in place of the paging block). A frame whose paging block fails is matched against the sequences: the 18
+  four-symbol sums correlated with each sequence, phase unknown, mean of the three bursts over 0.70. Harness: 99 % found at -2 dB,
+  0 false in 6000 paging and noise frames (one burst alone was too close: noise reached 0.72). Shown in all and per minute, never
+  read (a handset address). Checked before the paging repeats are combined, so alert samples stay out of that history. Test signal
+  option, engine test (0 counted without the fix).
+- Packet carriers on the grid: GMR-1 3G / GmPRS packet bursts (45.004 clause 5.3) share the 31.25 kHz grid and can be 16APSK or
+  32APSK. Blind measurement gained an x^12 stage (4 + 12 rings) and a several-stretch form (spectra averaged). A grid carrier with no
+  block and under 20 traffic bursts (16APSK passed as voice 5 times in 30 s at 20 dB) is measured over 24 stretches with empty slots
+  zeroed; GMR-1 rate with no pi/4-QPSK line and no unique-word comb is noted as likely packet bursts. Found: in the receiver's own
+  channel samples the x^12 line stayed at 4.7 (floor ratio) even at 30 dB, while a synthetic RRC signal gives it at 10 dB; not chased
+  (likely the channel filter's ISI, which x^12 magnifies). The note is found from 8 dB. A voice carrier read as rate plus comb with no
+  phase line, so a comb at the GMR-1 rate counts as GMR-1. Tests: packet carrier noted, whole beam alone not; 16APSK unit case.
+  Follow-up: symbol-spaced, differential x^12 (u^12 conj(previous u^12), insensitive to the tracking's frequency jitter): packet carrier
+  0.24 against pi/4-QPSK carriers' 0.23-0.26 (told apart by the same x^4 statistic, 0.03 against 0.36-0.43) at 30 dB, but at noise
+  level (0.012) by 12 dB. Naming APSK outright needs about 20 dB in the receiver's samples; the missing-line rule stays.

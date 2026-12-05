@@ -216,6 +216,8 @@
 #include "dect2/tetra/tetra_tel.h"
 #include "dect2/tetradmo/tetradmo_tel.h"
 #include "dect2/tetrapol/tetrapol_tel.h"
+#include "dect2/thuraya/gmr1_l3.h"
+#include "dect2/thuraya/thuraya_tel.h"
 #include "dect2/time/time_proto.h"
 #include "dect2/time/time_tel.h"
 #include "dect2/tones/tones_tel.h"
@@ -994,6 +996,23 @@ static void ev_dect2__P3iAircraft(std::string& s, const dect2::P3iAircraft& v);
 static void ev_dect2__P3iTelemetry(std::string& s, const dect2::P3iTelemetry& v);
 static void ev_dect2__MobitexFrameRow(std::string& s, const dect2::MobitexFrameRow& v);
 static void ev_dect2__MobitexTelemetry(std::string& s, const dect2::MobitexTelemetry& v);
+static void ev_dect2__ThurayaOtherSignal(std::string& s, const dect2::ThurayaOtherSignal& v);
+static void ev_dect2__ThurayaUnknown(std::string& s, const dect2::ThurayaUnknown& v);
+static void ev_dect2__ThurayaGpsCheck(std::string& s, const dect2::ThurayaGpsCheck& v);
+static void ev_dect2__ThurayaSatTrack(std::string& s, const dect2::ThurayaSatTrack& v);
+static void ev_dect2__ThurayaSiChange(std::string& s, const dect2::ThurayaSiChange& v);
+static void ev_dect2__ThurayaMinute(std::string& s, const dect2::ThurayaMinute& v);
+static void ev_dect2__gmr1__AlmanacSat(std::string& s, const dect2::gmr1::AlmanacSat& v);
+static void ev_dect2__gmr1__GpsAlmanac(std::string& s, const dect2::gmr1::GpsAlmanac& v);
+static void ev_dect2__ThurayaCarrier(std::string& s, const dect2::ThurayaCarrier& v);
+static void ev_dect2__gmr1__Neighbour(std::string& s, const dect2::gmr1::Neighbour& v);
+static void ev_dect2__gmr1__ConcurrentBcch(std::string& s, const dect2::gmr1::ConcurrentBcch& v);
+static void ev_dect2__gmr1__SystemInfo(std::string& s, const dect2::gmr1::SystemInfo& v);
+static void ev_dect2__gmr1__GpsSat(std::string& s, const dect2::gmr1::GpsSat& v);
+static void ev_dect2__gmr1__GpsBroadcast(std::string& s, const dect2::gmr1::GpsBroadcast& v);
+static void ev_dect2__ThurayaBeam(std::string& s, const dect2::ThurayaBeam& v);
+static void ev_dect2__ThurayaEvent(std::string& s, const dect2::ThurayaEvent& v);
+static void ev_dect2__ThurayaTelemetry(std::string& s, const dect2::ThurayaTelemetry& v);
 static void ev_dect2__DvbsIpFlow(std::string& s, const dect2::DvbsIpFlow& v) {
     detail::J o(s);
     o.key("src"); detail::vstr(s, v.src, 4096);
@@ -16118,6 +16137,361 @@ static void ev_dect2__MobitexTelemetry(std::string& s, const dect2::MobitexTelem
     o.end();
 }
 
+static void ev_dect2__ThurayaOtherSignal(std::string& s, const dect2::ThurayaOtherSignal& v) {
+    detail::J o(s);
+    o.key("freqMhz"); detail::vnum(s, (double)(v.freqMhz));
+    o.key("offsetHz"); detail::vnum(s, (double)(v.offsetHz));
+    o.key("widthKhz"); detail::vnum(s, (double)(v.widthKhz));
+    o.key("snrDb"); detail::vnum(s, (double)(v.snrDb));
+    o.key("fit"); detail::vstr(s, v.fit, 4096);
+    o.key("confirmed"); detail::vstr(s, v.confirmed, 4096);
+    o.key("firstSec"); detail::vnum(s, (double)(v.firstSec));
+    o.key("lastSec"); detail::vnum(s, (double)(v.lastSec));
+    o.key("scans"); detail::vnum(s, (double)(v.scans));
+    o.key("reported"); detail::vbool(s, v.reported);
+    o.end();
+}
+
+static void ev_dect2__ThurayaUnknown(std::string& s, const dect2::ThurayaUnknown& v) {
+    detail::J o(s);
+    o.key("what"); detail::vstr(s, v.what, 4096);
+    o.key("count"); detail::vu64(s, (unsigned long long)(v.count));
+    o.key("firstSec"); detail::vnum(s, (double)(v.firstSec));
+    o.key("lastSec"); detail::vnum(s, (double)(v.lastSec));
+    o.key("arfcn"); detail::vnum(s, (double)(v.arfcn));
+    o.key("rawHex"); detail::vstr(s, v.rawHex, 4096);
+    o.end();
+}
+
+static void ev_dect2__ThurayaGpsCheck(std::string& s, const dect2::ThurayaGpsCheck& v) {
+    detail::J o(s);
+    o.key("prn"); detail::vnum(s, (double)(v.prn));
+    o.key("arfcn"); detail::vnum(s, (double)(v.arfcn));
+    o.key("diffKm"); detail::vnum(s, (double)(v.diffKm));
+    o.key("fitTowSec"); detail::vnum(s, (double)(v.fitTowSec));
+    o.end();
+}
+
+static void ev_dect2__ThurayaSatTrack(std::string& s, const dect2::ThurayaSatTrack& v) {
+    detail::J o(s);
+    o.key("satId"); detail::vnum(s, (double)(v.satId));
+    o.key("firstSec"); detail::vnum(s, (double)(v.firstSec));
+    o.key("lastSec"); detail::vnum(s, (double)(v.lastSec));
+    o.key("latMin"); detail::vnum(s, (double)(v.latMin));
+    o.key("latMax"); detail::vnum(s, (double)(v.latMax));
+    o.key("lonMin"); detail::vnum(s, (double)(v.lonMin));
+    o.key("lonMax"); detail::vnum(s, (double)(v.lonMax));
+    o.key("radMin"); detail::vnum(s, (double)(v.radMin));
+    o.key("radMax"); detail::vnum(s, (double)(v.radMax));
+    o.key("cfo"); { detail::Arr a(s); const size_t n = (v.cfo).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); s += '['; { detail::vnum(s, (double)(((v.cfo)[i]).first)); } s += ','; { detail::vnum(s, (double)(((v.cfo)[i]).second)); } s += ']'; } a.end(); }
+    o.key("movedNoted"); detail::vbool(s, v.movedNoted);
+    o.end();
+}
+
+static void ev_dect2__ThurayaSiChange(std::string& s, const dect2::ThurayaSiChange& v) {
+    detail::J o(s);
+    o.key("sec"); detail::vnum(s, (double)(v.sec));
+    o.key("arfcn"); detail::vnum(s, (double)(v.arfcn));
+    o.key("segment"); detail::vstr(s, v.segment, 4096);
+    o.key("before"); detail::vstr(s, v.before, 4096);
+    o.key("after"); detail::vstr(s, v.after, 4096);
+    o.end();
+}
+
+static void ev_dect2__ThurayaMinute(std::string& s, const dect2::ThurayaMinute& v) {
+    detail::J o(s);
+    o.key("startSec"); detail::vnum(s, (double)(v.startSec));
+    o.key("pages"); detail::vnum(s, (double)(v.pages));
+    o.key("pagedTerminals"); detail::vnum(s, (double)(v.pagedTerminals));
+    o.key("assignments"); detail::vnum(s, (double)(v.assignments));
+    o.key("rejects"); detail::vnum(s, (double)(v.rejects));
+    o.key("alertBursts"); detail::vnum(s, (double)(v.alertBursts));
+    o.key("busySlots"); detail::vnum(s, (double)(v.busySlots));
+    o.end();
+}
+
+static void ev_dect2__gmr1__AlmanacSat(std::string& s, const dect2::gmr1::AlmanacSat& v) {
+    detail::J o(s);
+    o.key("valid"); detail::vbool(s, v.valid);
+    o.key("prn"); detail::vnum(s, (double)(v.prn));
+    o.key("health"); detail::vnum(s, (double)(v.health));
+    o.key("toaSec"); detail::vnum(s, (double)(v.toaSec));
+    o.key("e"); detail::vnum(s, (double)(v.e));
+    o.key("inclDeg"); detail::vnum(s, (double)(v.inclDeg));
+    o.key("omegaDotRad"); detail::vnum(s, (double)(v.omegaDotRad));
+    o.key("sqrtA"); detail::vnum(s, (double)(v.sqrtA));
+    o.key("omega0Rad"); detail::vnum(s, (double)(v.omega0Rad));
+    o.key("argPerigeeRad"); detail::vnum(s, (double)(v.argPerigeeRad));
+    o.key("m0Rad"); detail::vnum(s, (double)(v.m0Rad));
+    o.key("af0"); detail::vnum(s, (double)(v.af0));
+    o.key("af1"); detail::vnum(s, (double)(v.af1));
+    o.end();
+}
+
+static void ev_dect2__gmr1__GpsAlmanac(std::string& s, const dect2::gmr1::GpsAlmanac& v) {
+    detail::J o(s);
+    o.key("wordsReceived"); detail::vu64(s, (unsigned long long)(v.wordsReceived));
+    o.key("cutover"); detail::vnum(s, (double)(v.cutover));
+    o.key("toaSec"); detail::vnum(s, (double)(v.toaSec));
+    o.key("weekNumber"); detail::vnum(s, (double)(v.weekNumber));
+    o.key("sats"); { detail::Arr a(s); const size_t n = (size_t)(32); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__gmr1__AlmanacSat(s, (v.sats)[i]); } a.end(); }
+    o.end();
+}
+
+static void ev_dect2__ThurayaCarrier(std::string& s, const dect2::ThurayaCarrier& v) {
+    detail::J o(s);
+    o.key("arfcn"); detail::vnum(s, (double)(v.arfcn));
+    o.key("freqMhz"); detail::vnum(s, (double)(v.freqMhz));
+    o.key("offsetHz"); detail::vnum(s, (double)(v.offsetHz));
+    o.key("snrDb"); detail::vnum(s, (double)(v.snrDb));
+    o.key("role"); detail::vnum(s, (double)(v.role));
+    o.key("locked"); detail::vbool(s, v.locked);
+    o.key("cfoHz"); detail::vnum(s, (double)(v.cfoHz));
+    o.key("burstSnrDb"); detail::vnum(s, (double)(v.burstSnrDb));
+    o.key("bursts"); detail::vu64(s, (unsigned long long)(v.bursts));
+    o.key("crcOk"); detail::vu64(s, (unsigned long long)(v.crcOk));
+    o.key("crcBad"); detail::vu64(s, (unsigned long long)(v.crcBad));
+    o.key("voiceBursts"); detail::vu64(s, (unsigned long long)(v.voiceBursts));
+    o.key("keepAlive"); detail::vu64(s, (unsigned long long)(v.keepAlive));
+    o.key("facchClear"); detail::vu64(s, (unsigned long long)(v.facchClear));
+    o.key("facchCiphered"); detail::vu64(s, (unsigned long long)(v.facchCiphered));
+    o.key("sdcch"); detail::vu64(s, (unsigned long long)(v.sdcch));
+    o.key("data6"); detail::vu64(s, (unsigned long long)(v.data6));
+    o.key("data9"); detail::vu64(s, (unsigned long long)(v.data9));
+    o.key("activeSlots"); detail::vnum(s, (double)(v.activeSlots));
+    o.key("lastText"); detail::vstr(s, v.lastText, 4096);
+    o.key("lastSeenSec"); detail::vnum(s, (double)(v.lastSeenSec));
+    o.end();
+}
+
+static void ev_dect2__gmr1__Neighbour(std::string& s, const dect2::gmr1::Neighbour& v) {
+    detail::J o(s);
+    o.key("arfcn"); detail::vnum(s, (double)(v.arfcn));
+    o.key("bcchStn"); detail::vnum(s, (double)(v.bcchStn));
+    o.key("relFrame"); detail::vnum(s, (double)(v.relFrame));
+    o.key("latOff"); detail::vnum(s, (double)(v.latOff));
+    o.key("lonOff"); detail::vnum(s, (double)(v.lonOff));
+    o.key("posKnown"); detail::vbool(s, v.posKnown);
+    o.end();
+}
+
+static void ev_dect2__gmr1__ConcurrentBcch(std::string& s, const dect2::gmr1::ConcurrentBcch& v) {
+    detail::J o(s);
+    o.key("arfcn"); detail::vnum(s, (double)(v.arfcn));
+    o.key("satId"); detail::vnum(s, (double)(v.satId));
+    o.key("mcc"); detail::vnum(s, (double)(v.mcc));
+    o.key("mnc"); detail::vnum(s, (double)(v.mnc));
+    o.end();
+}
+
+static void ev_dect2__gmr1__SystemInfo(std::string& s, const dect2::gmr1::SystemInfo& v) {
+    detail::J o(s);
+    o.key("has1A"); detail::vbool(s, v.has1A);
+    o.key("class2Version"); detail::vnum(s, (double)(v.class2Version));
+    o.key("class3Version"); detail::vnum(s, (double)(v.class3Version));
+    o.key("frameTsOffset"); detail::vnum(s, (double)(v.frameTsOffset));
+    o.key("symbolOffset"); detail::vnum(s, (double)(v.symbolOffset));
+    o.key("freqOffsetHz"); detail::vnum(s, (double)(v.freqOffsetHz));
+    o.key("maxRetrans"); detail::vnum(s, (double)(v.maxRetrans));
+    o.key("accessClasses"); detail::vnum(s, (double)(v.accessClasses));
+    o.key("cellBarred"); detail::vbool(s, v.cellBarred);
+    o.key("gbchPresent"); detail::vbool(s, v.gbchPresent);
+    o.key("testCell"); detail::vbool(s, v.testCell);
+    o.key("priorityAccess"); detail::vbool(s, v.priorityAccess);
+    o.key("reselHystDb"); detail::vnum(s, (double)(v.reselHystDb));
+    o.key("randomisationFrames"); detail::vnum(s, (double)(v.randomisationFrames));
+    o.key("has2A"); detail::vbool(s, v.has2A);
+    o.key("block2A"); detail::vbool(s, v.block2A);
+    o.key("class4Version"); detail::vnum(s, (double)(v.class4Version));
+    o.key("sirfnDelay"); detail::vnum(s, (double)(v.sirfnDelay));
+    o.key("bcchStn"); detail::vnum(s, (double)(v.bcchStn));
+    o.key("superframe"); detail::vnum(s, (double)(v.superframe));
+    o.key("multiframe"); detail::vnum(s, (double)(v.multiframe));
+    o.key("mffnHigh"); detail::vnum(s, (double)(v.mffnHigh));
+    o.key("rxlevSelectMinDb"); detail::vnum(s, (double)(v.rxlevSelectMinDb));
+    o.key("sbSelectionPowerDb"); detail::vnum(s, (double)(v.sbSelectionPowerDb));
+    o.key("pchConfig"); detail::vnum(s, (double)(v.pchConfig));
+    o.key("bachConfig"); detail::vnum(s, (double)(v.bachConfig));
+    o.key("rachTsOffset"); detail::vnum(s, (double)(v.rachTsOffset));
+    o.key("nPageOccurrences"); detail::vnum(s, (double)(v.nPageOccurrences));
+    o.key("imsiAttach"); detail::vbool(s, v.imsiAttach);
+    o.key("ecsc"); detail::vbool(s, v.ecsc);
+    o.key("siUpdate"); detail::vbool(s, v.siUpdate);
+    o.key("neighbours"); { detail::Arr a(s); const size_t n = (v.neighbours).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__gmr1__Neighbour(s, (v.neighbours)[i]); } a.end(); }
+    o.key("hasNeighbours"); detail::vbool(s, v.hasNeighbours);
+    o.key("has3A"); detail::vbool(s, v.has3A);
+    o.key("mcc"); detail::vnum(s, (double)(v.mcc));
+    o.key("mnc"); detail::vnum(s, (double)(v.mnc));
+    o.key("lac"); detail::vnum(s, (double)(v.lac));
+    o.key("satId"); detail::vnum(s, (double)(v.satId));
+    o.key("systemId"); detail::vnum(s, (double)(v.systemId));
+    o.key("satLat"); detail::vnum(s, (double)(v.satLat));
+    o.key("satLonEast"); detail::vnum(s, (double)(v.satLonEast));
+    o.key("satRadiusKm"); detail::vnum(s, (double)(v.satRadiusKm));
+    o.key("beamLat"); detail::vnum(s, (double)(v.beamLat));
+    o.key("beamLonEast"); detail::vnum(s, (double)(v.beamLonEast));
+    o.key("reselTimerMin"); detail::vnum(s, (double)(v.reselTimerMin));
+    o.key("nConcurrent"); detail::vnum(s, (double)(v.nConcurrent));
+    o.key("concurrent"); { detail::Arr a(s); const size_t n = (v.concurrent).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__gmr1__ConcurrentBcch(s, (v.concurrent)[i]); } a.end(); }
+    o.key("sbMask"); detail::vnum(s, (double)(v.sbMask));
+    o.key("implicitDetachMin"); detail::vnum(s, (double)(v.implicitDetachMin));
+    o.key("nCcch"); detail::vnum(s, (double)(v.nCcch));
+    o.key("nAgch"); detail::vnum(s, (double)(v.nAgch));
+    o.key("ccchList"); { detail::Arr a(s); const size_t n = (v.ccchList).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.ccchList)[i])); } a.end(); }
+    o.key("agchList"); { detail::Arr a(s); const size_t n = (v.agchList).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.agchList)[i])); } a.end(); }
+    o.key("has3I"); detail::vbool(s, v.has3I);
+    o.key("cbchConfig"); detail::vnum(s, (double)(v.cbchConfig));
+    o.key("cbchArfcn"); detail::vnum(s, (double)(v.cbchArfcn));
+    o.key("cbchTs"); detail::vnum(s, (double)(v.cbchTs));
+    o.key("pauseTimeSec"); detail::vnum(s, (double)(v.pauseTimeSec));
+    o.key("rachAccessTimerSec"); detail::vnum(s, (double)(v.rachAccessTimerSec));
+    o.key("alertTimerSec"); detail::vnum(s, (double)(v.alertTimerSec));
+    o.key("pageTimerSec"); detail::vnum(s, (double)(v.pageTimerSec));
+    o.key("periodicLuMin"); detail::vnum(s, (double)(v.periodicLuMin));
+    o.key("dualModeHoldMin"); detail::vnum(s, (double)(v.dualModeHoldMin));
+    o.key("almanacOnPch"); detail::vbool(s, v.almanacOnPch);
+    o.key("rachPositionTimerSec"); detail::vnum(s, (double)(v.rachPositionTimerSec));
+    o.key("gpsUpdateTimerMin"); detail::vnum(s, (double)(v.gpsUpdateTimerMin));
+    o.key("gpsUpdateDistKm"); detail::vnum(s, (double)(v.gpsUpdateDistKm));
+    o.key("gpsPositionAgeMin"); detail::vnum(s, (double)(v.gpsPositionAgeMin));
+    o.key("pageGpsPositionAgeMin"); detail::vnum(s, (double)(v.pageGpsPositionAgeMin));
+    o.key("positionReporting"); detail::vnum(s, (double)(v.positionReporting));
+    o.key("radioLinkTimeout"); detail::vnum(s, (double)(v.radioLinkTimeout));
+    o.key("nBcchFull"); detail::vnum(s, (double)(v.nBcchFull));
+    o.key("bcchFullList"); { detail::Arr a(s); const size_t n = (v.bcchFullList).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.bcchFullList)[i])); } a.end(); }
+    o.key("hasPowerControl"); detail::vbool(s, v.hasPowerControl);
+    o.key("powerControl"); { detail::Arr a(s); const size_t n = (v.powerControl).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); s += '['; { detail::vstr(s, ((v.powerControl)[i]).first, 4096); } s += ','; { detail::vnum(s, (double)(((v.powerControl)[i]).second)); } s += ']'; } a.end(); }
+    o.key("ccchBits"); { detail::Arr a(s); const size_t n = (size_t)(3); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vstr(s, (v.ccchBits)[i], 4096); } a.end(); }
+    o.key("agchBits"); { detail::Arr a(s); const size_t n = (size_t)(3); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vstr(s, (v.agchBits)[i], 4096); } a.end(); }
+    o.key("bcchFullBits"); { detail::Arr a(s); const size_t n = (size_t)(4); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vstr(s, (v.bcchFullBits)[i], 4096); } a.end(); }
+    o.key("concBits"); { detail::Arr a(s); const size_t n = (size_t)(2); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vstr(s, (v.concBits)[i], 4096); } a.end(); }
+    o.key("segmentsSeen"); detail::vnum(s, (double)(v.segmentsSeen));
+    o.key("unknownSegment"); detail::vstr(s, v.unknownSegment, 4096);
+    o.key("blocks"); detail::vu64(s, (unsigned long long)(v.blocks));
+    o.end();
+}
+
+static void ev_dect2__gmr1__GpsSat(std::string& s, const dect2::gmr1::GpsSat& v) {
+    detail::J o(s);
+    o.key("prn"); detail::vnum(s, (double)(v.prn));
+    o.key("hasDoppler"); detail::vbool(s, v.hasDoppler);
+    o.key("hasCodePhase"); detail::vbool(s, v.hasCodePhase);
+    o.key("hasT8"); detail::vbool(s, v.hasT8);
+    o.key("hasT9"); detail::vbool(s, v.hasT9);
+    o.key("dopplerHz"); detail::vnum(s, (double)(v.dopplerHz));
+    o.key("codePhaseUs"); detail::vnum(s, (double)(v.codePhaseUs));
+    o.key("x0"); detail::vnum(s, (double)(v.x0));
+    o.key("y0"); detail::vnum(s, (double)(v.y0));
+    o.key("z0"); detail::vnum(s, (double)(v.z0));
+    o.key("vx0"); detail::vnum(s, (double)(v.vx0));
+    o.key("vy0"); detail::vnum(s, (double)(v.vy0));
+    o.key("vz0"); detail::vnum(s, (double)(v.vz0));
+    o.key("vx1"); detail::vnum(s, (double)(v.vx1));
+    o.key("vy1"); detail::vnum(s, (double)(v.vy1));
+    o.key("vz1"); detail::vnum(s, (double)(v.vz1));
+    o.key("vx2"); detail::vnum(s, (double)(v.vx2));
+    o.key("vy2"); detail::vnum(s, (double)(v.vy2));
+    o.key("vz2"); detail::vnum(s, (double)(v.vz2));
+    o.key("af1"); detail::vnum(s, (double)(v.af1));
+    o.key("posKnown"); detail::vbool(s, v.posKnown);
+    o.key("latDeg"); detail::vnum(s, (double)(v.latDeg));
+    o.key("lonEastDeg"); detail::vnum(s, (double)(v.lonEastDeg));
+    o.key("altKm"); detail::vnum(s, (double)(v.altKm));
+    o.key("speedKms"); detail::vnum(s, (double)(v.speedKms));
+    o.end();
+}
+
+static void ev_dect2__gmr1__GpsBroadcast(std::string& s, const dect2::gmr1::GpsBroadcast& v) {
+    detail::J o(s);
+    o.key("blocks"); detail::vu64(s, (unsigned long long)(v.blocks));
+    o.key("messagesSeen"); detail::vnum(s, (double)(v.messagesSeen));
+    o.key("sequence"); detail::vnum(s, (double)(v.sequence));
+    o.key("hasTime"); detail::vbool(s, v.hasTime);
+    o.key("towSec"); detail::vnum(s, (double)(v.towSec));
+    o.key("fitTowSec"); detail::vnum(s, (double)(v.fitTowSec));
+    o.key("frameNumber"); detail::vnum(s, (double)(v.frameNumber));
+    o.key("sats"); { detail::Arr a(s); const size_t n = (size_t)(12); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__gmr1__GpsSat(s, (v.sats)[i]); } a.end(); }
+    o.key("halfHigh"); detail::vbool(s, v.halfHigh);
+    o.end();
+}
+
+static void ev_dect2__ThurayaBeam(std::string& s, const dect2::ThurayaBeam& v) {
+    detail::J o(s);
+    o.key("arfcn"); detail::vnum(s, (double)(v.arfcn));
+    o.key("si"); ev_dect2__gmr1__SystemInfo(s, v.si);
+    o.key("fn"); detail::vnum(s, (double)(v.fn));
+    o.key("gps"); ev_dect2__gmr1__GpsBroadcast(s, v.gps);
+    o.key("lastSec"); detail::vnum(s, (double)(v.lastSec));
+    o.end();
+}
+
+static void ev_dect2__ThurayaEvent(std::string& s, const dect2::ThurayaEvent& v) {
+    detail::J o(s);
+    o.key("utc"); detail::vi64(s, (long long)(v.utc));
+    o.key("timeSec"); detail::vnum(s, (double)(v.timeSec));
+    o.key("arfcn"); detail::vnum(s, (double)(v.arfcn));
+    o.key("kind"); detail::vnum(s, (double)(v.kind));
+    o.key("text"); detail::vstr(s, v.text, 4096);
+    o.end();
+}
+
+static void ev_dect2__ThurayaTelemetry(std::string& s, const dect2::ThurayaTelemetry& v) {
+    detail::J o(s);
+    o.key("seq"); detail::vu64(s, (unsigned long long)(v.seq));
+    o.key("state"); detail::vnum(s, (double)(v.state));
+    o.key("cfoHz"); detail::vnum(s, (double)(v.cfoHz));
+    o.key("snrDb"); detail::vnum(s, (double)(v.snrDb));
+    o.key("levelDb"); detail::vnum(s, (double)(v.levelDb));
+    o.key("dataValid"); detail::vbool(s, v.dataValid);
+    o.key("blocksOk"); detail::vu64(s, (unsigned long long)(v.blocksOk));
+    o.key("blocksBad"); detail::vu64(s, (unsigned long long)(v.blocksBad));
+    o.key("timeSec"); detail::vnum(s, (double)(v.timeSec));
+    o.key("inputRate"); detail::vnum(s, (double)(v.inputRate));
+    o.key("dialMhz"); detail::vnum(s, (double)(v.dialMhz));
+    o.key("ppm"); detail::vnum(s, (double)(v.ppm));
+    o.key("carriersSeen"); detail::vnum(s, (double)(v.carriersSeen));
+    o.key("carriersActive"); detail::vnum(s, (double)(v.carriersActive));
+    o.key("bcchBlocks"); detail::vu64(s, (unsigned long long)(v.bcchBlocks));
+    o.key("pages"); detail::vu64(s, (unsigned long long)(v.pages));
+    o.key("pagedTerminals"); detail::vu64(s, (unsigned long long)(v.pagedTerminals));
+    o.key("assignments"); detail::vu64(s, (unsigned long long)(v.assignments));
+    o.key("rejects"); detail::vu64(s, (unsigned long long)(v.rejects));
+    o.key("cbchPages"); detail::vu64(s, (unsigned long long)(v.cbchPages));
+    o.key("clearSignalling"); detail::vu64(s, (unsigned long long)(v.clearSignalling));
+    o.key("cipheredBlocks"); detail::vu64(s, (unsigned long long)(v.cipheredBlocks));
+    o.key("voiceBursts"); detail::vu64(s, (unsigned long long)(v.voiceBursts));
+    o.key("keepAliveBursts"); detail::vu64(s, (unsigned long long)(v.keepAliveBursts));
+    o.key("dataBursts"); detail::vu64(s, (unsigned long long)(v.dataBursts));
+    o.key("fcchBursts"); detail::vu64(s, (unsigned long long)(v.fcchBursts));
+    o.key("alertBursts"); detail::vu64(s, (unsigned long long)(v.alertBursts));
+    o.key("dc6Combined"); detail::vu64(s, (unsigned long long)(v.dc6Combined));
+    o.key("bcchCombined"); detail::vu64(s, (unsigned long long)(v.bcchCombined));
+    o.key("gbchBlocks"); detail::vu64(s, (unsigned long long)(v.gbchBlocks));
+    o.key("gbchCombined"); detail::vu64(s, (unsigned long long)(v.gbchCombined));
+    o.key("activeCalls"); detail::vnum(s, (double)(v.activeCalls));
+    o.key("rejectCauses"); { detail::J m(s); size_t n = 0; for (const auto& kv : v.rejectCauses) { if (n++ >= 200) break; m.key(kv.first.c_str()); detail::vu64(s, (unsigned long long)(kv.second)); } m.end(); }
+    o.key("positionAccepted"); detail::vu64(s, (unsigned long long)(v.positionAccepted));
+    o.key("regionTexts"); detail::vu64(s, (unsigned long long)(v.regionTexts));
+    o.key("redirects"); detail::vu64(s, (unsigned long long)(v.redirects));
+    o.key("rejectPosTimerMin"); detail::vnum(s, (double)(v.rejectPosTimerMin));
+    o.key("rejectPosDistKm"); detail::vnum(s, (double)(v.rejectPosDistKm));
+    o.key("otherSignals"); { detail::Arr a(s); const size_t n = (v.otherSignals).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__ThurayaOtherSignal(s, (v.otherSignals)[i]); } a.end(); }
+    o.key("unknowns"); { detail::Arr a(s); const size_t n = (v.unknowns).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__ThurayaUnknown(s, (v.unknowns)[i]); } a.end(); }
+    o.key("gpsChecks"); { detail::Arr a(s); const size_t n = (v.gpsChecks).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__ThurayaGpsCheck(s, (v.gpsChecks)[i]); } a.end(); }
+    o.key("satTracks"); { detail::Arr a(s); const size_t n = (v.satTracks).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__ThurayaSatTrack(s, (v.satTracks)[i]); } a.end(); }
+    o.key("siChanges"); { detail::Arr a(s); const size_t n = (v.siChanges).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__ThurayaSiChange(s, (v.siChanges)[i]); } a.end(); }
+    o.key("activity"); { detail::Arr a(s); const size_t n = (v.activity).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__ThurayaMinute(s, (v.activity)[i]); } a.end(); }
+    o.key("almanac"); ev_dect2__gmr1__GpsAlmanac(s, v.almanac);
+    o.key("carriers"); { detail::Arr a(s); const size_t n = (v.carriers).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__ThurayaCarrier(s, (v.carriers)[i]); } a.end(); }
+    o.key("beams"); { detail::Arr a(s); const size_t n = (v.beams).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__ThurayaBeam(s, (v.beams)[i]); } a.end(); }
+    o.key("events"); { detail::Arr a(s); const size_t n = (v.events).size(); for (size_t i = 0; i < n && i < 200; i++) { a.next(); ev_dect2__ThurayaEvent(s, (v.events)[i]); } a.end(); }
+    o.key("cbchTexts"); { detail::Arr a(s); const size_t n = (v.cbchTexts).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vstr(s, (v.cbchTexts)[i], 4096); } a.end(); }
+    o.key("symbols"); detail::vconst(s, (const float*)(v.symbols).data(), (size_t)(v.symbols).size(), 512);
+    o.key("spectrum"); { detail::Arr a(s); const size_t n = (v.spectrum).size(); for (size_t i = 0; i < n && i < 2048; i++) { a.next(); detail::vnum(s, (double)((v.spectrum)[i])); } a.end(); }
+    o.key("spectrumStartMhz"); detail::vnum(s, (double)(v.spectrumStartMhz));
+    o.end();
+}
+
 static const char kSchema_dect2__DvbsIpFlow[] = R"JSON([{"n":"src","l":"Src","k":"text"},{"n":"dst","l":"Dst","k":"text"},{"n":"protocol","l":"Protocol","k":"text"},{"n":"sport","l":"Sport","k":"num"},{"n":"dport","l":"Dport","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"encrypted","l":"The headers are good but the UDP checksums fail: the payload was changed in transit","k":"bool"}])JSON";
 static const char kSchema_dect2__DvbsIpLabel[] = R"JSON([{"n":"label","l":"Label","k":"text"},{"n":"pdus","l":"Pdus","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"ip","l":"Ip","k":"num"},{"n":"addrs","l":"Addrs","k":"lines"},{"n":"modcods","l":"\"QPSK 5/6 41 %, 16APSK 3/4 59 %\": where the bytes went","k":"text"}])JSON";
 static const char kSchema_dect2__DvbsMediaFlow[] = R"JSON([{"n":"dst","l":"Dst","k":"text"},{"n":"src","l":"Src","k":"text"},{"n":"kind","l":"Kind","k":"text"},{"n":"codec","l":"Codec","k":"text"},{"n":"port","l":"Port","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"bytes","l":"Bytes","k":"num"},{"n":"lost","l":"Lost","k":"num"},{"n":"kbps","l":"Kbps","k":"num"},{"n":"services","l":"MPEG-TS flows: the programmes found in them","k":"lines"},{"n":"scrambled","l":"Transport packets of the flow are scrambled: only labelled","k":"bool"}])JSON";
@@ -16868,6 +17242,23 @@ static const char kSchema_dect2__P3iAircraft[] = R"JSON([{"n":"id","l":"24 bit I
 static const char kSchema_dect2__P3iTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 no signal, 1 syncs but no good packet lately, 2 receiving packets","k":"num"},{"n":"cfoHz","l":"CFO Hz","u":"Hz","k":"num"},{"n":"snrDb","l":"SNR dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Good packets / syncs that failed the checks","k":"num"},{"n":"blocksBad","l":"Good packets / syncs that failed the checks","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"noiseDb","l":"Noise dB","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"syncs","l":"Syncs","k":"num"},{"n":"refValid","l":"Ref Valid","k":"bool"},{"n":"refLat","l":"Ref Lat","k":"num"},{"n":"refLon","l":"Ref Lon","k":"num"},{"n":"maxRangeKm","l":"Max Range Km","u":"km","k":"num"},{"n":"aircraftCount","l":"Aircraft Count","k":"num"},{"n":"aircraft","l":"Most recently heard first","k":"table","s":"dect2::P3iAircraft","f":[{"n":"id","l":"24 bit ICAO address","k":"num"},{"n":"acTypeRaw","l":"The type byte as sent","k":"num"},{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"},{"n":"altM","l":"GNSS altitude, metres","k":"num"},{"n":"speedKt","l":"Speed Kt","k":"num"},{"n":"trackDeg","l":"Track Deg","u":"deg","k":"num"},{"n":"hasRange","l":"From the receiver position","k":"bool"},{"n":"distKm","l":"From the receiver position","u":"km","k":"num"},{"n":"bearingDeg","l":"From the receiver position","u":"deg","k":"num"},{"n":"levelDb","l":"Level over the noise floor of the last packet","u":"dB","k":"num"},{"n":"packets","l":"Packets","k":"num"},{"n":"ageSec","l":"Age Sec","u":"s","k":"num"},{"n":"track","l":"Track","k":"table","s":"dect2::P3iTrackPoint","f":[{"n":"lat","l":"Lat","k":"num"},{"n":"lon","l":"Lon","k":"num"}],"map":{"lat":"lat","lon":"lon","label":"lat"}}],"map":{"lat":"lat","lon":"lon","label":"id"}}])JSON";
 static const char kSchema_dect2__MobitexFrameRow[] = R"JSON([{"n":"utc","l":"When it was received","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"sync","l":"The sync word the frame came with","k":"num"},{"n":"base","l":"Base","k":"num"},{"n":"blocks","l":"Blocks","k":"num"},{"n":"crcOk","l":"CRC OK","k":"num"},{"n":"hex","l":"The data of all blocks as decoded","k":"text"},{"n":"ascii","l":"The data of all blocks as decoded","k":"text"}])JSON";
 static const char kSchema_dect2__MobitexTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing heard, 1 blocks decoded","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"dataValid","l":"Data Valid","k":"bool"},{"n":"blocksOk","l":"Blocks whose CRC-16 checked out","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"cfoHz","l":"Not measured yet","u":"Hz","k":"num"},{"n":"snrDb","l":"Not measured yet","u":"dB","k":"num"},{"n":"frames","l":"Newest first","k":"table","s":"dect2::MobitexFrameRow","f":[{"n":"utc","l":"When it was received","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"sync","l":"The sync word the frame came with","k":"num"},{"n":"base","l":"Base","k":"num"},{"n":"blocks","l":"Blocks","k":"num"},{"n":"crcOk","l":"CRC OK","k":"num"},{"n":"hex","l":"The data of all blocks as decoded","k":"text"},{"n":"ascii","l":"The data of all blocks as decoded","k":"text"}]},{"n":"learned","l":"Sync words seen in good frames","k":"list"},{"n":"levelHist","l":"Level Hist","k":"list"}])JSON";
+static const char kSchema_dect2__ThurayaOtherSignal[] = R"JSON([{"n":"freqMhz","l":"Freq Mhz","u":"MHz","k":"num"},{"n":"offsetHz","l":"Offset Hz","u":"Hz","k":"num"},{"n":"widthKhz","l":"Width Khz","u":"kHz","k":"num"},{"n":"snrDb","l":"Peak over the floor","u":"dB","k":"num"},{"n":"fit","l":"What its width fits","k":"text"},{"n":"confirmed","l":"A sync signal found in it","k":"text"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"scans","l":"Scans","k":"num"},{"n":"reported","l":"Reported","k":"bool"}])JSON";
+static const char kSchema_dect2__ThurayaUnknown[] = R"JSON([{"n":"what","l":"What","k":"text"},{"n":"count","l":"Count","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"rawHex","l":"Broadcast segments only","k":"text"}])JSON";
+static const char kSchema_dect2__ThurayaGpsCheck[] = R"JSON([{"n":"prn","l":"Prn","k":"num"},{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"diffKm","l":"Diff Km","u":"km","k":"num"},{"n":"fitTowSec","l":"Fit Tow Sec","u":"s","k":"num"}])JSON";
+static const char kSchema_dect2__ThurayaSatTrack[] = R"JSON([{"n":"satId","l":"Sat ID","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"latMin","l":"Lat Min","k":"num"},{"n":"latMax","l":"Lat Max","k":"num"},{"n":"lonMin","l":"Lon Min","k":"num"},{"n":"lonMax","l":"Lon Max","k":"num"},{"n":"radMin","l":"Rad Min","k":"num"},{"n":"radMax","l":"Rad Max","k":"num"},{"n":"cfo","l":"CFO","u":"Hz","k":"list"},{"n":"movedNoted","l":"An event said its latitude moves","k":"bool"}])JSON";
+static const char kSchema_dect2__ThurayaSiChange[] = R"JSON([{"n":"sec","l":"Sec","k":"num"},{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"segment","l":"\"1A\", \"3I\"","k":"text"},{"n":"before","l":"The segment's bits, hex","k":"text"},{"n":"after","l":"The segment's bits, hex","k":"text"}])JSON";
+static const char kSchema_dect2__ThurayaMinute[] = R"JSON([{"n":"startSec","l":"Start Sec","u":"s","k":"num"},{"n":"pages","l":"Pages","k":"num"},{"n":"pagedTerminals","l":"Paged Terminals","k":"num"},{"n":"assignments","l":"Assignments","k":"num"},{"n":"rejects","l":"Rejects","k":"num"},{"n":"alertBursts","l":"BACH bursts","k":"num"},{"n":"busySlots","l":"The most traffic timeslots busy at once in that minute","k":"num"}])JSON";
+static const char kSchema_dect2__gmr1__AlmanacSat[] = R"JSON([{"n":"valid","l":"Valid","k":"bool"},{"n":"prn","l":"Prn","k":"num"},{"n":"health","l":"Health","k":"num"},{"n":"toaSec","l":"Toa Sec","u":"s","k":"num"},{"n":"e","l":"Eccentricity, inclination","k":"num"},{"n":"inclDeg","l":"Eccentricity, inclination","u":"deg","k":"num"},{"n":"omegaDotRad","l":"Rate of right ascension, rad/s","k":"num"},{"n":"sqrtA","l":"Sqrt","k":"num"},{"n":"omega0Rad","l":"Omega0 Rad","k":"num"},{"n":"argPerigeeRad","l":"Arg Perigee Rad","k":"num"},{"n":"m0Rad","l":"M0 Rad","k":"num"},{"n":"af0","l":"Clock, s and s/s","k":"num"},{"n":"af1","l":"Clock, s and s/s","k":"num"}])JSON";
+static const char kSchema_dect2__gmr1__GpsAlmanac[] = R"JSON([{"n":"wordsReceived","l":"Words Received","k":"num"},{"n":"cutover","l":"Alternates 0 / 1 with each new almanac","k":"num"},{"n":"toaSec","l":"From subframe 5 page 25","u":"s","k":"num"},{"n":"weekNumber","l":"From subframe 5 page 25","k":"num"},{"n":"sats","l":"By PRN","k":"table","s":"dect2::gmr1::AlmanacSat","f":[{"n":"valid","l":"Valid","k":"bool"},{"n":"prn","l":"Prn","k":"num"},{"n":"health","l":"Health","k":"num"},{"n":"toaSec","l":"Toa Sec","u":"s","k":"num"},{"n":"e","l":"Eccentricity, inclination","k":"num"},{"n":"inclDeg","l":"Eccentricity, inclination","u":"deg","k":"num"},{"n":"omegaDotRad","l":"Rate of right ascension, rad/s","k":"num"},{"n":"sqrtA","l":"Sqrt","k":"num"},{"n":"omega0Rad","l":"Omega0 Rad","k":"num"},{"n":"argPerigeeRad","l":"Arg Perigee Rad","k":"num"},{"n":"m0Rad","l":"M0 Rad","k":"num"},{"n":"af0","l":"Clock, s and s/s","k":"num"},{"n":"af1","l":"Clock, s and s/s","k":"num"}]}])JSON";
+static const char kSchema_dect2__ThurayaCarrier[] = R"JSON([{"n":"arfcn","l":"0: not on the grid yet","k":"num"},{"n":"freqMhz","l":"Where it is, with the measured offset","u":"MHz","k":"num"},{"n":"offsetHz","l":"Against the capture's centre","u":"Hz","k":"num"},{"n":"snrDb","l":"In the channel, against the band's floor","u":"dB","k":"num"},{"n":"role","l":"0 unknown, 1 BCCH","k":"num"},{"n":"locked","l":"Frame timing known","k":"bool"},{"n":"cfoHz","l":"Measured","u":"Hz","k":"num"},{"n":"burstSnrDb","l":"The last decoded burst","u":"dB","k":"num"},{"n":"bursts","l":"Bursts","k":"num"},{"n":"crcOk","l":"CRC OK","k":"num"},{"n":"crcBad","l":"CRC Bad","k":"num"},{"n":"voiceBursts","l":"Voice Bursts","k":"num"},{"n":"keepAlive","l":"Keep Alive","k":"num"},{"n":"facchClear","l":"Facch Clear","k":"num"},{"n":"facchCiphered","l":"Facch Ciphered","k":"num"},{"n":"sdcch","l":"Sdcch","k":"num"},{"n":"data6","l":"Data6","k":"num"},{"n":"data9","l":"Data9","k":"num"},{"n":"activeSlots","l":"Timeslots with traffic bursts now","k":"num"},{"n":"lastText","l":"Last Text","k":"text"},{"n":"lastSeenSec","l":"Last Seen Sec","u":"s","k":"num"}])JSON";
+static const char kSchema_dect2__gmr1__Neighbour[] = R"JSON([{"n":"arfcn","l":"-1: missing beam","k":"num"},{"n":"bcchStn","l":"BCCH starting timeslot","k":"num"},{"n":"relFrame","l":"Frame offset against this beam's BCCH","k":"num"},{"n":"latOff","l":"Beam centre offset from this beam's centre, degrees","u":"deg","k":"num"},{"n":"lonOff","l":"Beam centre offset from this beam's centre, degrees","u":"deg","k":"num"},{"n":"posKnown","l":"Pos Known","k":"bool"}])JSON";
+static const char kSchema_dect2__gmr1__ConcurrentBcch[] = R"JSON([{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"satId","l":"Sat ID","k":"num"},{"n":"mcc","l":"Mcc","k":"num"},{"n":"mnc","l":"Mnc","k":"num"}])JSON";
+static const char kSchema_dect2__gmr1__SystemInfo[] = R"JSON([{"n":"has1A","l":"Has1 A","k":"bool"},{"n":"class2Version","l":"Class2 Version","k":"num"},{"n":"class3Version","l":"Class3 Version","k":"num"},{"n":"frameTsOffset","l":"Frame Ts Offset","k":"num"},{"n":"symbolOffset","l":"Symbol Offset","k":"num"},{"n":"freqOffsetHz","l":"Freq Offset Hz","u":"Hz","k":"num"},{"n":"maxRetrans","l":"Max Retrans","k":"num"},{"n":"accessClasses","l":"Access Classes","k":"num"},{"n":"cellBarred","l":"Cell Barred","k":"bool"},{"n":"gbchPresent","l":"Gbch Present","k":"bool"},{"n":"testCell","l":"Test Cell","k":"bool"},{"n":"priorityAccess","l":"Priority Access","k":"bool"},{"n":"reselHystDb","l":"Resel Hyst dB","u":"dB","k":"num"},{"n":"randomisationFrames","l":"Randomisation Frames","k":"num"},{"n":"has2A","l":"Has2 A","k":"bool"},{"n":"block2A","l":"The last block parsed carried segment 2A","k":"bool"},{"n":"class4Version","l":"Class4 Version","k":"num"},{"n":"sirfnDelay","l":"Sirfn Delay","k":"num"},{"n":"bcchStn","l":"Bcch Stn","k":"num"},{"n":"superframe","l":"Superframe","k":"num"},{"n":"multiframe","l":"Multiframe","k":"num"},{"n":"mffnHigh","l":"Mffn High","k":"num"},{"n":"rxlevSelectMinDb","l":"Rxlev Select Min dB","u":"dB","k":"num"},{"n":"sbSelectionPowerDb","l":"Sb Selection Power dB","u":"dB","k":"num"},{"n":"pchConfig","l":"Pch Config","k":"num"},{"n":"bachConfig","l":"Bach Config","k":"num"},{"n":"rachTsOffset","l":"Rach Ts Offset","k":"num"},{"n":"nPageOccurrences","l":"N Page Occurrences","k":"num"},{"n":"imsiAttach","l":"Imsi Attach","k":"bool"},{"n":"ecsc","l":"Ecsc","k":"bool"},{"n":"siUpdate","l":"Si Update","k":"bool"},{"n":"neighbours","l":"Six, clockwise from the northernmost","k":"table","s":"dect2::gmr1::Neighbour","f":[{"n":"arfcn","l":"-1: missing beam","k":"num"},{"n":"bcchStn","l":"BCCH starting timeslot","k":"num"},{"n":"relFrame","l":"Frame offset against this beam's BCCH","k":"num"},{"n":"latOff","l":"Beam centre offset from this beam's centre, degrees","u":"deg","k":"num"},{"n":"lonOff","l":"Beam centre offset from this beam's centre, degrees","u":"deg","k":"num"},{"n":"posKnown","l":"Pos Known","k":"bool"}]},{"n":"hasNeighbours","l":"Has Neighbours","k":"bool"},{"n":"has3A","l":"Has3 A","k":"bool"},{"n":"mcc","l":"Mcc","k":"num"},{"n":"mnc","l":"Mnc","k":"num"},{"n":"lac","l":"Lac","k":"num"},{"n":"satId","l":"Sat ID","k":"num"},{"n":"systemId","l":"System ID","k":"num"},{"n":"satLat","l":"Satellite position","k":"num"},{"n":"satLonEast","l":"Satellite position","k":"num"},{"n":"satRadiusKm","l":"Satellite position","u":"km","k":"num"},{"n":"beamLat","l":"This spot beam's centre","k":"num"},{"n":"beamLonEast","l":"This spot beam's centre","k":"num"},{"n":"reselTimerMin","l":"Resel Timer Min","k":"num"},{"n":"nConcurrent","l":"N Concurrent","k":"num"},{"n":"concurrent","l":"Concurrent","k":"table","s":"dect2::gmr1::ConcurrentBcch","f":[{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"satId","l":"Sat ID","k":"num"},{"n":"mcc","l":"Mcc","k":"num"},{"n":"mnc","l":"Mnc","k":"num"}]},{"n":"sbMask","l":"Sb Mask","k":"num"},{"n":"implicitDetachMin","l":"Implicit Detach Min","k":"num"},{"n":"nCcch","l":"N Ccch","k":"num"},{"n":"nAgch","l":"N Agch","k":"num"},{"n":"ccchList","l":"Ccch List","k":"list"},{"n":"agchList","l":"Agch List","k":"list"},{"n":"has3I","l":"Has3 I","k":"bool"},{"n":"cbchConfig","l":"Cbch Config","k":"num"},{"n":"cbchArfcn","l":"Cbch Arfcn","k":"num"},{"n":"cbchTs","l":"Cbch Ts","k":"num"},{"n":"pauseTimeSec","l":"Pause Time Sec","u":"s","k":"num"},{"n":"rachAccessTimerSec","l":"Rach Access Timer Sec","u":"s","k":"num"},{"n":"alertTimerSec","l":"Alert Timer Sec","u":"s","k":"num"},{"n":"pageTimerSec","l":"Page Timer Sec","u":"s","k":"num"},{"n":"periodicLuMin","l":"Periodic Lu Min","k":"num"},{"n":"dualModeHoldMin","l":"Dual Mode Hold Min","k":"num"},{"n":"almanacOnPch","l":"Almanac On Pch","k":"bool"},{"n":"rachPositionTimerSec","l":"Rach Position Timer Sec","u":"s","k":"num"},{"n":"gpsUpdateTimerMin","l":"Gps Update Timer Min","k":"num"},{"n":"gpsUpdateDistKm","l":"Gps Update Dist Km","u":"km","k":"num"},{"n":"gpsPositionAgeMin","l":"Gps Position Age Min","k":"num"},{"n":"pageGpsPositionAgeMin","l":"Page Gps Position Age Min","k":"num"},{"n":"positionReporting","l":"Position Reporting","k":"num"},{"n":"radioLinkTimeout","l":"Radio Link Timeout","k":"num"},{"n":"nBcchFull","l":"N Bcch Full","k":"num"},{"n":"bcchFullList","l":"Bcch Full List","k":"list"},{"n":"hasPowerControl","l":"Has Power Control","k":"bool"},{"n":"powerControl","l":"Power Control","k":"list"},{"n":"ccchBits","l":"Ccch Bits","k":"lines"},{"n":"agchBits","l":"Agch Bits","k":"lines"},{"n":"bcchFullBits","l":"Bcch Full Bits","k":"lines"},{"n":"concBits","l":"Conc Bits","k":"lines"},{"n":"segmentsSeen","l":"Bit per segment","k":"num"},{"n":"unknownSegment","l":"The last block parsed held a segment the decoder does not know","k":"text"},{"n":"blocks","l":"Blocks","k":"num"}])JSON";
+static const char kSchema_dect2__gmr1__GpsSat[] = R"JSON([{"n":"prn","l":"0: no satellite in this place of the list","k":"num"},{"n":"hasDoppler","l":"Has Doppler","k":"bool"},{"n":"hasCodePhase","l":"Has Code Phase","k":"bool"},{"n":"hasT8","l":"Has T8","k":"bool"},{"n":"hasT9","l":"Has T9","k":"bool"},{"n":"dopplerHz","l":"At the beam centre","u":"Hz","k":"num"},{"n":"codePhaseUs","l":"C/A code phase at the beam centre","u":"us","k":"num"},{"n":"x0","l":"X0","k":"num"},{"n":"y0","l":"Y0","k":"num"},{"n":"z0","l":"Z0","k":"num"},{"n":"vx0","l":"M/s","k":"num"},{"n":"vy0","l":"M/s","k":"num"},{"n":"vz0","l":"M/s","k":"num"},{"n":"vx1","l":"M/s^2","k":"num"},{"n":"vy1","l":"M/s^2","k":"num"},{"n":"vz1","l":"M/s^2","k":"num"},{"n":"vx2","l":"M/s^3","k":"num"},{"n":"vy2","l":"M/s^3","k":"num"},{"n":"vz2","l":"M/s^3","k":"num"},{"n":"af1","l":"Clock drift, s/s","k":"num"},{"n":"posKnown","l":"Pos Known","k":"bool"},{"n":"latDeg","l":"Lat Deg","u":"deg","k":"num"},{"n":"lonEastDeg","l":"Lon East Deg","u":"deg","k":"num"},{"n":"altKm","l":"Alt Km","u":"km","k":"num"},{"n":"speedKms","l":"Speed Kms","k":"num"}])JSON";
+static const char kSchema_dect2__gmr1__GpsBroadcast[] = R"JSON([{"n":"blocks","l":"Blocks","k":"num"},{"n":"messagesSeen","l":"Bit per message number","k":"num"},{"n":"sequence","l":"The data set's sequence number","k":"num"},{"n":"hasTime","l":"Has Time","k":"bool"},{"n":"towSec","l":"GPS time of week, s","u":"s","k":"num"},{"n":"fitTowSec","l":"The orbit polynomials' reference time, s of the week","u":"s","k":"num"},{"n":"frameNumber","l":"The TDMA frame the time belongs to","k":"num"},{"n":"sats","l":"Sats","k":"table","s":"dect2::gmr1::GpsSat","f":[{"n":"prn","l":"0: no satellite in this place of the list","k":"num"},{"n":"hasDoppler","l":"Has Doppler","k":"bool"},{"n":"hasCodePhase","l":"Has Code Phase","k":"bool"},{"n":"hasT8","l":"Has T8","k":"bool"},{"n":"hasT9","l":"Has T9","k":"bool"},{"n":"dopplerHz","l":"At the beam centre","u":"Hz","k":"num"},{"n":"codePhaseUs","l":"C/A code phase at the beam centre","u":"us","k":"num"},{"n":"x0","l":"X0","k":"num"},{"n":"y0","l":"Y0","k":"num"},{"n":"z0","l":"Z0","k":"num"},{"n":"vx0","l":"M/s","k":"num"},{"n":"vy0","l":"M/s","k":"num"},{"n":"vz0","l":"M/s","k":"num"},{"n":"vx1","l":"M/s^2","k":"num"},{"n":"vy1","l":"M/s^2","k":"num"},{"n":"vz1","l":"M/s^2","k":"num"},{"n":"vx2","l":"M/s^3","k":"num"},{"n":"vy2","l":"M/s^3","k":"num"},{"n":"vz2","l":"M/s^3","k":"num"},{"n":"af1","l":"Clock drift, s/s","k":"num"},{"n":"posKnown","l":"Pos Known","k":"bool"},{"n":"latDeg","l":"Lat Deg","u":"deg","k":"num"},{"n":"lonEastDeg","l":"Lon East Deg","u":"deg","k":"num"},{"n":"altKm","l":"Alt Km","u":"km","k":"num"},{"n":"speedKms","l":"Speed Kms","k":"num"}]},{"n":"halfHigh","l":"Half High","k":"bool"}])JSON";
+static const char kSchema_dect2__ThurayaBeam[] = R"JSON([{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"si","l":"Si","k":"obj","s":"dect2::gmr1::SystemInfo","f":[{"n":"has1A","l":"Has1 A","k":"bool"},{"n":"class2Version","l":"Class2 Version","k":"num"},{"n":"class3Version","l":"Class3 Version","k":"num"},{"n":"frameTsOffset","l":"Frame Ts Offset","k":"num"},{"n":"symbolOffset","l":"Symbol Offset","k":"num"},{"n":"freqOffsetHz","l":"Freq Offset Hz","u":"Hz","k":"num"},{"n":"maxRetrans","l":"Max Retrans","k":"num"},{"n":"accessClasses","l":"Access Classes","k":"num"},{"n":"cellBarred","l":"Cell Barred","k":"bool"},{"n":"gbchPresent","l":"Gbch Present","k":"bool"},{"n":"testCell","l":"Test Cell","k":"bool"},{"n":"priorityAccess","l":"Priority Access","k":"bool"},{"n":"reselHystDb","l":"Resel Hyst dB","u":"dB","k":"num"},{"n":"randomisationFrames","l":"Randomisation Frames","k":"num"},{"n":"has2A","l":"Has2 A","k":"bool"},{"n":"block2A","l":"The last block parsed carried segment 2A","k":"bool"},{"n":"class4Version","l":"Class4 Version","k":"num"},{"n":"sirfnDelay","l":"Sirfn Delay","k":"num"},{"n":"bcchStn","l":"Bcch Stn","k":"num"},{"n":"superframe","l":"Superframe","k":"num"},{"n":"multiframe","l":"Multiframe","k":"num"},{"n":"mffnHigh","l":"Mffn High","k":"num"},{"n":"rxlevSelectMinDb","l":"Rxlev Select Min dB","u":"dB","k":"num"},{"n":"sbSelectionPowerDb","l":"Sb Selection Power dB","u":"dB","k":"num"},{"n":"pchConfig","l":"Pch Config","k":"num"},{"n":"bachConfig","l":"Bach Config","k":"num"},{"n":"rachTsOffset","l":"Rach Ts Offset","k":"num"},{"n":"nPageOccurrences","l":"N Page Occurrences","k":"num"},{"n":"imsiAttach","l":"Imsi Attach","k":"bool"},{"n":"ecsc","l":"Ecsc","k":"bool"},{"n":"siUpdate","l":"Si Update","k":"bool"},{"n":"neighbours","l":"Six, clockwise from the northernmost","k":"table","s":"dect2::gmr1::Neighbour","f":[{"n":"arfcn","l":"-1: missing beam","k":"num"},{"n":"bcchStn","l":"BCCH starting timeslot","k":"num"},{"n":"relFrame","l":"Frame offset against this beam's BCCH","k":"num"},{"n":"latOff","l":"Beam centre offset from this beam's centre, degrees","u":"deg","k":"num"},{"n":"lonOff","l":"Beam centre offset from this beam's centre, degrees","u":"deg","k":"num"},{"n":"posKnown","l":"Pos Known","k":"bool"}]},{"n":"hasNeighbours","l":"Has Neighbours","k":"bool"},{"n":"has3A","l":"Has3 A","k":"bool"},{"n":"mcc","l":"Mcc","k":"num"},{"n":"mnc","l":"Mnc","k":"num"},{"n":"lac","l":"Lac","k":"num"},{"n":"satId","l":"Sat ID","k":"num"},{"n":"systemId","l":"System ID","k":"num"},{"n":"satLat","l":"Satellite position","k":"num"},{"n":"satLonEast","l":"Satellite position","k":"num"},{"n":"satRadiusKm","l":"Satellite position","u":"km","k":"num"},{"n":"beamLat","l":"This spot beam's centre","k":"num"},{"n":"beamLonEast","l":"This spot beam's centre","k":"num"},{"n":"reselTimerMin","l":"Resel Timer Min","k":"num"},{"n":"nConcurrent","l":"N Concurrent","k":"num"},{"n":"concurrent","l":"Concurrent","k":"table","s":"dect2::gmr1::ConcurrentBcch","f":[{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"satId","l":"Sat ID","k":"num"},{"n":"mcc","l":"Mcc","k":"num"},{"n":"mnc","l":"Mnc","k":"num"}]},{"n":"sbMask","l":"Sb Mask","k":"num"},{"n":"implicitDetachMin","l":"Implicit Detach Min","k":"num"},{"n":"nCcch","l":"N Ccch","k":"num"},{"n":"nAgch","l":"N Agch","k":"num"},{"n":"ccchList","l":"Ccch List","k":"list"},{"n":"agchList","l":"Agch List","k":"list"},{"n":"has3I","l":"Has3 I","k":"bool"},{"n":"cbchConfig","l":"Cbch Config","k":"num"},{"n":"cbchArfcn","l":"Cbch Arfcn","k":"num"},{"n":"cbchTs","l":"Cbch Ts","k":"num"},{"n":"pauseTimeSec","l":"Pause Time Sec","u":"s","k":"num"},{"n":"rachAccessTimerSec","l":"Rach Access Timer Sec","u":"s","k":"num"},{"n":"alertTimerSec","l":"Alert Timer Sec","u":"s","k":"num"},{"n":"pageTimerSec","l":"Page Timer Sec","u":"s","k":"num"},{"n":"periodicLuMin","l":"Periodic Lu Min","k":"num"},{"n":"dualModeHoldMin","l":"Dual Mode Hold Min","k":"num"},{"n":"almanacOnPch","l":"Almanac On Pch","k":"bool"},{"n":"rachPositionTimerSec","l":"Rach Position Timer Sec","u":"s","k":"num"},{"n":"gpsUpdateTimerMin","l":"Gps Update Timer Min","k":"num"},{"n":"gpsUpdateDistKm","l":"Gps Update Dist Km","u":"km","k":"num"},{"n":"gpsPositionAgeMin","l":"Gps Position Age Min","k":"num"},{"n":"pageGpsPositionAgeMin","l":"Page Gps Position Age Min","k":"num"},{"n":"positionReporting","l":"Position Reporting","k":"num"},{"n":"radioLinkTimeout","l":"Radio Link Timeout","k":"num"},{"n":"nBcchFull","l":"N Bcch Full","k":"num"},{"n":"bcchFullList","l":"Bcch Full List","k":"list"},{"n":"hasPowerControl","l":"Has Power Control","k":"bool"},{"n":"powerControl","l":"Power Control","k":"list"},{"n":"ccchBits","l":"Ccch Bits","k":"lines"},{"n":"agchBits","l":"Agch Bits","k":"lines"},{"n":"bcchFullBits","l":"Bcch Full Bits","k":"lines"},{"n":"concBits","l":"Conc Bits","k":"lines"},{"n":"segmentsSeen","l":"Bit per segment","k":"num"},{"n":"unknownSegment","l":"The last block parsed held a segment the decoder does not know","k":"text"},{"n":"blocks","l":"Blocks","k":"num"}]},{"n":"fn","l":"TDMA frame number of the last BCCH block with segment 2A","k":"num"},{"n":"gps","l":"The GPS broadcast channel","k":"obj","s":"dect2::gmr1::GpsBroadcast","f":[{"n":"blocks","l":"Blocks","k":"num"},{"n":"messagesSeen","l":"Bit per message number","k":"num"},{"n":"sequence","l":"The data set's sequence number","k":"num"},{"n":"hasTime","l":"Has Time","k":"bool"},{"n":"towSec","l":"GPS time of week, s","u":"s","k":"num"},{"n":"fitTowSec","l":"The orbit polynomials' reference time, s of the week","u":"s","k":"num"},{"n":"frameNumber","l":"The TDMA frame the time belongs to","k":"num"},{"n":"sats","l":"Sats","k":"table","s":"dect2::gmr1::GpsSat","f":[{"n":"prn","l":"0: no satellite in this place of the list","k":"num"},{"n":"hasDoppler","l":"Has Doppler","k":"bool"},{"n":"hasCodePhase","l":"Has Code Phase","k":"bool"},{"n":"hasT8","l":"Has T8","k":"bool"},{"n":"hasT9","l":"Has T9","k":"bool"},{"n":"dopplerHz","l":"At the beam centre","u":"Hz","k":"num"},{"n":"codePhaseUs","l":"C/A code phase at the beam centre","u":"us","k":"num"},{"n":"x0","l":"X0","k":"num"},{"n":"y0","l":"Y0","k":"num"},{"n":"z0","l":"Z0","k":"num"},{"n":"vx0","l":"M/s","k":"num"},{"n":"vy0","l":"M/s","k":"num"},{"n":"vz0","l":"M/s","k":"num"},{"n":"vx1","l":"M/s^2","k":"num"},{"n":"vy1","l":"M/s^2","k":"num"},{"n":"vz1","l":"M/s^2","k":"num"},{"n":"vx2","l":"M/s^3","k":"num"},{"n":"vy2","l":"M/s^3","k":"num"},{"n":"vz2","l":"M/s^3","k":"num"},{"n":"af1","l":"Clock drift, s/s","k":"num"},{"n":"posKnown","l":"Pos Known","k":"bool"},{"n":"latDeg","l":"Lat Deg","u":"deg","k":"num"},{"n":"lonEastDeg","l":"Lon East Deg","u":"deg","k":"num"},{"n":"altKm","l":"Alt Km","u":"km","k":"num"},{"n":"speedKms","l":"Speed Kms","k":"num"}]},{"n":"halfHigh","l":"Half High","k":"bool"}]},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"}])JSON";
+static const char kSchema_dect2__ThurayaEvent[] = R"JSON([{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"kind","l":"Kind","k":"num"},{"n":"text","l":"Text","k":"text"}])JSON";
+static const char kSchema_dect2__ThurayaTelemetry[] = R"JSON([{"n":"seq","l":"Seq","k":"num"},{"n":"state","l":"0 nothing, 1 carriers seen, 2 an FCCH found","k":"num"},{"n":"cfoHz","l":"The receiver's frequency error","u":"Hz","k":"num"},{"n":"snrDb","l":"Es/N0 of the broadcast carrier","u":"dB","k":"num"},{"n":"levelDb","l":"Level dB","u":"dB","k":"num"},{"n":"dataValid","l":"A BCCH block passed its CRC in the last 5 s","k":"bool"},{"n":"blocksOk","l":"CRC passed","k":"num"},{"n":"blocksBad","l":"Blocks Bad","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"inputRate","l":"Input Rate","k":"num"},{"n":"dialMhz","l":"Dial Mhz","u":"MHz","k":"num"},{"n":"ppm","l":"The receiver's clock error estimated from the FCCH","k":"num"},{"n":"carriersSeen","l":"Carriers Seen","k":"num"},{"n":"carriersActive","l":"Carriers Active","k":"num"},{"n":"bcchBlocks","l":"Bcch Blocks","k":"num"},{"n":"pages","l":"Pages","k":"num"},{"n":"pagedTerminals","l":"Paged Terminals","k":"num"},{"n":"assignments","l":"Assignments","k":"num"},{"n":"rejects","l":"Rejects","k":"num"},{"n":"cbchPages","l":"Cbch Pages","k":"num"},{"n":"clearSignalling","l":"Clear Signalling","k":"num"},{"n":"cipheredBlocks","l":"Ciphered Blocks","k":"num"},{"n":"voiceBursts","l":"Voice Bursts","k":"num"},{"n":"keepAliveBursts","l":"Keep Alive Bursts","k":"num"},{"n":"dataBursts","l":"Data Bursts","k":"num"},{"n":"fcchBursts","l":"Fcch Bursts","k":"num"},{"n":"alertBursts","l":"BACH bursts on the broadcast carrier: 15 make one alert to one handset","k":"num"},{"n":"dc6Combined","l":"Paging / access grant / cell broadcast blocks recovered the same way","k":"num"},{"n":"bcchCombined","l":"BCCH blocks recovered by adding repeats","k":"num"},{"n":"gbchBlocks","l":"GPS broadcast channel blocks","k":"num"},{"n":"gbchCombined","l":"Of those, recovered by adding repeats","k":"num"},{"n":"activeCalls","l":"Traffic channels busy now","k":"num"},{"n":"rejectCauses","l":"Reject Causes","k":"obj"},{"n":"positionAccepted","l":"Position Accepted","k":"num"},{"n":"regionTexts","l":"Region Texts","k":"num"},{"n":"redirects","l":"Redirects","k":"num"},{"n":"rejectPosTimerMin","l":"Reject Pos Timer Min","k":"num"},{"n":"rejectPosDistKm","l":"Reject Pos Dist Km","u":"km","k":"num"},{"n":"otherSignals","l":"Other Signals","k":"table","s":"dect2::ThurayaOtherSignal","f":[{"n":"freqMhz","l":"Freq Mhz","u":"MHz","k":"num"},{"n":"offsetHz","l":"Offset Hz","u":"Hz","k":"num"},{"n":"widthKhz","l":"Width Khz","u":"kHz","k":"num"},{"n":"snrDb","l":"Peak over the floor","u":"dB","k":"num"},{"n":"fit","l":"What its width fits","k":"text"},{"n":"confirmed","l":"A sync signal found in it","k":"text"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"scans","l":"Scans","k":"num"},{"n":"reported","l":"Reported","k":"bool"}]},{"n":"unknowns","l":"Unknowns","k":"table","s":"dect2::ThurayaUnknown","f":[{"n":"what","l":"What","k":"text"},{"n":"count","l":"Count","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"rawHex","l":"Broadcast segments only","k":"text"}]},{"n":"gpsChecks","l":"Gps Checks","k":"table","s":"dect2::ThurayaGpsCheck","f":[{"n":"prn","l":"Prn","k":"num"},{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"diffKm","l":"Diff Km","u":"km","k":"num"},{"n":"fitTowSec","l":"Fit Tow Sec","u":"s","k":"num"}]},{"n":"satTracks","l":"Sat Tracks","k":"table","s":"dect2::ThurayaSatTrack","f":[{"n":"satId","l":"Sat ID","k":"num"},{"n":"firstSec","l":"First Sec","u":"s","k":"num"},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"},{"n":"latMin","l":"Lat Min","k":"num"},{"n":"latMax","l":"Lat Max","k":"num"},{"n":"lonMin","l":"Lon Min","k":"num"},{"n":"lonMax","l":"Lon Max","k":"num"},{"n":"radMin","l":"Rad Min","k":"num"},{"n":"radMax","l":"Rad Max","k":"num"},{"n":"cfo","l":"CFO","u":"Hz","k":"list"},{"n":"movedNoted","l":"An event said its latitude moves","k":"bool"}]},{"n":"siChanges","l":"Oldest first, at most 100","k":"table","s":"dect2::ThurayaSiChange","f":[{"n":"sec","l":"Sec","k":"num"},{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"segment","l":"\"1A\", \"3I\"","k":"text"},{"n":"before","l":"The segment's bits, hex","k":"text"},{"n":"after","l":"The segment's bits, hex","k":"text"}]},{"n":"activity","l":"Oldest first, the last 24 h","k":"table","s":"dect2::ThurayaMinute","f":[{"n":"startSec","l":"Start Sec","u":"s","k":"num"},{"n":"pages","l":"Pages","k":"num"},{"n":"pagedTerminals","l":"Paged Terminals","k":"num"},{"n":"assignments","l":"Assignments","k":"num"},{"n":"rejects","l":"Rejects","k":"num"},{"n":"alertBursts","l":"BACH bursts","k":"num"},{"n":"busySlots","l":"The most traffic timeslots busy at once in that minute","k":"num"}]},{"n":"almanac","l":"The GPS almanac sent in unused paging slots","k":"obj","s":"dect2::gmr1::GpsAlmanac","f":[{"n":"wordsReceived","l":"Words Received","k":"num"},{"n":"cutover","l":"Alternates 0 / 1 with each new almanac","k":"num"},{"n":"toaSec","l":"From subframe 5 page 25","u":"s","k":"num"},{"n":"weekNumber","l":"From subframe 5 page 25","k":"num"},{"n":"sats","l":"By PRN","k":"table","s":"dect2::gmr1::AlmanacSat","f":[{"n":"valid","l":"Valid","k":"bool"},{"n":"prn","l":"Prn","k":"num"},{"n":"health","l":"Health","k":"num"},{"n":"toaSec","l":"Toa Sec","u":"s","k":"num"},{"n":"e","l":"Eccentricity, inclination","k":"num"},{"n":"inclDeg","l":"Eccentricity, inclination","u":"deg","k":"num"},{"n":"omegaDotRad","l":"Rate of right ascension, rad/s","k":"num"},{"n":"sqrtA","l":"Sqrt","k":"num"},{"n":"omega0Rad","l":"Omega0 Rad","k":"num"},{"n":"argPerigeeRad","l":"Arg Perigee Rad","k":"num"},{"n":"m0Rad","l":"M0 Rad","k":"num"},{"n":"af0","l":"Clock, s and s/s","k":"num"},{"n":"af1","l":"Clock, s and s/s","k":"num"}]}]},{"n":"carriers","l":"Carriers","k":"table","s":"dect2::ThurayaCarrier","f":[{"n":"arfcn","l":"0: not on the grid yet","k":"num"},{"n":"freqMhz","l":"Where it is, with the measured offset","u":"MHz","k":"num"},{"n":"offsetHz","l":"Against the capture's centre","u":"Hz","k":"num"},{"n":"snrDb","l":"In the channel, against the band's floor","u":"dB","k":"num"},{"n":"role","l":"0 unknown, 1 BCCH","k":"num"},{"n":"locked","l":"Frame timing known","k":"bool"},{"n":"cfoHz","l":"Measured","u":"Hz","k":"num"},{"n":"burstSnrDb","l":"The last decoded burst","u":"dB","k":"num"},{"n":"bursts","l":"Bursts","k":"num"},{"n":"crcOk","l":"CRC OK","k":"num"},{"n":"crcBad","l":"CRC Bad","k":"num"},{"n":"voiceBursts","l":"Voice Bursts","k":"num"},{"n":"keepAlive","l":"Keep Alive","k":"num"},{"n":"facchClear","l":"Facch Clear","k":"num"},{"n":"facchCiphered","l":"Facch Ciphered","k":"num"},{"n":"sdcch","l":"Sdcch","k":"num"},{"n":"data6","l":"Data6","k":"num"},{"n":"data9","l":"Data9","k":"num"},{"n":"activeSlots","l":"Timeslots with traffic bursts now","k":"num"},{"n":"lastText","l":"Last Text","k":"text"},{"n":"lastSeenSec","l":"Last Seen Sec","u":"s","k":"num"}]},{"n":"beams","l":"Beams","k":"table","s":"dect2::ThurayaBeam","f":[{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"si","l":"Si","k":"obj","s":"dect2::gmr1::SystemInfo","f":[{"n":"has1A","l":"Has1 A","k":"bool"},{"n":"class2Version","l":"Class2 Version","k":"num"},{"n":"class3Version","l":"Class3 Version","k":"num"},{"n":"frameTsOffset","l":"Frame Ts Offset","k":"num"},{"n":"symbolOffset","l":"Symbol Offset","k":"num"},{"n":"freqOffsetHz","l":"Freq Offset Hz","u":"Hz","k":"num"},{"n":"maxRetrans","l":"Max Retrans","k":"num"},{"n":"accessClasses","l":"Access Classes","k":"num"},{"n":"cellBarred","l":"Cell Barred","k":"bool"},{"n":"gbchPresent","l":"Gbch Present","k":"bool"},{"n":"testCell","l":"Test Cell","k":"bool"},{"n":"priorityAccess","l":"Priority Access","k":"bool"},{"n":"reselHystDb","l":"Resel Hyst dB","u":"dB","k":"num"},{"n":"randomisationFrames","l":"Randomisation Frames","k":"num"},{"n":"has2A","l":"Has2 A","k":"bool"},{"n":"block2A","l":"The last block parsed carried segment 2A","k":"bool"},{"n":"class4Version","l":"Class4 Version","k":"num"},{"n":"sirfnDelay","l":"Sirfn Delay","k":"num"},{"n":"bcchStn","l":"Bcch Stn","k":"num"},{"n":"superframe","l":"Superframe","k":"num"},{"n":"multiframe","l":"Multiframe","k":"num"},{"n":"mffnHigh","l":"Mffn High","k":"num"},{"n":"rxlevSelectMinDb","l":"Rxlev Select Min dB","u":"dB","k":"num"},{"n":"sbSelectionPowerDb","l":"Sb Selection Power dB","u":"dB","k":"num"},{"n":"pchConfig","l":"Pch Config","k":"num"},{"n":"bachConfig","l":"Bach Config","k":"num"},{"n":"rachTsOffset","l":"Rach Ts Offset","k":"num"},{"n":"nPageOccurrences","l":"N Page Occurrences","k":"num"},{"n":"imsiAttach","l":"Imsi Attach","k":"bool"},{"n":"ecsc","l":"Ecsc","k":"bool"},{"n":"siUpdate","l":"Si Update","k":"bool"},{"n":"neighbours","l":"Six, clockwise from the northernmost","k":"table","s":"dect2::gmr1::Neighbour","f":[{"n":"arfcn","l":"-1: missing beam","k":"num"},{"n":"bcchStn","l":"BCCH starting timeslot","k":"num"},{"n":"relFrame","l":"Frame offset against this beam's BCCH","k":"num"},{"n":"latOff","l":"Beam centre offset from this beam's centre, degrees","u":"deg","k":"num"},{"n":"lonOff","l":"Beam centre offset from this beam's centre, degrees","u":"deg","k":"num"},{"n":"posKnown","l":"Pos Known","k":"bool"}]},{"n":"hasNeighbours","l":"Has Neighbours","k":"bool"},{"n":"has3A","l":"Has3 A","k":"bool"},{"n":"mcc","l":"Mcc","k":"num"},{"n":"mnc","l":"Mnc","k":"num"},{"n":"lac","l":"Lac","k":"num"},{"n":"satId","l":"Sat ID","k":"num"},{"n":"systemId","l":"System ID","k":"num"},{"n":"satLat","l":"Satellite position","k":"num"},{"n":"satLonEast","l":"Satellite position","k":"num"},{"n":"satRadiusKm","l":"Satellite position","u":"km","k":"num"},{"n":"beamLat","l":"This spot beam's centre","k":"num"},{"n":"beamLonEast","l":"This spot beam's centre","k":"num"},{"n":"reselTimerMin","l":"Resel Timer Min","k":"num"},{"n":"nConcurrent","l":"N Concurrent","k":"num"},{"n":"concurrent","l":"Concurrent","k":"table","s":"dect2::gmr1::ConcurrentBcch","f":[{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"satId","l":"Sat ID","k":"num"},{"n":"mcc","l":"Mcc","k":"num"},{"n":"mnc","l":"Mnc","k":"num"}]},{"n":"sbMask","l":"Sb Mask","k":"num"},{"n":"implicitDetachMin","l":"Implicit Detach Min","k":"num"},{"n":"nCcch","l":"N Ccch","k":"num"},{"n":"nAgch","l":"N Agch","k":"num"},{"n":"ccchList","l":"Ccch List","k":"list"},{"n":"agchList","l":"Agch List","k":"list"},{"n":"has3I","l":"Has3 I","k":"bool"},{"n":"cbchConfig","l":"Cbch Config","k":"num"},{"n":"cbchArfcn","l":"Cbch Arfcn","k":"num"},{"n":"cbchTs","l":"Cbch Ts","k":"num"},{"n":"pauseTimeSec","l":"Pause Time Sec","u":"s","k":"num"},{"n":"rachAccessTimerSec","l":"Rach Access Timer Sec","u":"s","k":"num"},{"n":"alertTimerSec","l":"Alert Timer Sec","u":"s","k":"num"},{"n":"pageTimerSec","l":"Page Timer Sec","u":"s","k":"num"},{"n":"periodicLuMin","l":"Periodic Lu Min","k":"num"},{"n":"dualModeHoldMin","l":"Dual Mode Hold Min","k":"num"},{"n":"almanacOnPch","l":"Almanac On Pch","k":"bool"},{"n":"rachPositionTimerSec","l":"Rach Position Timer Sec","u":"s","k":"num"},{"n":"gpsUpdateTimerMin","l":"Gps Update Timer Min","k":"num"},{"n":"gpsUpdateDistKm","l":"Gps Update Dist Km","u":"km","k":"num"},{"n":"gpsPositionAgeMin","l":"Gps Position Age Min","k":"num"},{"n":"pageGpsPositionAgeMin","l":"Page Gps Position Age Min","k":"num"},{"n":"positionReporting","l":"Position Reporting","k":"num"},{"n":"radioLinkTimeout","l":"Radio Link Timeout","k":"num"},{"n":"nBcchFull","l":"N Bcch Full","k":"num"},{"n":"bcchFullList","l":"Bcch Full List","k":"list"},{"n":"hasPowerControl","l":"Has Power Control","k":"bool"},{"n":"powerControl","l":"Power Control","k":"list"},{"n":"ccchBits","l":"Ccch Bits","k":"lines"},{"n":"agchBits","l":"Agch Bits","k":"lines"},{"n":"bcchFullBits","l":"Bcch Full Bits","k":"lines"},{"n":"concBits","l":"Conc Bits","k":"lines"},{"n":"segmentsSeen","l":"Bit per segment","k":"num"},{"n":"unknownSegment","l":"The last block parsed held a segment the decoder does not know","k":"text"},{"n":"blocks","l":"Blocks","k":"num"}]},{"n":"fn","l":"TDMA frame number of the last BCCH block with segment 2A","k":"num"},{"n":"gps","l":"The GPS broadcast channel","k":"obj","s":"dect2::gmr1::GpsBroadcast","f":[{"n":"blocks","l":"Blocks","k":"num"},{"n":"messagesSeen","l":"Bit per message number","k":"num"},{"n":"sequence","l":"The data set's sequence number","k":"num"},{"n":"hasTime","l":"Has Time","k":"bool"},{"n":"towSec","l":"GPS time of week, s","u":"s","k":"num"},{"n":"fitTowSec","l":"The orbit polynomials' reference time, s of the week","u":"s","k":"num"},{"n":"frameNumber","l":"The TDMA frame the time belongs to","k":"num"},{"n":"sats","l":"Sats","k":"table","s":"dect2::gmr1::GpsSat","f":[{"n":"prn","l":"0: no satellite in this place of the list","k":"num"},{"n":"hasDoppler","l":"Has Doppler","k":"bool"},{"n":"hasCodePhase","l":"Has Code Phase","k":"bool"},{"n":"hasT8","l":"Has T8","k":"bool"},{"n":"hasT9","l":"Has T9","k":"bool"},{"n":"dopplerHz","l":"At the beam centre","u":"Hz","k":"num"},{"n":"codePhaseUs","l":"C/A code phase at the beam centre","u":"us","k":"num"},{"n":"x0","l":"X0","k":"num"},{"n":"y0","l":"Y0","k":"num"},{"n":"z0","l":"Z0","k":"num"},{"n":"vx0","l":"M/s","k":"num"},{"n":"vy0","l":"M/s","k":"num"},{"n":"vz0","l":"M/s","k":"num"},{"n":"vx1","l":"M/s^2","k":"num"},{"n":"vy1","l":"M/s^2","k":"num"},{"n":"vz1","l":"M/s^2","k":"num"},{"n":"vx2","l":"M/s^3","k":"num"},{"n":"vy2","l":"M/s^3","k":"num"},{"n":"vz2","l":"M/s^3","k":"num"},{"n":"af1","l":"Clock drift, s/s","k":"num"},{"n":"posKnown","l":"Pos Known","k":"bool"},{"n":"latDeg","l":"Lat Deg","u":"deg","k":"num"},{"n":"lonEastDeg","l":"Lon East Deg","u":"deg","k":"num"},{"n":"altKm","l":"Alt Km","u":"km","k":"num"},{"n":"speedKms","l":"Speed Kms","k":"num"}]},{"n":"halfHigh","l":"Half High","k":"bool"}]},{"n":"lastSec","l":"Last Sec","u":"s","k":"num"}]},{"n":"events","l":"Newest first","k":"table","s":"dect2::ThurayaEvent","f":[{"n":"utc","l":"Utc","k":"num"},{"n":"timeSec","l":"Time Sec","u":"s","k":"num"},{"n":"arfcn","l":"Arfcn","k":"num"},{"n":"kind","l":"Kind","k":"num"},{"n":"text","l":"Text","k":"text"}]},{"n":"cbchTexts","l":"Cell broadcast pages, newest first","k":"lines"},{"n":"symbols","l":"The newest burst's symbols","k":"const"},{"n":"spectrum","l":"Channel powers over the capture, dB","u":"dB","k":"list"},{"n":"spectrumStartMhz","l":"Spectrum Start Mhz","u":"MHz","k":"num"}])JSON";
 struct StdEntry { int standard; const char* member; const char* structName; const char* schema; bool (*put)(const RxTelemetry&, std::string&); };
 static bool put_7(const RxTelemetry& rx, std::string& s) { ev_dect2__DvbsTelemetry(s, rx.dvbs); return true; }
 static bool put_8(const RxTelemetry& rx, std::string& s) { ev_dect2__DtmbTelemetry(s, rx.dtmb); return true; }
@@ -17226,6 +17617,7 @@ static bool put_908(const RxTelemetry& rx, std::string& s) { ev_dect2__WhartTele
 static bool put_909(const RxTelemetry& rx, std::string& s) { ev_dect2__MuseTelemetry(s, rx.muse); return true; }
 static bool put_910(const RxTelemetry& rx, std::string& s) { ev_dect2__P3iTelemetry(s, rx.p3i); return true; }
 static bool put_911(const RxTelemetry& rx, std::string& s) { ev_dect2__MobitexTelemetry(s, rx.mobitexTel); return true; }
+static bool put_912(const RxTelemetry& rx, std::string& s) { ev_dect2__ThurayaTelemetry(s, rx.thuraya); return true; }
 static const StdEntry kStd[] = {
     {7, "dvbs", "dect2::DvbsTelemetry", kSchema_dect2__DvbsTelemetry, put_7},
     {8, "dtmb", "dect2::DtmbTelemetry", kSchema_dect2__DtmbTelemetry, put_8},
@@ -17584,6 +17976,7 @@ static const StdEntry kStd[] = {
     {909, "muse", "dect2::MuseTelemetry", kSchema_dect2__MuseTelemetry, put_909},
     {910, "p3i", "dect2::P3iTelemetry", kSchema_dect2__P3iTelemetry, put_910},
     {911, "mobitexTel", "dect2::MobitexTelemetry", kSchema_dect2__MobitexTelemetry, put_911},
+    {912, "thuraya", "dect2::ThurayaTelemetry", kSchema_dect2__ThurayaTelemetry, put_912},
 };
 static const char* const kGroups[] = {"TV", "BROADCAST RADIO", "AIRCRAFT DATALINKS", "NAVAIDS & RADAR", "RADAR", "DRONES & LIGHT AVIATION", "MARITIME", "NAVIGATION", "MOBILE & DATA SATELLITES", "CUBESATS & SMALL SATS", "RESCUE & TRACKING", "WEATHER SATS - LOW RATE", "WEATHER SATS - HIGH RATE", "WEATHER & SONDES", "SCIENCE & SENSING", "TWO-WAY RADIO", "CELLULAR & RAIL", "PAGERS", "SMART DEVICES & RFID", "MESH & LORA", "RADIO CONTROL & DRONES", "WIRELESS NETWORKS", "VEHICLES & ROADS", "AMATEUR - WEAK SIGNAL", "AMATEUR - TEXT MODES", "AMATEUR - IMAGES & DATA", "AMATEUR - VOICE & PACKET", "HF DATA", "HF TELEGRAPH & FSK", "HF MONITORING", "RECEIVERS & ANALYSERS", "METERS", "INTERFERENCE HUNTING", "PLUGINS", "Kris custom modes", "CUSTOM MODES"};
 static const WebModeRow kRows[] = {
@@ -17774,6 +18167,7 @@ static const WebModeRow kRows[] = {
     {300, "ADS-L", 2, "ADS-L: light aircraft conspicuity on 868 and 869.5 MHz", "", 302, 301, "adsl"},
     {66, "FLARM", 5, "FLARM aircraft: gliders and light aircraft on 868 MHz", "", 68, 67, "flarm"},
     {909, "PilotAware P3i", 5, "PilotAware P3i aircraft on 869.525 MHz", "", 911, 910, "p3i"},
+    {911, "Thuraya", 8, "Thuraya: spot beams, system information, paging, assignments, calls (receive only)", "", 913, 912, "thuraya"},
     {910, "MOBITEX", 17, "MOBITEX: packet data frames from base stations (receive only)", "", 912, 911, "mobitexTel"},
     {68, "DJI drones", 5, "DJI drones: OcuSync / Lightbridge-like signals by shape, and DroneID packets decoded", "", 70, 69, "dji"},
     {61, "CubeSat telemetry", 9, "CubeSat telemetry: frames from amateur satellites, named and dumped", "", 63, 62, "cube"},

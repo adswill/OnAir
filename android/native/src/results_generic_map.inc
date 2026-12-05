@@ -3176,3 +3176,23 @@ case 911: {
     { Table tb({"Utc", "Time Sec", "Sync", "Base", "Blocks", "Crc Ok", "Hex", "Ascii"}); int n = 0; for (auto it = t.frames.rbegin(); it != t.frames.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.utc), cell(e.timeSec), cell(e.sync), cell(e.base), cell(e.blocks), cell(e.crcOk), cell(e.hex), cell(e.ascii)}); } if (n) addTable(o, "Frames", tb); }
     break;
 }
+case 912: {
+    const auto& t = rx.thuraya; (void)t;
+    cardIf(o, "Cfo Hz", t.cfoHz);
+    cardIf(o, "Snr Db", t.snrDb);
+    cardIf(o, "Level Db", t.levelDb);
+    cardIf(o, "Blocks Ok", t.blocksOk);
+    cardIf(o, "Blocks Bad", t.blocksBad);
+    cardIf(o, "Time Sec", t.timeSec);
+    cardIf(o, "Input Rate", t.inputRate);
+    cardIf(o, "Dial Mhz", t.dialMhz);
+    cardIf(o, "Ppm", t.ppm);
+    cardIf(o, "Carriers Seen", t.carriersSeen);
+    cardIf(o, "Carriers Active", t.carriersActive);
+    cardIf(o, "Bcch Blocks", t.bcchBlocks);
+    { Table tb({"Freq Mhz", "Offset Hz", "Width Khz", "Snr Db", "Fit", "Confirmed", "First Sec", "Last Sec"}); int n = 0; for (auto it = t.otherSignals.rbegin(); it != t.otherSignals.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.freqMhz), cell(e.offsetHz), cell(e.widthKhz), cell(e.snrDb), cell(e.fit), cell(e.confirmed), cell(e.firstSec), cell(e.lastSec)}); } if (n) addTable(o, "Other Signals", tb); }
+    { Table tb({"What", "Count", "First Sec", "Last Sec", "Arfcn", "Raw Hex"}); int n = 0; for (auto it = t.unknowns.rbegin(); it != t.unknowns.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.what), cell(e.count), cell(e.firstSec), cell(e.lastSec), cell(e.arfcn), cell(e.rawHex)}); } if (n) addTable(o, "Unknowns", tb); }
+    { Table tb({"Prn", "Arfcn", "Diff Km", "Fit Tow Sec"}); int n = 0; for (auto it = t.gpsChecks.rbegin(); it != t.gpsChecks.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.prn), cell(e.arfcn), cell(e.diffKm), cell(e.fitTowSec)}); } if (n) addTable(o, "Gps Checks", tb); }
+    { Table tb({"Sat Id", "First Sec", "Last Sec", "Lat Min", "Lat Max", "Lon Min", "Lon Max", "Rad Min"}); int n = 0; for (auto it = t.satTracks.rbegin(); it != t.satTracks.rend() && n < 80; ++it, ++n) { const auto& e = *it; tb.row({cell(e.satId), cell(e.firstSec), cell(e.lastSec), cell(e.latMin), cell(e.latMax), cell(e.lonMin), cell(e.lonMax), cell(e.radMin)}); } if (n) addTable(o, "Sat Tracks", tb); }
+    break;
+}

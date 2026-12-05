@@ -533,6 +533,7 @@
         <item>MOBITEX</item>
         <item>RTK radio (RTCM3)</item>
         <item>DARC</item>
+        <item>Thuraya</item>
     </string-array>
     <string-array name="mode_blurbs">
         <item>DVB-T2 / DVB-T, detected automatically</item>
@@ -795,7 +796,7 @@
         <item>Defunct satellites still transmitting (AO-7, Transit 5B-5, LES-1, LES-5, IMAGE): their carriers found and checked by frequency and Doppler</item>
         <item>Follows every carrier in the capture and names the satellite whose predicted Doppler curve fits. Needs orbital elements and your location</item>
         <item>Skims 240 - 270 MHz military satellite downlinks for active channels (5 and 25 kHz): frequency, width, activity. Detection only</item>
-        <item>Thuraya GMR-1 satellite phone downlink 1525 - 1559 MHz: active 31.25 kHz channels. No decoder is implemented</item>
+        <item>Thuraya GMR-1 satellite phone downlink 1525 - 1559 MHz: active 31.25 kHz channels (the Thuraya mode decodes them)</item>
         <item>Detects Starlink\'s Ku-band downlink by its 750 Hz frame gap (published reverse engineering; no public specification). Needs an LNB and a dish</item>
         <item>Detects OneWeb\'s Ku-band downlink by its 1 ms repeating sequence (published reverse engineering; no public specification). Needs an LNB and a dish</item>
         <item>NASA TDRS S-band forward links, carrier only (not verified from the ground)</item>
@@ -1028,6 +1029,7 @@
         <item>MOBITEX public packet data (8 kbit/s GMSK, 12.5 kHz), receive only: frames, base station, blocks with CRC; the network\'s sync word is learned from the signal</item>
         <item>UHF RTK correction radios (typically 439 - 440 MHz, anywhere in 400 - 470 MHz; 12.5 or 25 kHz channels) that carry RTCM 3 differential GNSS corrections from a survey base station to the rovers in transparent mode: GMSK or 2-FSK at 9600 or 19200 bit/s and 4-FSK at 19200 bit/s, found by itself (both baud rates, 2-level and 4-level slicing, NRZ, NRZI and G3RUH-scrambled data, both polarities, all at once). Frames are found on any bit offset and accepted only with a valid CRC-24Q. Shows every message with its type name, the counts per type, the reference station ID, its position (ECEF and latitude / longitude / height from messages 1005 / 1006), the antenna and receiver text of 1007 / 1008 / 1033, the satellite and signal counts of the GPS, GLONASS, Galileo and BeiDou observation messages (MSM 1074 - 1127), ephemerides (1019, 1020), GLONASS biases (1230) and vendor messages (4072). Receive only. Not verified on a live signal (simulated signals only)</item>
         <item>DARC (Data Radio Channel), the data subcarrier some FM broadcasters carry at 76 kHz: 16 kbit/s MSK in the FM multiplex, in blocks of 288 bits each with a 14-bit CRC and error correction of one or two bits. Finds the block start by itself, in either polarity, and shows the service blocks (header, continuity, type and number), the short, long and block message channels with their raw bytes, and counts of good, corrected and bad blocks. Receive only. Simulated signals only</item>
+        <item>Thuraya (GMR-1) satellite phone downlink, 1525 - 1559 MHz: every 31.25 kHz carrier of the capture at once. A spot beam\'s broadcast carrier gives the network, the satellite and beam positions, the neighbour beams, carrier lists and timers; paging (counts only), channel assignments, rejects and cell broadcast texts are decoded; traffic carriers show calls and data per timeslot, and call setup that was sent in the clear. Receive only: never voice, short messages or identities; ciphered blocks are counted, not decoded.</item>
     </string-array>
     <string-array name="mode_subs">
         <item>T2 and T, automatic</item>
@@ -1523,6 +1525,7 @@
         <item>Packet data, 8 kbit/s</item>
         <item>400 - 470 MHz</item>
         <item>FM data</item>
+        <item>Satellite phone, 1.5 GHz</item>
     </string-array>
     <string-array name="mode_keys">
         <item></item>
@@ -2018,5 +2021,6 @@
         <item>mobitex mobile packet data base station public packet data gmsk 8000 8 kbit 12.5 khz 380 900 mhz frames blocks crc sync word</item>
         <item>rtk rtcm rtcm3 rtcm 3 differential gnss gps base station rover correction survey 439 uhf radio gmsk 4fsk g3ruh crc24q msm 1005 1006 1033 trimble</item>
         <item>darc data radio channel fm 76 khz subcarrier msk 16 kbit/s multiplex japan broadcast vics traffic</item>
+        <item>thuraya gmr-1 gmr1 satellite phone satphone l-band 1525 1559 1.5 ghz spot beam bcch fcch paging cell broadcast immediate assignment</item>
     </string-array>
 </resources>
